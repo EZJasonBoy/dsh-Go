@@ -822,7 +822,7 @@ void main() {
       await tester.tap(find.text('沙箱不可用，命令未执行'));
       await pumpFrames(tester, 6);
       expect(find.text('沙箱不可用，命令未执行'), findsOneWidget);
-      expect(find.textContaining('审批也无法替代隔离'), findsOneWidget);
+      expect(find.textContaining('批准也不行'), findsOneWidget);
       expect(find.textContaining('no sandbox backend'), findsNothing);
     });
 
