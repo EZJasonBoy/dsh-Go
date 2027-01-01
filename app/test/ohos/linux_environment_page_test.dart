@@ -483,7 +483,7 @@ void main() {
       });
       await container.read(ohosLinuxProvider.notifier).refresh();
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('linux-reinstall-confirm')));
+      await tester.tap(find.widgetWithText(FilledButton, '重新安装 Linux'));
       await tester.pumpAndSettle();
       expect(runtime.calls, ['getStatus', 'getStatus']);
       expect(find.textContaining('当前安装包缺少可用的 Linux 组件'), findsOneWidget);
@@ -509,7 +509,7 @@ void main() {
       expect(find.textContaining('重新打开 App 才能再次开启'), findsNothing);
 
       await tapRow(tester);
-      await tester.tap(find.byKey(const ValueKey('linux-reinstall-confirm')));
+      await tester.tap(find.widgetWithText(FilledButton, '重新安装 Linux'));
       await tester.pumpAndSettle();
 
       expect(runtime.calls, ['getStatus', 'discardRetained', 'getStatus']);
@@ -523,14 +523,14 @@ void main() {
       final runtime = _Runtime(_snapshot())..discardError = PlatformException(code: 'ERR_OHOS_LINUX_RESTART_REQUIRED');
       await _pump(tester, runtime, _Secrets());
       await tapRow(tester);
-      await tester.tap(find.byKey(const ValueKey('linux-reinstall-confirm')));
+      await tester.tap(find.widgetWithText(FilledButton, '重新安装 Linux'));
       await tester.pumpAndSettle();
       expect(runtime.calls, ['getStatus', 'discardRetained']);
       expect(find.textContaining('请彻底退出并重开 App，再点「重新安装 Linux」'), findsOneWidget);
 
       runtime.discardError = PlatformException(code: 'EIO');
       await tapRow(tester);
-      await tester.tap(find.byKey(const ValueKey('linux-reinstall-confirm')));
+      await tester.tap(find.widgetWithText(FilledButton, '重新安装 Linux'));
       await tester.pumpAndSettle();
       expect(find.text('没能重新安装：EIO'), findsOneWidget);
     });

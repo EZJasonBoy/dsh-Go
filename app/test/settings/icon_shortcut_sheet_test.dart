@@ -291,6 +291,14 @@ void main() {
       expect(tester.widget<FilledButton>(find.byKey(const ValueKey('shortcut-add'))).onPressed, isNull);
     });
 
+    testWidgets('a picked picture is not thrown away without asking', (tester) async {
+      await open(tester);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('放弃修改？'), findsOneWidget);
+      expect(find.byType(IconShortcutSheet), findsOneWidget);
+    });
+
     testWidgets('nothing to add before a picture', (tester) async {
       await open(tester, pick: false);
       final add = tester.widget<FilledButton>(find.byKey(const ValueKey('shortcut-add')));

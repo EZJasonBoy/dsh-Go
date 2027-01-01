@@ -116,7 +116,7 @@ void main() {
         await enterMode(tester);
         expect(_capsule, findsNothing);
         expect(find.text('生成模式不可用'), findsOneWidget);
-        expect(find.text('这台主机的图像与视频插件版本不兼容。仍可直接在对话里描述想要的画面。'), findsOneWidget);
+        expect(find.text('主机的图像与视频插件版本不兼容。可以直接在对话里描述画面。'), findsOneWidget);
         await tester.tapAt(const Offset(195, 100));
         await pumpFrames(tester);
         await tester.enterText(find.byType(TextField), '画一只猫');
