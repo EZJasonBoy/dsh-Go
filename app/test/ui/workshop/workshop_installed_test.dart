@@ -475,7 +475,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('卸载「cat」？'), findsOneWidget);
-      expect(find.text('会删掉这台手机上的这一份。想再用，要回工坊重新获取。'), findsOneWidget);
+      expect(find.text('会从这台手机删除，再用要去工坊重新获取。'), findsOneWidget);
       expect(bench.installed.uninstalled, isEmpty);
 
       await tester.tap(find.text('取消'));
@@ -594,7 +594,7 @@ void main() {
       await tester.pump();
       await tester.pump();
 
-      expect(find.text('已卸载，但有些地方没能跟着更新，重新打开 App 就好。'), findsOneWidget);
+      expect(find.text('已卸载，重新打开 App 后完全生效'), findsOneWidget);
       expect(find.textContaining('没能卸载'), findsNothing);
       // The stale row says it is gone and offers nothing more.
       expect(find.text('已卸载'), findsOneWidget);

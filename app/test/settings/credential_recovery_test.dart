@@ -16,6 +16,7 @@ import 'package:dsh_app/state/credential_recovery.dart';
 import 'package:dsh_app/state/hosts_state.dart';
 import 'package:dsh_app/state/provider_keys.dart';
 import 'package:dsh_app/state/settings_state.dart';
+import 'package:dsh_app/ui/common/confirm_dialog.dart';
 import 'package:dsh_app/ui/onboarding/api_key_page.dart';
 import 'package:dsh_app/ui/remote/ssh_host_form.dart';
 import 'package:dsh_app/ui/settings/privacy_page.dart';
@@ -205,7 +206,7 @@ void main() {
         expect(_zh.harmonyCredentialsClearBody, contains(words));
       }
       final button = tester.widget<FilledButton>(find.widgetWithText(FilledButton, _zh.harmonyCredentialsClearAction));
-      expect(button.style!.backgroundColor!.resolve({}), DshColors.of(tester.element(find.byType(AlertDialog))).danger);
+      expect(button.style!.backgroundColor!.resolve({}), DshColors.of(tester.element(find.byType(ConfirmDialog))).danger);
     });
 
     testWidgets('cancel leaves the vault alone', (tester) async {
