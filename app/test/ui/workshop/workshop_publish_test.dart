@@ -186,7 +186,12 @@ Future<void> _settle(WidgetTester tester) async {
 }
 
 /// Lets a brief notice run out, so no timer outlives the test.
-Future<void> _clearNotice(WidgetTester tester) => tester.pump(const Duration(seconds: 4));
+Future<void> _clearNotice(WidgetTester tester) async {
+  // In, its time, out.
+  await tester.pump(const Duration(milliseconds: 500));
+  await tester.pump(const Duration(seconds: 4));
+  await tester.pump(const Duration(milliseconds: 300));
+}
 
 Future<void> _open(
   WidgetTester tester,

@@ -556,12 +556,12 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
     }
     // Give the entrance animation and the timeout separate frames.
-    await pumpFrames(tester, 32);
+    await pumpFrames(tester, 40);
     expect(find.text(appL10n.chatAttachmentLimit(maxAttachments)), findsNothing);
     editable.insertContent(content);
     await pumpFrames(tester);
     await tester.tap(find.text(appL10n.chatAttachmentLimit(maxAttachments)));
-    await pumpFrames(tester, 2);
+    await pumpFrames(tester, 4);
     expect(find.text(appL10n.chatAttachmentLimit(maxAttachments)), findsNothing);
   });
 
