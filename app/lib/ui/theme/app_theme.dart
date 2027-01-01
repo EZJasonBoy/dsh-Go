@@ -390,7 +390,7 @@ ThemeData _build(
       surfaceTintColor: Colors.transparent,
       barrierColor: surfaces.scrim,
       shape: AppShape.outlined(hairline, radius: rXl, width: borderW),
-      titleTextStyle: textTheme.headlineSmall,
+      titleTextStyle: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
       contentTextStyle: textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
     ),
 
