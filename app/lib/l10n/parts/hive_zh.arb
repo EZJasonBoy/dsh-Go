@@ -290,7 +290,7 @@
   "roomDelete": "删除群",
   "roomDeleteTitle": "删除群「{title}」？",
   "@roomDeleteTitle": {"placeholders": {"title": {"type": "String"}}},
-  "roomDeleteBody": "聊天记录、任务和附件都会删除，无法恢复。Agent 自己的对话和工作区文件会保留。",
+  "roomDeleteBody": "会停止群内正在进行的工作，并删除这个群的讨论记录、任务看板和群内附件；各 Agent 各自的独立对话与工作区文件都会保留。删除后无法恢复。",
   "hivePairSshNode": "配对为电脑节点",
   "hivePairSshNodeAbout": "不经过 SSH 也能互通",
   "hivePairSshNodeDone": "已配对 {name}",

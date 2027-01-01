@@ -209,7 +209,7 @@
   "roomSeatRemoveConfirm": "外す",
   "roomDelete": "ルームを削除",
   "roomDeleteTitle": "ルーム「{title}」を削除しますか？",
-  "roomDeleteBody": "会話・タスク・添付ファイルは削除され、元に戻せません。各エージェントの会話とワークスペースのファイルは残ります。",
+  "roomDeleteBody": "進行中の作業を停止し、このルームの会話ログ・タスクボード・添付ファイルを削除します。各エージェントの個別チャット履歴やワークスペースのファイルは残ります。この操作は取り消せません。",
   "hivePairSshNode": "パソコンとしてペアリング",
   "hivePairSshNodeAbout": "SSH を通さずに連携できます",
   "hivePairSshNodeDone": "{name} をペアリングしました",

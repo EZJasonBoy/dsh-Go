@@ -4496,9 +4496,6 @@ class L10nJa extends L10n {
   String get botsFolderRoomDefault => '各 Bot 自身のフォルダ';
 
   @override
-  String get botsFolderHint => '接続中のホスト上のフォルダです。';
-
-  @override
   String get botsFolderCurrent => '現在のフォルダ';
 
   @override
@@ -4511,7 +4508,10 @@ class L10nJa extends L10n {
   String get botsFolderConfirm => 'この作業フォルダを使用しますか？';
 
   @override
-  String get botsFolderRefused => 'ホストがこのフォルダを拒否しました。存在しないか、アクセス権がないか、保護されている可能性があります。別のフォルダを選ぶか再試行してください。';
+  String get botsFolderUse => '使う';
+
+  @override
+  String get botsFolderRefused => 'このフォルダは使えません。別のものを選んでください。';
 
   @override
   String botsChildCount(int count) {
@@ -5029,8 +5029,7 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get botsDuplicateBody =>
-      '新しい Bot は役割・指示・モデル設定を引き継ぎ、チャットと個人メモリはゼロから始まります（名前はホストが割り当てます）。モデルが利用可能な場合は最初に挨拶を送ります。';
+  String get botsDuplicateBody => '役割・指示・モデルを引き継ぎ、会話と記憶は最初からです。最初に挨拶を送ります。';
 
   @override
   String get botsChooseModelStart => 'モデルを選んで開始';
@@ -5065,26 +5064,10 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get botsUpdateRequired => 'DS Bot の更新が必要です';
-
-  @override
   String get botsInstall => 'DS Bot をインストール';
 
   @override
-  String get botsUpdateForPhone => 'スマホで利用するには最新版への更新が必要です';
-
-  @override
   String get botsInstallDescription => 'それぞれ独自のメモリと役割を持つ常駐 Bot チーム';
-
-  @override
-  String botsInstallOnHost(String host) {
-    return '$host にインストールすると利用できます';
-  }
-
-  @override
-  String botsRunsOnHost(String host) {
-    return '$host 上で実行中';
-  }
 
   @override
   String get botsInstalling => 'インストール中';
@@ -5465,7 +5448,7 @@ class L10nJa extends L10n {
   String get botsPetScreenshotHere => 'スクリーンショットを今の会話に追加';
 
   @override
-  String get botsPetScreenshotHereHint => 'ペットで撮った画面を今の会話の下書きに追加します。会話がなければ新規の下書きに入ります。自動送信はしません。';
+  String get botsPetScreenshotHereHint => 'スクリーンショットを現在の会話の下書きに入れます（自動送信なし）';
 
   @override
   String get botsPetOverlayOpacity => 'フローティングペットの不透明度';
@@ -5500,7 +5483,7 @@ class L10nJa extends L10n {
   String get botsPetOverlayUnavailable => 'この端末では現在コンパニオンを表示できません';
 
   @override
-  String get botsPetOverlayCompanionHint => 'タップでふれあい、ダブルタップでチャットを開きます。ピクセルペットより消費電力が高く、画面消灯や非表示時は停止します';
+  String get botsPetOverlayCompanionHint => 'タップでふれあい、ダブルタップで会話を開きます。ドット絵のペットより電池を使います。';
 
   @override
   String get botsPetOverlayLoading => 'コンパニオンを呼び出し中…';
@@ -5563,8 +5546,7 @@ class L10nJa extends L10n {
   String get botsPetImport => 'インポート';
 
   @override
-  String get botsPetImportHint =>
-      '独自のピクセルペットをインポートできます：pack.json と連番 PNG を含む zip（書式はリポジトリの docs/design/pets.md を参照）。インポートしたペットは長押しで削除できます。';
+  String get botsPetImportHint => 'pack.json と PNG のスプライトを含む zip を選びます。長押しで削除できます。';
 
   @override
   String get botsPetMake => 'AI にペットを作ってもらう';
@@ -5589,7 +5571,7 @@ class L10nJa extends L10n {
   String get botsPetCodexOk => '了解';
 
   @override
-  String get botsPetCodexLoops => 'Codex のように数回で待機へ戻らず、状態が変わるまでモーションをループします';
+  String get botsPetCodexLoops => '動作は状態が変わるまで繰り返します';
 
   @override
   String get botsPetCodexRoamLeft => '左歩きは右歩きの行を左右反転して使用します';
@@ -5647,7 +5629,7 @@ class L10nJa extends L10n {
 
   @override
   String botsPetImportBadSheet(String name) {
-    return 'スプライトシート $name が不正です（完全な PNG、1辺 4096 ピクセル以下、全フレームが画像内に収まる必要あり）';
+    return 'スプライト画像が正しくありません：$name（PNG、各辺 4096 px まで）';
   }
 
   @override
@@ -5904,9 +5886,6 @@ class L10nJa extends L10n {
   String get botsEveryone => '全員';
 
   @override
-  String get botsActivelyRunning => '実行中';
-
-  @override
   String get botsListSeparator => '、';
 
   @override
@@ -5940,7 +5919,7 @@ class L10nJa extends L10n {
   String get botsRelayLimit => 'Bot 相互呼び出し上限';
 
   @override
-  String get botsRelayLimitHint => 'あなたの直近の発言から Bot 同士のやり取りがこの回数に達すると一時停止します。1〜200 の整数を入力してください（空欄でデフォルト値）。';
+  String get botsRelayLimitHint => 'Bot 同士の呼び出しがこの回数で一時停止します。あなたが発言すると数え直します。';
 
   @override
   String botsRelayLimitDefault(int count) {
@@ -5966,13 +5945,13 @@ class L10nJa extends L10n {
   String get botsMobileApiMissing => 'モバイル未対応のため、今のところ DSH Web でご利用ください';
 
   @override
-  String get botsCreationConnectionChanged => '接続が変わりました。現在のホストで作成するにはフォームを開き直してください。';
+  String get botsCreationConnectionChanged => '接続が変わりました。この画面を開き直してください。';
 
   @override
   String get botsTeamModeOff => 'このチャットではチームモードがオフです';
 
   @override
-  String get botsTeamModeHint => 'オンにすると、リーダーエージェントが仲間を招いて共通のタスクボードで分担作業できます。';
+  String get botsTeamModeHint => 'メインのエージェントが仲間を集め、タスクボードを共有します';
 
   @override
   String get botsTeamModeKept => 'これまでの仲間とタスクは残っています。';
@@ -5996,16 +5975,16 @@ class L10nJa extends L10n {
   String get botsPetAnimateIdle => '待機アニメをループ';
 
   @override
-  String get botsPetAnimateIdleHint => 'フロート中のドット絵ペットが待機中も動き続けます。バッテリー消費が増える場合があります。睡眠や動きを減らす設定には影響しません。';
+  String get botsPetAnimateIdleHint => '待機アニメを再生し続けます。電池を多く使います';
 
   @override
-  String get botsPetOverlayPowerSave => '省電力モード中は代わりにドット絵のペットを表示します。解除するとパートナーが自動で戻ります。';
+  String get botsPetOverlayPowerSave => '省電力モード中はドット絵のペットを表示します';
 
   @override
   String get botsPetOverlayTimeout => 'パートナーの読み込みがタイムアウトしました。今はドット絵のペットを表示しています。もう一度試せます。';
 
   @override
-  String get botsPetOverlayGraphics => 'パートナーの描画に失敗したため、ドット絵のペットを表示しています。再試行するか、システムの WebView を更新してください。';
+  String get botsPetOverlayGraphics => '描画に失敗したため、ドット絵のペットを表示中。システムの WebView を更新してお試しください。';
 
   @override
   String get botsPetTapAsk => 'フローティングペットをタップして質問';
@@ -6017,7 +5996,7 @@ class L10nJa extends L10n {
   String get botsPetAppShortcuts => 'アプリのショートカット';
 
   @override
-  String get botsPetAppShortcutsHint => 'フローティングペットの長押しメニューにアプリを追加します。';
+  String get botsPetAppShortcutsHint => 'ペットを長押しすると出るアプリ';
 
   @override
   String get botsPetOverlayStorageFailed => '現在、パートナーのデータを読み取れません。';
@@ -6074,11 +6053,11 @@ class L10nJa extends L10n {
   String get botsPetAutoTuck => '待機中に自動で端に寄せる';
 
   @override
-  String get botsPetAutoTuckHint => 'ペットやコンパニオンが 30 秒間待機すると、画面の端に半分隠れます。オフでも端にフリックできます。';
+  String get botsPetAutoTuckHint => '30 秒操作がないと画面端に隠れます';
 
   @override
   String botsBatchTooLarge(String size) {
-    return '添付ファイルの合計がホストの上限 $size を超えたため、超過分を除きました。';
+    return '上限 $size を超えた分は追加していません。';
   }
 
   @override
@@ -6086,7 +6065,7 @@ class L10nJa extends L10n {
 
   @override
   String botsPetFollowHostHint(String id) {
-    return 'このホストの ui.json で指定したインストール済みのペットを表示します。手動で選ぶとオフになります。現在の pet.id は $id です。';
+    return 'ホスト指定のペット（$id）に合わせます。手動で選ぶとオフになります';
   }
 
   @override
@@ -8325,28 +8304,28 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get companionPhoneConnectionReplaced => '別のスマートフォン接続がこのセッションを引き継ぎました。現在のコンパニオンセッションに戻ってから再試行してください。';
+  String get companionPhoneConnectionReplaced => '別のスマホがこの会話を引き継ぎました。部屋を開き直してください。';
 
   @override
   String get companionRoomReplaced => '送信できませんでした。下書きをコピーしてから、パートナーの部屋を開き直してください。';
 
   @override
-  String get companionPhoneSessionUnavailable => 'ホスト上で現在のコンパニオンセッションが見つかりません（またはプリセットが変更されました）。コンパニオンルームを開き直してください。';
+  String get companionPhoneSessionUnavailable => 'ホストにこの会話が見つかりません。部屋を開き直してください。';
 
   @override
-  String get companionPhoneToolsConflict => 'このターンではスマホツールに接続できませんでした。現在のコンパニオンセッションに入り直して再試行してください。';
+  String get companionPhoneToolsConflict => 'スマホのツールに接続できません。部屋を開き直してください。';
 
   @override
-  String get companionHostSelectionChanged => 'ホスト上のモデル選択が変更されました。現在のセッションを確認してから送信してください。';
+  String get companionHostSelectionChanged => 'ホストのモデルが変わりました。確認してから送信してください。';
 
   @override
   String get companionLocalDisconnected => 'ローカルエンジンに接続できていません。起動しているか確認してください。';
 
   @override
-  String get companionLocalUnavailable => 'ローカルエンジンでコンパニオンセッションを開けません。エンジンとコンパニオンプリセットを確認してください。';
+  String get companionLocalUnavailable => '端末のエンジンで会話を開けません。エンジンを確認してください。';
 
   @override
-  String get companionLocalModelUnavailable => 'ローカルエンジンで以前選択していたモデルを使えません。モデル設定を確認してください。';
+  String get companionLocalModelUnavailable => '前に選んだモデルは使えません。別のモデルを選んでください。';
 
   @override
   String get companionContinuedOnPhone => 'ホストがそのメッセージを受け取れなかったため、このターンはライトモードで引き継ぎました。';
@@ -8386,19 +8365,19 @@ class L10nJa extends L10n {
   String get companionAssistantChoose => 'デフォルトのデジタルアシスタントを選択';
 
   @override
-  String get companionAssistantChooseHint => 'システム設定で「DSH Go コンパニオン」をデフォルトのアシスタントにすると、ジェスチャーやボタンでいつでも呼び出せます。';
+  String get companionAssistantChooseHint => 'DSH Go を選ぶと、ジェスチャーやボタンで呼べます';
 
   @override
   String get companionAssistantSelected => '彼女はすでにデフォルトのアシスタントです。ここをタップすると別のアシスタントに戻せます。';
 
   @override
-  String get companionAssistantSettingsMissing => 'アシスタント選択画面を開けません。システム設定で「デフォルトのデジタルアシスタント」を検索して変更してください。';
+  String get companionAssistantSettingsMissing => '選択画面を開けません。システム設定で「デフォルトのデジタルアシスタント」を検索してください。';
 
   @override
   String get companionAssistantSharePage => '呼び出し時のページテキストを添付';
 
   @override
-  String get companionAssistantSharePageHint => 'システムが読み取りを許可したページテキストのみモデルに送信します。送信前ならいつでも削除できます。';
+  String get companionAssistantSharePageHint => 'ページの文字をモデルに送ります。送信前に外せます';
 
   @override
   String get companionAssistantPageAttached => '現在のページテキストを添付済み';
@@ -8407,10 +8386,10 @@ class L10nJa extends L10n {
   String get companionAssistantCalendarAccess => 'カレンダーの読み取りを許可';
 
   @override
-  String get companionAssistantCalendarHint => '彼女とスマホツールが表示可能な予定を確認できるようになり、検索結果は現在のモデルへ送信されます。';
+  String get companionAssistantCalendarHint => '予定を見られます。結果は現在のモデルに送られます';
 
   @override
-  String get companionAssistantCalendarAllowed => '予定の読み取りを許可済みです。ここをタップするとシステム権限からいつでも取り消せます。';
+  String get companionAssistantCalendarAllowed => '許可済み。タップして権限を取り消せます';
 
   @override
   String get companionAssistantAppPermissions => 'システムのアプリ権限を開く';
@@ -8425,23 +8404,19 @@ class L10nJa extends L10n {
   String get companionNotConnected => '今はエンジンにつながらないみたい。少し待ってからまた話しかけてね。';
 
   @override
-  String get companionSendUnconfirmed => 'ホストにメッセージが届いたか確認できません。再送する前に会話を確認してください。';
+  String get companionSendUnconfirmed => 'ホストに届いたか不明です。会話を確認してから再送してください。';
 
   @override
   String get companionSendFailed => 'その言葉、届かなかったみたい。もう一回言ってもらえる？';
 
   @override
-  String get companionAgentRetryClosed => 'さっきの件、もう着手しているかもしれません。二重にならないよう、まず「お願いしたこと」を確認してから続けていいか教えてください。';
+  String get companionAgentRetryClosed => 'さっきの件はもう済ませたかもしれません。「お願いしたこと」を見て、続けるなら教えてください。';
 
   @override
-  String get companionPhoneRunStopped => 'スマホ上の操作が途中で止まったため、重複操作を防ぐためにここで停止しました。今のスマホの状態を確認して、続ける場合はもう一度声をかけてください。';
+  String get companionPhoneRunStopped => 'スマホの操作が途中で切れたので、ここで止めました。画面を見て、続けるなら教えてください。';
 
   @override
   String get companionLogTitle => 'チャット履歴';
-
-  @override
-  String get companionContextUnsupported =>
-      'このホストはバージョンが古いため、彼女の設定やメモリを送信できず、あなたのメッセージのみ送信されます。ホストを更新するか、ライトモードに切り替えてください。';
 
   @override
   String get companionLogEmpty => 'まだ会話がありません。';
@@ -8453,8 +8428,10 @@ class L10nJa extends L10n {
   String get companionLogOpenChat => 'メインチャットで開く';
 
   @override
-  String get companionLogOpenChatHint =>
-      'メインチャットから送るメッセージには、部屋での設定やスマホの記憶が含まれません。ホストの再起動後は、初期設定で応答することがあります。今の設定と記憶を引き続き使うには、部屋からメッセージを送ってください。';
+  String get companionLogOpenChatTitle => 'メインの会話で開きますか？';
+
+  @override
+  String get companionLogOpenChatHint => 'そちらで送るメッセージには、部屋の設定やスマホの記憶は付きません。';
 
   @override
   String get companionLogOlder => '過去の履歴を読み込む';
@@ -8522,16 +8499,22 @@ class L10nJa extends L10n {
   String get companionMenuRestart => '新しいチャット';
 
   @override
-  String get companionMenuRestartHint => '新しいチャットを始める';
+  String get companionMenuRestartTitle => '新しい会話を始めますか？';
 
   @override
-  String get companionMenuRestartConfirm => '今のチャットはホストにアーカイブされ、記憶は残ります。以前のチャットは「既存セッションに紐づける」から探せます。';
+  String get companionMenuRestartAction => '始める';
+
+  @override
+  String get companionMenuRestartConfirm => '今の会話はホストにアーカイブされ、記憶は残ります。';
 
   @override
   String get companionMenuRemovePack => '素材を削除';
 
   @override
-  String get companionMenuRemoveConfirm => 'この端末上のキャラクター素材のみ削除され、チャット履歴はそのまま残ります。次回いつでも再インポートできます。';
+  String get companionMenuRemoveTitle => 'キャラクター素材を削除しますか？';
+
+  @override
+  String get companionMenuRemoveConfirm => '会話は残ります。また会うには再インポートが必要です。';
 
   @override
   String companionCreditAuthor(String name) {
@@ -8542,7 +8525,7 @@ class L10nJa extends L10n {
   String get companionSetupTitle => '彼女を迎え入れる';
 
   @override
-  String get companionSetupBody => 'キャラクター素材はアプリのインストール容量に含まれません。素材パック（zip）を選んでインポートすると彼女に会えます。';
+  String get companionSetupBody => '素材パック（zip）を選ぶと会えます。';
 
   @override
   String get companionSetupImport => '素材パックをインポート';
@@ -8556,7 +8539,7 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get companionFailedBodyPlain => '彼女を読み込めませんでした。まず再試行し、それでも解決しない場合は素材パックを再インポートしてください。';
+  String get companionFailedBodyPlain => '読み込めませんでした。再試行するか、素材パックを入れ直してください。';
 
   @override
   String get companionPackBroken => 'ファイルを開けません。破損しているか、素材パックではない可能性があります。';
@@ -8565,10 +8548,10 @@ class L10nJa extends L10n {
   String get companionPackRuntimeMismatch => '素材パック内のランタイムが現在のアプリバージョンと互換性がありません。';
 
   @override
-  String get companionPackNoRuntime => 'これはキャラクター専用パックです。ランタイムが未導入のため、先に完全な素材パックをインポートしてください。';
+  String get companionPackNoRuntime => 'これはキャラクターだけのパックです。先に完全なパックを入れてください。';
 
   @override
-  String get companionPackNoModel => 'パック内にLive2Dモデル（.model3.json）が見つかりませんでした。モデルフォルダごとzipに圧縮してから再インポートしてください。';
+  String get companionPackNoModel => 'Live2D モデル（.model3.json）がありません。モデルのフォルダごと zip にしてください。';
 
   @override
   String get companionPackUnsafe => '安全でないファイルまたはパスが含まれていたため、インポートを中止しました。';
@@ -8737,9 +8720,6 @@ class L10nJa extends L10n {
   String get companionMemoryTitle => '彼女が覚えていること';
 
   @override
-  String get companionMemoryCard => 'カード';
-
-  @override
   String get companionMemoryPerson => '人物プロフィール';
 
   @override
@@ -8752,7 +8732,7 @@ class L10nJa extends L10n {
   String get companionMemorySearchTitle => 'メモリ検索';
 
   @override
-  String get companionMemorySearchDescription => '約24 MBのローカルモデルをダウンロードし、端末上で関連するメモリを直接検索します。';
+  String get companionMemorySearchDescription => '約 24 MB。端末内で近い記憶を探します';
 
   @override
   String get companionMemorySearchDownload => 'モデルをダウンロード';
@@ -8799,22 +8779,10 @@ class L10nJa extends L10n {
   String get companionMemoryEmptyHint => '話したことを、少しずつ覚えていきます。';
 
   @override
-  String get companionMemoryUnsupported => 'このホストはまだ彼女のメモリ保存に対応していません';
-
-  @override
-  String get companionMemoryUnsupportedHint => 'DSH Remoteリレーでは未対応か、このホストのdsh-goブリッジが古すぎます。';
-
-  @override
   String get companionMemoryLoadFailed => '読み込めませんでした';
 
   @override
-  String get companionMemoryRetry => '再試行';
-
-  @override
   String get companionMemoryConflict => '先ほど別の場所で変更されたため、最新の状態に更新しました';
-
-  @override
-  String get companionMemoryFull => 'メモリの空きがいっぱいです。いくつか削除してください';
 
   @override
   String get companionMemorySaveFailed => '保存できませんでした。もう一度お試しください';
@@ -8909,7 +8877,7 @@ class L10nJa extends L10n {
   String get companionMindUse => 'これを使う';
 
   @override
-  String get companionLightNoKey => 'まだ使えるモデルがないみたい。設定でDeepSeek APIキーを入力するか、「彼女のモデル」から別のモデルを選べば話せるよ。';
+  String get companionLightNoKey => 'まだ使えるモデルがありません。設定で API Key を入れるか、「彼女のモデル」で選び直してください。';
 
   @override
   String get companionLightBadKey => 'APIキーが正しくないか、すでに無効になっているようです。';
@@ -8927,20 +8895,19 @@ class L10nJa extends L10n {
   String get companionLightBusy => '向こうが少し混み合っているみたい。少し待ってからまた話しかけてね。';
 
   @override
-  String get companionNotConnectedTryLight => '今はパソコン側に接続できません。接続を確認するか、「チャット方式」でライトモードに切り替えてみてください。';
+  String get companionNotConnectedTryLight => 'パソコンに接続できません。接続を確認するか、「チャット方式」でライトに切り替えてください。';
 
   @override
-  String get companionHostModelUnavailable => 'パソコン側でまだモデルが選ばれていません。モデルを選んでから話すか、「チャット方式」でライトモードに切り替えてください。';
+  String get companionHostModelUnavailable => 'パソコン側でモデルが未選択です。選ぶか、ライトモードに切り替えてください。';
 
   @override
-  String get companionHostPresetUnavailable =>
-      'ホストで dsh-go-companion-full プリセットを有効にできませんでした。ホストのパートナープラグインを確認するか、軽量モードに切り替えてください。';
+  String get companionHostPresetUnavailable => 'ホストでプリセットを有効にできません。プラグインを確認するか、ライトモードに切り替えてください。';
 
   @override
-  String get companionHostUnavailable => '今はパソコン経由でこのチャットを始められません。接続と更新を確認して再試行するか、「チャット方式」でライトモードに切り替えてください。';
+  String get companionHostUnavailable => 'パソコン側で応答できません。接続を確認するか、ライトモードに切り替えてください。';
 
   @override
-  String get companionMenuRestartLightConfirm => '記憶と以前のチャットはこの端末に残ります。「チャット履歴」では新しいチャットの始まりに区切り線が入ります。';
+  String get companionMenuRestartLightConfirm => '以前の会話と記憶は端末に残ります。';
 
   @override
   String get companionInviteRest => 'クッションで一緒に少し休まない？';
@@ -8961,7 +8928,7 @@ class L10nJa extends L10n {
   String get companionMenuPace => '話しかける頻度';
 
   @override
-  String get companionPaceHint => '静かに一緒にいるときだけ、ときどき話しかけます（休憩のお誘いや別チャットの話題など）。深夜は控えて、入室ごとの誘いは最大1回です。';
+  String get companionPaceHint => '静かに過ごしているときだけ話しかけます。深夜は静かにしています。';
 
   @override
   String get companionPaceQuiet => '静か';
@@ -8991,13 +8958,13 @@ class L10nJa extends L10n {
   String get companionSetupBundled => '彼女を迎え入れる';
 
   @override
-  String get companionSetupBodyBundled => '彼女はアプリに同梱されており、タップするだけでこの端末へ展開されます。他の素材パックやLive2Dモデルのzipをインポートすることもできます。';
+  String get companionSetupBodyBundled => 'アプリの中にいます。タップするだけ。別の素材パックも使えます。';
 
   @override
   String get companionSetupImportOther => '別の素材パックをインポート';
 
   @override
-  String get companionMenuRemoveConfirmBundled => '端末に展開されたキャラクター素材のみ削除され、チャット履歴は残ります。いつでもまた迎え入れられます。';
+  String get companionMenuRemoveConfirmBundled => '会話は残ります。いつでも呼び戻せます。';
 
   @override
   String get companionHug1 => 'ん……ぎゅっ。';
@@ -9075,7 +9042,7 @@ class L10nJa extends L10n {
   String get companionAlwaysOnFailed => '今回は常駐できませんでした。もう一度オンにしてみてください';
 
   @override
-  String get companionSignalsHint => 'ルーム内だけのちょっとした独り言で、モデルには送信されません。頻度は「話しかける頻度」と枠を共有し、深夜は話しかけず、「静か」を選ぶとオフになります。';
+  String get companionSignalsHint => '部屋の中だけで話し、モデルには送りません。深夜は静かです。';
 
   @override
   String get companionSignalState => '他のチャットの様子を見守る';
@@ -9105,50 +9072,13 @@ class L10nJa extends L10n {
   String get companionSignalLateUse => 'こんなに遅くまで一緒にいてくれてるんだ……そろそろ少し休まない？';
 
   @override
-  String get companionRecallTitle => 'フルモードでメモリを自動想起';
-
-  @override
-  String get companionRecallHint => 'オンにすると新しいチャットに切り替わります。覚えている内容を変更すると自動でオフになります';
-
-  @override
-  String get companionRecallConfirm =>
-      'オンにすると、フルモードの返信ごとに確認済みメモリ（最大12件）を自動で添付し、新しいチャットを開始します（以前のチャットは一覧に残ります）。メモリを変更すると自動でオフになり、必要なときに再びオンにできます。';
-
-  @override
-  String get companionRecallTurnOn => 'オンにする';
-
-  @override
-  String get companionRecallOn => 'わかったよ、この新しいチャットから覚えてほしいことを意識するね。';
-
-  @override
-  String get companionRecallBusy => '別のチャットで自動想起を使用中です。先にそちらをオフにしてください';
-
-  @override
-  String get companionRecallUnsupported => 'このホストでは現在、自動想起をオンにできません';
-
-  @override
-  String get companionRecallFailed => '自動想起をオンにできませんでした。もう一度お試しください';
-
-  @override
-  String get companionRecallOff => '自動想起をオフにしました。次のメッセージから新しいチャットが始まります';
-
-  @override
-  String get companionRecallOffFailed => '自動想起をオフにできませんでした。もう一度お試しください';
-
-  @override
-  String get companionRecallStopped => 'メモリが変更されたため、自動想起を一時停止し新しいチャットに切り替えました。必要なときはメニューから再度オンにしてください。';
-
-  @override
   String get companionMenuVoice => '彼女の声';
-
-  @override
-  String get companionMenuVoiceHint => '端末内蔵の音声で彼女のセリフを読み上げます';
 
   @override
   String get companionVoiceHello => 'こんにちは、これが私の声だよ。気に入ったらこのままにしてね。';
 
   @override
-  String get companionVoiceUnavailable => 'この端末には中国語音声がインストールされていません。システム設定 ›「テキスト読み上げ」から追加すると有効にできます。';
+  String get companionVoiceUnavailable => 'この言語の音声がありません。システム設定の「テキスト読み上げ」で追加してください。';
 
   @override
   String get companionWidgetWaiting => 'ルームで待っているよ';
@@ -9158,9 +9088,6 @@ class L10nJa extends L10n {
 
   @override
   String get companionVoiceOffHint => 'オンにすると、選んだ声でまず挨拶してくれます。';
-
-  @override
-  String get companionVoiceOff => 'オフ';
 
   @override
   String get companionVoiceSource => '音声ソース';
@@ -9175,7 +9102,7 @@ class L10nJa extends L10n {
   String get companionVoiceOpenai => 'OpenAI互換API';
 
   @override
-  String get companionVoiceOpenaiHint => 'OpenAI、SiliconFlow、および自前構築サービス（GPT-SoVITS、CosyVoice、edge-tts）に対応します';
+  String get companionVoiceOpenaiHint => 'OpenAI、SiliconFlow、自前のサーバー';
 
   @override
   String get companionVoiceCustom => 'カスタムHTTP';
@@ -9190,7 +9117,7 @@ class L10nJa extends L10n {
   String get companionVoiceBase => 'アドレス';
 
   @override
-  String get companionVoiceBaseHelper => '/v1 まで入力してください。アプリが /audio/speech を付与します';
+  String get companionVoiceBaseHelper => '/v1 まで入力';
 
   @override
   String get companionVoiceKeyHelper => 'この端末の安全なストレージに保存されます';
@@ -9202,7 +9129,7 @@ class L10nJa extends L10n {
   String get companionVoiceVoice => '声色';
 
   @override
-  String get companionVoiceVoiceHelper => 'サービス指定の声色名（例：alloy）や、自前サーバーのキャラクター名';
+  String get companionVoiceVoiceHelper => 'サービスの音声名（例：alloy）';
 
   @override
   String get companionVoiceRequest => 'リクエスト';
@@ -9232,8 +9159,7 @@ class L10nJa extends L10n {
   String get companionVoiceField => '音声フィールド';
 
   @override
-  String get companionVoiceFieldHelper =>
-      'JSON応答の場合は音声フィールドのパスを入力（例：data.audio、base64またはURLに対応）。音声ストリームを直接返す場合は空欄にしてください';
+  String get companionVoiceFieldHelper => 'JSON の場合は音声フィールド（data.audio）。音声を直接返すなら空欄';
 
   @override
   String get companionVoicePrivacy => '彼女が話すテキストは、入力したサービスへ送信されます。';
@@ -9259,7 +9185,7 @@ class L10nJa extends L10n {
   String get companionVoiceUseSystemFallback => '外部音声の失敗時に端末の音声を使う';
 
   @override
-  String get companionVoiceUseSystemFallbackHint => 'オフにすると、失敗した文だけを飛ばし、次の文は引き続き外部音声で読み上げます。';
+  String get companionVoiceUseSystemFallbackHint => 'オフにすると、失敗した文は飛ばします';
 
   @override
   String get companionVoiceFallback => '外部音声サービスに接続できなかったため、端末内蔵の音声で代用しました';
@@ -9276,15 +9202,14 @@ class L10nJa extends L10n {
   String get companionVoicePreset => 'よく使うサービス';
 
   @override
-  String get companionVoicePresetHint =>
-      'Xiaomi MiMo、OpenAI、SiliconFlow、Alibaba Model Studio、Doubao。Doubao 2.0 と 3.0 の API キーは別々に保存されます。';
+  String get companionVoicePresetHint => 'Xiaomi MiMo、OpenAI、SiliconFlow、Alibaba Bailian、Doubao';
 
   @override
   String get companionVoiceService => 'サービス';
 
   @override
   String companionVoiceKeyWhere(String site) {
-    return '$siteで取得できます。この端末の安全なストレージに保存されます';
+    return '$site で取得。この端末にだけ保存';
   }
 
   @override
@@ -9297,7 +9222,7 @@ class L10nJa extends L10n {
   String get companionVoiceStyleDefault => '友達とおしゃべりするように、自然で優しく、少しおちゃめな若い女性の声で話してください。';
 
   @override
-  String get companionVoiceStyleHelper => '声のトーンを指定すると、それに沿って読み上げます。空欄にするとデフォルトのやさしい少女声になります';
+  String get companionVoiceStyleHelper => '話し方の説明。空欄なら標準';
 
   @override
   String get companionVoiceFemale => '女性';
@@ -9318,8 +9243,7 @@ class L10nJa extends L10n {
   String get companionCloneRecording => '録音';
 
   @override
-  String get companionCloneHelper =>
-      '5〜30秒のクリアな単一話者の録音（mp3／wav、7 MB以下）を選んでください。ご本人または許諾を得た音声のみ使用できます。彼女が話すたびにこのサンプルがXiaomiへ送信されます。';
+  String get companionCloneHelper => '一人だけの声を 5〜30 秒、mp3 か wav、7 MB まで。本人または許可を得た声だけを使ってください。話すたびにサンプルが Xiaomi に送られます。';
 
   @override
   String get companionCloneNone => '録音がまだありません';
@@ -9374,22 +9298,22 @@ class L10nJa extends L10n {
   String get companionPersonaTextLabel => 'どんな子で、どう話すか';
 
   @override
-  String get companionPersonaTextHelper => '性格・設定・口癖・NG事項などは自由に書けます。表情やモーション用のタグ形式のみアプリが自動で補います。';
+  String get companionPersonaTextHelper => '性格、立場、口ぐせ、苦手な話題など自由に';
 
   @override
   String get companionPersonaReset => 'デフォルトに戻す';
 
   @override
-  String get companionPersonaFooter => 'ライトモードでは次の返信から反映されます。フルモードでは次回メッセージ送信時に彼女へ伝わります。';
+  String get companionPersonaFooter => '次のメッセージから反映されます。';
 
   @override
   String get companionMenuMoves => 'モーションと表情';
 
   @override
-  String get companionMovesHint => 'モデル付属の表情・モーション：オンにしたものをAIが自由に使い分けます（各最大24個、順番どおり）。名前をタップして呼び名を変更、▶でその場でプレビューできます。';
+  String get companionMovesHint => 'オンのものを AI が使います。表情と動作は各 24 個まで。名前をタップで変更。';
 
   @override
-  String get companionMovesNone => 'このモデルには付属の表情やモーションがないため、内蔵のものを使用します。';
+  String get companionMovesNone => 'このモデルには固有の表情や動作がありません。';
 
   @override
   String get companionMovesRename => '呼び名を変更';
@@ -9398,12 +9322,11 @@ class L10nJa extends L10n {
   String get companionMovesTry => '試してみる';
 
   @override
-  String get companionPackLegacyModel =>
-      '旧版のCubism 2モデル（.moc）です。モバイル版ランタイムはCubism 3+の.moc3のみ対応しています。Cubism Editorでmoc3形式で書き出し直してからインポートしてください。';
+  String get companionPackLegacyModel => 'Cubism 2 モデル（.moc）は使えません。Cubism Editor で moc3 に書き出してください。';
 
   @override
   String companionFailedMocVersion(String version, String latest) {
-    return 'モデルのバージョンが新しすぎます（moc v$version）。現在のランタイムはv$latestまで対応しています。Cubism Editorで古いバージョン向けに書き出し直してください。';
+    return 'モデルが新しすぎます（moc v$version）。v$latest 以前で書き出してください。';
   }
 
   @override
@@ -9414,8 +9337,7 @@ class L10nJa extends L10n {
       'あなたのモデル（呼び出しごとに課金）を使い、首振り・まばたき・表情・タッチ領域を彼女が把握できるよう調整します。\n\n送信されるのはモデル名、パラメータ／モーション／パーツ名、あなたのメモ、現在のマッピング表のみで、モデルファイルやテクスチャは一切送信されません。';
 
   @override
-  String get companionAdaptOffer =>
-      '新しいモデルを1回だけAIで調整します（APIキーに課金されます。パラメータ名とモーション名のみ送信し、モデルファイルは送りません）。以降のインポート時は自動で調整され、メニューからオフにできます。';
+  String get companionAdaptOffer => '新しいモデルには適配が 1 回必要です（課金あり、ファイルは送りません）。次回からは自動です。';
 
   @override
   String get companionAdaptOfferYes => '調整する';
@@ -9453,11 +9375,11 @@ class L10nJa extends L10n {
   String get companionAdaptUndone => 'うん、元の状態に戻したよ。';
 
   @override
-  String get companionAdaptNoKey => 'あなたのモデルで調整するには、先に設定でAPIキーを入力してください。';
+  String get companionAdaptNoKey => '先に設定で API Key を入れてください。';
 
   @override
   String companionAdaptFailed(String reason) {
-    return '今回はうまく調整できませんでした（$reason）。メニューの「このモデルを調整」からもう一度お試しください。';
+    return 'うまくいきませんでした（$reason）。メニューからもう一度試せます。';
   }
 
   @override
@@ -9470,157 +9392,25 @@ class L10nJa extends L10n {
   String get companionAdaptNetwork => 'ネットワークに接続できません';
 
   @override
-  String get companionMemoryMigrationPending => '一部の古いメモリの移行がまだ完了していません。元のデータは残っていますので、後でもう一度お試しください。';
-
-  @override
   String get companionMemoryWaiting => '今回のメモリ整理はまだ完了していません。元の発言はこの端末に保存されています。';
 
   @override
   String get companionMemoryWidgetPending => 'ウィジェットの古い表示はまもなく消去されます。';
 
   @override
-  String get companionMemoryConfiguration => '現在のチャンネルでは新しいメモリを自動保存できません。元の発言は保持されており、手動で編集できます。';
-
-  @override
-  String get companionMemoryWording => '文言だけ編集';
-
-  @override
-  String get companionMemoryPin => 'ピン留め';
-
-  @override
-  String get companionMemoryUnpin => 'ピン留め解除';
-
-  @override
-  String get companionMemoryConfirmReality => 'これは現実の事実です';
-
-  @override
-  String get companionMemorySources => '元の発言';
-
-  @override
-  String get companionMemoryEditSource => 'この発言を編集';
-
-  @override
-  String get companionMemoryDeleteSource => '端末内の発言を削除';
-
-  @override
-  String get companionMemoryDeleteSourceHint => 'この端末上の発言と、それのみに依存するメモリを削除します。ホスト上の過去チャットや別コピーには影響しません。';
-
-  @override
-  String get companionMemoryNoSource => '手動で入力されたか、元の発言がすでに残っていません。';
-
-  @override
   String get companionMemoryCleanupUnknown => '削除対象の発言をすべて確認できなかったため、今回は削除しませんでした。';
-
-  @override
-  String get companionMemoryTooLong => '発言が長すぎるため、このバージョンでは自動抽出されませんでした';
-
-  @override
-  String get companionMemoryNotExtracted => 'このまとまりは自動でメモリに保存されませんでした';
-
-  @override
-  String get companionMemoryPending => 'まだ自動整理されていません';
-
-  @override
-  String get companionMemorySourceKept => '元の発言を保持';
-
-  @override
-  String get companionMemoryDisplayOnly => '古い記録（原文のみ保持）';
-
-  @override
-  String get companionMemoryCancelled => '予定はキャンセル済み';
-
-  @override
-  String get companionMemoryLess => 'あまり話題にしない';
-
-  @override
-  String get companionMemoryNever => '自分から話題にしない';
-
-  @override
-  String get companionMemoryNormal => 'また話してよい';
-
-  @override
-  String get companionMemoryCancelPlan => 'この予定をキャンセル';
 
   @override
   String get companionMemoryActions => 'このメモリの操作';
 
   @override
-  String get companionMemoryWhich => 'どのことの話かな？';
-
-  @override
   String get companionMemoryForgotten => 'うん、忘れたよ。';
 
   @override
-  String get companionMemoryNeverDone => 'うん、もう話題にしないね。';
+  String get companionMemoryHostRestarted => 'ホストが再起動しました。もう一度送信してください。';
 
   @override
-  String get companionMemoryLessDone => 'わかった、あまり触れないようにするね。';
-
-  @override
-  String get companionMemoryNormalDone => 'うん、話したいときにいつでも話そうね。';
-
-  @override
-  String get companionMemoryCancelledDone => 'わかった、それについては待って聞かないでおくね。';
-
-  @override
-  String get companionMemoryCorrected => 'あ、私の覚え違いだったみたい。';
-
-  @override
-  String get companionMemoryHostSourceRemaining => '端末内の発言を削除しました。ホスト上の過去チャットは残っているため、必要ならチャット一覧から削除してください。';
-
-  @override
-  String get companionMemoryHostRestarted => 'ホストが再起動しました。メッセージは保存されているので、もう一度送信をタップすれば続きから話せます。';
-
-  @override
-  String get companionMemoryUsage => 'モデル使用量';
-
-  @override
-  String get companionMemoryUsageHint => '最近記録されたコンパニオンのチャット呼び出しです。「不明」は無料を意味しません。料金は公開単価に基づく概算であり、実際の請求額とは異なる場合があります。';
-
-  @override
-  String get companionMemoryUsageUnknown => '不明';
-
-  @override
-  String get companionMemoryUsageExtract => 'メモリ抽出';
-
-  @override
-  String get companionMemoryUsageOrganize => 'メモリ整理';
-
-  @override
-  String get companionMemoryUsageChat => 'チャット';
-
-  @override
-  String get companionMemoryUsageWaiting => '今回の使用量レコードを待機中';
-
-  @override
-  String get companionMemoryUsageIncomplete => '今回の使用量集計はまだ不完全です。取得済みの記録は保持されています';
-
-  @override
-  String get companionMemoryUsageInput => '非キャッシュ入力';
-
-  @override
-  String get companionMemoryUsageCacheRead => 'キャッシュ読取';
-
-  @override
-  String get companionMemoryUsageCacheWrite => 'キャッシュ書込';
-
-  @override
-  String get companionMemoryUsageOutput => '出力';
-
-  @override
-  String get companionMemoryUsageCost => '概算費用';
-
-  @override
-  String get companionMemoryUsageNotSent => 'ローカル未送信';
-
-  @override
-  String get companionMemoryUsageEmpty => '使用量の記録はまだありません';
-
-  @override
-  String get companionMemoryHostUnsupported => 'このホストはバージョンが古いため、彼女のメモリを保存できません。ホストを更新してください。';
-
-  @override
-  String get companionMemoryPostponedDone => 'わかった、新しい日時が決まったらまた教えてね。';
+  String get companionMemoryHostUnsupported => 'ホストが古く、記憶を保存できません。先に更新してください。';
 
   @override
   String get companionTasksTitle => 'お願いしたこと';
@@ -9695,31 +9485,31 @@ class L10nJa extends L10n {
   String get companionReminderOverlap => 'その日のその時刻は2回あります。どちらにしますか？';
 
   @override
+  String get companionReminderOverlapChoose => 'どちらか選ぶ';
+
+  @override
   String get companionReminderFirst => '1回目';
 
   @override
   String get companionReminderSecond => '2回目';
 
   @override
-  String get companionReminderNotificationsMissing => '設定できましたが、システム通知がオフのため時間になってもお知らせできません。システム設定で通知をオンにしてください。';
+  String get companionReminderNotificationsMissing => '設定しましたが、通知がオフなのでお知らせできません。';
 
   @override
-  String get companionReminderChannelMissing => '設定できましたが、「リマインダー」通知チャンネルがオフのため時間になっても鳴りません。システム設定でオンにしてください。';
+  String get companionReminderChannelMissing => '設定しましたが、「リマインダー」の通知がオフなのでお知らせできません。';
 
   @override
-  String get companionReminderGroupMissing => '設定できましたが、リマインダーの通知グループがオフのため時間になっても鳴りません。システム設定でオンにしてください。';
+  String get companionReminderGroupMissing => '設定しましたが、リマインダーの通知グループがオフなのでお知らせできません。';
 
   @override
   String get companionReminderTimePassed => '指定された時刻はすでに過ぎているため、遅れて通知しないようにしました。';
 
   @override
-  String get companionReminderInvalidTime => 'その時刻をうまく読み取れませんでした。日付・時刻・タイムゾーンをもう一度教えていただけますか？';
+  String get companionReminderInvalidTime => '時間がわかりませんでした。何日の何時ですか？';
 
   @override
-  String get companionReminderCancelUnknown => 'キャンセルの依頼は記録しましたが、リマインダーが削除されたかまだ確認できていません。';
-
-  @override
-  String get companionReminderWhich => 'どのリマインダーでしょうか？「お願いしたこと」からタップして教えてください。';
+  String get companionReminderCancelUnknown => '取り消しを受け付けました。まだ確認中です。';
 
   @override
   String get companionReminderSyntax => '日時を教えてください。例：「明日の朝8時に身分証を持っていくようリマインドして」。';
@@ -9737,38 +9527,18 @@ class L10nJa extends L10n {
   String get companionReminderUnknownNotification => 'このリマインダーはすでに鳴った可能性がありますが、確実ではありません。';
 
   @override
-  String companionReminderUnhandled(String text) {
-    return 'この内容はまだ対応できません：$text';
-  }
-
-  @override
   String companionReminderCancelSource(String text) {
     return '$textのリマインダーをキャンセル';
   }
 
   @override
-  String get companionReminderNotHere => 'このリマインダーは別の端末で設定されたため、こちらでは変更・キャンセルできません。';
+  String get companionReminderNotHere => 'この端末で設定したものではないため、ここでは変更できません。';
 
   @override
   String get companionReminderPlatformUnavailable => '現在、端末のリマインダーを確認できません。少し経ってからもう一度確認してください。';
 
   @override
   String get companionReminderPastRegistration => '以前は登録されていました。';
-
-  @override
-  String get companionLookupAccepted => '調べておきますね。結果は「お願いしたこと」にまとめておきます。';
-
-  @override
-  String get companionLookupSyntax => 'どの施設について、いつの情報を調べましょうか？正式名称と日付を教えてください。';
-
-  @override
-  String get companionLookupDateMissing => 'どの日の情報を調べましょうか？具体的な日付を教えてください。';
-
-  @override
-  String get companionLookupZoneMissing => '現地のタイムゾーンはどちらですか？日付とタイムゾーンを合わせて教えてください。';
-
-  @override
-  String get companionLookupWhich => 'どの調べものを取り消しますか？「お願いしたこと」からタップしてください。';
 
   @override
   String get companionLookupQueued => '調べています。少々お待ちください。';
@@ -9807,7 +9577,7 @@ class L10nJa extends L10n {
   String get companionLookupAnswerIncomplete => '資料は見つかりましたが、まだ整理しきれていません。先に参照元をお渡しします。';
 
   @override
-  String get companionLookupNotHere => 'この調べものは別の端末で行われたため、ここでは結果の閲覧のみ可能です。';
+  String get companionLookupNotHere => 'この端末で調べたものではないため、結果だけ見られます。';
 
   @override
   String get companionLookupSources => '確認した参照元';
@@ -9846,37 +9616,25 @@ class L10nJa extends L10n {
   String get companionNotesView => 'この件を見る';
 
   @override
-  String get companionNotesSyntax => 'どの日のメモを整理しますか？離れた後も続けるかも合わせて教えてください。決まったらフォルダを選びます。';
-
-  @override
-  String get companionNotesDateMissing => '日付・タイムゾーン・期限のいずれかがまだはっきりしていません。もう一度教えていただけますか？';
-
-  @override
-  String get companionNotesConnect => '先にメモがあるパソコンに接続してから、フォルダを選んでください。';
-
-  @override
   String get companionNotesOriginalHost => 'この件は以前使ったパソコン上にあります。そちらに接続すると続きを確認できます。';
-
-  @override
-  String get companionNotesUnavailable => 'このパソコンでは現在この作業を引き受けられません。';
-
-  @override
-  String get companionNotesNoDirectory => 'フォルダがまだ選ばれていないため、開始していません。';
 
   @override
   String get companionNotesChooseDirectory => 'メモのフォルダを選ぶ';
 
   @override
+  String get companionNotesChangeDirectory => 'ノートのフォルダを選び直す';
+
+  @override
   String get companionNotesChooseOutput => '保存先フォルダを選ぶ';
+
+  @override
+  String get companionNotesChangeOutput => '保存先を選び直す';
 
   @override
   String get companionNotesKeepDirectory => 'メモのフォルダを変更しない';
 
   @override
   String get companionNotesKeepOutput => '保存先フォルダを変更しない';
-
-  @override
-  String get companionNotesWhich => 'どのメモ整理を取り消しますか？「お願いしたこと」からタップしてください。';
 
   @override
   String get companionNotesQueued => '受け付けました。パソコンの引き継ぎを待っています。';
@@ -9900,16 +9658,16 @@ class L10nJa extends L10n {
   String get companionNotesUnknown => 'パソコン側の現在の状況がまだ確認できていません。';
 
   @override
-  String get companionNotesCancelUnknown => '中止の依頼は記録しましたが、パソコン側が停止したかまだ確認できていません。書き込み済みのファイルは残ります。';
+  String get companionNotesCancelUnknown => '中止を受け付けました。パソコンの停止は未確認です。できたファイルは残ります。';
 
   @override
   String get companionNotesCancelled => 'わかりました、整理を中止しました。すでに書き込まれたファイルは残っています。';
 
   @override
-  String get companionNotesPauseUnavailable => '離れたら停止する設定ですが、離れたかどうか判定できないため着手を見合わせました。離れた後も続行する設定に変更しますか？';
+  String get companionNotesPauseUnavailable => '離れたら止める約束ですが、判断できないので始めていません。離れても続けますか？';
 
   @override
-  String get companionNotesOpportunityLost => 'パソコンがオフラインで接続できず、待機しない設定だったため見送りました。やはり実行したい場合はもう一度声をかけてください。';
+  String get companionNotesOpportunityLost => 'パソコンに接続できませんでした。まだ必要ならもう一度言ってください。';
 
   @override
   String get companionNotesDeadline => '約束の期限を過ぎたため、これ以上は続行しません。';
@@ -9921,25 +9679,25 @@ class L10nJa extends L10n {
   String get companionNotesSaveFailed => 'うまく受け付けられませんでした。依頼は残っていますので、少し経ってからもう一度お試しください。';
 
   @override
-  String get companionNotesModifiedDay => 'その日に更新されたメモ（Markdown／プレーンテキスト）を1ページのToDoリストにまとめます。元のファイルは変更しません。';
+  String get companionNotesModifiedDay => 'その日に編集したノートを ToDo 1 枚にまとめます。元のファイルは変えません。';
 
   @override
   String get companionNotesNoInputs => 'その日にこのフォルダ内で更新されたメモがなかったため、ToDoリストは作成しませんでした。';
 
   @override
-  String get companionNotesOutputExists => '同じ名前のファイルがすでに存在するため、上書きしませんでした。別のファイル名を指定してください。';
+  String get companionNotesOutputExists => '同じ名前のファイルがあります。別の名前にしてください。';
 
   @override
-  String get companionNotesFileCountLimit => '対象のメモが20件を超えていて少し多めです。もう少し狭いフォルダを選ぶか、何回かに分けますか？';
+  String get companionNotesFileCountLimit => '該当するノートが 20 件を超えました。もっと小さいフォルダにしてください。';
 
   @override
-  String get companionNotesFileSizeLimit => '64 KiBを超える長いメモが含まれています。途中までしか読めないのを避けるため、対象を絞ってください。';
+  String get companionNotesFileSizeLimit => '64 KiB を超えるノートがあります。範囲を絞ってください。';
 
   @override
-  String get companionNotesTotalSizeLimit => '対象のメモの合計が256 KiBを超えています。対象を絞るか、何回かに分けますか？';
+  String get companionNotesTotalSizeLimit => '合計が 256 KiB を超えました。範囲を絞るか、分けてください。';
 
   @override
-  String get companionNotesModelLimit => 'メモが多すぎて一度に読みきれません。途中までしか読めないのを避けるため、対象を絞ってください。';
+  String get companionNotesModelLimit => '一度に読みきれません。範囲を絞ってください。';
 
   @override
   String get companionNotesPause => '離れたら一時停止';
@@ -9948,7 +9706,7 @@ class L10nJa extends L10n {
   String get companionNotesForegroundStart => 'ここで続ける';
 
   @override
-  String get companionNotesForegroundReady => 'あなたがいる間だけパソコンで作業し、離れたら一時停止します。戻ったら進捗を確認しましょう。';
+  String get companionNotesForegroundReady => '見ている間だけ進め、離れると止まります。';
 
   @override
   String get companionNotesForegroundUnknown => 'パソコン側の進捗がまだ確認できていません。更新して確認してください。';
@@ -9990,7 +9748,7 @@ class L10nJa extends L10n {
   String get companionNotesFilename => '新しいファイル名（.md または .txt）';
 
   @override
-  String get companionNotesDeadlineField => '新しい期限（空欄なら変更なし）';
+  String get companionNotesDeadlineField => '締め切り';
 
   @override
   String get companionNotesClearDeadline => '期限なし';
@@ -10059,13 +9817,13 @@ class L10nJa extends L10n {
   String get companionMapUnknown => '地図が開いたか確認できていません。自動では再度開きません。';
 
   @override
-  String get companionMapCancelled => '開く操作をキャンセルしました（すでに地図が開いている場合は閉じません）。';
+  String get companionMapCancelled => '取り消しました。地図が開いていたら閉じてください。';
 
   @override
   String get companionMapUnavailable => '現在地図アプリを使えません。住所は残っているのでコピーできます。';
 
   @override
-  String get companionMapNotHere => '以前の記録です。必要であれば住所をコピーするか、もう一度開けます。';
+  String get companionMapNotHere => '以前の記録です。住所のコピーか、もう一度開くことができます。';
 
   @override
   String get companionMapFailed => '地図を開けませんでした。住所はここにあるのでコピーできます。';
@@ -10080,16 +9838,7 @@ class L10nJa extends L10n {
   String get companionMapQueued => '住所は記録しました。まだ地図は開いていません。';
 
   @override
-  String get companionMapSyntax => '完全な住所を1つ教えてください。例：地図で「東京都千代田区丸の内1-1-1」を開く（複数ある場合は1つ選んでください）。';
-
-  @override
-  String get companionMapWhich => 'どの住所を変更・再オープンしますか？「お願いしたこと」からタップしてください。';
-
-  @override
-  String get companionMapNoTarget => '地図アプリが選ばれなかったため、まだ開いていません。';
-
-  @override
-  String get companionMapSaveFailed => '地図が開いたか確認できませんでした。自動では再試行しません。';
+  String get companionMapSaveFailed => '地図が開いたか確認できませんでした。';
 
   @override
   String companionMapTarget(String label) {
@@ -10118,15 +9867,6 @@ class L10nJa extends L10n {
   String get companionFindTitle => '原稿を探す';
 
   @override
-  String get companionFindSyntax => 'どのフォルダ（この階層のみ）か、更新日、離れた後も続けるか、期限があれば合わせて教えてください。';
-
-  @override
-  String get companionFindWhich => 'どの原稿検索を止めますか？「お願いしたこと」から選べます。';
-
-  @override
-  String get companionFindConnect => 'このパソコンのフォルダはまだ選ばれていません。先にパソコンへ接続して選んでください。';
-
-  @override
   String get companionFindSavedDirectory => '以前使ったフォルダを選ぶ';
 
   @override
@@ -10137,9 +9877,6 @@ class L10nJa extends L10n {
 
   @override
   String get companionFindEveningSeven => '午後 19:00';
-
-  @override
-  String get companionFindDeadlineMissing => '期限がまだ決まっていないため、検索は開始していません。';
 
   @override
   String companionFindChooseDirectory(String name) {
@@ -10153,16 +9890,10 @@ class L10nJa extends L10n {
   String get companionFindKeepDirectory => '元のフォルダのまま探す';
 
   @override
-  String get companionFindUnavailable => 'このパソコンは現在、原稿の検索と元のファイルの表示に対応していません。';
-
-  @override
-  String get companionFindNoDirectory => 'フォルダがまだ選ばれていないため、検索は開始していません。';
-
-  @override
   String get companionFindDone => '検索が終わりました。結果は下にあります。';
 
   @override
-  String get companionFindPartial => 'すべてを検索しきれませんでした。見つかった原稿と未確認の箇所は下にあります。';
+  String get companionFindPartial => 'すべては探せませんでした。見つかった分は下にあります。';
 
   @override
   String get companionFindFailed => '今回の検索を完了できませんでした。これまでの記録は残っています。';
@@ -10174,7 +9905,7 @@ class L10nJa extends L10n {
   String get companionFindCancelled => '検索を停止しました。これまでに作成された一覧は残っています。';
 
   @override
-  String get companionFindCancelUnknown => '中止の依頼は記録しましたが、パソコン側が停止したかまだ確認できていません。取得済みの一覧は残っています。';
+  String get companionFindCancelUnknown => '中止を受け付けました。パソコンの停止は未確認です。';
 
   @override
   String get companionFindCancel => '検索を止める';
@@ -10199,7 +9930,7 @@ class L10nJa extends L10n {
 
   @override
   String companionFindScope(String formats) {
-    return 'この階層でこの日に更新された$formatsファイルのみ探します。元の原稿は変更しません。';
+    return 'このフォルダ直下で当日編集された $formats';
   }
 
   @override
@@ -10215,23 +9946,20 @@ class L10nJa extends L10n {
 
   @override
   String companionFindCoverage(String entries, String supported, String matches) {
-    return '$entries件を確認し、そのうち選択形式は$supported件、日付に一致する原稿が$matches件見つかりました。';
+    return '$entries 件を確認、形式一致 $supported 件、日付一致 $matches 件';
   }
-
-  @override
-  String get companionFindEnumerationComplete => 'この階層のファイル名はすべて確認しました。開けるかどうかは下をご覧ください（検索途中に追加されたファイルは反映されない場合があります）。';
 
   @override
   String get companionFindEnumerationPartial => 'まだ確認が終わっていない箇所があります。';
 
   @override
-  String get companionFindEntryLimit => '今回の検索は最大200件まで確認します。残りの項目は未確認です。';
+  String get companionFindEntryLimit => '確認したのは最初の 200 件です。';
 
   @override
-  String get companionFindCandidateLimit => '日付に一致する原稿が20件を超えたため、今回は最初の20件を表示しています。';
+  String get companionFindCandidateLimit => '20 件を超えたため、20 件だけ表示しています。';
 
   @override
-  String get companionFindEmpty => '検索した範囲では、その日に更新された対象形式の原稿は見つかりませんでした。';
+  String get companionFindEmpty => 'この日に編集された原稿はありません。';
 
   @override
   String companionFindGap(String name) {
@@ -10244,37 +9972,31 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get companionFindWasOpenable => '確認時点では開けました。今開くときに変更がないか再確認します。';
+  String get companionFindWasUnreadable => 'そのとき読めませんでした';
 
   @override
-  String get companionFindWasUnreadable => '確認時点ではこの原稿を読み取れませんでした。';
+  String get companionFindSourceOffline => '元のパソコンに接続すると原稿を開けます。';
 
   @override
-  String get companionFindOpenSource => 'この元原稿を開く';
+  String get companionFindSourceMissing => 'この原稿は見つかりません。';
 
   @override
-  String get companionFindSourceOffline => '一覧は残っています。原稿を開くには元のパソコンに接続してください。';
+  String get companionFindSourceChanged => 'この原稿はその後変更されています。';
 
   @override
-  String get companionFindSourceMissing => 'この原稿は現在見つかりません。当時の検索一覧は残っています。';
+  String get companionFindSourceUnreadable => '原稿を最後まで開けませんでした。';
 
   @override
-  String get companionFindSourceChanged => 'この原稿は置き換えられたか変更されており、当時の同一ファイルか確認できません。';
+  String get companionFindSourceUnknown => '今は開けません。元のパソコンに接続してからお試しください。';
 
   @override
-  String get companionFindSourceUnreadable => 'この原稿を完全に開けませんでした。別のファイルには置き換えていません。';
-
-  @override
-  String get companionFindSourceUnknown => '現在この原稿を開けません。元のパソコンに接続して再試行してください。';
-
-  @override
-  String get companionFindDeadline => '約束の時刻を過ぎたため新たな検索は行いません。既存の結果は残っています。';
+  String get companionFindDeadline => '時間を過ぎました。これまでの結果は残っています。';
 
   @override
   String get companionFindOriginalPending => 'パソコンに変更内容が届きましたが、元の検索の確認がまだ必要です。';
 
   @override
-  String get companionFindUnknown => 'パソコンが受け取ったかどうか、またはどこまで進んだかまだ確認できていません。';
+  String get companionFindUnknown => 'パソコンの進み具合がまだわかりません。';
 
   @override
   String get companionCompareTitle => '2つの原稿を比較';
@@ -10286,31 +10008,13 @@ class L10nJa extends L10n {
   String get companionCompareB => 'B · 新原稿';
 
   @override
-  String get companionCompareSyntax => 'A（旧原稿）とB（新原稿）を選び、パソコンがオフラインのときに待つか、離れた後も続けるか、期限があれば合わせて教えてください。';
+  String get companionCompareAmbiguousFile => '同名のファイルがあります。元のパソコンに接続して選んでください';
 
   @override
-  String get companionCompareWhich => 'どの比較を停止しますか？対象の依頼を開いて停止をタップしてください。';
+  String get companionCompareOriginalHost => '元のパソコンに接続すると確認できます。';
 
   @override
-  String get companionCompareDeadlineMissing => '今回の期限がまだはっきりしていません。日付・時刻・タイムゾーンを明記してください。';
-
-  @override
-  String get companionCompareUnavailable => 'このパソコンは現在、2つの原稿の比較に対応していません。';
-
-  @override
-  String get companionCompareConnect => '先に元のパソコンへ接続してA（旧原稿）とB（新原稿）を選んでください（端末に以前選んだ履歴がありません）。';
-
-  @override
-  String get companionCompareAmbiguousFile => 'この名前は複数の選択済み原稿に該当します。元のパソコンに接続して選び直してください。';
-
-  @override
-  String get companionCompareNoInputs => '2つの元原稿がそろっていないため、比較を開始していません。';
-
-  @override
-  String get companionCompareOriginalHost => '依頼内容と既存の結果は保持されます。元のパソコンに接続してから再度確認してください。';
-
-  @override
-  String get companionCompareSaveFailed => 'この比較はまだ確定できていません。少し経ってからこの依頼を再度確認してください。';
+  String get companionCompareSaveFailed => 'うまくいきませんでした。あとでもう一度お試しください。';
 
   @override
   String companionCompareSaved(String side) {
@@ -10328,7 +10032,7 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get companionCompareFileLimit => 'フォルダ内の正確なファイル名を入力してください（Markdown／txt のみ、各64 KiB以下）。元ファイルは一切変更しません。';
+  String get companionCompareFileLimit => 'Markdown か txt、64 KiB まで';
 
   @override
   String get companionCompareFilenameMissing => 'ファイル名を入力してください。';
@@ -10343,28 +10047,28 @@ class L10nJa extends L10n {
   String get companionCompareDone => '2つの原稿の比較結果が準備できました。';
 
   @override
-  String get companionComparePartial => '一部のみ完了しました。確認済みの変更点と未確認の箇所は下にあります。';
+  String get companionComparePartial => '一部だけ完了しました。確認済みの分は下にあります。';
 
   @override
   String get companionCompareCancelled => '比較の続行を停止しました。これまでに得られた比較結果は残っています。';
 
   @override
-  String get companionCompareCancelUnknown => '停止の依頼は記録しましたが、パソコン側が停止したかまだ確認できていません。既存の結果は保持されます。';
+  String get companionCompareCancelUnknown => '中止を受け付けました。パソコンの停止は未確認です。';
 
   @override
-  String get companionCompareWaiting => 'まだ比較を続けられません。元の選択内容と依頼は保持されます。';
+  String get companionCompareWaiting => 'まだ続けられません。選んだ 2 つの原稿はそのままです。';
 
   @override
-  String get companionCompareUnknown => 'パソコン側の進捗がまだ確認できていないため、自動では再比較しません。';
+  String get companionCompareUnknown => 'パソコンの進み具合がまだわかりません。';
 
   @override
-  String get companionCompareFailed => '2つの原稿の比較を完了できませんでした。この処理によって元ファイルが書き換えられることはありません。';
+  String get companionCompareFailed => '比較できませんでした。元のファイルはそのままです。';
 
   @override
-  String get companionCompareDeadline => '元の期限を過ぎたため、この比較を別の時刻へ繰り越すことはしません。';
+  String get companionCompareDeadline => '時間になったので、続けませんでした。';
 
   @override
-  String get companionCompareOriginalPending => '変更は記録しましたが、元の2原稿の依頼内容がまだ揃っていません。';
+  String get companionCompareOriginalPending => '変更を保存しました。パソコンはまだ原稿を待っています。';
 
   @override
   String get companionCompareReport => '今回のテキスト比較';
@@ -10376,24 +10080,24 @@ class L10nJa extends L10n {
   String get companionComparePreviousReport => '以前のテキスト比較';
 
   @override
-  String get companionCompareUnread => 'この原稿はまだ最後まで読み込めていません。';
+  String get companionCompareUnread => '最後まで読めていません';
 
   @override
-  String get companionCompareChanged => 'この原稿は読み込みましたが、結果作成時に元のファイルと同一か確認できませんでした。';
+  String get companionCompareChanged => '比較中に変更された可能性があります';
 
   @override
-  String get companionCompareIncomplete => '未完了の部分が残っています。確認済みのテキスト変更は保持されています。';
+  String get companionCompareIncomplete => '未完了の部分があります';
 
   @override
-  String get companionCompareIdentical => '今回読み込んだ2つの原稿にテキストの変更はありませんでした。';
+  String get companionCompareIdentical => '2 つの原稿に文字の違いはありません。';
 
   @override
   String companionCompareCoverage(String total, String shown) {
-    return '今回$total件のテキスト変更を確認し、そのうち$shown件を表示しています。';
+    return '変更 $total か所のうち $shown か所を表示';
   }
 
   @override
-  String get companionCompareSourceOrder => '確認済みの変更を原文順に表示しています（練習の優先順位はまだ並べていません）。';
+  String get companionCompareSourceOrder => '原文の順';
 
   @override
   String companionCompareDifference(String number) {
@@ -10401,7 +10105,7 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get companionCompareNoExcerpt => 'こちら側には表示できる原文の抜粋がありません。';
+  String get companionCompareNoExcerpt => 'こちら側に文章はありません';
 
   @override
   String get companionCompareSuggestions => 'リハーサル提案';
@@ -10412,10 +10116,10 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get companionCompareSuggestionsUnknown => 'リハーサル提案はまだ確定していません。確認済みのテキスト変更は保持されています。';
+  String get companionCompareSuggestionsUnknown => '練習のヒントは確認中です';
 
   @override
-  String get companionCompareSuggestionsMissing => 'リハーサル提案はまだ準備できていません。下に確認済みのテキスト変更を残しています。';
+  String get companionCompareSuggestionsMissing => '練習のヒントはまだありません';
 
   @override
   String companionCompareParagraph(String range) {
@@ -10460,31 +10164,13 @@ class L10nJa extends L10n {
   String get companionCompareKeepInputs => '元のA（旧原稿）とB（新原稿）をそのまま使う';
 
   @override
-  String get companionCompareNewDeadline => '現在の現地タイムゾーンで計算します。空欄にすると元の期限を維持します。';
-
-  @override
   String get companionReceiptTitle => '領収書を整理';
 
   @override
-  String get companionReceiptSyntax => '対象の領収書4件、新しい表の名前、離れた後も続けるかを教えてください。新しい表のみ作成し、既存ファイルは上書きしません。';
+  String get companionReceiptSaveFailed => 'パソコンに渡せませんでした。あとでもう一度お試しください。';
 
   @override
-  String get companionReceiptUnavailable => 'このパソコンでは現在、これらの領収書を整理できません。';
-
-  @override
-  String get companionReceiptConnect => '先に元のパソコンへ接続して領収書4件と保存先フォルダをすべて選んでください。未選択のまま推測はしません。';
-
-  @override
-  String get companionReceiptWhich => 'どの表の作成を止めますか？対象の依頼を開いてキャンセルしてください。';
-
-  @override
-  String get companionReceiptSaveFailed => 'まだ正常に引き渡せていません。元の内容は残っていますので、後でもう一度お試しください。';
-
-  @override
-  String get companionReceiptOriginalHost => '続行または結果の確認には元のパソコンへ再接続する必要があります。';
-
-  @override
-  String get companionReceiptNoInputs => '領収書4件と保存先フォルダがまだ揃っていないため、パソコンへは渡しません。';
+  String get companionReceiptOriginalHost => '元のパソコンに接続すると続けられます。';
 
   @override
   String companionReceiptInput(String index) {
@@ -10508,50 +10194,50 @@ class L10nJa extends L10n {
 
   @override
   String companionReceiptFormats(String formats) {
-    return 'このパソコンは$formats（各4 MiB以下）を読み取れます。選択したフォルダ内のファイル名を入力してください。';
+    return '$formats、1 件 4 MiB まで';
   }
 
   @override
-  String get companionReceiptSavedOutput => '以前選んだどのフォルダに新しい表を保存しますか？';
+  String get companionReceiptSavedOutput => '新しい表をどのフォルダに置きますか？';
 
   @override
   String get companionReceiptQueued => '端末に記録しました。まだパソコンへは渡していません。';
 
   @override
-  String get companionReceiptRunning => 'パソコンが受け付けましたが、まだお渡しできる表はできていません。';
+  String get companionReceiptRunning => 'パソコンが作業中です。表はまだできていません。';
 
   @override
-  String get companionReceiptDone => '新しい表を作成しました。指定された項目はすべて確認済みです。';
+  String get companionReceiptDone => '表ができました。すべての項目を確認済みです。';
 
   @override
-  String get companionReceiptPartial => '新しい表を作成しましたが、未確認の項目がいくつかあります（表内に記載しています）。';
+  String get companionReceiptPartial => '表ができました。未確認の項目があります。';
 
   @override
-  String get companionReceiptCancelled => '今後の作業は中止しました。すでに作成済みの表はそのまま残っています。';
+  String get companionReceiptCancelled => '中止しました。できた表は残っています。';
 
   @override
-  String get companionReceiptFailed => '今回はお渡しできる新しい表を作成できませんでした。これまでに確認できた内容は下に残しています。';
+  String get companionReceiptFailed => '表を作れませんでした。わかった内容は下にあります。';
 
   @override
-  String get companionReceiptWaiting => '条件が揃うのを待っています。表はまだ作成されていません。';
+  String get companionReceiptWaiting => 'まだ表を作り始めていません。あとで続けられます。';
 
   @override
-  String get companionReceiptUnknown => '表が作成されたかまだ確認できていません。別にもう1枚作る前に元の依頼を確認してください。';
+  String get companionReceiptUnknown => '表ができたかまだわかりません。';
 
   @override
-  String get companionReceiptCancelUnknown => '後続の停止依頼は記録しましたが、直前の表が書き終わったかは元のパソコンに確認が必要です。';
+  String get companionReceiptCancelUnknown => '中止を受け付けました。パソコンの停止は未確認です。';
 
   @override
-  String get companionReceiptNoFields => '4件の領収書から確認可能な項目が見つからなかったため、空の表は作成しませんでした。';
+  String get companionReceiptNoFields => '4 枚の領収書に使える項目がなく、表は作りませんでした。';
 
   @override
-  String get companionReceiptOutputExists => '保存先に同じ名前のファイルがあるため上書きしませんでした。別の名前を指定してください。';
+  String get companionReceiptOutputExists => '同じ名前のファイルがあります。別の名前にしてください。';
 
   @override
-  String get companionReceiptDeadline => '約束の時刻を過ぎたため新規の整理は行いません。以前の結果は引き続き確認できます。';
+  String get companionReceiptDeadline => '時間を過ぎました。これまでの成果は残っています。';
 
   @override
-  String get companionReceiptOriginalPending => 'パソコンが元の依頼をすべて受け取っていないため、表の作成はまだ開始していません。';
+  String get companionReceiptOriginalPending => 'パソコンはまだ領収書を待っています。';
 
   @override
   String get companionReceiptReport => '確認できた領収書項目';
@@ -10561,20 +10247,20 @@ class L10nJa extends L10n {
 
   @override
   String companionReceiptCoverage(String count) {
-    return '4件のうち$count件に確認済みの項目があります。';
+    return '4 枚中 $count 枚に確認済みの項目があります';
   }
 
   @override
-  String get companionReceiptImageScope => 'PDFのテキスト層のみ読み取りました。画像内の日付や項目は確認できません。';
+  String get companionReceiptImageScope => '文字だけ読みました。画像内は未確認です';
 
   @override
-  String get companionReceiptUnread => 'この元ファイルはまだ最後まで読み込めていません。';
+  String get companionReceiptUnread => '最後まで読めていません';
 
   @override
-  String get companionReceiptParseFailed => 'この元ファイルからテキストを完全に抽出できませんでした。';
+  String get companionReceiptParseFailed => '文字を完全に取り出せませんでした';
 
   @override
-  String get companionReceiptChanged => '提出前に元ファイルと同一か確認できなかったため、この行はいったん未確認としています。';
+  String get companionReceiptChanged => '元のファイルが変わった可能性があります';
 
   @override
   String get companionReceiptDate => '日付';
@@ -10600,7 +10286,7 @@ class L10nJa extends L10n {
 
   @override
   String companionReceiptPdfPosition(String page, String from, String to) {
-    return '$pageページ、抽出テキスト$from〜$to行目';
+    return '$page ページ、$from–$to 行';
   }
 
   @override
@@ -10609,7 +10295,7 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get companionReceiptOpenFailed => '現在その表を開けません。完了記録は残っており、自動では作り直しません。';
+  String get companionReceiptOpenFailed => 'この表を開けません。あとでもう一度お試しください。';
 
   @override
   String get companionReceiptChooseAgain => '4件の領収書を選び直す';
@@ -10636,31 +10322,31 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get companionReceiptNoText => '利用可能なテキスト層を読み取れなかったため、画像内の項目は未確認のままです。';
+  String get companionReceiptNoText => '読める文字がありません';
 
   @override
-  String get companionReceiptPassword => '元ファイルにパスワードがかかっているため読み取れませんでした。';
+  String get companionReceiptPassword => '元のファイルにパスワードが必要です';
 
   @override
-  String get companionReceiptPdfUnavailable => 'このパソコンは現在PDFのテキスト抽出に対応していません。';
+  String get companionReceiptPdfUnavailable => 'このパソコンでは PDF の文字を読めません';
 
   @override
-  String get companionReceiptLimit => '今回読み取れるファイルサイズ・ページ数・テキスト量の上限を超えています。';
+  String get companionReceiptLimit => '大きすぎて読みきれません';
 
   @override
-  String get companionReceiptDateUnknown => '確認可能な完全な日付がないか、日付に曖昧さがあります。';
+  String get companionReceiptDateUnknown => '日付が不完全か曖昧です';
 
   @override
-  String get companionReceiptItemUnknown => '確認可能な明確な項目名が見つかりませんでした。';
+  String get companionReceiptItemUnknown => '項目が不明です';
 
   @override
-  String get companionReceiptAmountUnknown => '金額または通貨を確定できませんでした。';
+  String get companionReceiptAmountUnknown => '金額か通貨が不明です';
 
   @override
   String get companionReceiptKeepOutput => '元の保存先フォルダをそのまま使う';
 
   @override
-  String get companionReceiptPriorResult => '前回の依頼で作成された表は見つかりましたが、新しい依頼はまだ完了していません。';
+  String get companionReceiptPriorResult => '以前の表はあります。新しい表はまだです。';
 
   @override
   String get companionLegacyConversation => '以前のチャット（キャラクター未記録）';
@@ -10669,13 +10355,10 @@ class L10nJa extends L10n {
   String get companionScreen => '一緒に画面を見る';
 
   @override
-  String get companionScreenHint => '彼女が一緒に画面を見て、面白いものを見つけるとひとこと話しかけます。スクリーンショットや画面テキストは保存されません。';
+  String get companionScreenHint => '一緒に画面を見て、気になったら話しかけます。スクリーンショットは保存しません。';
 
   @override
   String get companionScreenSwitch => '一緒に見てもらう';
-
-  @override
-  String get companionScreenNeedsAccess => '先にスマホ操作のユーザー補助をオンにするか、画面録画を許可してください';
 
   @override
   String get companionScreenAllowProjection => '画面録画を許可';
@@ -10727,11 +10410,10 @@ class L10nJa extends L10n {
   String get companionScreenVision => '画像も見る';
 
   @override
-  String get companionScreenVisionHint =>
-      'テキストだけでなく画面画像も直近の数メッセージと一緒に画像対応モデルへ送り、会話がつながるようにします。送信前に端末上でプライバシー検査を行い、画像は保存されません。';
+  String get companionScreenVisionHint => '画面と直近の会話を画像対応モデルに送ります。画像は保存しません。';
 
   @override
-  String get companionScreenVisionTextOnly => '現在の方式ではテキストのみ読み取れます。画像を見るにはユーザー補助スクリーンショットとローカルOCRをオンにしてください。';
+  String get companionScreenVisionTextOnly => '今は文字だけです。画像にはユーザー補助の画面取得と端末内 OCR が必要です。';
 
   @override
   String get companionScreenVisionModel => '画像認識に使うモデル';
@@ -10740,19 +10422,19 @@ class L10nJa extends L10n {
   String get companionScreenMemory => '一緒に見たことも覚える';
 
   @override
-  String get companionScreenMemoryHint => '一緒に見た出来事や彼女の発言、あなたの反応がふたりの思い出や彼女の日記として記録されます';
+  String get companionScreenMemoryHint => '一緒に見たことを思い出と日記に残します';
 
   @override
   String get companionScreenMemoryNotSaved => 'この設定を保存できませんでした。再起動後に元に戻る場合があります';
 
   @override
-  String get companionScreenVisionUnsupported => 'このチャンネルでは選んだモデルで画像を読み取れません。設定は変更していません。別のモデルを選んでください。';
+  String get companionScreenVisionUnsupported => 'このモデルは画像を読めません。別のモデルを選んでください。';
 
   @override
   String get companionScreenVisionChoose => '画像対応モデルを選択';
 
   @override
-  String get companionScreenVisionAvailable => '現在のモデルは画像に対応しています。ローカルOCRがオンのときのみ画像を送信し、保存はしません。';
+  String get companionScreenVisionAvailable => 'このモデルは画像対応です。端末内 OCR をオンにしてください';
 
   @override
   String get companionScreenVisionChecking => '選択したモデルを確認中です。いったんテキストのみ使用します';
@@ -10767,8 +10449,7 @@ class L10nJa extends L10n {
   String get companionScreenSilent => '見るだけ';
 
   @override
-  String get companionScreenSilentHint =>
-      '話しかけず、チャットや長期記憶にも残しません。画面の内容は引き続き選択したモデルに送信され、料金が発生する場合があります。端末には当日の活動の種類と概算費用のみを集計し、翌日の初回アクセス時にリセットします。';
+  String get companionScreenSilentHint => '話しかけず、会話や記憶にも残しません。画面の内容はモデルに送られ、料金がかかることがあります。';
 
   @override
   String get companionScreenQuiet => '静か';
@@ -10825,7 +10506,7 @@ class L10nJa extends L10n {
   String get companionNotices => '通知を気にかけてくれる';
 
   @override
-  String get companionNoticesHint => '選んだアプリに通知が届くと、彼女がひと目確認して伝える価値があるときだけ話しかけます';
+  String get companionNoticesHint => '選んだアプリの通知から、大事なことだけ伝えます';
 
   @override
   String get companionNoticesNeedsAccess => 'あと一歩：DSH Goに通知の読み取りを許可してください';
@@ -10853,8 +10534,7 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get companionNoticesFooter =>
-      '選んだアプリの通知のみ、彼女のモデルへ送信します。原文は保存せず、彼女が書き留めた近況（メモリ画面で削除可能）と、端末内の件数・使用量・重複排除マーカーのみ保持します。画面ロック中は読みません。';
+  String get companionNoticesFooter => '選んだアプリの通知だけをモデルに送ります。原文は保存せず、ロック中は見ません。';
 
   @override
   String get companionNoticesFailed => '変更できませんでした。もう一度お試しください';
@@ -10890,7 +10570,7 @@ class L10nJa extends L10n {
   String get companionMemoryNoticesClearTitle => '通知から覚えたことを忘れてもらいますか？';
 
   @override
-  String get companionMemoryNoticesClearBody => '通知から彼女が記録した近況はすべて削除され、同じ内容は今後記録されなくなります。';
+  String get companionMemoryNoticesClearBody => '書き留めた近況をすべて削除し、同じことは今後も残しません。';
 
   @override
   String get companionPanelCompany => 'コンパニオン';
@@ -10982,8 +10662,14 @@ class L10nJa extends L10n {
 
   @override
   String companionRosterRemoveConfirm(String name) {
-    return '「$name」をこの端末から削除しますか？ファイルは削除されますが、メモリとリマインダーは残ります。';
+    return '「$name」を削除しますか？';
   }
+
+  @override
+  String get companionRosterRemoveBody => '素材は削除されます。記憶とリマインダーは残ります。';
+
+  @override
+  String get companionRosterRemoveAction => '削除';
 
   @override
   String get companionMemoryPaused => '現在、新しいメモリを自動で記録できません';
@@ -10998,7 +10684,7 @@ class L10nJa extends L10n {
   String get companionMemoryPausedTools => 'このモデルはメモリツールに対応していません。別のモデルをお試しください';
 
   @override
-  String get companionMemoryPausedHost => 'ホストに接続できません。再接続すると次回のチャット時に続きを記録します';
+  String get companionMemoryPausedHost => 'ホストにつながると続きを覚えます';
 
   @override
   String get companionFloatSetup => 'ルームで彼女を迎え入れてください';
@@ -11013,13 +10699,10 @@ class L10nJa extends L10n {
   String get companionFloatFailed => 'このターンは最後まで完了しませんでした。ルームで状況を確認してください';
 
   @override
-  String get companionScreenVisionFailed => '直近で画像の読み込みに何度か失敗しました。失敗した回はテキストに切り替え、次回また画像を試します';
+  String get companionScreenVisionFailed => '最近画像を読めなかったため、文字で代用中';
 
   @override
   String get companionAppearanceTitle => 'ルームの外観';
-
-  @override
-  String get companionAppearanceSubtitle => 'テーマカラー・明るさ・ルーム背景';
 
   @override
   String get companionAppearanceTheme => 'テーマカラー';
@@ -11091,13 +10774,10 @@ class L10nJa extends L10n {
   String get companionAppearanceReset => 'デフォルトに戻す';
 
   @override
-  String get companionSpeechPullHint => '下に引いてチャット履歴を見る';
-
-  @override
   String get companionBindSessionTitle => '既存セッションに紐づける';
 
   @override
-  String get companionBindSessionSheetHint => 'このホスト上にある以前のコンパニオンルームのチャット（アーカイブ済みを含む）を表示します。';
+  String get companionBindSessionSheetHint => 'このホストにある部屋の会話（アーカイブ含む）';
 
   @override
   String get companionBindSessionDisconnected => '現在ホストに接続していません。接続してから選択してください。';
@@ -11106,10 +10786,10 @@ class L10nJa extends L10n {
   String get companionBindSessionLoading => 'コンパニオンルームのセッションを探しています…';
 
   @override
-  String get companionBindSessionEmpty => 'このホスト上に他に紐づけ可能なコンパニオンルームのセッションはありません。';
+  String get companionBindSessionEmpty => '紐づけできる会話はほかにありません';
 
   @override
-  String get companionBindSessionLoadFailed => 'ホスト上のセッション一覧を読み込めませんでした。後でもう一度お試しください。';
+  String get companionBindSessionLoadFailed => 'ホストの会話を読み込めません。あとでもう一度お試しください。';
 
   @override
   String get companionBindSessionCurrent => '現在紐づけ中';
@@ -11122,7 +10802,7 @@ class L10nJa extends L10n {
 
   @override
   String companionBindSessionConfirmBody(String title) {
-    return 'ルームは「$title」に切り替わって会話を続け、現在のチャットはホスト上にアーカイブ保存されます。以前彼女に忘れてもらったことがあっても、古いチャットに書かれていた内容はそのまま残ります。';
+    return '部屋は「$title」に切り替わり、今の会話はホストにアーカイブされます。忘れてもらったことも、古い会話には残っています。';
   }
 
   @override
@@ -11132,19 +10812,19 @@ class L10nJa extends L10n {
   String get companionBindSessionDone => 'このチャットに切り替えたよ。';
 
   @override
-  String get companionBindSessionUnsupported => 'このホストのエンジンはバージョンが古いため、既存セッションの紐づけに対応していません。先にホストを更新してください。';
+  String get companionBindSessionUnsupported => 'ホストのエンジンが古いです。先に更新してください。';
 
   @override
   String get companionBindSessionInUse => 'このチャットはすでに別のコンパニオンに紐づけられています。';
 
   @override
-  String get companionBindSessionStale => 'この会話は紐付けできません。分岐元の会話を選んでください。';
+  String get companionBindSessionStale => 'この会話は紐づけできません。分岐ではない元の会話を選んでください。';
 
   @override
   String get companionBindSessionFailed => '紐づけられませんでした。後でもう一度お試しください。';
 
   @override
-  String get companionBlankFrame => 'パートナーが見えない場合は、設定で「ウェブ表示の互換モード」を切り替え、ルームに入り直してください。';
+  String get companionBlankFrame => '表示されませんか？設定で「ウェブ表示の互換モード」を切り替えて入り直してください。';
 
   @override
   String companionScreenLastRead(String time) {
@@ -11155,20 +10835,19 @@ class L10nJa extends L10n {
   String get companionScreenDetail => '画像を高精細にする';
 
   @override
-  String get companionScreenDetailHint =>
-      'ホストとモデルが対応する場合、画面とアルバムの画像の長辺を 512 から最大 1024 ピクセルにします。小さな文字が読みやすくなりますが、通信量やメモリ使用量が増え、料金も上がることがあります。';
+  String get companionScreenDetailHint => '小さな文字まで読めますが、通信量と料金が増えます';
 
   @override
-  String get companionAssistantCalendarDenied => 'カレンダーへのアクセスが許可されていません。必要な場合はシステムのアプリ権限で許可してください。';
+  String get companionAssistantCalendarDenied => 'カレンダーを読めません。システムの権限で許可してください。';
 
   @override
-  String get companionAssistantPermissionsMissing => '権限画面を開けません。システム設定で DSH Go を探し、アプリの権限を確認してください。';
+  String get companionAssistantPermissionsMissing => '権限画面を開けません。システム設定で DSH Go を探してください。';
 
   @override
   String get companionConnectTimeout => 'ホストへの接続がタイムアウトしました。ホストとネットワークを確認して、もう一度お試しください。';
 
   @override
-  String get companionMemoryContextChanged => 'この会話の記憶が変更されました。お部屋に戻って現在の会話を確認し、もう一度お試しください。';
+  String get companionMemoryContextChanged => 'この会話の記憶が変わりました。部屋で確認してからお試しください。';
 
   @override
   String get companionMemoryAutoOrganize => '会話を自動整理';
@@ -11193,16 +10872,19 @@ class L10nJa extends L10n {
   String get companionVoiceLastHttpFailure => '直近の音声リクエストの失敗';
 
   @override
-  String get companionVoiceLimitHint => 'リクエストが多すぎます。しばらくしてから再試行するか、サービスの同時リクエスト数の上限と残りの利用枠を確認してください。';
+  String get companionVoiceLimitHint => 'リクエストが多すぎます。少し待つか、利用枠を確認してください。';
 
   @override
-  String get companionTaskDeleteConfirm => 'この終了した依頼の記録だけを削除しますか？会話と記憶は残ります。';
+  String get companionTaskDeleteConfirm => '会話と記憶は残ります。';
+
+  @override
+  String get companionTaskDeleteTitle => 'この記録を削除しますか？';
 
   @override
   String get companionTouchReply => 'タッチにモデルで応答';
 
   @override
-  String get companionTouchReplyHint => '現在のモデルで 1 日最大 20 回応答します。料金が発生する場合があります。オフの時や利用できない時は定型文を使います。';
+  String get companionTouchReplyHint => '現在のモデルで返事（1 日 20 回まで、課金の場合あり）';
 
   @override
   String get companionMemoryExchange => '記憶の読み込みと書き出し';
@@ -11215,27 +10897,43 @@ class L10nJa extends L10n {
   String get companionMemoryCopyJson => '記憶を JSON でコピー';
 
   @override
-  String get companionMemoryInvalidJson => '読み込める記憶がありません。text または summary を確認してください。重複はスキップされます。';
+  String get companionMemoryCopyHint => '記憶の本文のみ';
+
+  @override
+  String get companionMemoryPaste => '記憶 JSON を貼り付け';
+
+  @override
+  String get companionMemoryImport => 'インポート';
+
+  @override
+  String get companionMemoryPickOne => '確認する記憶を選ぶ';
+
+  @override
+  String get companionMemoryInvalidJson => 'インポートできる記憶がありません。形式を確認してください。';
 
   @override
   String get companionRecoverChats => '削除したパートナーの会話を復元';
 
   @override
-  String get companionRecoverChatsHint =>
-      'この端末にはパートナー素材がありません。端末に保存されたパートナーとの会話の紐付けをすべて解除しますか？会話は各ホストの一覧に戻ります。アーカイブ済みの会話はそのまま残ります。';
+  String get companionRecoverChatsTitle => 'すべてのパートナーの紐づけを解除しますか？';
+
+  @override
+  String get companionRecoverChatsAction => '解除';
+
+  @override
+  String get companionRecoverChatsHint => '会話はそれぞれのホストの一覧に戻ります。';
 
   @override
   String get companionHostChatTitle => 'ホストの会話のプリセットを使う';
 
   @override
-  String get companionHostChatHint =>
-      '今の姿で元の会話を続けます。ホストの人格、記憶、ツール権限を使い、小屋の人格やスマホの記憶、ツールは追加しません。戻ると元の小屋に戻ります。QQ と会話を共有するには、QQ プラグインが動作する同じ DSH サービスに接続してください。';
+  String get companionHostChatHint => '今の姿のまま、設定・記憶・ツール権限はホストのものを使います。部屋の設定やスマホの記憶は持ち込みません。';
 
   @override
   String get companionHostChatSearch => 'ワークスペース、会話、プリセットを検索';
 
   @override
-  String get companionHostChatEmpty => 'このホストには条件に合う他の会話がありません。QQ の会話を共有するには、QQ プラグインを実行中の DSH サービスに接続してください。';
+  String get companionHostChatEmpty => '一致する会話がありません。QQ の会話は QQ プラグインのあるホストに接続してください。';
 
   @override
   String get companionHostChatChanged => 'ホスト接続または会話のプリセットが変わりました。戻って会話を選び直してください。';
@@ -11297,7 +10995,7 @@ class L10nJa extends L10n {
   String get companionHiveHelpers => 'デフォルトで頼む相手';
 
   @override
-  String get companionHiveHelpersAbout => '彼女にエージェントへ作業を頼むとき、相手を指定しない場合はこのメンバーに頼みます。';
+  String get companionHiveHelpersAbout => '相手を指定しないときに頼むメンバー';
 
   @override
   String get companionHiveHelpersAll => 'サインイン済みの全員';
@@ -11478,9 +11176,6 @@ class L10nJa extends L10n {
   String get companionHiveModeEach => '各自回答';
 
   @override
-  String get companionHiveStateWorking => '進行中';
-
-  @override
   String get companionHiveStateDecide => '判断待ち';
 
   @override
@@ -11491,9 +11186,6 @@ class L10nJa extends L10n {
 
   @override
   String get companionHiveStateDone => '完了';
-
-  @override
-  String get companionHiveStateIdle => '待機中';
 
   @override
   String get companionHiveActionEnter => '開く';
@@ -11527,19 +11219,16 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get companionHiveAddMember => '追加';
-
-  @override
   String get companionHiveHubTitle => 'ハイブ司令室';
 
   @override
   String get companionHiveAutoApprove => '自動承認モード';
 
   @override
-  String get companionHiveAutoApproveOnHint => 'オン：メンバー追加・退出、権限昇格、ルーム削除を確認なしで実行します';
+  String get companionHiveAutoApproveOnHint => 'メンバー・権限の変更や削除を確認なしで行います';
 
   @override
-  String get companionHiveAutoApproveOffHint => 'メンバー退出・ルーム削除・全許可昇格の前に確認を求めます';
+  String get companionHiveAutoApproveOffHint => '退出・削除・すべて許可の前に確認します';
 
   @override
   String get companionHiveHubDevices => 'オンライン端末と稼働状況';
@@ -11554,7 +11243,7 @@ class L10nJa extends L10n {
   String get companionHiveHubEmpty => '稼働中のハイブルームはまだありません';
 
   @override
-  String get companionHiveHubEmptySub => 'エージェントを集めて協働ルームを作るか、パートナーにやりたいことを伝えてください。';
+  String get companionHiveHubEmptySub => 'エージェントを集めるか、やりたいことを彼女に伝えてください';
 
   @override
   String companionHiveHubDeviceLoad(int agents, int busy) {
@@ -11584,12 +11273,6 @@ class L10nJa extends L10n {
 
   @override
   String get companionProcessShowTitle => '思考とツール処理を表示';
-
-  @override
-  String get companionProcessToggleShow => '思考とツール処理を表示';
-
-  @override
-  String get companionProcessToggleHide => '思考とツール処理を隠す';
 
   @override
   String get companionProcessThinkingHeader => '思考過程';
@@ -15970,13 +15653,13 @@ class L10nJa extends L10n {
   String get harmonyPluginVoiceUnavailable => 'この端末では音声の聞き取りを利用できません';
 
   @override
-  String get hiveDesktopChat => 'DSH Desktop でチャットを開くか、ハイブのグループでメッセージを送信してください。';
+  String get hiveDesktopChat => 'この会話は DSH Desktop で見るか、ルームでメッセージを送ってください。';
 
   @override
   String get hiveUseCurrentDsh => '現在の DSH チャットを使う';
 
   @override
-  String get hiveUseCurrentDshAbout => '文脈と設定を引き継ぎます。参加後のメッセージは他のメンバーも読めます。';
+  String get hiveUseCurrentDshAbout => 'この会話を引き継ぎます。以降のメッセージはメンバーにも見えます';
 
   @override
   String get hiveTitle => 'ハイブ';
@@ -16104,13 +15787,13 @@ class L10nJa extends L10n {
   String get hiveEmptyTitle => 'まだ共同作業の履歴がありません';
 
   @override
-  String get hiveEmptyText => '複数のエージェントをルームに集めて目標を伝えると、自分たちで分担して進めます。';
+  String get hiveEmptyText => 'エージェントをルームに集めて、やりたいことを伝えましょう。';
 
   @override
   String get hiveNoAgents => 'まだエージェントがいません';
 
   @override
-  String get hiveNoAgentsText => 'パソコンを接続するか、設定でエージェントをインストールするとここに表示されます。';
+  String get hiveNoAgentsText => 'パソコンに接続するか、設定でエージェントを入れてください。';
 
   @override
   String hiveSayTo(String name) {
@@ -16198,9 +15881,6 @@ class L10nJa extends L10n {
   String get hiveAskAllow => '許可';
 
   @override
-  String get hiveAskAlways => '常に許可';
-
-  @override
   String get hiveAskDeny => '拒否';
 
   @override
@@ -16246,9 +15926,6 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get hiveNewRoomPermissions => 'メンバーごとの権限';
-
-  @override
   String get hiveKeyTooltip => 'ハイブ';
 
   @override
@@ -16261,11 +15938,6 @@ class L10nJa extends L10n {
 
   @override
   String get hiveClose => '閉じる';
-
-  @override
-  String hiveExchanged(int count) {
-    return 'やり取り $count件';
-  }
 
   @override
   String get hiveThisDevice => '手元のこの端末';
@@ -16346,11 +16018,6 @@ class L10nJa extends L10n {
   @override
   String roomTellsYou(String who) {
     return '$who からあなたへ';
-  }
-
-  @override
-  String roomWorking(String agent, String task) {
-    return '$agent：$task';
   }
 
   @override
@@ -16436,12 +16103,12 @@ class L10nJa extends L10n {
 
   @override
   String hiveNewRoomSplitWith(String agent, String others) {
-    return '$agent が作業を分割し、同時に $others が状況を把握します。残りは他のメンバーが引き受けます。';
+    return '$agent が分担を考え、$others は状況を確認します。';
   }
 
   @override
   String hiveNewRoomEach(String agent) {
-    return '互いに内容を見ずに回答し、全員完了後に $agent が1つの結論にまとめます。';
+    return '互いの答えは見えません。最後に $agent がまとめます。';
   }
 
   @override
@@ -16494,9 +16161,6 @@ class L10nJa extends L10n {
   String get roomSee => '確認する';
 
   @override
-  String get roomSideOpen => 'ルーム詳細';
-
-  @override
   String roomSideStarted(String ago) {
     return '$agoに開始';
   }
@@ -16536,11 +16200,6 @@ class L10nJa extends L10n {
 
   @override
   String get roomLiveThinking => '思考中…';
-
-  @override
-  String roomLiveBefore(String what) {
-    return '直前：$what';
-  }
 
   @override
   String get roomLatest => '最新へ';
@@ -16755,13 +16414,13 @@ class L10nJa extends L10n {
   String get roomSeatRebind => '新しいセッションに再接続';
 
   @override
-  String get roomSeatRebindAbout => '古いセッションの紐付けを解除し、次回の発言時に新しいセッションで続行します';
+  String get roomSeatRebindAbout => '次の発言から新しい会話になります';
 
   @override
   String get roomSeatRebindAgent => '別のエージェントに変更';
 
   @override
-  String get roomSeatRebindAgentAbout => '席と履歴を保ったまま、別のオンラインのエージェントに引き継ぎます';
+  String get roomSeatRebindAgentAbout => '別のオンラインのエージェントに交代。記録は残ります';
 
   @override
   String get roomSeatRemove => 'ルームから外す';
@@ -16772,7 +16431,7 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get roomSeatRemoveBody => '担当中のタスクはボードに戻され、他のメンバーが引き継げます。これまでのルーム発言と個別の会話履歴は残ります。';
+  String get roomSeatRemoveBody => '未完了のタスクはボードに戻り、会話の記録は残ります。';
 
   @override
   String get roomSeatRemoveConfirm => '外す';
@@ -16790,13 +16449,10 @@ class L10nJa extends L10n {
       '進行中の作業を停止し、このルームの会話ログ・タスクボード・添付ファイルを削除します。各エージェントの個別チャット履歴やワークスペースのファイルは残ります。この操作は取り消せません。';
 
   @override
-  String get roomDeleteConfirm => 'ルームを削除';
-
-  @override
   String get hivePairSshNode => 'パソコンとしてペアリング';
 
   @override
-  String get hivePairSshNodeAbout => 'このホストの Agent サービスと直接ペアリングし、SSH なしでもデバイス間連携できるようにします';
+  String get hivePairSshNodeAbout => 'SSH を通さずに連携できます';
 
   @override
   String hivePairSshNodeDone(String name) {
@@ -16830,7 +16486,7 @@ class L10nJa extends L10n {
   String get roomMemberBackend => 'エージェント';
 
   @override
-  String get roomMemberBackendHint => '同じエージェントを複数追加して個別に設定できます';
+  String get roomMemberBackendHint => '同じエージェントを何度でも追加できます';
 
   @override
   String get roomMemberNameLabel => '表示名';
@@ -16857,7 +16513,7 @@ class L10nJa extends L10n {
   String get roomMemberCwdPathHint => '空欄でルームのフォルダ、またはパスを入力';
 
   @override
-  String get roomMemberCwdResetNote => '作業フォルダを変更するとこのメンバーは新しいセッションで再開しますが、ルームの文脈は保持されます。';
+  String get roomMemberCwdResetNote => 'フォルダを変えると新しい会話になります。ルームの記録は残ります';
 
   @override
   String get roomMemberSave => '設定を保存';
@@ -16882,28 +16538,34 @@ class L10nJa extends L10n {
   String get hiveUseExistingDsh => '選択した DSH チャットを使用';
 
   @override
-  String get hiveExistingAbout => '各チャットの文脈と設定は維持されます。参加後のメッセージはグループのメンバーが読めます。';
+  String get hiveExistingAbout => '追加すると、以降のメッセージがメンバーに見えます';
 
   @override
-  String get hiveExistingReplaceDefaults => '自動で選ばれたメンバーを、選択したチャットに置き換えます。';
+  String get hiveExistingReplaceDefaults => '自動で選ばれたメンバーと入れ替わります';
 
   @override
   String get hiveExistingOccupied => 'グループに参加済み';
 
   @override
-  String get hiveExistingUnavailable => '選択したチャットがアーカイブ、削除、または別のグループに追加されました。選び直してください。';
+  String get hiveExistingUnavailable => '選んだ会話は使えなくなりました。選び直してください。';
 
   @override
-  String get hiveReportOlderOutput => 'これらのファイルの更新日時は作業開始前です。バージョンを確認してください。';
+  String get hiveReportOlderOutput => 'タスクより古いファイルです。版を確認してください';
 
   @override
-  String get hiveReportLaterChange => 'このタスクの完了後、他のタスクで次のファイルの変更が報告されました。再確認してください。';
+  String get hiveReportLaterChange => '完了後に別のタスクが変更しました。確認してください';
 
   @override
   String get roomArchiveDone => '完了したタスクをアーカイブ';
 
   @override
-  String get roomArchiveBody => '完了したタスクをボードから移動します。ルームの履歴、結果、ファイルは残ります。';
+  String get roomArchiveTitle => '完了したタスクをアーカイブしますか？';
+
+  @override
+  String get roomArchiveConfirm => 'アーカイブ';
+
+  @override
+  String get roomArchiveBody => 'ボードから外れます。記録とファイルは残ります。';
 
   @override
   String get hostDetailsConnectionType => '接続方式';
@@ -31448,7 +31110,7 @@ class L10nJa extends L10n {
   String get speechAutoRead => '返信を自動で読み上げる';
 
   @override
-  String get speechAutoReadHint => 'このチャットを開いている間だけ、新しい返信をシステム音声で読み上げます。手動では設定した音声を使います。';
+  String get speechAutoReadHint => '開いている会話の新しい返信をシステム音声で読みます';
 
   @override
   String get speechReadAloudPause => '現在の区切りで読み上げを一時停止';
@@ -31463,7 +31125,7 @@ class L10nJa extends L10n {
   String get speechReadSection => '読み上げ';
 
   @override
-  String get speechReadFooter => '返信の下の読み上げボタン、コンパニオンルーム、音声通話すべてでこの声を使用します。';
+  String get speechReadFooter => '読み上げ、部屋、通話で共通の声です。';
 
   @override
   String get speechVoiceTitle => '読み上げの声';
@@ -31472,16 +31134,16 @@ class L10nJa extends L10n {
   String get speechVoiceHello => 'こんにちは、これが読み上げの声です。';
 
   @override
-  String get speechVoiceOpenAiLegacy => 'この音声モデル は 2027 年 1 月 6 日に提供終了となります。よく使うサービスで OpenAI Realtime に切り替えてください。';
+  String get speechVoiceOpenAiLegacy => '2027 年 1 月 6 日に終了。OpenAI Realtime に切り替えてください';
 
   @override
-  String get speechVoiceOpenAiRealtime => 'Realtime の料金が適用されます。読み上げ内容が原文と少し異なる場合があります。';
+  String get speechVoiceOpenAiRealtime => 'Realtime 料金。原文と少し異なることがあります';
 
   @override
   String get speechVoiceBreezeLoad => '自分の音声を読み込む';
 
   @override
-  String get speechVoiceBreezeEmpty => 'このアカウントに保存された音声はありません。音声 ID を直接入力することもできます。';
+  String get speechVoiceBreezeEmpty => '保存した音声はありません。音声 ID を直接入力できます';
 
   @override
   String get speechVoiceBreezeError => '音声を読み込めませんでした。通信状況と API キーを確認してください。';
@@ -31490,10 +31152,10 @@ class L10nJa extends L10n {
   String get speechVoiceDeepseek => 'DeepSeek';
 
   @override
-  String get speechVoiceDeepseekHint => 'DeepSeekアカウントからの課金を優先し、使えない場合は設定のAPIキーへ自動切替します。設定不要です';
+  String get speechVoiceDeepseekHint => 'DeepSeek アカウントで支払い、使えないときは API Key';
 
   @override
-  String get speechVoiceDeepseekFooter => '読み上げ文字数に応じて課金されます（詳細はDeepSeekオープンプラットフォームを参照）。コードブロック・表・リンクは自動でスキップします。';
+  String get speechVoiceDeepseekFooter => '文字数で課金。コード・表・リンクは読みません。';
 
   @override
   String get speechVoiceStella => 'ステラ（女性）';
@@ -31517,13 +31179,13 @@ class L10nJa extends L10n {
   String get speechNotSetUp => '読み上げ音声が未設定です。「設定 › 音声」を確認してください';
 
   @override
-  String get speechNoCredential => '先にDeepSeekアカウントにログインするか、設定でAPIキーを入力してください';
+  String get speechNoCredential => 'DeepSeek にログインするか、API Key を入れてください';
 
   @override
-  String get speechAccountUnusable => '現在のDeepSeekアカウントでは音声を直接利用できません。\n設定でAPIキーを入力してください。';
+  String get speechAccountUnusable => 'このアカウントでは音声を使えません。設定で API Key を入れてください。';
 
   @override
-  String get speechSignIn => 'DeepSeekアカウントで音声を利用できません（ログイン期限切れ、またはAPIキーが必要です）。再ログインするか設定でAPIキーを入力してください';
+  String get speechSignIn => 'DeepSeek の音声を使えません。再ログインするか API Key を入れてください';
 
   @override
   String get speechUnauthorized => 'DeepSeek APIキーが無効です。設定で確認してください';
@@ -31556,7 +31218,7 @@ class L10nJa extends L10n {
   String get speechListenFailed => '音声認識に失敗しました';
 
   @override
-  String get speechCloudNotice => '音声はDeepSeekへ送信して認識します。端末内で処理したい場合は音声モデルに切り替えてください。';
+  String get speechCloudNotice => '音声は DeepSeek に送られます。端末内モデルも選べます';
 
   @override
   String get speechCloudNotSetUp => 'クラウド音声認識サービスが未設定です';
@@ -31568,20 +31230,19 @@ class L10nJa extends L10n {
   String get speechCallSection => '音声通話';
 
   @override
-  String get speechCallFooter => '通話中は話し終えて少し間を置くと送信され、回答は生成しながら読み上げられます。';
+  String get speechCallFooter => '話し終えて少し待つと送信されます。';
 
   @override
   String get speechCallBargeIn => '話しかけて割り込む';
 
   @override
-  String get speechCallBargeInHint =>
-      'オンのときは「うん」などの相づちなら AI は話し続け、別の言葉で中断します。オフのときは再生中の発話を無視し、チャットの処理中は新しい音声メッセージを順番に送ります。';
+  String get speechCallBargeInHint => '相づちでは止まらず、ほかの言葉で中断します';
 
   @override
   String get speechCallSpoken => '話し言葉で回答';
 
   @override
-  String get speechCallSpokenHint => '通話の最初のメッセージで、短く会話調で答えるようAIに伝えます';
+  String get speechCallSpokenHint => 'AI に短い話し言葉で答えてもらいます';
 
   @override
   String get speechCallSpeaker => '既定でスピーカー通話';
@@ -31610,7 +31271,7 @@ class L10nJa extends L10n {
   String get speechCallIdle => '無操作時の自動終了（分）';
 
   @override
-  String get speechCallIdleHint => '発話を待つ間だけ計測し、声が聞こえるとリセットします。';
+  String get speechCallIdleHint => '話し始めるのを待つ間だけ計測します';
 
   @override
   String get speechCallEndIdle => '会話がないため通話を終了しました';
@@ -31619,7 +31280,7 @@ class L10nJa extends L10n {
   String get speechCallBackground => 'バックグラウンドで通話を維持';
 
   @override
-  String get speechCallBackgroundHint => 'ほかのアプリへ切り替えたり画面をロックしたりしても通話を継続します。オフにするかシステムに制限されると終了します';
+  String get speechCallBackgroundHint => 'ほかのアプリやロック中も通話を続けます';
 
   @override
   String get speechLiveSection => 'リアルタイム字幕';
@@ -31645,12 +31306,11 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get speechLiveSystemFooter =>
-      'リアルタイム字幕と割り込み判定はHarmonyOS上でローカル処理されます。\n\nAIへ送るテキストには上で選択した認識方式が使われます（クラウド選択時は録音を送信します）。';
+  String get speechLiveSystemFooter => 'ライブ字幕はシステムが端末内で作ります。クラウド認識では録音を送信します。';
 
   @override
   String speechLiveAbsentNote(String mb) {
-    return 'ダウンロードすると通話中に話しながら文字が表示され、割り込み反応も速くなります。約$mb・完全ローカル動作';
+    return '話しながら字幕が出て、割り込みも速くなります。約 $mb、端末内で動作';
   }
 
   @override
@@ -31662,10 +31322,10 @@ class L10nJa extends L10n {
   String get speechLiveBlocked => '停止中';
 
   @override
-  String get speechLiveBlockedNote => 'この端末での実行中に異常が発生したため、リアルタイム字幕を停止しました（通話自体は継続できます）。削除して再ダウンロードすると再試行できます。';
+  String get speechLiveBlockedNote => 'この端末で異常が起きたため停止しました。削除して再ダウンロードしてください。';
 
   @override
-  String get speechLiveFooter => 'リアルタイム字幕と割り込み判定はすべて端末内で処理されます。\n\nAIへ送るテキストには上で選択した認識方式が使われます（クラウド選択時は録音を送信します）。';
+  String get speechLiveFooter => 'ライブ字幕は端末内で作ります。クラウド認識では録音を送信します。';
 
   @override
   String get speechLiveDeleteTitle => 'ストリーミング認識モデルを削除しますか？';
@@ -31701,11 +31361,10 @@ class L10nJa extends L10n {
   String get speechCallEndMicrophone => 'マイクが使用中か開けません';
 
   @override
-  String get speechCallEndNoRecognizerSignedIn =>
-      '通話音声を認識できません：現在の接続ではログイン中のアカウントでDeepSeek音声を利用できません（DSHが古い、またはDSH Remote経由です）。\n\n設定でDeepSeek APIキーを入力するか、「設定 › 音声」で音声モデルをダウンロードしてください。';
+  String get speechCallEndNoRecognizerSignedIn => 'この接続ではアカウントで音声料金を払えません。API Key を入れるか、「設定 › 音声」でモデルを入れてください。';
 
   @override
-  String get speechCallEndNoRecognizer => '通話には音声認識が必要です。DeepSeekにログインするか、APIキーを入力するか、音声モデルをダウンロードしてください。';
+  String get speechCallEndNoRecognizer => '通話には音声認識が必要です。DeepSeek にログインするか、API Key を入れるか、モデルを入れてください。';
 
   @override
   String get speechCallEndBackground => 'バックグラウンドに移行すると通話が終了します';
@@ -31765,7 +31424,7 @@ class L10nJa extends L10n {
   String get speechCallPausePatient => '長め';
 
   @override
-  String get speechCallPauseHint => '話す途中で間が空きやすく割り込まれがちな場合は「長め」、返答が遅く感じる場合は「短め」を選んでください。';
+  String get speechCallPauseHint => '話をさえぎられるなら「長め」、遅いなら「短め」';
 
   @override
   String get speechCallSpeechSection => '音声と認識';
@@ -31789,13 +31448,10 @@ class L10nJa extends L10n {
   String get speechBackdropCompanion => 'コンパニオン';
 
   @override
-  String get speechBackdropHint => '画像は字幕が見やすいようにぼかして暗く調整されます。コンパニオンを選ぶと声に合わせて話します。';
+  String get speechBackdropHint => '画像はぼかして暗くし、字幕を読みやすくします。';
 
   @override
-  String get speechBackdropHintChange => '「自分の画像」をもう一度タップすると変更できます。コンパニオンを選ぶと声に合わせて話します。';
-
-  @override
-  String get speechBackdropNoCompanion => '通話に登場させるには、先にコンパニオンルームで彼女を迎えてください。';
+  String get speechBackdropNoCompanion => '先にパートナーの部屋に迎えてください。';
 
   @override
   String get speechBackdropReplace => '画像を変更';
@@ -31816,7 +31472,7 @@ class L10nJa extends L10n {
   String get speechCallVisualGlass => 'オーブ';
 
   @override
-  String get speechInsecure => 'サービスURLがHTTPSではないため、漏えい防止のためキーを送信しません。';
+  String get speechInsecure => 'アドレスが HTTPS ではないため、Key は送信していません。';
 
   @override
   String get speechCallType => '文字で送信';
@@ -31828,13 +31484,13 @@ class L10nJa extends L10n {
   String get speechShowCall => '音声通話ボタンを表示';
 
   @override
-  String get speechCallEngineUnavailable => '選択した音声モデルはまだ使用できません。音声設定でモデルを確認するか、別の認識方法を選んでください。';
+  String get speechCallEngineUnavailable => '音声モデルの準備ができていません。音声設定を確認してください。';
 
   @override
   String get speechCallVolumeGate => '音量で発話を検出';
 
   @override
-  String get speechCallVolumeGateHint => '話しても反応がない場合、次の通話から音量と間で発話を区切ります。周囲の音も選択した認識サービスに送られることがあります。';
+  String get speechCallVolumeGateHint => '話し終えても反応がないときに使います。騒がしい場所では周囲の音も認識サービスに送られることがあります。';
 
   @override
   String get speechCallMicSilenced => 'システムがマイクを一時停止中';

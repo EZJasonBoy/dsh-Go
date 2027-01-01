@@ -255,7 +255,7 @@
   "roomDelete": "Delete room",
   "roomDeleteTitle": "Delete “{title}”?",
   "@roomDeleteTitle": {"placeholders": {"title": {"type": "String"}}},
-  "roomDeleteBody": "The discussion, tasks and attachments are deleted for good. Agents' own chats and workspace files stay.",
+  "roomDeleteBody": "This stops active work in this room and deletes its discussion log, task board, and room attachments. Each agent's own chat history and workspace files are kept. This cannot be undone.",
   "hivePairSshNode": "Pair as computer",
   "hivePairSshNodeAbout": "Stay linked without going through SSH",
   "hivePairSshNodeDone": "Paired {name}",

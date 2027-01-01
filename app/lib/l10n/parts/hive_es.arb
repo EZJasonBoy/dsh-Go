@@ -209,7 +209,7 @@
   "roomSeatRemoveConfirm": "Quitar",
   "roomDelete": "Eliminar sala",
   "roomDeleteTitle": "¿Eliminar «{title}»?",
-  "roomDeleteBody": "La conversación, las tareas y los adjuntos se eliminan para siempre. Los chats de cada agente y sus archivos se conservan.",
+  "roomDeleteBody": "Detendrá el trabajo en curso en esta sala y eliminará su registro de mensajes, tablero de tareas y archivos adjuntos. Se conservarán el historial de chat individual de cada agente y los archivos del espacio de trabajo. Esta acción no se puede deshacer.",
   "hivePairSshNode": "Emparejar como equipo",
   "hivePairSshNodeAbout": "Conexión sin pasar por SSH",
   "hivePairSshNodeDone": "{name} emparejado",
