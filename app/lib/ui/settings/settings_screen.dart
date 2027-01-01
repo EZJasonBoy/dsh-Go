@@ -725,6 +725,7 @@ class _DesktopSettingsSearch extends StatelessWidget {
 Future<void> _editLiveProcessCount(BuildContext context, SettingsController notifier, int count) => showNumberSheet(
   context,
   title: context.l10n.hubSettingsLiveProcessCount,
+  hint: context.l10n.hubSettingsLiveProcessCountHint,
   meta: const SchemaMeta(min: 0, step: 1),
   unit: FieldUnit.plain,
   current: count,

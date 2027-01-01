@@ -1901,9 +1901,6 @@ class L10nKo extends L10n {
   String get agentBackendNotInstalled => '미설치';
 
   @override
-  String get agentBackendInstallComponent => '탭하여 구성 요소 설치';
-
-  @override
   String get agentBackendInstalling => '설치하는 중…';
 
   @override
@@ -1929,7 +1926,7 @@ class L10nKo extends L10n {
 
   @override
   String agentBackendLoginHint(String name) {
-    return '$name에 아직 로그인되지 않았어요. 호스트에서 한 번 실행해 로그인하거나 채팅을 시작한 뒤 안내에 따라 로그인하세요.';
+    return '$name에 로그인하지 않았어요. 호스트에서 한 번 로그인하거나 대화를 시작한 뒤 안내를 따르세요';
   }
 
   @override
@@ -1996,7 +1993,7 @@ class L10nKo extends L10n {
   String get agentOpenTimeout => '호스트 응답이 없어요. 잠시 후 다시 시도해 주세요';
 
   @override
-  String get agentSubmitUnsure => '이 메시지가 정상적으로 전송되었는지 확실하지 않아요. 채팅 목록을 확인한 뒤 없을 때만 다시 보내 주세요';
+  String get agentSubmitUnsure => '전송됐는지 확인하지 못했어요. 대화를 확인한 뒤 다시 보내세요';
 
   @override
   String get agentProvidersNone => '아직 연결된 모델 서비스가 없어요';
@@ -2027,7 +2024,7 @@ class L10nKo extends L10n {
   String get agentProvidersCustom => '사용자 지정 엔드포인트';
 
   @override
-  String get agentProvidersCustomHint => 'OpenAI 또는 Anthropic API 호환 서비스의 URL과 키를 입력하세요';
+  String get agentProvidersCustomHint => 'OpenAI 또는 Anthropic 호환 서비스 연결';
 
   @override
   String get agentProvidersNote => '로그인 정보와 키는 호스트에 저장되며 새 채팅부터 적용돼요';
@@ -2077,7 +2074,7 @@ class L10nKo extends L10n {
   String get agentProviderBrowserHint => '브라우저에서 로그인을 마친 뒤 여기로 돌아오세요';
 
   @override
-  String get agentProviderPasteHint => '로그인을 마친 뒤 브라우저 주소창의 URL이나 페이지에 표시된 코드를 여기에 붙여넣으세요';
+  String get agentProviderPasteHint => '로그인한 뒤 브라우저 주소나 표시된 코드를 붙여넣으세요';
 
   @override
   String agentProviderDone(String name) {
@@ -2100,7 +2097,7 @@ class L10nKo extends L10n {
   String get agentEndpointsEdit => '엔드포인트 편집';
 
   @override
-  String get agentEndpointsHint => 'OpenAI 또는 Anthropic API 호환 서비스의 URL, 키, 모델 이름을 입력하세요';
+  String get agentEndpointsHint => '주소, 키, 모델 이름을 입력. OpenAI 또는 Anthropic 호환';
 
   @override
   String get agentEndpointsNote => '저장하면 새 채팅의 모델 목록에 해당 모델이 표시돼요';
@@ -2121,11 +2118,6 @@ class L10nKo extends L10n {
   String get agentEndpointModelsMissing => '모델 이름을 하나 이상 입력해 주세요';
 
   @override
-  String agentEndpointSaved(String name) {
-    return '$name 저장됨';
-  }
-
-  @override
   String get modelChannelsTitle => '모델 채널';
 
   @override
@@ -2135,9 +2127,6 @@ class L10nKo extends L10n {
   String modelChannelsOf(String name) {
     return '$name 모델 채널';
   }
-
-  @override
-  String get modelChannelsOneHint => '새 채팅에 계정 또는 아래 채널 중 하나를 사용해요';
 
   @override
   String get modelChannelsManyHint => '여러 채널을 동시에 연결하고 채팅에서 모델을 선택할 수 있어요';
@@ -2156,15 +2145,6 @@ class L10nKo extends L10n {
 
   @override
   String get modelChannelsAccounts => '에이전트별 연결 경로';
-
-  @override
-  String get modelChannelsAccountsNote => '계정 로그인은 각 에이전트 전용이라 공유할 수 없어요. 탭하여 로그인하거나 채널을 전환하세요.';
-
-  @override
-  String get modelChannelsAccount => '계정 로그인';
-
-  @override
-  String get modelChannelsAll => '전체 채널 관리';
 
   @override
   String get modelChannelsDshHint => 'DSH 자체 채널 및 구독';
@@ -2186,21 +2166,12 @@ class L10nKo extends L10n {
   String get modelChannelsUnsupported => '이 호스트는 아직 모델 채널을 지원하지 않아요. 먼저 호스트를 업데이트해 주세요';
 
   @override
-  String get modelChannelAddresses => '주소';
-
-  @override
-  String get modelChannelOfficial => '공식 주소';
-
-  @override
   String get modelChannelGeminiUrlHint => '비워 두면 Google 공식 주소를 사용해요';
 
   @override
   String modelChannelKeyKeep(String tail) {
-    return '비워 두면 현재 키($tail)를 유지해요. 새 키를 입력하면 사용 중인 모든 에이전트에 동기화돼요';
+    return '비우면 현재 키($tail)를 유지하고, 바꾸면 사용 중인 Agent에도 적용돼요';
   }
-
-  @override
-  String get modelChannelUsers => '적용 대상';
 
   @override
   String get modelChannelNoUsers => '현재 입력한 설정으로 이 채널을 사용할 수 있는 에이전트가 아직 없어요';
@@ -2209,7 +2180,7 @@ class L10nKo extends L10n {
   String get modelChannelSwitches => '켜면 이 에이전트의 새 채팅이 이 채널을 사용해요';
 
   @override
-  String get modelChannelDshNote => 'DSH는 키를 별도로 보관해요. 켜려면 먼저 위에서 이 키를 다시 입력해 주세요';
+  String get modelChannelDshNote => 'DSH는 키를 따로 보관해요. 켜려면 위에 키를 다시 입력하세요';
 
   @override
   String get modelChannelDshNeedsKey => 'DSH에서 사용하려면 이 키를 다시 입력해 주세요';
@@ -2217,14 +2188,6 @@ class L10nKo extends L10n {
   @override
   String modelChannelGiveFailed(String names) {
     return '채널을 저장했지만 $names에 적용하지 못했어요';
-  }
-
-  @override
-  String get modelChannelModelsWait => '주소와 키를 입력하면 자동으로 불러와요';
-
-  @override
-  String modelChannelModelsFound(int count) {
-    return '모델 $count개를 찾았어요. \'선택\'을 눌러 사용할 모델을 고르세요';
   }
 
   @override
@@ -2240,17 +2203,14 @@ class L10nKo extends L10n {
 
   @override
   String modelChannelModelsManual(String reason) {
-    return '모델 목록을 자동으로 불러오지 못했어요 ($reason). 모델 이름을 쉼표로 구분해 직접 입력할 수 있어요';
+    return '모델을 가져오지 못했어요($reason). 쉼표로 구분해 직접 입력하세요';
   }
-
-  @override
-  String get modelChannelModelsPick => '사용할 모델을 선택하세요';
 
   @override
   String get modelChannelRemove => '채널 삭제';
 
   @override
-  String get modelChannelRemoveBody => '이 채널을 사용 중인 모든 에이전트에서도 해제되며, 각 에이전트는 계정 로그인으로 돌아가요.';
+  String get modelChannelRemoveBody => '이 채널을 쓰던 Agent는 계정 로그인으로 돌아가요.';
 
   @override
   String get agentSettingsChannels => '모델 채널';
@@ -2346,18 +2306,18 @@ class L10nKo extends L10n {
   String get agentScanOffPathTag => 'PATH 외부';
 
   @override
-  String get agentScanOffPathHint => '터미널 PATH 밖의 일반 도구 폴더에서 찾았습니다. DSH Go에서는 바로 실행할 수 있습니다.';
+  String get agentScanOffPathHint => '터미널 PATH에는 없지만 DSH Go에서 바로 쓸 수 있어요';
 
   @override
   String agentScanNeedsComponentHint(String name) {
-    return '$name CLI가 감지되었습니다. 실행 구성 요소를 설치하면 DSH Go에서 바로 사용할 수 있습니다.';
+    return '구성 요소를 설치하면 $name을(를) 쓸 수 있어요';
   }
 
   @override
   String get agentScanInstallComponent => '구성 요소 설치';
 
   @override
-  String get agentScanBrokenFallback => '실행 파일은 찾았지만 확인에 실패했습니다. 다시 스캔하거나 아래에서 경로를 직접 지정해 보세요.';
+  String get agentScanBrokenFallback => '프로그램을 찾았지만 실행하지 못했어요. 다시 검색하거나 아래에서 경로를 지정하세요';
 
   @override
   String get agentScanCustomPath => '사용자 지정 CLI 경로';
@@ -2366,7 +2326,7 @@ class L10nKo extends L10n {
   String get agentScanAutoDetect => '자동 감지';
 
   @override
-  String get agentScanCustomPathHint => '실행 파일의 전체 경로를 입력하세요. 비워 두면 자동 감지로 돌아갑니다.';
+  String get agentScanCustomPathHint => '비우면 자동으로 찾아요';
 
   @override
   String get agentScanBrowseFile => '파일 선택';
@@ -2387,7 +2347,7 @@ class L10nKo extends L10n {
   String get agentScanManualConfig => '엔진 경로 수동 설정';
 
   @override
-  String get agentScanManualConfigHint => '이 호스트에서 Claude, Codex 등의 실행 파일 경로를 직접 지정해요';
+  String get agentScanManualConfigHint => '자동으로 찾지 못할 때 경로를 지정하세요';
 
   @override
   String get agentWslTitle => 'WSL 환경';
@@ -2396,7 +2356,7 @@ class L10nKo extends L10n {
   String get agentWslScanToggle => 'WSL의 CLI 스캔';
 
   @override
-  String get agentWslNoAutoWake => '실행 중인 배포판만 스캔합니다. 절전 중인 배포판은 마지막 스냅샷만 표시하며 자동으로 깨우지 않습니다.';
+  String get agentWslNoAutoWake => '실행 중인 배포판만 검색하고, 절전 중이면 지난 결과를 보여줘요';
 
   @override
   String get agentWslRunning => '실행 중';
@@ -2425,7 +2385,7 @@ class L10nKo extends L10n {
   String get agentStartupSubtitle => '앱 시작 시 바로 열 엔진';
 
   @override
-  String get agentStartupNote => '호스트별로 저장되며, 채팅을 전환하거나 기록을 열어도 덮어쓰지 않습니다.';
+  String get agentStartupNote => '호스트마다 따로 저장돼요';
 
   @override
   String get agentStartupLastUsed => '이전 사용 유지';
@@ -2437,7 +2397,7 @@ class L10nKo extends L10n {
   String get agentStartupUnavailable => '현재 감지되지 않음';
 
   @override
-  String get agentOpenCwdMissing => '호스트의 작업 디렉터리가 없거나 접근할 수 없습니다. 접근 권한을 복구한 후 다시 시도하세요.';
+  String get agentOpenCwdMissing => '호스트의 작업 폴더를 열 수 없어요. 복구한 뒤 다시 시도하세요';
 
   @override
   String agentRemoveNpm(String name) {
@@ -2445,8 +2405,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get agentRemoveNpmConfirm =>
-      'DSH Go가 이 호스트에 설치한 전역 npm 패키지만 제거합니다. 다른 앱과 기기에서도 해당 명령을 사용할 수 없게 됩니다. 별도로 설치한 구성 요소, 로그인 정보, 대화 기록은 유지됩니다.';
+  String get agentRemoveNpmConfirm => 'DSH Go가 설치한 전역 npm 패키지가 삭제되고 다른 앱에서도 이 명령을 쓸 수 없어요. 로그인 정보와 지난 대화는 유지돼요.';
 
   @override
   String get channelOfficial => '공식 로그인';
@@ -2485,14 +2444,13 @@ class L10nKo extends L10n {
   String get channelTransportDirect => '직접 연결';
 
   @override
-  String get channelGatewayUrlInvalid =>
-      'HTTPS 주소를 입력하세요. 로컬 게이트웨이는 localhost와 사설 IP의 HTTP 주소도 지원해요. 계정 정보, 쿼리 매개변수 또는 키는 넣지 마세요.';
+  String get channelGatewayUrlInvalid => '계정 정보와 매개변수 없이 HTTPS 주소를 입력하세요. 로컬과 사설망은 HTTP도 가능해요';
 
   @override
-  String get channelTransportGatewayHint => '호스트 로컬 게이트웨이를 통해 전달해요. 프로토콜 간 변환, 재시작 없는 전환, 장애 조치를 지원해요';
+  String get channelTransportGatewayHint => '호스트를 거쳐 프로토콜 변환, 즉시 전환, 장애 조치를 지원해요';
 
   @override
-  String get channelTransportDirectHint => '주소와 키를 에이전트 설정에 직접 기록해요. 프로토콜이 일치하는 에이전트만 사용할 수 있으며 전환 시 세션 재시작이 필요해요';
+  String get channelTransportDirectHint => '프로토콜이 같은 Agent만 쓸 수 있고, 바꾸면 대화를 다시 시작해야 해요';
 
   @override
   String get channelTranslated => '프로토콜 변환';
@@ -2544,7 +2502,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get channelAgentNote => '게이트웨이 채널은 전환 후 다음 메시지부터 바로 적용돼요. 직접 연결이나 공식 로그인에서 전환할 때는 실행 중인 세션을 재시작해야 해요.';
+  String get channelAgentNote => '게이트웨이 채널은 다음 메시지부터 적용되고, 그 외에는 진행 중인 대화를 다시 시작해야 해요';
 
   @override
   String get channelAgentSubtitle => '공식 로그인 또는 아래 채널을 탭해 바로 전환하세요';
@@ -2553,7 +2511,7 @@ class L10nKo extends L10n {
   String get channelAllView => '전체 채널';
 
   @override
-  String get channelAccountsNote => '공식 로그인은 각 에이전트 전용이라 공유할 수 없어요. 에이전트를 탭해 모든 옵션을 확인하세요.';
+  String get channelAccountsNote => '공식 로그인은 Agent끼리 공유할 수 없어요';
 
   @override
   String channelProtocolCount(int count) {
@@ -2603,38 +2561,38 @@ class L10nKo extends L10n {
   String get channelCodexWindow => 'Codex 입력 한도(토큰)';
 
   @override
-  String get channelCodexWindowHint => '사용자 지정 모델을 고르고 제공업체가 확인한 입력 한도를 입력하세요. 비워 두면 자동으로 감지합니다. 대화를 다시 시작하면 적용됩니다.';
+  String get channelCodexWindowHint => '제공업체가 안내한 한도를 입력하세요. 비우면 자동으로 읽고, 대화를 다시 시작하면 적용돼요';
 
   @override
   String get channelCodexWindowInvalid => '양의 정수를 입력하세요. 비워 두면 자동으로 감지합니다.';
 
   @override
-  String get channelCodexWindowRaw => '아래 추가 환경 변수에서 DSH_GO_CODEX_MODEL_WINDOWS 값이 JSON 객체인지 확인하세요.';
+  String get channelCodexWindowRaw => '아래 환경 변수 DSH_GO_CODEX_MODEL_WINDOWS 형식이 잘못됐어요. JSON 객체여야 해요';
 
   @override
-  String get channelCatalogRestartTitle => '게이트웨이 전환 완료, 컨텍스트 한도 갱신 대기 중';
+  String get channelCatalogRestartTitle => 'Codex 대화를 다시 시작할까요?';
 
   @override
   String channelCatalogRestartBody(String name) {
-    return '새 게이트웨이 요청은 이제 “$name”을 사용합니다. 실행 중인 Codex는 시작할 때의 컨텍스트 한도를 계속 사용합니다. 다시 시작하면 기록과 작업 폴더를 유지한 채 모델 목록을 다시 불러옵니다.';
+    return '‘$name’(으)로 전환했어요. 컨텍스트 한도는 다시 시작하면 바뀌고 대화 기록은 유지돼요.';
   }
 
   @override
   String get channelCatalogRestartHint => '게이트웨이를 전환했습니다. 컨텍스트 한도를 갱신하려면 Codex 대화를 다시 시작하세요.';
 
   @override
-  String get channelRestartTitle => '실행 중인 세션이 이전 경로를 사용 중이에요';
+  String get channelRestartTitle => '진행 중인 대화를 다시 시작할까요?';
 
   @override
   String channelRestartBody(String agent, String name) {
-    return '$agent에서 실행 중인 세션이 있어요. 지금 재시작하면 대화 기록과 작업 폴더를 유지한 채 \'$name\' 채널로 전환돼요. 새 채팅에만 적용할 수도 있어요.';
+    return '실행 중인 $agent 대화는 다시 시작하면 ‘$name’(으)로 바뀌어요. 기록은 유지돼요.';
   }
 
   @override
   String get channelRestartLater => '새 채팅에만 적용';
 
   @override
-  String get channelRestartNow => '현재 세션 지금 재시작';
+  String get channelRestartNow => '지금 다시 시작';
 
   @override
   String channelRestarted(String name) {
@@ -2673,7 +2631,7 @@ class L10nKo extends L10n {
   String get channelSignInRow => '사용자 지정 채널 / API 키';
 
   @override
-  String get channelSignInRowHint => '서드파티 릴레이, 통합 제공업체 또는 개인 키를 공식 로그인과 언제든 전환할 수 있어요';
+  String get channelSignInRowHint => '중계 서비스나 내 키를 사용해요';
 
   @override
   String get channelPreset => '빠른 프리셋';
@@ -2699,7 +2657,7 @@ class L10nKo extends L10n {
   String get channelEndpointAdd => '다른 프로토콜 주소 추가';
 
   @override
-  String get channelEndpointAddHint => '통합 릴레이는 여러 프로토콜을 동시에 설정해 하나의 키를 여러 에이전트에서 공유할 수 있어요';
+  String get channelEndpointAddHint => '키 하나로 여러 프로토콜을 쓸 수 있어요';
 
   @override
   String get channelModelsHint => '\'모델 가져오기\'를 눌러 제공업체에서 불러오거나 아래에서 직접 추가하세요';
@@ -2726,7 +2684,7 @@ class L10nKo extends L10n {
   String get channelAdvanced => '고급 설정';
 
   @override
-  String get channelAdvancedHint => '연결 방식, 모델 등급, 인증 헤더, 장애 조치, 요청 헤더';
+  String get channelAdvancedHint => '연결 방식, 단계별 모델, 장애 조치';
 
   @override
   String get channelTransport => '연결 방식';
@@ -2735,7 +2693,7 @@ class L10nKo extends L10n {
   String get channelSlots => '모델 등급 (Claude Code)';
 
   @override
-  String get channelSlotsHint => 'Claude Code가 등급별로 요청할 때 사용할 모델이에요. 비워 두면 기본 모델을 사용해요';
+  String get channelSlotsHint => '단계별로 쓸 모델이에요. 비우면 기본 모델';
 
   @override
   String get channelSlotSubagent => '서브 에이전트';
@@ -2797,7 +2755,7 @@ class L10nKo extends L10n {
   String get channelUsers => '적용할 에이전트';
 
   @override
-  String get channelUsersNote => '켜 둔 에이전트의 새 채팅이 이 채널을 사용해요. 게이트웨이를 거치면 프로토콜이 다른 에이전트도 사용할 수 있어요.';
+  String get channelUsersNote => '새 대화에 이 채널을 써요. 게이트웨이를 쓰면 프로토콜을 가리지 않아요';
 
   @override
   String get channelModelDeclared => '서비스가 명시한 정보';
@@ -2975,7 +2933,7 @@ class L10nKo extends L10n {
   String get agentHandoffTitle => '다른 에이전트로 이어서 작업';
 
   @override
-  String get agentHandoffIntro => '작업을 넘겨받을 에이전트를 선택하세요. 전달할 내용을 먼저 보여 드리며 확인 전까지는 전송되지 않아요.';
+  String get agentHandoffIntro => '넘길 내용을 먼저 보고 확인한 뒤 보내요';
 
   @override
   String get agentHandoffNone => '이 호스트에서 사용할 수 있는 다른 에이전트가 아직 없어요.';
@@ -2986,7 +2944,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get agentHandoffPreview => '새 채팅 입력창의 첫 메시지로 들어가요. 필요하면 수정한 뒤 전송하세요.';
+  String get agentHandoffPreview => '새 대화의 입력창에 들어가요. 고친 뒤 보내세요';
 
   @override
   String agentHandoffStart(String name) {
@@ -3087,13 +3045,13 @@ class L10nKo extends L10n {
   String get agentControlModeCustom => '설정 파일의 샌드박스 및 승인 설정을 따라요';
 
   @override
-  String get agentControlModeCodexPhone => '휴대폰에는 샌드박스가 없어 명령어 실행 시 계속 확인해요. 확인을 건너뛰려면 \'전체 접근\'을 선택하세요';
+  String get agentControlModeCodexPhone => '휴대폰에는 샌드박스가 없어 명령 실행 전에 물어봐요';
 
   @override
   String get agentControlModeAsleepHint => '현재 채팅이 절전 상태예요. 변경 사항은 이 채팅이 깨어날 때 적용돼요';
 
   @override
-  String get agentControlModeSyntheticNote => '현재 호스트에서 도구 권한을 자동 승인하고 있어요. 질문과 계획 검토는 여전히 직접 확인해요.';
+  String get agentControlModeSyntheticNote => '도구는 호스트가 자동 허용하고, 질문과 계획은 직접 결정해요';
 
   @override
   String get agentControlModeResetBypass => '권한 건너뛰기 끄기';
@@ -3267,27 +3225,26 @@ class L10nKo extends L10n {
   String get agentModelStartEmpty => '빈 세션을 시작하고 모델 불러오기';
 
   @override
-  String get agentModelStartHint => '첫 메시지를 보내기 전에 호스트에서 제공하는 모델과 사고 수준을 선택할 수 있어요. 세션을 시작해도 초안이나 첨부 파일은 전송되지 않아요.';
+  String get agentModelStartHint => '모델을 고르려면 먼저 세션을 시작하세요. 초안은 전송되지 않아요';
 
   @override
   String agentModelLater(String name) {
-    return '$name와(과) 한 번 대화하고 나면 사용 가능한 모델과 사고 깊이가 여기에 표시돼요. 그전까지는 새 채팅에 기본 설정을 사용해요.';
+    return '$name와(과) 한 번 대화하면 여기서 모델과 사고 수준을 고를 수 있어요';
   }
 
   @override
   String agentModelOwn(String name) {
-    return '$name에서는 선택할 모델을 제공하지 않아 자체 설정을 사용해요.';
+    return '$name에는 고를 모델이 없어 자체 설정을 써요';
   }
 
   @override
-  String get agentPiChannelModels => '현재 Pi에는 DSH Go 채널 모델만 표시됩니다. Pi 기본 모델을 사용하려면 호스트에서 Pi 로그인 상태와 API 키 설정을 확인하세요.';
+  String get agentPiChannelModels => 'DSH Go 채널 모델만 있어요. Pi 자체 모델을 쓰려면 호스트에서 Pi 로그인과 API 키를 확인하세요';
 
   @override
-  String get agentDshAcpModels => '이 대화는 호스트의 DSH acp 프로필을 사용합니다. 웹 모델 설정은 일반적으로 web 프로필에만 적용되므로 사용 가능한 모델이 다를 수 있습니다.';
+  String get agentDshAcpModels => '호스트의 DSH acp 설정을 써서 모델이 웹 버전과 다를 수 있어요';
 
   @override
-  String get agentAgyGatewayModels =>
-      '사용 가능한 모델과 사고 단계는 Antigravity의 ACP 서버에서 제공합니다. 게이트웨이를 전환해도 채널 모델이 자동으로 추가되지는 않습니다. 모델이 보이지 않으면 호스트의 ACP 게이트웨이 설정을 확인한 후 세션을 다시 여세요.';
+  String get agentAgyGatewayModels => '모델은 Antigravity가 제공해요. 빠진 모델이 있으면 호스트의 ACP 게이트웨이 설정을 확인하고 대화를 다시 여세요';
 
   @override
   String agentImagesUnsupported(String name) {
@@ -3301,7 +3258,7 @@ class L10nKo extends L10n {
   String get agentGatewayFallback => '일치하는 항목이 없을 때 사용할 게이트웨이 모델';
 
   @override
-  String get agentPiNoLevels => 'Pi가 이 채널 모델의 사고 수준을 제공하지 않았습니다. 호스트에서 Pi의 models.json에 있는 모델 추론 설정을 확인하세요.';
+  String get agentPiNoLevels => 'Pi가 이 모델의 사고 수준을 알려주지 않아요. 호스트의 models.json에서 설정할 수 있어요';
 
   @override
   String get agentCustomTitle => '사용자 지정 에이전트';
@@ -3374,7 +3331,7 @@ class L10nKo extends L10n {
   String get agentHostUse => '이 컴퓨터에서 에이전트 실행';
 
   @override
-  String get agentHostUseHint => 'Claude, Codex 등이 컴퓨터에서 직접 작업하며 휴대폰 연결이 끊겨도 계속 진행해요';
+  String get agentHostUseHint => '휴대폰 연결이 끊겨도 계속 작업해요';
 
   @override
   String get agentHostTitle => '컴퓨터의 에이전트 서비스';
@@ -3429,7 +3386,7 @@ class L10nKo extends L10n {
   String get agentHostRemoveTitle => '컴퓨터에서 에이전트 서비스를 제거할까요?';
 
   @override
-  String get agentHostRemoveBody => '실행 중인 에이전트가 중지되고 프로그램과 자동 실행 설정이 삭제돼요. 대화 기록, 채널, 설정은 컴퓨터에 남아요.';
+  String get agentHostRemoveBody => '실행 중인 Agent가 중지되고 프로그램이 삭제돼요. 대화, 채널, 설정은 유지돼요.';
 
   @override
   String get agentHostRemoveAction => '제거';
@@ -3438,7 +3395,7 @@ class L10nKo extends L10n {
   String get agentHostStopTitle => '컴퓨터의 에이전트를 중지할까요?';
 
   @override
-  String get agentHostStopBody => '작업 중인 에이전트가 있어요. 중지하면 이번 턴은 완료되지 않지만 대화 기록은 유지돼요.';
+  String get agentHostStopBody => '진행 중인 턴은 끝나지 않아요. 대화 기록은 유지돼요.';
 
   @override
   String get agentHostStopAction => '중지';
@@ -3463,8 +3420,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get agentInventoryAcpNote =>
-      'DSH Go가 제공한 MCP 서버만 표시되며 연결 상태는 알 수 없어요. CLI 자체의 MCP, 스킬, 하위 에이전트 및 지침 설정은 읽지 않아요.';
+  String get agentInventoryAcpNote => 'DSH Go가 제공하는 MCP 서버만 표시하며 연결 상태는 알 수 없어요';
 
   @override
   String get agentInventoryUnread => '읽지 않음';
@@ -3698,7 +3654,7 @@ class L10nKo extends L10n {
 
   @override
   String agentSettingsDefaultsHint(String name) {
-    return '이후 새로 시작하는 채팅에만 적용돼요. \'기본값\'을 선택하면 $name 자체 설정을 사용해요.';
+    return '새 대화에만 적용돼요. ‘기본’은 $name의 설정을 써요';
   }
 
   @override
@@ -3719,15 +3675,17 @@ class L10nKo extends L10n {
   String get agentSettingsInstall => '설치';
 
   @override
-  String get agentCodexPackageMissing =>
-      '이 플랫폼용 Codex 패키지가 없습니다. npm 레지스트리에 해당 패키지가 있는지 확인한 뒤 에이전트 설정에서 다시 검색하거나 정상 작동하는 Codex의 CLI 경로를 지정하세요.';
+  String get agentCodexPackageMissing => 'Codex에 이 플랫폼용 패키지가 없어요. npm 레지스트리를 확인하고 다시 검색하거나 사용할 수 있는 Codex 경로를 지정하세요';
+
+  @override
+  String get agentCodexReinstallTitle => 'Codex를 다시 설치할까요?';
 
   @override
   String get agentCodexReinstall => 'Codex 다시 설치';
 
   @override
   String agentCodexReinstallConfirm(String version) {
-    return '이 기기에서 npm으로 @openai/codex@$version을 전역 설치하여 현재 전역 버전을 교체합니다. 레지스트리에 플랫폼 패키지가 없으면 여전히 시작되지 않을 수 있습니다.';
+    return 'npm이 @openai/codex@$version을 전역으로 설치해 현재 버전을 교체해요.';
   }
 
   @override
@@ -3769,7 +3727,7 @@ class L10nKo extends L10n {
 
   @override
   String agentSignInSwitchBody(String name) {
-    return '$name에서 현재 계정 로그아웃이 먼저 진행돼요. 새 계정 로그인을 마칠 때까지 호스트에서 사용할 계정이 없어요.';
+    return '$name이(가) 먼저 현재 계정에서 로그아웃해요. 새 계정으로 로그인할 때까지 쓸 수 없어요.';
   }
 
   @override
@@ -3786,7 +3744,7 @@ class L10nKo extends L10n {
 
   @override
   String agentSignInTerminalHint(String name) {
-    return '$name 로그인은 호스트에서만 가능해요. 호스트 터미널에서 이 명령어를 실행해 안내에 따라 로그인한 뒤 채팅을 시작하세요.';
+    return '호스트 터미널에서 이 명령을 실행해 $name에 로그인한 뒤 대화를 시작하세요';
   }
 
   @override
@@ -3860,7 +3818,7 @@ class L10nKo extends L10n {
   String get agentsUse => '채팅하기';
 
   @override
-  String get agentsNote => '코딩 에이전트는 이 호스트에서 실행되며 각자 자신의 계정 또는 API 키를 사용해요.';
+  String get agentsNote => 'Agent는 이 호스트에서 각자의 계정이나 API 키로 실행돼요';
 
   @override
   String get agentsManage => '에이전트 관리';
@@ -3910,7 +3868,7 @@ class L10nKo extends L10n {
   String get agentSettingsDefaultsUnknownModels => '모델 및 사고 깊이';
 
   @override
-  String get agentsAfterInstall => '설치가 끝나면 여기서 로그인하고 API 키와 새 채팅의 모델 및 권한 기본값을 설정할 수 있어요.';
+  String get agentsAfterInstall => '설치한 뒤 여기서 로그인하고 모델과 권한을 고르세요';
 
   @override
   String get agentsPick => '에이전트 선택';
@@ -3948,7 +3906,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get agentLiveEndBody => '아직 작업 중이에요. 종료하면 이번 턴은 끝나지 않지만 대화 기록은 유지되며 나중에 메시지를 보내 이어서 진행할 수 있어요.';
+  String get agentLiveEndBody => '진행 중인 턴은 끝나지 않아요. 대화 기록은 유지돼요.';
 
   @override
   String agentLiveEndFailed(String detail) {
@@ -3956,8 +3914,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get agentLiveNote =>
-      '에이전트는 채팅에 필요할 때만 시작되고 일정 시간 유휴 상태가 지속되면 자동으로 종료돼요. 종료돼도 기록은 유지되며 메시지를 보내면 이어서 진행할 수 있어요.';
+  String get agentLiveNote => '한동안 쉬면 자동으로 끝나요. 메시지를 보내면 이어져요';
 
   @override
   String get terminalOpenFailed => '지금은 터미널을 열 수 없어요';
@@ -3993,7 +3950,7 @@ class L10nKo extends L10n {
   String get agentLimitsMax => '최대 동시 실행 수';
 
   @override
-  String get agentLimitsNote => '유휴 상태이면서 어느 화면에도 열려 있지 않은 세션만 종료돼요. 작업 중이거나 확인을 기다리는 세션은 종료되지 않아요.';
+  String get agentLimitsNote => '작업 중이거나 확인을 기다리거나 열려 있는 대화는 끝내지 않아요';
 
   @override
   String agentLimitsFailed(String detail) {
@@ -4001,28 +3958,30 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get agentCodexServerCrash =>
-      'Codex 서버가 비정상 종료되었습니다(SIGSEGV / 139). 호스트에서 CLI 버전과 실행 환경을 확인하세요. 문제를 보고할 때 발생 시간을 알려 주세요.';
+  String get agentCodexServerCrash => 'Codex 서버가 중단됐어요(SIGSEGV / 139). 호스트의 CLI 버전과 실행 환경을 확인하세요';
 
   @override
-  String get agentRemoveComponent => '구성 요소 제거';
+  String agentRemoveTitle(String name) {
+    return '$name을(를) 제거할까요?';
+  }
+
+  @override
+  String get agentRemoveComponent => '제거';
 
   @override
   String get agentRemoveSdk => 'Claude SDK 제거';
 
   @override
-  String get agentRemoveSdkConfirm =>
-      '이 호스트에서 DSH Go가 설치한 Claude SDK와 함께 제공된 프로그램만 제거합니다. 별도 설치한 CLI, 로그인 정보, 채널, 대화 기록은 유지됩니다. 나중에 다시 설치할 수 있습니다.';
+  String get agentRemoveSdkConfirm => 'DSH Go가 설치한 Claude SDK가 삭제돼요. 로그인 정보와 지난 대화는 유지되고 나중에 다시 설치할 수 있어요.';
 
   @override
-  String get agentComponentBusy => '구성 요소를 사용 중입니다. 해당 세션을 닫고 로그인 또는 설치가 끝난 후 다시 시도하세요.';
+  String get agentComponentBusy => '사용 중이에요. 관련 대화를 끝내고 다시 시도하세요';
 
   @override
   String get agentRemoveAgy => 'Antigravity CLI 제거';
 
   @override
-  String get agentRemoveAgyConfirm =>
-      'DSH Go가 이 호스트에 다운로드한 agy 프로그램만 제거합니다. 로그인 정보와 대화 기록은 유지됩니다. 다시 설치할 때까지 다른 기기에서도 사용할 수 없습니다.';
+  String get agentRemoveAgyConfirm => 'DSH Go가 내려받은 agy가 삭제되고 다른 기기에서도 쓸 수 없어요. 로그인 정보와 지난 대화는 유지돼요.';
 
   @override
   String get agentSlashGroupApp => '앱';
@@ -11675,24 +11634,24 @@ class L10nKo extends L10n {
 
   @override
   String computerErrUnknown(String name) {
-    return '\'$name\'에서 이 기기를 더 이상 인식하지 못해요. 컴퓨터에서 제거되었을 수 있어요. QR 코드를 다시 스캔해 페어링해 주세요.';
+    return '$name이(가) 이 기기를 알아보지 못해요. 다시 스캔해 페어링하세요';
   }
 
   @override
   String computerErrVersion(String name) {
-    return '\'$name\'의 버전이 이 앱과 호환되지 않아요. 양쪽 모두 최신 버전으로 업데이트해 주세요.';
+    return '$name와(과) 버전이 맞지 않아요. 양쪽 모두 업데이트하세요';
   }
 
   @override
   String computerErrUnreachable(String name) {
-    return '\'$name\'에 연결할 수 없어요. 전원이 켜져 있고 이 기기와 같은 네트워크에 있는지 확인해 주세요.';
+    return '$name에 연결할 수 없어요. 켜져 있고 같은 네트워크인지 확인하세요';
   }
 
   @override
-  String get computerNoDshTitle => '이 컴퓨터에 DSH가 없어요. 다른 에이전트와 하이브는 정상적으로 쓸 수 있지만 채팅과 파일은 DSH가 필요해요.';
+  String get computerNoDshTitle => '이 컴퓨터에 DSH가 없어요';
 
   @override
-  String get computerDshIdleTitle => 'DSH가 아직 시작되지 않았어요. 다른 에이전트와 하이브는 정상적으로 쓸 수 있지만 채팅과 파일은 먼저 시작해야 해요.';
+  String get computerDshIdleTitle => 'DSH가 아직 시작되지 않았어요';
 
   @override
   String get computerNoChatsYet => 'DSH를 시작하면 채팅이 여기에 표시돼요';
@@ -11712,31 +11671,31 @@ class L10nKo extends L10n {
   String get computerSectionTitle => '컴퓨터';
 
   @override
-  String get computerSectionFooter => '데스크톱용 DSH Go가 설치된 컴퓨터는 표시되는 페어링 QR 코드를 스캔하면 돼요. 계정이나 SSH는 필요하지 않아요.';
+  String get computerSectionFooter => '컴퓨터의 DSH Go 페어링 코드를 스캔하세요. 계정은 필요 없어요';
 
   @override
   String get computerPairEntry => 'QR 스캔으로 컴퓨터 연결';
 
   @override
-  String get computerPairSubtitle => '컴퓨터의 DSH Go에 표시된 QR 코드를 스캔하거나 페어링 링크를 붙여넣으세요';
+  String get computerPairSubtitle => '컴퓨터의 QR 코드를 스캔하거나 페어링 링크를 붙여넣으세요';
 
   @override
   String get computerPairAddress => '주소';
 
   @override
-  String get computerPairHint => '본인의 컴퓨터만 페어링하세요. 이 링크로 이 기기가 해당 컴퓨터의 모든 에이전트에 접근할 수 있어요.';
+  String get computerPairHint => '내 컴퓨터만 페어링하세요. 이 기기에서 모든 Agent를 쓸 수 있게 돼요';
 
   @override
   String get computerPairErrNotLink => '컴퓨터 페어링 링크가 아니에요.';
 
   @override
-  String get computerPairErrExpired => '페어링 코드가 만료되었거나 이미 사용되었어요. 컴퓨터에서 새로 생성해 주세요.';
+  String get computerPairErrExpired => '페어링 코드가 만료됐어요. 컴퓨터에서 새로 만드세요';
 
   @override
-  String get computerPairErrUnreachable => '이 컴퓨터에 연결할 수 없어요. 전원이 켜져 있고 이 기기와 같은 네트워크에 있는지 확인해 주세요.';
+  String get computerPairErrUnreachable => '이 컴퓨터에 연결할 수 없어요. 켜져 있고 같은 네트워크인지 확인하세요';
 
   @override
-  String get computerPairErrRefused => '컴퓨터가 페어링을 거부했어요(버전이 호환되지 않거나 알 수 없는 코드예요).';
+  String get computerPairErrRefused => '컴퓨터가 페어링을 거부했어요. 양쪽을 업데이트한 뒤 다시 스캔하세요';
 
   @override
   String computerRemoveTitle(String name) {
@@ -11744,7 +11703,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get computerRemoveBody => '제거하면 이 기기에서 더 이상 연결하지 않아요. 다시 연결하려면 재페어링해야 해요. 컴퓨터 쪽 기록은 자동으로 삭제되지 않아요.';
+  String get computerRemoveBody => '다시 연결하려면 페어링해야 해요. 컴퓨터 쪽 기록은 컴퓨터에서 제거하세요.';
 
   @override
   String get computerRemove => '제거';
@@ -11753,7 +11712,7 @@ class L10nKo extends L10n {
   String get computerRename => '이름';
 
   @override
-  String get computerScanConnectSubtitle => '데스크톱 페어링 코드와 DSH Remote QR 코드를 자동으로 인식해요';
+  String get computerScanConnectSubtitle => '데스크톱과 DSH Remote QR 코드 모두 스캔할 수 있어요';
 
   @override
   String computerErrRelayAuth(String name) {
@@ -11772,7 +11731,7 @@ class L10nKo extends L10n {
   String get computerPairRelayTokenTitle => '릴레이 액세스 토큰 필요';
 
   @override
-  String get computerPairRelayTokenBody => '이 자체 호스팅 릴레이는 액세스 토큰이 필요해요. 페어링을 계속하려면 입력하세요. 토큰은 이 기기의 보안 저장소에만 저장돼요.';
+  String get computerPairRelayTokenBody => '이 릴레이에는 접근 토큰이 필요해요. 이 기기에만 저장돼요.';
 
   @override
   String get computerPairRelayTokenHint => '릴레이 액세스 토큰 입력';
@@ -11793,7 +11752,7 @@ class L10nKo extends L10n {
   String get computerRelayUrlLabel => '자체 릴레이 URL (선택)';
 
   @override
-  String get computerRelayUrlHelp => '비워 두면 LAN만 사용해요 — 로그인 불필요, DSH Remote와 무관해요';
+  String get computerRelayUrlHelp => '비우면 LAN만 사용해요';
 
   @override
   String get computerRelayTokenLabel => '릴레이 액세스 토큰 (선택)';
@@ -11811,19 +11770,18 @@ class L10nKo extends L10n {
   String get computerPairScope => '연결 범위';
 
   @override
-  String get computerPairLanOnlyHint =>
-      '이 QR 코드는 같은 LAN에서만 연결됩니다. 모바일 네트워크 등 외부에서 접속하려면 PC의 ‘기기’에서 자체 릴레이(로그인 불필요)를 켜거나 DSH Remote에 로그인하세요.';
+  String get computerPairLanOnlyHint => '이 코드는 같은 LAN에서만 쓸 수 있어요. 밖에서 연결하려면 컴퓨터의 ‘기기’에서 자체 호스팅 릴레이나 DSH Remote를 켜세요';
 
   @override
-  String get computerPairRelayCrossNetHint => '같은 LAN에서는 직접 연결되고, 외부 네트워크에서는 암호화된 자체 릴레이로 자동 전환됩니다.';
+  String get computerPairRelayCrossNetHint => '같은 LAN에서는 직접, 밖에서는 암호화된 릴레이로 연결해요';
 
   @override
   String get computerSectionLanOnlyFooter =>
-      '‘LAN 전용’ 컴퓨터는 휴대폰과 같은 Wi-Fi가 필요합니다. 외부에서 접속하려면 PC의 ‘기기’에서 자체 릴레이(로그인 불필요)나 DSH Remote를 켜거나 오른쪽 설정에서 릴레이 주소를 입력하세요.';
+      '‘LAN 전용’ 컴퓨터는 같은 Wi-Fi여야 해요. 밖에서 쓰려면 컴퓨터의 ‘기기’에서 자체 호스팅 릴레이나 DSH Remote를 켜세요';
 
   @override
   String computerPairedLanOnlyNotice(String name) {
-    return '‘$name’ 연결됨(LAN 전용) · 외부 접속은 PC에서 자체 릴레이 또는 DSH Remote를 켜세요';
+    return '‘$name’에 연결했어요 (LAN 전용)';
   }
 
   @override
@@ -12003,17 +11961,16 @@ class L10nKo extends L10n {
   String get desktopHiveActivity => '활동';
 
   @override
-  String get desktopDshNotFound =>
-      '대상 컴퓨터에서 dsh 명령을 찾을 수 없어요. 해당 컴퓨터의 터미널에서 dsh --version을 실행하고 dsh가 설치되어 PATH에 등록되어 있는지 확인한 뒤 다시 시도하세요.';
+  String get desktopDshNotFound => 'dsh 명령을 찾을 수 없어요. 설치와 PATH를 확인하고 다시 시도하세요';
 
   @override
   String get desktopDshStartCancelled => 'DSH 시작이 취소되었어요. 다시 시작할 수 있어요.';
 
   @override
-  String get desktopDshNotResponding => 'DSH가 실행 중이지만 응답하지 않아요. 잠시 후 다시 시도하거나 대상 컴퓨터에서 DSH 로그를 확인하세요.';
+  String get desktopDshNotResponding => 'DSH가 응답하지 않아요. 나중에 다시 시도하거나 로그를 확인하세요';
 
   @override
-  String get desktopDshNpmMissing => '이 컴퓨터에서 npm을 찾지 못했어요. npm이 포함된 Node.js를 설치하고 이 컴퓨터의 DSH Go를 다시 시작한 후 다시 시도하세요.';
+  String get desktopDshNpmMissing => 'npm을 찾을 수 없어요. Node.js를 설치하고 DSH Go를 다시 시작한 뒤 시도하세요';
 
   @override
   String get desktopDshRunning => '실행 중';
@@ -12136,8 +12093,7 @@ class L10nKo extends L10n {
   String get desktopFirewallMissingTitle => '로컬 네트워크 액세스 허용';
 
   @override
-  String get desktopFirewallMissingBody =>
-      '같은 Wi-Fi의 휴대폰이 이 컴퓨터를 찾으려면 Windows에서 DSH Go 호스트의 개인 네트워크 액세스를 허용해야 해요. 한 번만 확인해 주세요.';
+  String get desktopFirewallMissingBody => '같은 Wi-Fi의 휴대폰이 이 컴퓨터를 찾으려면 Windows에서 한 번 허용해야 해요.';
 
   @override
   String get desktopFirewallMissingAction => '방화벽에서 허용';
@@ -12146,8 +12102,7 @@ class L10nKo extends L10n {
   String get desktopFirewallBlockedTitle => 'Windows 방화벽에서 연결 차단 중';
 
   @override
-  String get desktopFirewallBlockedBody =>
-      'Windows 방화벽 차단 규칙 때문에 같은 Wi-Fi의 휴대폰이 이 컴퓨터를 찾지 못하고 있어요. 확인하면 개인 네트워크 허용 규칙으로 자동 교체돼요.';
+  String get desktopFirewallBlockedBody => '휴대폰이 이 컴퓨터를 찾지 못해요. 확인하면 차단 규칙을 개인 네트워크 허용 규칙으로 바꿔요.';
 
   @override
   String get desktopFirewallBlockedAction => '방화벽 규칙 복구';
@@ -12156,7 +12111,7 @@ class L10nKo extends L10n {
   String get desktopFirewallAllowing => '확인 대기 중…';
 
   @override
-  String get desktopFirewallCancelled => '확인이 취소되었어요. 이 컴퓨터는 정상적으로 사용할 수 있지만 휴대폰은 아직 연결할 수 없어요. 언제든 다시 시도할 수 있어요.';
+  String get desktopFirewallCancelled => '허용하지 않아 휴대폰이 아직 연결할 수 없어요';
 
   @override
   String get desktopFirewallFailed => '방화벽 규칙을 추가하지 못했어요. 잠시 후 다시 시도해 주세요.';
@@ -12165,16 +12120,16 @@ class L10nKo extends L10n {
   String get desktopCloseToTray => '창을 닫을 때 트레이로 최소화';
 
   @override
-  String get desktopCloseToTrayHint => '호스트가 백그라운드에서 계속 실행되며 트레이에서 언제든 다시 열 수 있어요. 끄면 창을 닫을 때 바로 종료돼요.';
+  String get desktopCloseToTrayHint => '트레이에서 계속 실행돼요. 끄면 바로 종료돼요';
 
   @override
-  String get desktopFeelSoundsHint => '전송, 답변 완료/중단, 승인 대기, 질문, 오류 및 모드 전환 시 알림음을 재생해요';
+  String get desktopFeelSoundsHint => '전송, 완료, 확인 대기, 오류 때 알려요';
 
   @override
   String get desktopEnterSends => 'Enter로 보내기';
 
   @override
-  String get desktopEnterSendsHint => '켜면 Enter로 전송하고 Shift+Enter로 줄을 바꿔요. 끄면 Ctrl/⌘+Enter로 전송해요.';
+  String get desktopEnterSendsHint => 'Shift+Enter로 줄바꿈. 끄면 Ctrl/⌘+Enter로 전송';
 
   @override
   String get desktopSoundsSection => '소리';
@@ -12209,25 +12164,25 @@ class L10nKo extends L10n {
   String get desktopAutoStart => '로그인 시 자동 시작';
 
   @override
-  String get desktopAutoStartHint => '시스템 로그인 시 트레이로 최소화해 실행하여 호스트를 항상 준비합니다';
+  String get desktopAutoStartHint => '시스템에 로그인하면 트레이에서 시작돼요';
 
   @override
   String get desktopReopenWizard => '설치 마법사 다시 열기';
 
   @override
-  String get desktopReopenWizardHint => '로컬 Agent, 데스크톱 설정 및 휴대폰 페어링을 다시 확인합니다';
+  String get desktopReopenWizardHint => 'Agent, 환경설정, 휴대폰 페어링 확인';
 
   @override
-  String get desktopPrefsTitle => '작업 방식에 맞게 데스크톱 설정';
+  String get desktopPrefsTitle => '내 취향대로';
 
   @override
-  String get desktopPrefsText => '테마와 백그라운드 동작을 바로 미리 볼 수 있으며, 설정에서 언제든 바꿀 수 있습니다.';
+  String get desktopPrefsText => '나중에 설정에서 언제든 바꿀 수 있어요';
 
   @override
   String get desktopPrefsAutoUpdate => '데스크톱 업데이트 자동 확인';
 
   @override
-  String get desktopPrefsAutoUpdateHint => '매일 새 버전을 조용히 확인하고 앱 안에서 원클릭 업데이트를 지원합니다';
+  String get desktopPrefsAutoUpdateHint => '하루에 한 번 확인해요';
 
   @override
   String desktopScanSummaryReady(int count) {
@@ -12254,7 +12209,7 @@ class L10nKo extends L10n {
   String get desktopPhoneStep2 => '스캔을 눌러 왼쪽 QR 코드를 비추세요';
 
   @override
-  String get desktopPhoneStep3 => '같은 LAN에서는 바로 연결되며, 외부 접속은 ‘기기’에서 자체 릴레이나 DSH Remote를 켜면 됩니다';
+  String get desktopPhoneStep3 => '같은 LAN이면 스캔하자마자 연결돼요';
 
   @override
   String get desktopFirewallAllowed => 'LAN 인바운드 규칙이 허용되었습니다';
@@ -12294,10 +12249,10 @@ class L10nKo extends L10n {
   String get desktopRelayNoLoginBadge => '로그인 불필요';
 
   @override
-  String get desktopRelayHint => '계정 없이 자체 릴레이 URL만 입력하면 다른 네트워크에서도 암호화 연결돼요';
+  String get desktopRelayHint => '내 릴레이 주소를 입력하면 밖에서도 연결돼요';
 
   @override
-  String get desktopRelayDeployNote => 'Docker 또는 Cloudflare Workers로 단독 배포할 수 있으며 DSH Remote에 의존하지 않아요';
+  String get desktopRelayDeployNote => 'Docker나 Cloudflare Worker로 배포할 수 있어요';
 
   @override
   String get desktopRelayStatusOff => '꺼짐';
@@ -12324,13 +12279,13 @@ class L10nKo extends L10n {
   String get desktopRelayUrlHint => 'https://relay.example.com';
 
   @override
-  String get desktopRelayInvalidUrl => '올바른 https:// 릴레이 URL을 입력하세요 (http://는 로컬/사설 네트워크에서만 허용)';
+  String get desktopRelayInvalidUrl => 'https:// 주소를 입력하세요. 로컬과 LAN은 http://도 가능해요';
 
   @override
   String get desktopRelayTokenLabel => '액세스 토큰 (선택)';
 
   @override
-  String get desktopRelayTokenHint => '릴레이에서 RELAY_TOKEN이 필요한 경우에만 입력';
+  String get desktopRelayTokenHint => '릴레이에 설정한 경우에만 입력';
 
   @override
   String get desktopRelayTokenKeepHint => '설정됨 — 비워 두면 유지됩니다';
@@ -12348,7 +12303,7 @@ class L10nKo extends L10n {
   String get desktopRelaySaveFailed => '릴레이 설정을 저장하지 못했어요. 다시 시도해 주세요.';
 
   @override
-  String get desktopJoinRelayTokenBody => '이 링크의 릴레이에는 액세스 토큰이 필요해요. 계속 참여하려면 입력하세요.';
+  String get desktopJoinRelayTokenBody => '이 릴레이에는 접근 토큰이 필요해요';
 
   @override
   String get desktopJoinRelayAuthFailed => '릴레이 액세스 토큰이 거부되어 참여하지 못했어요';
@@ -12360,7 +12315,7 @@ class L10nKo extends L10n {
   String get desktopRemoteOptionalBadge => '선택';
 
   @override
-  String get desktopRemoteAccountHint => '같은 계정으로 여러 컴퓨터에 다른 네트워크에서 연결하고 자체 서버도 지원해요';
+  String get desktopRemoteAccountHint => '같은 계정으로 여러 컴퓨터를 네트워크 너머로 연결해요';
 
   @override
   String get desktopRemoteHostOnline => '호스트 온라인';
@@ -12369,7 +12324,7 @@ class L10nKo extends L10n {
   String get desktopRemoteHostOnlyBadge => '페어링 호스트 모드';
 
   @override
-  String get desktopRemoteHostOnlyHint => '모바일 QR 페어링으로 온라인 상태예요. 다른 호스트 하이브에 참여하려면 계정으로 로그인하세요.';
+  String get desktopRemoteHostOnlyHint => '휴대폰에서 원격으로 연결할 수 있어요. 로그인하면 다른 호스트의 하이브에 참여할 수 있어요';
 
   @override
   String get desktopRemoteServerLabel => '서버 URL';
@@ -12378,7 +12333,7 @@ class L10nKo extends L10n {
   String get desktopRemoteServerApply => '적용';
 
   @override
-  String get desktopRemoteInvalidServer => '올바른 https:// 서버 URL을 입력하세요 (http://는 로컬/사설 네트워크에서만 허용)';
+  String get desktopRemoteInvalidServer => 'https:// 주소를 입력하세요. 로컬과 LAN은 http://도 가능해요';
 
   @override
   String get desktopRemoteOAuthWaiting => '브라우저에서 로그인을 완료해 주세요…';
@@ -12387,7 +12342,7 @@ class L10nKo extends L10n {
   String get desktopRemotePairStart => '모바일 QR로 페어링';
 
   @override
-  String get desktopRemotePairQrHint => '모바일 DSH Go로 스캔한 뒤 휴대폰에 표시된 8자리 코드를 입력하세요';
+  String get desktopRemotePairQrHint => '휴대폰으로 스캔한 뒤 표시된 8자리 코드를 입력하세요';
 
   @override
   String desktopRemotePairClaimedBy(String name) {
@@ -12434,7 +12389,7 @@ class L10nKo extends L10n {
   String get desktopSshTitle => 'SSH 호스트';
 
   @override
-  String get desktopSshHint => '직접 서버에 연결해요 — 릴레이 없이, DSH를 설치하지 않아도 돼요';
+  String get desktopSshHint => '내 서버에 직접 연결해요. DSH가 없어도 돼요';
 
   @override
   String get desktopSshLeaveHive => '하이브 제외';
@@ -12446,17 +12401,16 @@ class L10nKo extends L10n {
   String get desktopSshHiveUnverified => '지문 미확인';
 
   @override
-  String get desktopPairScopeLanOnly => 'LAN 전용 QR · 오른쪽에서 자체 릴레이 또는 DSH Remote를 켜면 원격 연결 가능';
+  String get desktopPairScopeLanOnly => 'LAN 전용이에요. 오른쪽에서 릴레이를 켜면 밖에서도 연결돼요';
 
   @override
-  String get desktopPairScopeRelay => '자체 릴레이 포함 · 원격 연결 지원';
+  String get desktopPairScopeRelay => '자체 호스팅 릴레이 포함. 네트워크 너머로 연결 가능';
 
   @override
-  String get desktopPairScopeLanWithRemote => 'LAN QR · DSH Remote로 원격 연결 활성화됨';
+  String get desktopPairScopeLanWithRemote => 'QR은 LAN 전용이고 밖에서는 DSH Remote로 연결해요';
 
   @override
-  String get desktopNextIntro =>
-      'DSH NEXT 설정에서 브라우저 액세스를 켜고 로컬 로그인 링크를 복사한 후 아래 붙여넣기 버튼으로 주소와 토큰을 입력하세요. LAN 액세스는 필요하지 않습니다.';
+  String get desktopNextIntro => 'DSH NEXT 설정에서 브라우저 접근을 켜고 로컬 로그인 링크를 복사한 뒤 붙여넣으세요';
 
   @override
   String get macAutoStartHint => '로그인할 때 백그라운드에서 시작해요';
@@ -25925,17 +25879,17 @@ class L10nKo extends L10n {
 
   @override
   String pullRequestRateLimited(String time) {
-    return '로그인하지 않으면 GitHub에서 같은 네트워크당 시간당 60회만 허용해요($time에 초기화). 로그인하면 시간당 5,000회까지 사용할 수 있어요.';
+    return 'GitHub 요청 한도에 도달했어요. $time에 풀려요. 로그인하면 한도가 늘어나요';
   }
 
   @override
   String pullRequestSignInNeeded(String repo) {
-    return '$repo 저장소는 비공개일 수 있어요. PR과 검사를 보려면 GitHub에 로그인해 주세요.';
+    return '$repo의 PR을 볼 수 없어요. GitHub에 로그인한 뒤 다시 시도하세요';
   }
 
   @override
   String pullRequestNoAccess(String login, String repo) {
-    return 'GitHub 계정 @$login으로는 $repo 저장소에 접근할 수 없어요. 조직 저장소라면 GitHub에서 이 앱을 승인하거나 권한이 있는 계정으로 전환해 주세요.';
+    return '@$login에 $repo 권한이 없어요. 다른 계정을 쓰거나 조직에 앱 승인을 요청하세요';
   }
 
   @override
@@ -25950,7 +25904,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get pullRequestAnonymous => 'GitHub 미로그인: 공개 저장소만 볼 수 있으며 네트워크당 시간당 60회로 제한돼요';
+  String get pullRequestAnonymous => '로그인하지 않아 공개 저장소만 볼 수 있어요';
 
   @override
   String get pullRequestSignOut => '로그아웃';
@@ -25960,7 +25914,7 @@ class L10nKo extends L10n {
 
   @override
   String get pullRequestSignInLead =>
-      '로그인하면 비공개 저장소의 PR과 CI도 볼 수 있어요. GitHub의 repo 권한에는 쓰기도 포함되지만 이 앱은 PR, 검사, 리뷰 읽기만 사용해요. 토큰은 이 기기에만 저장되며 api.github.com으로만 전송돼요. 원할 때 GitHub의 \'Settings › Applications\'에서 해지할 수 있어요.';
+      '비공개 저장소의 PR과 CI를 볼 수 있어요. 권한에 쓰기가 포함되지만 앱은 읽기만 해요. 토큰은 이 기기에만 저장되고 GitHub에만 전송돼요. GitHub의 Settings › Applications에서 언제든 취소할 수 있어요.';
 
   @override
   String get readListUpdating => '업데이트 중 · 이전 결과';
@@ -25981,7 +25935,7 @@ class L10nKo extends L10n {
   String get remoteAttentionEmpty => '이 호스트에 대기 중인 세션이 없습니다';
 
   @override
-  String get remoteAttentionChanged => '연결이 변경되었습니다. 채팅 목록에서 받은편지함을 다시 여세요.';
+  String get remoteAttentionChanged => '연결이 바뀌었어요. 대화 목록에서 다시 열어 주세요';
 
   @override
   String get remoteAttentionPending => '대기 중';
@@ -25999,10 +25953,10 @@ class L10nKo extends L10n {
   String get remoteAgentsOnly => 'Agent 전용';
 
   @override
-  String get remoteManagedHelp => '앱에서 관리하는 DSH를 자동으로 시작하거나 재사용해요. 재사용할 수 없는 기존 인스턴스는 자동으로 교체하지 않아요.';
+  String get remoteManagedHelp => '자동으로 시작하거나 실행 중인 DSH를 사용';
 
   @override
-  String get remoteAttachOnlyHelp => 'SSH를 통해 지정한 DSH 주소와 포트로 전달합니다. DSH를 시작, 중지 또는 다시 시작하지 않습니다.';
+  String get remoteAttachOnlyHelp => '실행 중인 DSH에 연결하고, 시작하거나 중지하지 않아요';
 
   @override
   String get remoteAgentsOnlyConnected => 'SSH 연결됨(Agent 전용)';
@@ -26023,35 +25977,33 @@ class L10nKo extends L10n {
   String get remoteTokenFileRequired => '원격 토큰 파일 경로를 입력하세요.';
 
   @override
-  String get remoteTokenFileHelp =>
-      'SSH 호스트의 경로를 입력하세요. 연결할 때마다 SFTP로 토큰 한 줄을 읽고 휴대전화에는 경로만 저장합니다. 호스트의 파일을 최신 상태로 유지하세요.';
+  String get remoteTokenFileHelp => 'SSH 호스트의 경로예요. 파일에는 토큰 한 줄만 넣으세요';
 
   @override
-  String get remoteErrAttachTokenFile => '원격 로그인 토큰을 읽을 수 없습니다. SFTP, 파일 경로, 읽기 권한을 확인하세요. 파일에는 토큰 한 줄만 있어야 합니다.';
+  String get remoteErrAttachTokenFile => '호스트의 토큰 파일을 읽지 못했어요. 경로와 읽기 권한을 확인하세요';
 
   @override
-  String get remoteDshTokenHelp => '기존 인스턴스의 실행 URL에 포함된 토큰을 입력하세요. 이 휴대폰의 보안 저장소에만 저장돼요.';
+  String get remoteDshTokenHelp => '실행 링크의 token이에요. 이 기기에만 저장돼요';
 
   @override
-  String get remoteAttachWorkingDirectoryHelp =>
-      '기존 인스턴스에서는 디렉터리를 자동으로 탐색하지 않아요. 원격 절대 경로를 입력하거나, 비워 두면 DSH 기본 디렉터리를 사용해요.';
+  String get remoteAttachWorkingDirectoryHelp => '호스트의 절대 경로예요. 비우면 DSH 기본 폴더를 써요';
 
   @override
   String get remoteSshCompression => 'SSH 압축';
 
   @override
-  String get remoteSshCompressionHelp => '기본으로 켜져 있어요. 인증 후 압축을 협상하며, 서버가 지원하지 않으면 자동으로 비압축으로 전환해요.';
+  String get remoteSshCompressionHelp => '느린 네트워크에서 데이터를 절약해요';
+
+  @override
+  String remoteRestartManagedTitle(String name) {
+    return '‘$name’의 DSH를 다시 시작할까요?';
+  }
 
   @override
   String get remoteRestartManaged => '관리형 DSH 재시작';
 
   @override
-  String get remoteRestartManagedWarning =>
-      '앱에 기록된 원격 DSH를 중지하고 다시 시작해요. 다른 클라이언트와 진행 중인 대화가 중단될 수 있어요.\n\n다른 사용자가 사용 중이 아닌지 확인한 뒤 계속하세요. 일반 연결 테스트에서는 이 작업이 실행되지 않아요.';
-
-  @override
-  String get remoteErrSharedInstance =>
-      '원격 관리형 DSH가 아직 실행 중이지만 시작 명령이 다르거나 시작 로그가 없어요.\n\n공유 인스턴스를 보호하기 위해 자동으로 재시작하지 않았어요. 설정을 확인하거나 \'연결만\'으로 전환하거나, \'호스트 편집\'에서 \'관리형 DSH 재시작\'을 직접 선택하세요.';
+  String get remoteErrSharedInstance => '관리형 DSH가 실행 중이지만 연결하지 못했어요.\n\n‘기존 DSH’로 바꾸거나 ‘호스트 편집’에서 다시 시작하세요.';
 
   @override
   String get remoteErrAttachSettings => '유효한 원격 DSH 포트와 로그인 토큰을 입력하세요';
@@ -26188,7 +26140,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get remoteErrDshMissing => '이 호스트에 dsh가 설치되어 있지 않아요. 먼저 설치하거나 시작 명령에 전체 경로를 입력하세요.';
+  String get remoteErrDshMissing => '호스트에 dsh가 없어요. 설치하거나 시작 명령에 전체 경로를 입력하세요';
 
   @override
   String get remoteStartCommandExample => '시작 명령 예시: ~/.nvm/versions/node/v22.0.0/bin/dsh web';
@@ -26197,7 +26149,7 @@ class L10nKo extends L10n {
   String get remoteErrDshStartTimeout => '원격 DSH 시작 시간이 초과되었어요';
 
   @override
-  String get remoteErrDshLaunchPending => '원격 호스트에서 관리하는 DSH가 실행 중이나 시작 주소를 아직 읽지 못했어요. 잠시 기다리거나 시작 로그를 확인하세요.';
+  String get remoteErrDshLaunchPending => 'DSH가 실행 중이지만 아직 주소를 읽지 못했어요. 잠시 후 다시 시도하세요';
 
   @override
   String get remoteErrDshExited => '원격 DSH가 시작 직후 종료되었어요';
@@ -26233,10 +26185,6 @@ class L10nKo extends L10n {
 
   @override
   String get remoteDshStarted => '원격에서 DSH를 시작했어요';
-
-  @override
-  String get remoteErrDshTokenRejected =>
-      '원격 DSH가 로그인 토큰을 거부해 자동 재시작하지 않았어요. 토큰을 확인하거나 \'호스트 편집\'에서 관리형 인스턴스를 직접 재시작하세요.';
 
   @override
   String get remoteErrDshSignIn => '원격 DSH에 로그인하지 못했어요';
@@ -26774,7 +26722,7 @@ class L10nKo extends L10n {
 
   @override
   String remoteHostKeyFirstConnection(String name, String address) {
-    return '\'$name\' ($address)에 처음 연결해요. 본인 호스트가 맞는지 지문을 확인하세요.';
+    return '‘$name’($address)에 처음 연결해요. 지문을 확인하세요.';
   }
 
   @override
@@ -26785,16 +26733,13 @@ class L10nKo extends L10n {
 
   @override
   String remoteRelayKeyChangedBody(String name) {
-    return '\'$name\' 호스트의 신원 키가 변경되었어요.\n\n호스트의 원격 플러그인을 재설치한 경우에만 계속하세요. 그렇지 않다면 사칭 위험이 있어요.';
+    return '‘$name’의 신원 키가 바뀌었어요. 누군가 사칭하고 있을 수 있어요. 원격 플러그인을 다시 설치한 게 아니라면 계속하지 마세요.';
   }
 
   @override
   String remoteRelayKeyFirstBody(String name) {
-    return '\'$name\'에 처음 연결해요. 호스트의 원격 플러그인에 표시된 지문과 일치하는지 확인한 뒤 계속하세요.';
+    return '‘$name’에 처음 연결해요. 호스트의 원격 플러그인에 표시된 지문과 같은지 확인하세요.';
   }
-
-  @override
-  String get remoteHostKeyChangeWarning => '이후 지문이 바뀌면 앱에서 연결을 거부해요.';
 
   @override
   String get remoteHostKeyTrustAgain => '다시 신뢰';
@@ -26840,7 +26785,7 @@ class L10nKo extends L10n {
   String get remoteSelfHostedServer => '자체 호스팅 서버';
 
   @override
-  String get remoteSelfHostedSignInHelp => '서버 주소를 입력하면 이메일과 비밀번호로 바로 로그인하거나, 해당 서버로 먼저 전환한 뒤 다른 로그인 방식을 선택할 수 있어요.';
+  String get remoteSelfHostedSignInHelp => '이메일로 로그인하거나 이 서버로 전환하세요';
 
   @override
   String get remoteUseServer => '이 서버 사용';
@@ -26867,7 +26812,7 @@ class L10nKo extends L10n {
   String get remoteSshHosts => 'SSH 호스트';
 
   @override
-  String get remoteSshRequirements => '호스트에 SSH만 켜져 있으면 돼요 — 에이전트 전용(DSH 불필요) 또는 전체 DSH 지원';
+  String get remoteSshRequirements => 'SSH만 켜져 있으면 연결돼요. DSH 없이도 Agent를 쓸 수 있어요';
 
   @override
   String get remoteAddSshHost => 'SSH 호스트 추가';
@@ -26950,14 +26895,14 @@ class L10nKo extends L10n {
 
   @override
   String remoteRelaySetupHelp(String packageName) {
-    return '호스트의 DSH 플러그인 관리에서 npm으로 $packageName을 설치하고 같은 계정으로 로그인하세요.';
+    return '호스트의 DSH에 $packageName를 설치하고 같은 계정으로 로그인하세요';
   }
 
   @override
   String get remoteRelaySignOutTitle => 'DSH Remote에서 로그아웃할까요?';
 
   @override
-  String get remoteRelaySignOutBody => '계정에서 이 휴대폰이 제거돼요. 호스트의 DSH와 대화에는 영향이 없으며 언제든 다시 로그인할 수 있어요.';
+  String get remoteRelaySignOutBody => '이 휴대폰이 계정에서 제거돼요. 호스트의 대화는 그대로 남아요.';
 
   @override
   String get remoteRelaySignInTitle => 'DSH Remote 로그인';
@@ -27014,7 +26959,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get remoteDeleteHostBody => '이 휴대폰에 저장된 호스트 설정, 비밀번호, 개인 키가 삭제돼요. 호스트의 DSH와 대화에는 영향이 없어요.';
+  String get remoteDeleteHostBody => '설정과 저장된 비밀번호, 개인 키가 휴대폰에서 삭제돼요. 호스트의 대화는 그대로 남아요.';
 
   @override
   String remoteErrReadKey(String error) {
@@ -27055,16 +27000,10 @@ class L10nKo extends L10n {
   String get remoteAuthentication => '로그인 방식';
 
   @override
-  String get remotePasswordStorageHelp => '이 휴대폰에만 저장되며 Android Keystore로 암호화돼요';
+  String get remotePasswordStorageHelp => '이 기기에 암호화해 저장';
 
   @override
-  String get remoteKeyStorageHelp => '이 휴대폰에만 저장되며 Android Keystore로 암호화돼요. Ed25519, RSA, ECDSA를 지원해요.';
-
-  @override
-  String get remotePasswordStorageHelpIos => '이 휴대폰에만 저장되며 시스템 키체인으로 암호화돼요';
-
-  @override
-  String get remoteKeyStorageHelpIos => '이 휴대폰에만 저장되며 시스템 키체인으로 암호화돼요. Ed25519, RSA, ECDSA를 지원해요.';
+  String get remoteKeyStorageHelp => '이 기기에 암호화해 저장. Ed25519, RSA, ECDSA 지원';
 
   @override
   String get remotePrivateKey => '개인 키';
@@ -27209,7 +27148,7 @@ class L10nKo extends L10n {
   String get remoteDirectoryPathHint => 'D:/work 또는 /home/me';
 
   @override
-  String get remoteDirectoryDriveHelp => '어느 폴더에서든 탐색할 수 있습니다. Windows에서는 D:/ 를 입력하고 이동을 누르면 D 드라이브의 루트가 열립니다.';
+  String get remoteDirectoryDriveHelp => 'Windows에서는 D:/를 입력하면 D 드라이브에서 시작해요';
 
   @override
   String get remoteDirectoryEnterPath => '경로 입력';
@@ -27389,7 +27328,7 @@ class L10nKo extends L10n {
 
   @override
   String remoteHostKeyMismatchDetail(String saved, String received, String type) {
-    return '호스트를 재설치하거나 교체했다면 호스트 설정에서 지문을 초기화하세요.\n저장된 값: $saved\n수신된 값: $received ($type)';
+    return '호스트를 다시 설치하거나 바꾼 경우에만 호스트 설정에서 지문을 재설정하세요.\n저장됨: $saved\n이번에 받음: $received ($type)';
   }
 
   @override
@@ -27429,7 +27368,7 @@ class L10nKo extends L10n {
 
   @override
   String remoteHostKeyVerifyCommand(String command) {
-    return '호스트에서 $command 명령을 실행하면 동일한 지문을 확인할 수 있어요. 이후 지문이 바뀌면 앱에서 연결을 거부해요.';
+    return '호스트에서 $command를 실행해 비교하세요';
   }
 
   @override
@@ -27479,16 +27418,16 @@ class L10nKo extends L10n {
   String get remoteTransportRelay => 'Relay만';
 
   @override
-  String get remoteTransportAutoHint => '다음 연결부터 직접 연결, TURN, Relay 순서로 시도합니다.';
+  String get remoteTransportAutoHint => '직접 연결, TURN, Relay 순으로 시도. 다음 연결부터 적용';
 
   @override
-  String get remoteTransportTurnHint => '다음 연결부터 직접 연결을 건너뛰고 TURN → Relay 순서로 시도합니다.';
+  String get remoteTransportTurnHint => '직접 연결 없이 TURN → Relay. 다음 연결부터 적용';
 
   @override
-  String get remoteTransportRelayHint => '다음 연결부터 Relay만 사용합니다.';
+  String get remoteTransportRelayHint => 'Relay만 사용. 다음 연결부터 적용';
 
   @override
-  String get remoteNetworkAutomatic => 'LAN → P2P → TURN → 릴레이 순서로 자동 시도하며, 모든 연결은 종단간 암호화돼요.';
+  String get remoteNetworkAutomatic => 'LAN → P2P → TURN → Relay 순으로 시도하며 항상 종단 간 암호화해요';
 
   @override
   String get remoteNetworkCurrentPath => '현재 경로';
@@ -27511,13 +27450,13 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get remoteNetworkMeasure => '네트워크 새로고침 / 지연 시간 측정';
+  String get remoteNetworkMeasure => '지연 시간 측정';
 
   @override
   String get remoteNetworkMeasuring => '측정 중…';
 
   @override
-  String get remoteNetworkMeasureFailed => '지연 시간을 측정할 수 없어요. 잠시 후 다시 시도하세요.';
+  String get remoteNetworkMeasureFailed => '측정하지 못했어요. 나중에 다시 시도하세요';
 
   @override
   String get remoteNetworkDisconnected => '연결이 끊어졌어요. 다시 연결한 뒤 측정하세요.';
@@ -27553,9 +27492,6 @@ class L10nKo extends L10n {
   String get remoteNetworkFallbackPathUnverified => 'WebRTC 경로 유형이 아직 확인되지 않았어요.';
 
   @override
-  String get remoteNetworkSnapshotHint => '마지막으로 측정한 경로와 지연 시간을 표시해요. 새로고침하면 다시 측정해요.';
-
-  @override
   String get remoteNetworkObservedAt => '마지막 측정';
 
   @override
@@ -27568,13 +27504,13 @@ class L10nKo extends L10n {
   String get remoteHostedDeleteSaveFailed => '삭제가 저장되지 않아 링크가 아직 유효해요. 다시 시도하세요.';
 
   @override
-  String get remoteHostedUndoUnsaved => '일단 삭제가 취소되었지만 실행 취소가 저장되지 않아 재시작 후 다시 삭제될 수 있어요. \'내 공유 링크\'에서 저장을 다시 시도하세요.';
+  String get remoteHostedUndoUnsaved => '삭제를 취소했지만 저장하지 못해 재시작 후 이어질 수 있어요. ‘내 공유 링크’에서 다시 시도하세요';
 
   @override
-  String get remoteHostedUndoFailed => '공유를 복구하지 못했어요. 삭제가 이미 시작되었을 수 있으니 \'내 공유 링크\'를 확인하세요.';
+  String get remoteHostedUndoFailed => '되돌리지 못했어요. 이미 삭제 중일 수 있으니 ‘내 공유 링크’를 확인하세요';
 
   @override
-  String get remoteHostedCreatedUnsaved => '링크가 생성되어 공유할 수 있지만 기기에 저장되지 않았어요. 링크를 따로 보관한 뒤 \'내 공유 링크\'에서 저장을 다시 시도하세요.';
+  String get remoteHostedCreatedUnsaved => '링크를 만들었지만 이 기기에 저장하지 못했어요. 먼저 복사한 뒤 ‘내 공유 링크’에서 다시 시도하세요';
 
   @override
   String get remoteHostedStopFailed => '공유를 중단하지 못했어요. 링크가 아직 유효하니 다시 시도하세요.';
@@ -27592,11 +27528,10 @@ class L10nKo extends L10n {
   String get remoteCompactHistory => '기록 간소화';
 
   @override
-  String get remoteErrHistoryModeChanged => '이 호스트는 더 이상 기록 간소화를 지원하지 않아요. 다른 호스트로 전환했다가 돌아오거나 앱을 재시작해 다시 불러오세요.';
+  String get remoteErrHistoryModeChanged => '호스트가 더 이상 기록 간소화를 지원하지 않아요. 호스트를 바꾸거나 앱을 다시 시작하세요';
 
   @override
-  String get remoteCompactHistoryHint =>
-      '이전 메시지의 도구 세부 정보를 줄이고, 실시간 응답과 승인은 그대로 유지해요.\n\n호스트를 전환하거나 앱을 재시작하면 적용되며, 구버전 호스트는 전체 기록을 계속 전송해요.';
+  String get remoteCompactHistoryHint => '이전 메시지의 도구 세부 정보를 생략해요. 호스트 전환이나 앱 재시작 후 적용';
 
   @override
   String get searchKwRemoteCompactHistory => '기록 간소화 히스토리 압축 경량 도구 전송 트래픽 대역폭 원격 compact slim lite';
@@ -27605,7 +27540,7 @@ class L10nKo extends L10n {
   String get devicesTitle => '로그인된 기기';
 
   @override
-  String get devicesHint => '이 호스트에 로그인한 휴대폰, 컴퓨터, 브라우저 목록이에요. 모르는 기기는 로그아웃할 수 있어요.';
+  String get devicesHint => '모르는 기기는 로그아웃할 수 있어요';
 
   @override
   String get devicesEntryHint => '이 호스트에 연결된 기기를 확인하세요';
@@ -27620,14 +27555,13 @@ class L10nKo extends L10n {
   String get devicesThisDevice => '현재 기기';
 
   @override
-  String get devicesSignOutBlocked => '이 연결은 원격 로그아웃을 지원하지 않아요. 로그인한 다른 기기를 이용하세요.';
+  String get devicesSignOutBlocked => '이 연결에서는 원격 로그아웃을 할 수 없어요. 로그인된 다른 기기를 사용하세요';
 
   @override
-  String get devicesReadOnly => '호스트가 이 기기를 인식하지 못해 목록을 읽을 수만 있어요. 로그인한 다른 기기를 이용하세요.';
+  String get devicesReadOnly => '호스트가 이 기기를 인식하지 못해 보기만 할 수 있어요';
 
   @override
-  String get devicesCurrentHint =>
-      '여기서는 현재 기기를 로그아웃할 수 없어요. DSH Remote를 사용한다면 원격 호스트 페이지의 계정 카드에서 로그아웃하거나 다른 기기를 이용하세요.';
+  String get devicesCurrentHint => '현재 기기는 원격 호스트의 계정 카드나 다른 기기에서 로그아웃하세요';
 
   @override
   String get devicesOnline => '온라인';
@@ -27670,7 +27604,7 @@ class L10nKo extends L10n {
 
   @override
   String devicesSignOutUnconfirmed(String name) {
-    return '\'$name\' 기기의 완전한 로그아웃을 확인하지 못했어요. 일부 로그인은 이미 해제되었을 수 있으니 잠시 후 다시 확인하세요.';
+    return '‘$name’이(가) 완전히 로그아웃됐는지 확인하지 못했어요. 잠시 후 다시 확인하세요';
   }
 
   @override
@@ -27690,7 +27624,7 @@ class L10nKo extends L10n {
 
   @override
   String dsImportHint(int max) {
-    return 'DeepSeek의 이전 대화를 이 워크스페이스로 가져와요. 대화 하나당 세션 하나로 저장되며 한 번에 최대 $max개까지 가져올 수 있어요.';
+    return '지난 대화를 이 워크스페이스로 가져와요. 한 번에 최대 $max개';
   }
 
   @override
@@ -27700,13 +27634,13 @@ class L10nKo extends L10n {
   String get dsImportFromAccount => '호스트의 DeepSeek 계정에서 가져오기';
 
   @override
-  String get dsImportFromAccountHint => '호스트가 DeepSeek에 내보내기를 요청한 뒤 다운로드해 가져와요. 몇 분 정도 걸릴 수 있어요.';
+  String get dsImportFromAccountHint => 'DeepSeek이 내보내기를 준비해요. 몇 분 걸릴 수 있어요';
 
   @override
   String get dsImportFromArchive => '내보낸 ZIP 파일 선택';
 
   @override
-  String get dsImportFromArchiveHint => 'DeepSeek 설정의 \'모든 채팅 내보내기\'에서 받은 파일이에요';
+  String get dsImportFromArchiveHint => 'DeepSeek 설정의 ‘모든 대화 내보내기’로 받은 파일';
 
   @override
   String get dsImportStarting => '시작하는 중…';
@@ -27803,7 +27737,7 @@ class L10nKo extends L10n {
   String get execHostLocalHint => '명령과 파일이 DSH가 실행 중인 기기에 유지돼요';
 
   @override
-  String get execHostHint => '이 세션의 명령 실행과 파일 읽고 쓰기가 이루어지는 기기예요. 다른 컴퓨터는 SSH로 연결하며, 컴퓨터를 고른 뒤 폴더를 선택해요.';
+  String get execHostHint => '명령 실행과 파일 작업을 할 컴퓨터를 고르세요';
 
   @override
   String get execHostPickFolder => '폴더 선택';
@@ -27838,10 +27772,10 @@ class L10nKo extends L10n {
   String get execHostEmptyTitle => '실행할 수 있는 컴퓨터가 아직 없어요';
 
   @override
-  String get execHostEmptyRemote => 'DSH가 실행 중인 컴퓨터의 ~/.ssh/config에 Host를 추가하면 여기에 표시돼요.';
+  String get execHostEmptyRemote => 'DSH를 실행하는 컴퓨터의 ~/.ssh/config에 Host를 추가하면 여기에 나타나요';
 
   @override
-  String get execHostEmptyLocal => '\'원격\'에서 추가한 컴퓨터가 여기에 표시돼요. 선택하면 대화는 휴대폰에 유지되면서 명령은 해당 컴퓨터에서 실행돼요.';
+  String get execHostEmptyLocal => '추가하면 명령은 그 컴퓨터에서 실행되고 대화는 휴대폰에 남아요';
 
   @override
   String get execHostAdd => '컴퓨터 추가';
@@ -27852,7 +27786,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get execHostPreparing => '처음 연결할 때는 이 컴퓨터에 실행 환경을 준비하므로 30초 정도 걸릴 수 있어요';
+  String get execHostPreparing => '처음 연결할 때는 환경을 준비해요. 30초쯤 걸려요';
 
   @override
   String get execHostHome => '홈';
@@ -27905,16 +27839,16 @@ class L10nKo extends L10n {
   String get remoteSshConnectionMode => '연결 방식';
 
   @override
-  String get remoteSshModeAgentHostHelp => 'DSH 설치 없이 호스트에 Node 22+만 있으면 에이전트를 자동 관리하고 하이브에도 합류해요';
+  String get remoteSshModeAgentHostHelp => 'DSH 없이 호스트에 Node 22+만 있으면 돼요';
 
   @override
-  String get remoteSshAgentHostFooter => '호스트에 Node 22+만 있으면 첫 연결 시 경량 에이전트 호스트를 자동으로 배치해요.';
+  String get remoteSshAgentHostFooter => '처음 연결할 때 가벼운 Agent 서비스를 호스트에 설치해요';
 
   @override
   String get remoteSshJoinHive => '하이브 자동 합류';
 
   @override
-  String get remoteSshJoinHiveHelp => '호스트를 전환하지 않고도 하이브에서 이 호스트의 에이전트를 바로 호출할 수 있어요';
+  String get remoteSshJoinHiveHelp => '하이브에서 바로 이 호스트의 Agent를 써요';
 
   @override
   String get remoteHostAlias => '호스트 별명 설정';
@@ -27931,7 +27865,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get remoteRemoveHostBody => '이 기기와 호스트 간의 연결 권한을 해제합니다. 계정의 다른 기기에는 영향을 주지 않습니다. 다시 연결하려면 재페어링하거나 로그인하세요.';
+  String get remoteRemoveHostBody => '다시 연결하려면 페어링하거나 로그인해야 해요. 계정의 다른 기기에는 영향이 없어요.';
 
   @override
   String remoteHostRemoved(String name) {
@@ -27954,19 +27888,19 @@ class L10nKo extends L10n {
   String get remoteTransportSkipTurn => 'TURN 제외';
 
   @override
-  String get remoteTransportSkipTurnHint => '다음 연결에서는 LAN이나 P2P로 직접 연결을 시도하고 실패하면 Relay를 사용해요.';
+  String get remoteTransportSkipTurnHint => '직접 연결 후 실패하면 Relay. 다음 연결부터 적용';
 
   @override
   String get remoteCellularRelay => '모바일 데이터에서는 Relay만 사용';
 
   @override
-  String get remoteCellularRelayHint => '다음 모바일 연결 시 직접 연결과 TURN을 건너뜁니다. Wi-Fi와 이더넷에서는 선택한 연결 방식을 사용합니다.';
+  String get remoteCellularRelayHint => '모바일 데이터에서는 직접 연결과 TURN을 건너뛰어요. 다음 연결부터 적용';
 
   @override
   String get remoteSshNoCredentials => '없음';
 
   @override
-  String get remoteSshNoCredentialsHelp => '사용자 이름만으로 로그인할 수 있는 서버에서만 사용하세요. 저장하면 이 호스트의 SSH 비밀번호와 개인 키가 삭제됩니다.';
+  String get remoteSshNoCredentialsHelp => '사용자 이름만으로 로그인하는 서버용이에요. 저장하면 보관된 비밀번호와 개인 키가 삭제돼요';
 
   @override
   String get remoteSshCredentialsRequired => '이 서버에는 SSH 인증 정보가 필요합니다. 비밀번호 또는 개인 키를 선택하세요.';
@@ -27975,7 +27909,7 @@ class L10nKo extends L10n {
   String get remoteDshHost => '원격 DSH 주소';
 
   @override
-  String get remoteDshHostHint => 'SSH 호스트가 HTTP로 이 주소에 로그인 토큰을 보냅니다. 신뢰할 수 있는 네트워크의 DSH에만 연결하세요.';
+  String get remoteDshHostHint => '로그인 토큰이 암호화되지 않은 HTTP로 이 주소에 전송돼요. 신뢰할 수 있는 네트워크에서만 쓰세요';
 
   @override
   String get remoteDirectServers => '서버 직접 연결';
@@ -27984,19 +27918,19 @@ class L10nKo extends L10n {
   String get remoteDirectAdd => '직접 연결 서버 추가';
 
   @override
-  String get remoteDirectIntro => '기존 DSH Web 주소와 로그인 토큰으로 SSH나 릴레이 없이 연결합니다.';
+  String get remoteDirectIntro => 'DSH Web 주소와 로그인 토큰으로 연결해요';
 
   @override
-  String get remoteDirectAddress => '계정 정보, 쿼리, 프래그먼트 없이 HTTPS 주소를 입력하세요. 루프백 주소에는 HTTP도 지원합니다.';
+  String get remoteDirectAddress => '계정 정보와 매개변수 없이 HTTPS 주소를 입력하세요. 이 기기에 연결할 때는 HTTP도 가능해요';
 
   @override
-  String get remoteDirectTokenHint => '토큰은 이 주소로 전송되며 보안 저장소에는 세션만 남습니다. 신뢰할 수 있는 서버를 사용하세요.';
+  String get remoteDirectTokenHint => '로그인 토큰이 이 서버로 전송돼요. 신뢰할 수 있는지 확인하세요';
 
   @override
-  String get remoteDirectExpired => '직접 연결 세션이 만료되었습니다. 호스트 편집에서 로그인 토큰을 다시 입력하세요.';
+  String get remoteDirectExpired => '로그인이 만료됐어요. ‘호스트 편집’에서 토큰을 다시 입력하세요';
 
   @override
-  String get remoteDirectRemove => '이 기기의 연결 설정과 로그인 세션만 삭제합니다. 서버 데이터는 그대로 유지됩니다.';
+  String get remoteDirectRemove => '이 기기의 설정과 로그인이 삭제돼요. 서버 데이터는 그대로 남아요.';
 
   @override
   String get remoteDirectNative => '직접 연결 서버는 네이티브 모드에서 사용할 수 있습니다.';
@@ -28008,7 +27942,7 @@ class L10nKo extends L10n {
   String get remotePasteDshLink => '실행 링크 붙여넣기';
 
   @override
-  String get remotePasteDshSshError => 'DSH Web에서 출력한 HTTP 실행 링크를 붙여넣으세요. HTTPS 주소는 직접 연결을 사용하세요.';
+  String get remotePasteDshSshError => 'DSH Web의 HTTP 실행 링크가 필요해요. HTTPS 주소는 ‘서버 직접 연결’을 사용하세요';
 
   @override
   String get remoteWorkspacePathTree => '폴더별로 보기';
@@ -28020,7 +27954,7 @@ class L10nKo extends L10n {
   String get remoteRetainSsh => 'SSH 연결 유지';
 
   @override
-  String get remoteRetainSshHint => '호스트를 전환할 때 기존 SSH 연결을 다시 사용합니다. 백그라운드에서 5분이 지나면 유휴 연결이 종료됩니다.';
+  String get remoteRetainSshHint => '호스트를 바꿔도 연결을 유지하고 백그라운드 5분 후 해제해요';
 
   @override
   String get remoteSshReleased => '연결 끊김';
@@ -28032,47 +27966,50 @@ class L10nKo extends L10n {
   String get remoteNetworkNextRetry => '다음 재시도';
 
   @override
+  String remoteStopManagedTitle(String name) {
+    return '‘$name’의 DSH를 중지할까요?';
+  }
+
+  @override
   String get remoteStopManaged => '관리형 DSH 중지';
 
   @override
-  String get remoteStopManagedWarning =>
-      'SSH 연결을 끊고 이 호스트에서 앱이 시작한 DSH를 중지합니다. 다른 클라이언트, 진행 중인 대화와 전송도 중단됩니다. 다시 연결하면 시작할 수 있습니다.';
+  String get remoteStopManagedWarning => '진행 중인 대화와 전송이 중단되고 다른 기기의 연결도 끊겨요.';
 
   @override
   String get remoteManagedStopped => '관리형 DSH 중지됨';
 
   @override
-  String get remoteManagedStopFailed => '관리형 DSH의 중지를 확인할 수 없습니다. 호스트에서 프로세스를 확인하세요.';
+  String get remoteManagedStopFailed => 'DSH가 중지됐는지 확인하지 못했어요. 호스트에서 확인하세요';
 
   @override
-  String get remoteTmuxStartHelp => '관리형 시작에는 포그라운드 명령이 필요합니다. 호스트에서 tmux로 DSH를 시작한 다음 ‘기존 DSH’를 선택하고 실행 링크를 붙여 넣으세요.';
+  String get remoteTmuxStartHelp => 'tmux를 쓴다면 먼저 호스트에서 DSH를 시작한 뒤 ‘기존 DSH’에서 실행 링크를 붙여넣으세요';
 
   @override
-  String get remoteManagedRestartConfirm =>
-      '이 앱에서 해당 호스트에 실행한 DSH를 중지한 후 다시 시작합니다. 다른 기기의 대화나 파일 전송도 중단될 수 있습니다. 사용자가 없는지 확인하세요. 다시 연결하면 현재 대화가 계속 선택됩니다.';
+  String get remoteManagedRestartConfirm => '진행 중인 대화와 전송이 중단돼요. 다른 기기에도 영향을 줘요.';
 
   @override
-  String get remoteManagedRestarting => '원격 DSH를 다시 시작하고 있습니다. 다시 연결되면 메시지를 보낼 수 있습니다.';
+  String get remoteManagedRestarting => 'DSH 다시 시작 중…';
 
   @override
-  String get remoteManagedRestarted => '원격 DSH를 다시 시작하고 연결했습니다.';
+  String get remoteManagedRestarted => 'DSH를 다시 시작했어요';
 
   @override
-  String get remoteManagedRestartFailed => '원격 DSH를 다시 시작하지 못했습니다. 원격 호스트에서 연결 상태를 확인하고 다시 시도하세요.';
+  String get remoteManagedRestartFailed => 'DSH를 다시 시작하지 못했어요. 원격 호스트에서 연결을 확인하고 다시 시도하세요';
 
   @override
-  String get remoteManagedRestartChanged => '호스트 또는 연결이 변경되어 다시 시작을 중단했습니다. 대상을 확인하고 다시 연결하세요.';
+  String get remoteManagedRestartChanged => '호스트나 연결이 바뀌어 다시 시작을 중단했어요';
 
   @override
   String remoteWindowsJobHint(String command, String mode) {
-    return 'Windows에서 명령 도구를 시작할 수 없습니다. 다른 사용자가 없는지 확인한 뒤 관리형 DSH를 중지하고 Windows 데스크톱 터미널에서 다음 명령을 실행해 보세요.\n$command\n터미널을 열어 둔 채 SSH 호스트 설정에서 ‘$mode’를 선택하고 시작 URL을 붙여넣은 다음 다시 시도하세요.';
+    return 'Windows에서 명령 도구를 시작하지 못했어요. 관리형 DSH를 중지하고 Windows 터미널에서 실행하세요\n$command\n터미널을 열어 둔 채 호스트 설정에서 ‘$mode’를 선택하고 실행 링크를 붙여넣으세요.';
   }
 
   @override
   String get remoteNetworkDirectDetails => '직접 연결 세부정보';
 
   @override
-  String get remoteNetworkDirectExplain => '연결 요청 이후 경과 시간입니다. 로컬 주소를 교환해도 직접 연결되지 않을 수 있습니다.';
+  String get remoteNetworkDirectExplain => '연결 요청을 보낸 시점부터 계산';
 
   @override
   String get remoteNetworkAccepted => '요청 수락';
@@ -28105,40 +28042,37 @@ class L10nKo extends L10n {
   String get remoteWorkspaceNewSubgroup => '하위 그룹 만들기';
 
   @override
-  String get remoteSshSingleHostBlock =>
-      'HostName, User, Port 또는 IdentityFile을 포함한 Host 블록 하나를 붙여넣으세요. 와일드카드, ProxyJump 및 ProxyCommand는 지원하지 않습니다.';
+  String get remoteSshSingleHostBlock => 'Host 블록을 하나만 붙여넣으세요. 와일드카드, ProxyJump, ProxyCommand는 지원하지 않아요';
 
   @override
-  String get remoteSshChooseKeyHere => 'SSH 주소를 입력했습니다. IdentityFile은 원래 기기의 경로입니다. 이 기기에서 개인 키를 선택하세요.';
+  String get remoteSshChooseKeyHere => 'SSH 주소를 채웠어요. 이 기기에서 개인 키를 선택하세요';
 
   @override
-  String get remoteNetworkWifiRetry => '호스트와 같은 Wi-Fi로 돌아오면 다시 연결을 눌러 직접 연결을 재시도할 수 있습니다. 현재 연결이 잠시 끊깁니다.';
+  String get remoteNetworkWifiRetry => '호스트와 같은 Wi-Fi로 돌아오면 다시 연결해 직접 연결을 시도할 수 있어요';
 
   @override
   String get remoteSshCredentialsReadFailed => '이 호스트의 로그인 정보를 읽지 못했습니다.';
 
   @override
+  String get remoteSshReenterTitle => '인증 정보를 다시 입력할까요?';
+
+  @override
   String get remoteSshReenter => '인증 정보 다시 입력';
 
   @override
-  String get remoteSshReenterHint =>
-      '다시 읽어 성공한 항목은 유지합니다. 키 암호를 포함한 나머지 정보를 다시 입력하세요. 저장하면 읽지 못한 채 비워 둔 항목은 삭제됩니다. 편집을 취소하면 저장된 정보는 바뀌지 않습니다.';
-
-  @override
-  String get remotePairEntry => 'QR 코드로 컴퓨터 페어링';
+  String get remoteSshReenterHint => '읽을 수 있는 인증 정보는 유지돼요. 나머지를 입력하세요. 저장할 때 읽지 못했고 비어 있는 항목은 삭제돼요.';
 
   @override
   String get remotePairTitle => '컴퓨터 페어링';
 
   @override
-  String get remotePairSubtitle => 'Remote 계정 없이 바로 연결하며, DeepSeek 비밀번호나 로그인 자격 증명은 전송되지 않아요';
+  String get remotePairSubtitle => 'Remote 계정이 필요 없고 비밀번호도 전송하지 않아요';
 
   @override
   String get remotePairNeedsDeepSeek => '먼저 DeepSeek에 로그인하세요';
 
   @override
-  String get remotePairNeedsDeepSeekBody =>
-      '먼저 DSH Go에서 DeepSeek 계정에 로그인해 주세요.\n\n페어링에는 이 휴대폰을 구분하기 위한 계정 ID만 사용되며, 비밀번호, 쿠키 또는 토큰은 전송되지 않아요.';
+  String get remotePairNeedsDeepSeekBody => '페어링은 계정 ID로 이 휴대폰을 표시해요. 비밀번호는 전송하지 않아요.';
 
   @override
   String get remotePairScanHint => '컴퓨터 Remote 플러그인의 페어링 QR 코드를 비춰 주세요';
@@ -28159,10 +28093,10 @@ class L10nKo extends L10n {
   String get remotePairImageNoCode => '이 이미지에서 QR 코드를 찾지 못했어요';
 
   @override
-  String get remotePairCameraDenied => '카메라 권한이 없어요. 시스템 설정에서 허용하거나 \'사진에서 인식\' 또는 \'페어링 링크 붙여넣기\'를 사용하세요.';
+  String get remotePairCameraDenied => '카메라 권한이 없어요. 설정에서 허용하거나 사진에서 인식하세요';
 
   @override
-  String get remotePairCameraFailed => '카메라를 열 수 없어요. \'사진에서 인식\' 또는 \'페어링 링크 붙여넣기\'를 사용해 보세요.';
+  String get remotePairCameraFailed => '카메라를 열지 못했어요. 사진에서 인식하거나 페어링 링크를 붙여넣으세요';
 
   @override
   String get remotePairSystemScan => '스캔';
@@ -28186,7 +28120,7 @@ class L10nKo extends L10n {
   String get remotePairFingerprint => '컴퓨터 지문';
 
   @override
-  String get remotePairFingerprintHint => '컴퓨터의 Remote 플러그인에 표시된 지문과 일치하는지 확인한 뒤 계속하세요.';
+  String get remotePairFingerprintHint => '컴퓨터의 Remote 플러그인에 표시된 지문과 같을 때만 계속하세요';
 
   @override
   String get remotePairConfirm => '맞아요, 이 컴퓨터와 페어링';
@@ -28206,10 +28140,10 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get remotePairCodeHint => '컴퓨터의 Remote 플러그인에 입력한 뒤 \'연결 확인\'을 누르세요. 휴대폰에서는 기다리기만 하면 돼요.';
+  String get remotePairCodeHint => '컴퓨터의 Remote 플러그인에 입력하고 확인을 누르세요';
 
   @override
-  String get remotePairOneAttempt => '기회는 한 번뿐이에요. 잘못 입력하면 페어링이 무효화되며, 컴퓨터에서 QR 코드를 새로 생성해 다시 스캔해야 해요.';
+  String get remotePairOneAttempt => '한 번만 입력할 수 있어요. 틀리면 다시 스캔해야 해요';
 
   @override
   String remotePairWaiting(String countdown) {
@@ -28232,7 +28166,7 @@ class L10nKo extends L10n {
 
   @override
   String remotePairOtherServerBody(String server) {
-    return '이 QR 코드는 현재 Remote 서버와 다른 $server 서버에서 생성되었어요.\n\n해당 서버로 전환해 페어링을 계속할까요? 양쪽 로그인은 각각 유지돼요.';
+    return '이 QR 코드는 $server에서 만들었어요. 전환해도 두 로그인은 모두 유지돼요.';
   }
 
   @override
@@ -28254,14 +28188,13 @@ class L10nKo extends L10n {
   String get remotePairErrExpired => 'QR 코드가 만료되었거나 이미 사용되었어요. 컴퓨터에서 새로 생성하세요.';
 
   @override
-  String get remotePairErrCodeRejected => '인증 코드를 잘못 입력해 이번 페어링이 무효화되었어요. 컴퓨터에서 QR 코드를 새로 생성해 다시 스캔하세요.';
+  String get remotePairErrCodeRejected => '코드가 틀려 페어링이 무효가 됐어요. 컴퓨터에서 새 QR 코드를 만드세요';
 
   @override
   String get remotePairErrCancelled => '페어링이 취소되었어요';
 
   @override
-  String get remotePairErrAccountConflict =>
-      '이 휴대폰에 컴퓨터와 다른 Remote 계정이 로그인되어 있어요.\n\n기존 로그인은 그대로 유지돼요. 변경하려면 먼저 현재 Remote 계정에서 로그아웃하세요.';
+  String get remotePairErrAccountConflict => '이 컴퓨터는 다른 Remote 계정을 쓰고 있어요. 바꾸려면 먼저 현재 계정에서 로그아웃하세요.';
 
   @override
   String get remotePairErrIdentity => '기기 확인이 일치하지 않아 페어링을 중단했어요. 컴퓨터에서 QR 코드를 새로 생성하세요.';
@@ -28287,7 +28220,7 @@ class L10nKo extends L10n {
   String get remotePairDone => '완료';
 
   @override
-  String get remotePairErrPinSave => '페어링은 완료되었지만 컴퓨터 지문을 저장하지 못했어요. 컴퓨터에서 QR 코드를 새로 생성해 다시 스캔하세요.';
+  String get remotePairErrPinSave => '페어링했지만 컴퓨터 지문을 저장하지 못했어요. 다시 스캔하세요';
 
   @override
   String get stateWorkspaceFilesHint => '현재 워크스페이스에 업로드된 파일:';
@@ -28329,7 +28262,7 @@ class L10nKo extends L10n {
   String get remoteWebPairingRequired => '연결 권한이 만료되었어요. 호스트에 다시 연결하거나 다시 페어링하세요.';
 
   @override
-  String get remoteWebHostNotReady => '호스트 웹 페이지가 아직 준비되지 않았어요. DSH Web을 시작하고 Remote 플러그인을 0.6.6 이상으로 업데이트하세요.';
+  String get remoteWebHostNotReady => '호스트의 웹 버전이 준비되지 않았어요. DSH Web을 시작하고 Remote 플러그인을 0.6.6 이상으로 업데이트하세요';
 
   @override
   String get remoteWebReconnect => '연결이 끊어졌어요. 호스트에 다시 연결한 뒤 열어 주세요.';
@@ -29121,7 +29054,7 @@ class L10nKo extends L10n {
   String get selfUpdateEndWaiting => '그만 기다리기';
 
   @override
-  String get backupRecordFailed => '복구 기록을 기기에 저장하지 못했어요. 위의 대화 ID를 메모해 두고 대상 호스트에서 확인한 뒤 중복 가져오기 하지 마세요.';
+  String get backupRecordFailed => '복구 기록을 저장하지 못했어요. 위의 대화 ID를 적어 두고 호스트에서 확인하세요. 다시 가져오지 마세요.';
 
   @override
   String get backupSearchKeywords => '백업,복구,마이그레이션,대화 복사,동기화,backup,restore';
@@ -29130,38 +29063,45 @@ class L10nKo extends L10n {
   String get backupTitle => '대화 백업';
 
   @override
-  String get backupHint =>
-      '대화를 휴대폰에 저장해 두면 다른 호스트의 워크스페이스에도 복구할 수 있어요. 복구 시 새 대화가 생성되며 첨부 파일, 소스 파일, 대화 간 연결은 포함되지 않아요.';
+  String get backupHint => '휴대폰에 저장해 다른 호스트로 복구할 수 있어요. 첨부 파일과 소스는 제외돼요';
 
   @override
-  String get backupCancelled => '취소했어요. 이전에 저장한 백업은 그대로 사용할 수 있어요.';
+  String get backupCancelled => '취소했어요. 저장된 백업은 그대로 있어요';
 
   @override
-  String get backupUnknown => '복구 결과를 알 수 없어 자동으로 다시 가져오지 않아요. 대상 호스트에 다시 연결해 조회하거나 대상 기기에서 직접 확인해 주세요.';
+  String get backupUnknown => '복구가 끝났는지 알 수 없어요. 해당 호스트에 연결해 확인하세요';
 
   @override
   String backupPartial(String id) {
-    return '대상 호스트에 대화가 생성되었지만(ID: $id) 기록이 일부 누락되었을 수 있어요. 먼저 확인하고 중복 가져오기 하지 마세요.';
+    return '대화를 만들었지만(ID: $id) 기록이 완전하지 않을 수 있어요. 먼저 확인하고 다시 가져오지 마세요';
   }
 
   @override
   String backupFailed(String code) {
-    return '작업에 실패했어요($code). 네트워크와 저장 공간을 확인한 뒤 다시 시도해 주세요.';
+    return '실패했어요($code). 네트워크와 저장 공간을 확인하고 다시 시도하세요';
   }
 
   @override
   String backupSaved(int count) {
-    return '백업 $count개를 저장했어요.';
+    return '백업 $count개를 저장했어요';
   }
 
   @override
   String backupSavedCloseFailed(int count) {
-    return '백업 $count개를 저장했어요. 원본 호스트의 내보내기 세션이 즉시 닫히지 않았지만 연결이 끊기거나 유휴 상태가 되면 자동으로 해제돼요.';
+    return '백업 $count개를 저장했어요. 내보내기는 곧 호스트에서 종료돼요';
   }
 
   @override
-  String backupRestoreConfirm(String title, String workspace) {
-    return '\'$title\' 대화를 \'$workspace\' 워크스페이스로 복구할까요? 기존 기록을 덮어쓰지 않고 새 대화를 만들어요.';
+  String get backupRestoreAction => '복구';
+
+  @override
+  String backupRestoreBody(String workspace) {
+    return '‘$workspace’에 새 대화를 만들어요. 기존 기록은 덮어쓰지 않아요.';
+  }
+
+  @override
+  String backupRestoreTitle(String title) {
+    return '‘$title’을(를) 복구할까요?';
   }
 
   @override
@@ -29171,20 +29111,20 @@ class L10nKo extends L10n {
 
   @override
   String backupRestoredDetached(String id) {
-    return '기록은 복구되었지만 워크스페이스에 연결되지 않았어요(ID: $id). 대상 호스트에서 직접 찾아보시고 중복 가져오기 하지 마세요.';
+    return '복구했지만(ID: $id) 워크스페이스에 넣지 못했어요. 호스트에서 찾아보세요';
   }
 
   @override
-  String get backupOriginalDevice => '원래 Remote 기기 신원으로 대상 호스트에 다시 연결한 뒤 조회해 주세요.';
+  String get backupOriginalDevice => '복구할 때 쓴 Remote 로그인으로 확인하세요';
 
   @override
-  String get backupStorageFailed => '백업을 읽지 못했어요. 앱 저장 공간과 시스템 키를 확인해 주세요. 기존 백업은 지워지지 않고 안전해요.';
+  String get backupStorageFailed => '백업을 읽지 못했어요. 기존 백업은 그대로 있어요';
 
   @override
-  String get backupConnectHost => '페어링된 Remote 호스트에 연결하면 백업하거나 복구할 수 있어요.';
+  String get backupConnectHost => 'Remote 호스트에 연결하면 백업하고 복구할 수 있어요';
 
   @override
-  String get backupNoWorkspace => '호스트 워크스페이스를 불러오는 중… 아직 없다면 호스트에서 먼저 만들어 주세요.';
+  String get backupNoWorkspace => '호스트에 아직 워크스페이스가 없어요';
 
   @override
   String get backupWorkspace => '전체 워크스페이스';
@@ -29193,10 +29133,10 @@ class L10nKo extends L10n {
   String get backupToPhone => '휴대폰에 백업';
 
   @override
-  String get backupExportUnsupported => '이 호스트는 아직 내보내기를 지원하지 않아요. Remote 플러그인을 먼저 업데이트해 주세요.';
+  String get backupExportUnsupported => '백업하려면 호스트의 Remote 플러그인을 업데이트하세요';
 
   @override
-  String get backupImportUnsupported => '이 호스트는 아직 복구를 지원하지 않아요. Remote 플러그인을 먼저 업데이트해 주세요.';
+  String get backupImportUnsupported => '복구하려면 호스트의 Remote 플러그인을 업데이트하세요';
 
   @override
   String get backupPending => '확인이 필요한 복구';
@@ -29205,25 +29145,34 @@ class L10nKo extends L10n {
   String get backupCheck => '조회';
 
   @override
-  String get backupAcknowledge => '대상 호스트에서 확인 완료';
+  String get backupAcknowledgeBody => '지우면 다시 가져올 수 있지만 대화가 중복될 수 있어요.';
 
   @override
-  String get backupAcknowledgeConfirm => '대상 호스트에서 확인을 마치셨나요? 이 확인 대기 기록을 지우면 다시 수동으로 가져올 수 있지만 중복 대화가 생길 수 있어요.';
+  String get backupAcknowledgeTitle => '호스트에서 이미 확인했나요?';
+
+  @override
+  String get backupAcknowledge => '호스트에서 확인함';
 
   @override
   String get backupOnPhone => '휴대폰의 백업';
 
   @override
-  String get backupEmpty => '아직 저장된 백업이 없어요. 백업은 이 휴대폰에만 저장되며 앱을 삭제하면 함께 사라져요.';
+  String get backupEmptyTitle => '아직 백업이 없어요';
+
+  @override
+  String get backupEmpty => '백업은 이 휴대폰에만 있어요. 앱을 삭제하면 함께 지워져요';
 
   @override
   String get backupRestore => '현재 워크스페이스로 복구';
 
   @override
-  String get backupDeleteConfirm => '이 휴대폰의 백업과 복구 기록을 삭제할까요? 호스트의 원본 대화는 영향을 받지 않아요.';
+  String get backupDeleteBody => '복구 기록도 삭제돼요. 호스트의 대화는 그대로 남아요.';
 
   @override
-  String get backupOnlyNew => '백업 이후 새 메시지가 없는 대화 건너뛰기';
+  String get backupDeleteTitle => '이 백업을 삭제할까요?';
+
+  @override
+  String get backupOnlyNew => '새 메시지가 없는 대화 건너뛰기';
 
   @override
   String get backupNoNewMessages => '선택한 대화의 백업이 최신 상태입니다.';
@@ -29232,20 +29181,22 @@ class L10nKo extends L10n {
   String get backupOfflineTitle => '오프라인 대화';
 
   @override
-  String get backupOfflineSave => '오프라인 대화 저장 또는 업데이트';
+  String get backupOfflineSave => '오프라인으로 저장';
 
   @override
-  String get backupOfflineHint =>
-      '대화 하나를 선택하면 질문과 답변의 텍스트만 이 기기에 암호화해 저장합니다. 컴퓨터가 꺼져 있어도 읽을 수 있고 다시 연결한 뒤 직접 업데이트할 수 있습니다.';
+  String get backupOfflineHint => '대화를 하나 고르면 텍스트를 암호화해 저장하고 오프라인에서도 볼 수 있어요';
 
   @override
-  String get backupOfflineDelete => '이 기기의 오프라인 사본을 삭제할까요? 호스트의 원본 대화는 유지됩니다.';
+  String get backupOfflineDeleteBody => '호스트의 대화는 그대로 남아요.';
+
+  @override
+  String get backupOfflineDelete => '이 오프라인 대화를 삭제할까요?';
 
   @override
   String get backupOfflineUpdated => '오프라인 대화가 최신 상태입니다.';
 
   @override
-  String get backupOfflineFailed => '오프라인 사본을 읽을 수 없습니다. 원래 호스트에 다시 연결한 뒤 업데이트하세요.';
+  String get backupOfflineFailed => '읽지 못했어요. 호스트에 연결해 업데이트하세요';
 
   @override
   String get backupOfflineSearch => '질문과 답변 검색';

@@ -226,10 +226,12 @@ Future<void> showNumberSheet(
   required Future<bool> Function() onReset,
   String? suffix,
   FieldCountUnit? countUnit,
+  String? hint,
 }) => showFieldSheet<void>(
   context,
   (_) => NumberFieldSheet(
     title: title,
+    hint: hint,
     meta: meta,
     unit: unit,
     suffix: suffix,
@@ -255,9 +257,13 @@ class NumberFieldSheet extends StatefulWidget {
     required this.onReset,
     this.suffix,
     this.countUnit,
+    this.hint,
   });
 
   final String title;
+
+  /// What the number does, for a setting whose row says nothing of it.
+  final String? hint;
   final SchemaMeta meta;
   final FieldUnit unit;
 
@@ -491,7 +497,10 @@ class _NumberFieldSheetState extends State<NumberFieldSheet> with _AcknowledgedS
                       },
               ),
             ),
-          SheetHelper(helper: _helper, error: _error),
+          SheetHelper(
+            helper: [widget.hint, _helper].where((line) => line != null && line.isNotEmpty).join('\n'),
+            error: _error,
+          ),
         ],
       ),
     );
@@ -707,9 +716,7 @@ class _TextFieldSheetState extends State<TextFieldSheet> with _AcknowledgedSheet
 
   void _submit() {
     if (_busy) return;
-    final text = _multiline || widget.meta.role == 'regexp'
-        ? _controller.text
-        : _controller.text.trim();
+    final text = _multiline || widget.meta.role == 'regexp' ? _controller.text : _controller.text.trim();
     if (text.isEmpty) {
       if (widget.modified) {
         unawaited(_save(widget.onReset));
@@ -1482,7 +1489,9 @@ class _ObjectItemPageState extends State<_ObjectItemPage> {
 
   bool get _edited =>
       !jsonEquals(_draft, widget.initial) ||
-      _controllers.entries.any((e) => e.value.text != (widget.initial[e.key] == null ? '' : '${widget.initial[e.key]}'));
+      _controllers.entries.any(
+        (e) => e.value.text != (widget.initial[e.key] == null ? '' : '${widget.initial[e.key]}'),
+      );
 
   @override
   void dispose() {

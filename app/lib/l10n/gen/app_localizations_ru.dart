@@ -2062,9 +2062,6 @@ class L10nRu extends L10n {
   String get agentBackendNotInstalled => 'Не установлен';
 
   @override
-  String get agentBackendInstallComponent => 'Нажмите для установки';
-
-  @override
   String get agentBackendInstalling => 'Установка…';
 
   @override
@@ -2090,7 +2087,7 @@ class L10nRu extends L10n {
 
   @override
   String agentBackendLoginHint(String name) {
-    return 'Вход в $name не выполнен. Запустите его на хосте один раз для входа или следуйте подсказке после начала чата.';
+    return 'В $name не выполнен вход. Войдите один раз на хосте или по подсказке в чате';
   }
 
   @override
@@ -2157,8 +2154,7 @@ class L10nRu extends L10n {
   String get agentOpenTimeout => 'Хост не отвечает; попробуйте чуть позже';
 
   @override
-  String get agentSubmitUnsure =>
-      'Неизвестно, дошло ли сообщение. Проверьте, появилось ли оно в чате, прежде чем отправлять снова';
+  String get agentSubmitUnsure => 'Неясно, дошло ли сообщение. Проверьте чат, прежде чем отправлять снова';
 
   @override
   String get agentProvidersNone => 'Сервисы моделей ещё не подключены';
@@ -2189,7 +2185,7 @@ class L10nRu extends L10n {
   String get agentProvidersCustom => 'Свой адрес';
 
   @override
-  String get agentProvidersCustomHint => 'Укажите URL и ключ для сервиса, совместимого с API OpenAI или Anthropic';
+  String get agentProvidersCustomHint => 'Сервис, совместимый с OpenAI или Anthropic';
 
   @override
   String get agentProvidersNote => 'Данные входа и ключи хранятся на хосте и применяются к новым чатам';
@@ -2240,8 +2236,7 @@ class L10nRu extends L10n {
   String get agentProviderBrowserHint => 'Завершите вход в браузере, затем вернитесь сюда';
 
   @override
-  String get agentProviderPasteHint =>
-      'После входа вставьте сюда адрес из адресной строки браузера или код со страницы';
+  String get agentProviderPasteHint => 'После входа вставьте сюда адрес из браузера или показанный код';
 
   @override
   String agentProviderDone(String name) {
@@ -2264,7 +2259,7 @@ class L10nRu extends L10n {
   String get agentEndpointsEdit => 'Изменить адрес';
 
   @override
-  String get agentEndpointsHint => 'Сервис с поддержкой API OpenAI или Anthropic: укажите URL, ключ и названия моделей';
+  String get agentEndpointsHint => 'Адрес, ключ и модели; совместимо с OpenAI или Anthropic';
 
   @override
   String get agentEndpointsNote => 'После сохранения модели появятся в списке моделей нового чата';
@@ -2285,11 +2280,6 @@ class L10nRu extends L10n {
   String get agentEndpointModelsMissing => 'Укажите хотя бы одну модель';
 
   @override
-  String agentEndpointSaved(String name) {
-    return 'Сохранено: $name';
-  }
-
-  @override
   String get modelChannelsTitle => 'Каналы моделей';
 
   @override
@@ -2299,9 +2289,6 @@ class L10nRu extends L10n {
   String modelChannelsOf(String name) {
     return 'Каналы моделей $name';
   }
-
-  @override
-  String get modelChannelsOneHint => 'Новые чаты работают через аккаунт или один из каналов ниже';
 
   @override
   String get modelChannelsManyHint => 'Можно подключить сразу несколько каналов и выбирать модель прямо в чате';
@@ -2320,16 +2307,6 @@ class L10nRu extends L10n {
 
   @override
   String get modelChannelsAccounts => 'Чем пользуется каждый агент';
-
-  @override
-  String get modelChannelsAccountsNote =>
-      'Вход через аккаунт у каждого агента свой и не делится между ними; нажмите, чтобы войти или сменить канал.';
-
-  @override
-  String get modelChannelsAccount => 'Вход через аккаунт';
-
-  @override
-  String get modelChannelsAll => 'Управление всеми каналами';
 
   @override
   String get modelChannelsDshHint => 'Собственные каналы и подписки DSH';
@@ -2351,21 +2328,12 @@ class L10nRu extends L10n {
   String get modelChannelsUnsupported => 'Этот хост ещё не поддерживает каналы моделей — сначала обновите его';
 
   @override
-  String get modelChannelAddresses => 'Адреса';
-
-  @override
-  String get modelChannelOfficial => 'официальный адрес';
-
-  @override
   String get modelChannelGeminiUrlHint => 'Оставьте пустым для официального адреса Google';
 
   @override
   String modelChannelKeyKeep(String tail) {
-    return 'Оставьте пустым, чтобы сохранить текущий ключ ($tail); новый ключ синхронизируется со всеми использующими его агентами';
+    return 'Пусто — оставить ключ ($tail); новый получат все использующие его агенты';
   }
-
-  @override
-  String get modelChannelUsers => 'Для кого';
 
   @override
   String get modelChannelNoUsers => 'С текущими параметрами ни один агент не сможет использовать этот канал';
@@ -2374,7 +2342,7 @@ class L10nRu extends L10n {
   String get modelChannelSwitches => 'Если включить, новые чаты этого агента перейдут на данный канал';
 
   @override
-  String get modelChannelDshNote => 'DSH хранит ключи отдельно: чтобы включить, введите этот ключ выше ещё раз';
+  String get modelChannelDshNote => 'DSH хранит ключи сам. Чтобы включить, введите ключ выше ещё раз';
 
   @override
   String get modelChannelDshNeedsKey => 'Для передачи ключа в DSH введите его ещё раз';
@@ -2382,14 +2350,6 @@ class L10nRu extends L10n {
   @override
   String modelChannelGiveFailed(String names) {
     return 'Канал сохранён, но не удалось передать его агентам: $names';
-  }
-
-  @override
-  String get modelChannelModelsWait => 'Список загрузится автоматически после ввода адреса и ключа';
-
-  @override
-  String modelChannelModelsFound(int count) {
-    return 'Найдено моделей: $count. Нажмите «Выбрать», чтобы отметить нужные';
   }
 
   @override
@@ -2405,18 +2365,14 @@ class L10nRu extends L10n {
 
   @override
   String modelChannelModelsManual(String reason) {
-    return 'Не удалось получить список автоматически ($reason). Введите названия моделей вручную через запятую';
+    return 'Не удалось получить модели ($reason). Введите их через запятую';
   }
-
-  @override
-  String get modelChannelModelsPick => 'Выберите нужные модели';
 
   @override
   String get modelChannelRemove => 'Удалить канал';
 
   @override
-  String get modelChannelRemoveBody =>
-      'Канал будет отключён у всех использующих его агентов — они вернутся к входу через аккаунт.';
+  String get modelChannelRemoveBody => 'Использующие его агенты вернутся ко входу по аккаунту.';
 
   @override
   String get agentSettingsChannels => 'Каналы моделей';
@@ -2512,20 +2468,18 @@ class L10nRu extends L10n {
   String get agentScanOffPathTag => 'Вне PATH';
 
   @override
-  String get agentScanOffPathHint =>
-      'CLI найден в стандартной папке инструментов вне PATH терминала. DSH Go всё равно может запускать его напрямую.';
+  String get agentScanOffPathHint => 'Не в PATH терминала, но DSH Go может его использовать';
 
   @override
   String agentScanNeedsComponentHint(String name) {
-    return '$name CLI найден; установите компонент запуска, чтобы работать с ним в DSH Go.';
+    return 'Установите компонент, чтобы использовать $name';
   }
 
   @override
   String get agentScanInstallComponent => 'Установить компонент';
 
   @override
-  String get agentScanBrokenFallback =>
-      'Файл найден, но проверка завершилась ошибкой. Повторите сканирование или укажите путь ниже.';
+  String get agentScanBrokenFallback => 'Программа найдена, но не запустилась. Повторите поиск или укажите путь ниже';
 
   @override
   String get agentScanCustomPath => 'Свой путь к CLI';
@@ -2534,8 +2488,7 @@ class L10nRu extends L10n {
   String get agentScanAutoDetect => 'Автоопределение';
 
   @override
-  String get agentScanCustomPathHint =>
-      'Укажите полный путь к исполняемому файлу. Оставьте пустым для автоопределения.';
+  String get agentScanCustomPathHint => 'Пусто — автоматическое определение';
 
   @override
   String get agentScanBrowseFile => 'Выбрать файл';
@@ -2556,8 +2509,7 @@ class L10nRu extends L10n {
   String get agentScanManualConfig => 'Указать путь к движку вручную';
 
   @override
-  String get agentScanManualConfigHint =>
-      'Укажите путь к исполняемому файлу Claude, Codex и других агентов на этом хосте';
+  String get agentScanManualConfigHint => 'Укажите путь, если не нашлось автоматически';
 
   @override
   String get agentWslTitle => 'WSL';
@@ -2566,8 +2518,7 @@ class L10nRu extends L10n {
   String get agentWslScanToggle => 'Сканировать CLI в WSL';
 
   @override
-  String get agentWslNoAutoWake =>
-      'Сканируются только запущенные дистрибутивы. Спящие показывают прошлый снимок и не запускаются автоматически.';
+  String get agentWslNoAutoWake => 'Проверяются запущенные дистрибутивы; для спящих — прошлый результат';
 
   @override
   String get agentWslRunning => 'Запущен';
@@ -2596,8 +2547,7 @@ class L10nRu extends L10n {
   String get agentStartupSubtitle => 'Движок, открываемый при запуске';
 
   @override
-  String get agentStartupNote =>
-      'Сохраняется для каждого хоста. Смена чата или открытие истории не перезапишут настройку.';
+  String get agentStartupNote => 'Отдельно для каждого хоста';
 
   @override
   String get agentStartupLastUsed => 'Как в прошлый раз';
@@ -2609,8 +2559,7 @@ class L10nRu extends L10n {
   String get agentStartupUnavailable => 'Сейчас не обнаружен';
 
   @override
-  String get agentOpenCwdMissing =>
-      'Рабочий каталог на хосте отсутствует или недоступен. Восстановите доступ и повторите попытку.';
+  String get agentOpenCwdMissing => 'Рабочая папка на хосте недоступна. Восстановите её и повторите';
 
   @override
   String agentRemoveNpm(String name) {
@@ -2619,7 +2568,7 @@ class L10nRu extends L10n {
 
   @override
   String get agentRemoveNpmConfirm =>
-      'Будут удалены только глобальные пакеты npm, установленные DSH Go на этом хосте. Другие приложения и устройства также потеряют доступ к этим командам. Установленные отдельно компоненты, данные входа и история чатов сохранятся.';
+      'Глобальные пакеты npm, установленные DSH Go, удалятся; другие приложения тоже потеряют эти команды. Входы и чаты сохранятся.';
 
   @override
   String get channelOfficial => 'Официальный вход';
@@ -2659,15 +2608,13 @@ class L10nRu extends L10n {
 
   @override
   String get channelGatewayUrlInvalid =>
-      'Укажите HTTPS-адрес. Локальный шлюз также поддерживает HTTP для localhost и частных IP-адресов. Не указывайте учётные данные, параметры запроса и ключи.';
+      'Введите адрес HTTPS без учётных данных и параметров. Для локальных и частных адресов подходит HTTP';
 
   @override
-  String get channelTransportGatewayHint =>
-      'Через локальный шлюз хоста: трансляция между протоколами, переключение без перезапуска и резервирование';
+  String get channelTransportGatewayHint => 'Через хост: любые протоколы, мгновенная смена, резервирование';
 
   @override
-  String get channelTransportDirectHint =>
-      'Записывает адрес и ключ прямо в конфигурацию агента; только для совместимых протоколов, для смены нужен перезапуск сессии';
+  String get channelTransportDirectHint => 'Только для агентов с тем же протоколом; после смены нужен перезапуск чата';
 
   @override
   String get channelTranslated => 'Трансляция протокола';
@@ -2720,7 +2667,7 @@ class L10nRu extends L10n {
 
   @override
   String get channelAgentNote =>
-      'Канал через шлюз вступает в силу со следующего сообщения; при прямом подключении или переходе с официального входа нужно перезапустить активные сессии.';
+      'Каналы шлюза действуют со следующего сообщения; в остальных случаях нужен перезапуск чатов';
 
   @override
   String get channelAgentSubtitle => 'Официальный вход или любой канал ниже — переключение в одно нажатие';
@@ -2729,8 +2676,7 @@ class L10nRu extends L10n {
   String get channelAllView => 'Все каналы';
 
   @override
-  String get channelAccountsNote =>
-      'Официальный вход у каждого агента свой и не делится между ними; нажмите на агента, чтобы увидеть все его варианты.';
+  String get channelAccountsNote => 'Официальный вход у каждого агента свой';
 
   @override
   String channelProtocolCount(int count) {
@@ -2804,41 +2750,39 @@ class L10nRu extends L10n {
   String get channelCodexWindow => 'Лимит ввода Codex в токенах';
 
   @override
-  String get channelCodexWindowHint =>
-      'Выберите свою модель и укажите лимит ввода по данным провайдера. Оставьте поле пустым для автоопределения. Изменения вступят в силу после перезапуска чата.';
+  String get channelCodexWindowHint => 'Лимит от провайдера; пусто — автоматически. После перезапуска чата';
 
   @override
   String get channelCodexWindowInvalid =>
       'Укажите целое положительное число или оставьте поле пустым для автоопределения.';
 
   @override
-  String get channelCodexWindowRaw =>
-      'Проверьте DSH_GO_CODEX_MODEL_WINDOWS в дополнительных переменных окружения ниже. Значением должен быть объект JSON.';
+  String get channelCodexWindowRaw => 'Переменная DSH_GO_CODEX_MODEL_WINDOWS ниже неверна: нужен объект JSON';
 
   @override
-  String get channelCatalogRestartTitle => 'Шлюз переключён, лимит контекста пока прежний';
+  String get channelCatalogRestartTitle => 'Перезапустить чаты Codex?';
 
   @override
   String channelCatalogRestartBody(String name) {
-    return 'Новые запросы через шлюз уже идут по каналу «$name». В запущенных чатах Codex пока действует прежний лимит контекста. При перезапуске каталог моделей обновится, а история и рабочая папка сохранятся.';
+    return 'Переключено на «$name». Лимит контекста обновится после перезапуска; история сохранится.';
   }
 
   @override
   String get channelCatalogRestartHint => 'Шлюз переключён. Перезапустите чаты Codex, чтобы обновить лимит контекста.';
 
   @override
-  String get channelRestartTitle => 'Активные сессии ещё идут по старому маршруту';
+  String get channelRestartTitle => 'Перезапустить текущие чаты?';
 
   @override
   String channelRestartBody(String agent, String name) {
-    return 'У $agent есть запущенные сессии. Перезапустите их сейчас, чтобы перевести на «$name» с сохранением истории и папки, или оставьте переключение только для новых чатов.';
+    return 'Текущие чаты $agent перейдут на «$name» после перезапуска. История сохранится.';
   }
 
   @override
   String get channelRestartLater => 'Только для новых чатов';
 
   @override
-  String get channelRestartNow => 'Перезапустить сессии сейчас';
+  String get channelRestartNow => 'Перезапустить';
 
   @override
   String channelRestarted(String name) {
@@ -2877,8 +2821,7 @@ class L10nRu extends L10n {
   String get channelSignInRow => 'Свой канал / API-ключ';
 
   @override
-  String get channelSignInRowHint =>
-      'Ретранслятор, агрегатор или ваш ключ — можно в любой момент переключать с официальным входом';
+  String get channelSignInRowHint => 'Сторонний сервис или свой ключ';
 
   @override
   String get channelPreset => 'Быстрые пресеты';
@@ -2904,8 +2847,7 @@ class L10nRu extends L10n {
   String get channelEndpointAdd => 'Добавить другой протокол';
 
   @override
-  String get channelEndpointAddHint =>
-      'Агрегатор может поддерживать несколько протоколов — один ключ подойдёт разным агентам';
+  String get channelEndpointAddHint => 'Один ключ для нескольких протоколов';
 
   @override
   String get channelModelsHint => 'Загрузите модели от провайдера или добавьте вручную ниже';
@@ -2932,8 +2874,7 @@ class L10nRu extends L10n {
   String get channelAdvanced => 'Дополнительные настройки';
 
   @override
-  String get channelAdvancedHint =>
-      'Способ подключения, уровни моделей, заголовок авторизации, резервирование, заголовки';
+  String get channelAdvancedHint => 'Подключение, уровни моделей, резерв';
 
   @override
   String get channelTransport => 'Способ подключения';
@@ -2942,8 +2883,7 @@ class L10nRu extends L10n {
   String get channelSlots => 'Уровни моделей (Claude Code)';
 
   @override
-  String get channelSlotsHint =>
-      'Какую модель Claude Code использует для каждого уровня; пустое поле — модель по умолчанию';
+  String get channelSlotsHint => 'Модель для каждого уровня; пусто — по умолчанию';
 
   @override
   String get channelSlotSubagent => 'Субагент';
@@ -3005,8 +2945,7 @@ class L10nRu extends L10n {
   String get channelUsers => 'Включить для агентов';
 
   @override
-  String get channelUsersNote =>
-      'Новые чаты включённых агентов пойдут через этот канал; через шлюз его смогут использовать и агенты с другим протоколом.';
+  String get channelUsersNote => 'Новые чаты идут через этот канал; через шлюз подойдёт любой протокол';
 
   @override
   String get channelModelDeclared => 'Заявлено сервисом';
@@ -3184,8 +3123,7 @@ class L10nRu extends L10n {
   String get agentHandoffTitle => 'Продолжить в другом агенте';
 
   @override
-  String get agentHandoffIntro =>
-      'Выберите агента, который продолжит работу. Сначала вы увидите передаваемый контекст — ничего не отправится без вашего подтверждения.';
+  String get agentHandoffIntro => 'Сначала покажем, что будет передано; отправка после подтверждения';
 
   @override
   String get agentHandoffNone => 'На этом хосте пока нет других готовых агентов.';
@@ -3196,8 +3134,7 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get agentHandoffPreview =>
-      'Это станет первым сообщением в поле ввода нового чата — перед отправкой его можно отредактировать.';
+  String get agentHandoffPreview => 'Появится в поле ввода нового чата; отредактируйте перед отправкой';
 
   @override
   String agentHandoffStart(String name) {
@@ -3299,15 +3236,13 @@ class L10nRu extends L10n {
   String get agentControlModeCustom => 'Использует настройки песочницы и подтверждений из конфигурации';
 
   @override
-  String get agentControlModeCodexPhone =>
-      'На телефоне нет песочницы, поэтому команды всё равно запрашивают подтверждение; выберите «Полный доступ», чтобы пропустить запросы';
+  String get agentControlModeCodexPhone => 'На телефоне нет песочницы; перед командами спрашивает';
 
   @override
   String get agentControlModeAsleepHint => 'Чат в спящем режиме — применится после пробуждения этого чата';
 
   @override
-  String get agentControlModeSyntheticNote =>
-      'Хост автоматически разрешает вызовы инструментов; вопросы и проверка планов по-прежнему остаются за вами.';
+  String get agentControlModeSyntheticNote => 'Хост сам разрешает инструменты; вопросы и планы решаете вы';
 
   @override
   String get agentControlModeResetBypass => 'Отключить полный пропуск';
@@ -3498,30 +3433,28 @@ class L10nRu extends L10n {
   String get agentModelStartEmpty => 'Начать пустой сеанс и загрузить модели';
 
   @override
-  String get agentModelStartHint =>
-      'До отправки первого сообщения можно выбрать модель и уровень рассуждения из доступных на хосте. При запуске сеанса черновик и вложения не отправляются.';
+  String get agentModelStartHint => 'Чтобы выбрать модель, запустите сеанс. Черновик не отправится';
 
   @override
   String agentModelLater(String name) {
-    return 'После первого чата с $name здесь появятся доступные модели и уровни размышления. До тех пор новые чаты используют его настройки по умолчанию.';
+    return 'После первого чата с $name здесь можно выбрать модель и глубину размышлений';
   }
 
   @override
   String agentModelOwn(String name) {
-    return '$name не предоставляет выбор моделей и использует собственные настройки.';
+    return 'У $name нет выбора моделей, используются его настройки';
   }
 
   @override
   String get agentPiChannelModels =>
-      'Сейчас Pi показывает только модели каналов DSH Go. Чтобы использовать встроенные модели Pi, проверьте вход в Pi и настройки ключей API на хосте.';
+      'Здесь только модели каналов DSH Go. Для моделей Pi проверьте вход и API-ключ Pi на хосте';
 
   @override
-  String get agentDshAcpModels =>
-      'В этом чате используется профиль acp DSH на хосте. Настройки моделей в веб-интерфейсе обычно меняют только профиль web, поэтому доступные модели могут отличаться.';
+  String get agentDshAcpModels => 'Используется профиль DSH acp хоста; модели могут отличаться от веб-версии';
 
   @override
   String get agentAgyGatewayModels =>
-      'Доступные модели и уровни рассуждения задаёт ACP-сервер Antigravity. При смене шлюза модели канала не добавляются автоматически. Если нужных моделей нет, проверьте настройки шлюза ACP на хосте и заново откройте сеанс.';
+      'Модели предоставляет Antigravity. Если каких-то нет, проверьте шлюз ACP на хосте и откройте чат снова';
 
   @override
   String agentImagesUnsupported(String name) {
@@ -3535,8 +3468,7 @@ class L10nRu extends L10n {
   String get agentGatewayFallback => 'Модель шлюза при отсутствии совпадения';
 
   @override
-  String get agentPiNoLevels =>
-      'Pi не передал уровни рассуждения для этой модели канала. Проверьте настройки рассуждения модели в файле Pi models.json на хосте.';
+  String get agentPiNoLevels => 'Pi не сообщает глубину размышлений для этой модели. Задайте её в models.json на хосте';
 
   @override
   String get agentCustomTitle => 'Свои агенты';
@@ -3609,8 +3541,7 @@ class L10nRu extends L10n {
   String get agentHostUse => 'Запускать агентов на этом компьютере';
 
   @override
-  String get agentHostUseHint =>
-      'Claude, Codex и другие агенты работают прямо на компьютере и не останавливаются при отключении телефона';
+  String get agentHostUseHint => 'Работа продолжается, даже если телефон отключится';
 
   @override
   String get agentHostTitle => 'Служба агентов на компьютере';
@@ -3666,7 +3597,7 @@ class L10nRu extends L10n {
 
   @override
   String get agentHostRemoveBody =>
-      'Активные агенты остановятся, а программа и автозапуск будут удалены. Чаты, каналы и настройки останутся на компьютере.';
+      'Запущенные агенты остановятся, программа удалится. Чаты, каналы и настройки сохранятся.';
 
   @override
   String get agentHostRemoveAction => 'Удалить';
@@ -3675,7 +3606,7 @@ class L10nRu extends L10n {
   String get agentHostStopTitle => 'Остановить агентов на компьютере?';
 
   @override
-  String get agentHostStopBody => 'Один из агентов ещё работает — текущий шаг не завершится. История чата сохранится.';
+  String get agentHostStopBody => 'Текущий ход не завершится. История чата сохранится.';
 
   @override
   String get agentHostStopAction => 'Остановить';
@@ -3700,8 +3631,7 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get agentInventoryAcpNote =>
-      'Показаны только серверы MCP, предоставленные DSH Go. Статус подключения неизвестен. Собственные серверы MCP, навыки, субагенты и инструкции CLI не считываются.';
+  String get agentInventoryAcpNote => 'Только MCP-серверы от DSH Go; их состояние неизвестно';
 
   @override
   String get agentInventoryUnread => 'Не считано';
@@ -3956,7 +3886,7 @@ class L10nRu extends L10n {
 
   @override
   String agentSettingsDefaultsHint(String name) {
-    return 'Действует только для новых чатов; «По умолчанию» оставляет выбор за $name.';
+    return 'Только для новых чатов. «По умолчанию» — настройки $name';
   }
 
   @override
@@ -3978,14 +3908,17 @@ class L10nRu extends L10n {
 
   @override
   String get agentCodexPackageMissing =>
-      'Нет пакета Codex для этой платформы. Проверьте его наличие в реестре npm и повторите поиск в настройках агента или укажите путь к работающему CLI Codex.';
+      'У Codex нет пакета для этой платформы. Проверьте реестр npm и повторите поиск или укажите путь к рабочему Codex';
+
+  @override
+  String get agentCodexReinstallTitle => 'Переустановить Codex?';
 
   @override
   String get agentCodexReinstall => 'Переустановить Codex';
 
   @override
   String agentCodexReinstallConfirm(String version) {
-    return 'npm установит @openai/codex@$version глобально на этом устройстве, заменив текущую глобальную версию. Если в реестре нет пакета для этой платформы, Codex может по-прежнему не запускаться.';
+    return 'npm глобально установит @openai/codex@$version вместо текущей версии.';
   }
 
   @override
@@ -4027,7 +3960,7 @@ class L10nRu extends L10n {
 
   @override
   String agentSignInSwitchBody(String name) {
-    return '$name сначала выйдет из текущего аккаунта; пока вы не войдёте в новый, на хосте не будет активного аккаунта.';
+    return '$name сначала выйдет из аккаунта и не будет работать, пока не выполнен новый вход.';
   }
 
   @override
@@ -4044,7 +3977,7 @@ class L10nRu extends L10n {
 
   @override
   String agentSignInTerminalHint(String name) {
-    return 'Вход в $name возможен только на хосте: запустите эту команду там в терминале, следуйте подсказкам и затем начните чат.';
+    return 'Выполните команду в терминале хоста, войдите в $name и начните чат';
   }
 
   @override
@@ -4127,7 +4060,7 @@ class L10nRu extends L10n {
   String get agentsUse => 'Открыть чат';
 
   @override
-  String get agentsNote => 'Агенты разработки работают на этом хосте, каждый со своим аккаунтом или API-ключом.';
+  String get agentsNote => 'Агенты работают на этом хосте, каждый со своим аккаунтом или API-ключом';
 
   @override
   String get agentsManage => 'Управление агентами';
@@ -4177,8 +4110,7 @@ class L10nRu extends L10n {
   String get agentSettingsDefaultsUnknownModels => 'Модель и глубина размышления';
 
   @override
-  String get agentsAfterInstall =>
-      'После установки здесь можно войти, настроить API-ключи и выбрать модель и режим доступа для новых чатов.';
+  String get agentsAfterInstall => 'После установки войдите здесь и выберите модель и права';
 
   @override
   String get agentsPick => 'Выбрать агента';
@@ -4218,8 +4150,7 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get agentLiveEndBody =>
-      'Агент ещё работает — завершение прервёт текущий шаг. История чата сохранится, и новое сообщение продолжит диалог.';
+  String get agentLiveEndBody => 'Текущий ход не завершится. История чата сохранится.';
 
   @override
   String agentLiveEndFailed(String detail) {
@@ -4227,8 +4158,7 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get agentLiveNote =>
-      'Агент запускается только при работе в чате и сам завершается после простоя. История сохраняется — новое сообщение продолжит сессию.';
+  String get agentLiveNote => 'Завершается после простоя; новое сообщение продолжит чат';
 
   @override
   String get terminalOpenFailed => 'Сейчас не удалось открыть терминал';
@@ -4278,8 +4208,7 @@ class L10nRu extends L10n {
   String get agentLimitsMax => 'Максимум одновременно';
 
   @override
-  String get agentLimitsNote =>
-      'Завершаются только простаивающие сессии, не открытые ни на одном устройстве; активные или ждущие подтверждения не затрагиваются.';
+  String get agentLimitsNote => 'Работающие, ожидающие вас и открытые чаты не завершаются';
 
   @override
   String agentLimitsFailed(String detail) {
@@ -4288,28 +4217,32 @@ class L10nRu extends L10n {
 
   @override
   String get agentCodexServerCrash =>
-      'Сервер Codex аварийно завершился (SIGSEGV / 139). Проверьте версию CLI и среду запуска на хосте. В отчёте укажите время сбоя.';
+      'Сервер Codex аварийно завершился (SIGSEGV / 139). Проверьте версию CLI и окружение на хосте';
 
   @override
-  String get agentRemoveComponent => 'Удалить компонент';
+  String agentRemoveTitle(String name) {
+    return 'Удалить $name?';
+  }
+
+  @override
+  String get agentRemoveComponent => 'Удалить';
 
   @override
   String get agentRemoveSdk => 'Удалить Claude SDK';
 
   @override
   String get agentRemoveSdkConfirm =>
-      'Будут удалены только Claude SDK и среда выполнения, установленные DSH Go на этом хосте. Отдельный CLI, данные входа, каналы и история сохранятся. SDK можно будет установить заново.';
+      'Claude SDK, установленный DSH Go, удалится. Входы и чаты сохранятся, его можно установить снова.';
 
   @override
-  String get agentComponentBusy =>
-      'Компонент используется. Закройте связанные сеансы и дождитесь окончания входа или установки.';
+  String get agentComponentBusy => 'Компонент используется. Завершите его чаты и повторите';
 
   @override
   String get agentRemoveAgy => 'Удалить Antigravity CLI';
 
   @override
   String get agentRemoveAgyConfirm =>
-      'Будет удалена только программа agy, загруженная DSH Go на этот хост. Данные входа и история чатов сохранятся. До переустановки программа будет недоступна и на других устройствах.';
+      'Программа agy, загруженная DSH Go, удалится, в том числе для других устройств. Входы и чаты сохранятся.';
 
   @override
   String get agentSlashGroupApp => 'Приложение';
@@ -12668,26 +12601,24 @@ class L10nRu extends L10n {
 
   @override
   String computerErrUnknown(String name) {
-    return '$name больше не узнаёт это устройство — возможно, его удалили на компьютере. Отсканируйте QR-код для сопряжения снова.';
+    return '$name больше не знает это устройство. Отсканируйте код, чтобы сопрячь снова';
   }
 
   @override
   String computerErrVersion(String name) {
-    return 'Версия на $name несовместима с этим приложением. Обновите обе стороны.';
+    return 'Версии с $name несовместимы. Обновите обе стороны';
   }
 
   @override
   String computerErrUnreachable(String name) {
-    return 'Не удаётся связаться с $name. Убедитесь, что компьютер включён и находится в той же сети.';
+    return 'Не удаётся подключиться к $name. Проверьте, что он включён и в той же сети';
   }
 
   @override
-  String get computerNoDshTitle =>
-      'На этом компьютере нет DSH. Остальные агенты и Улей работают как обычно, но для чатов и файлов нужен DSH.';
+  String get computerNoDshTitle => 'На этом компьютере нет DSH';
 
   @override
-  String get computerDshIdleTitle =>
-      'DSH ещё не запущен. Остальные агенты и Улей работают как обычно, но для чатов и файлов сначала запустите его.';
+  String get computerDshIdleTitle => 'DSH не запущен';
 
   @override
   String get computerNoChatsYet => 'Чаты появятся здесь после запуска DSH';
@@ -12707,34 +12638,32 @@ class L10nRu extends L10n {
   String get computerSectionTitle => 'Компьютеры';
 
   @override
-  String get computerSectionFooter =>
-      'Для компьютера с DSH Go для ПК просто отсканируйте его QR-код сопряжения — без аккаунта и SSH.';
+  String get computerSectionFooter => 'Отсканируйте код в DSH Go на компьютере. Аккаунт не нужен';
 
   @override
   String get computerPairEntry => 'Сканировать QR для подключения компьютера';
 
   @override
-  String get computerPairSubtitle => 'Отсканируйте QR-код в DSH Go на компьютере или вставьте ссылку сопряжения';
+  String get computerPairSubtitle => 'Отсканируйте код на компьютере или вставьте ссылку';
 
   @override
   String get computerPairAddress => 'Адрес';
 
   @override
-  String get computerPairHint =>
-      'Сопрягайте только свой компьютер: эта ссылка даёт устройству доступ ко всем его агентам.';
+  String get computerPairHint => 'Сопрягайте только свой компьютер: устройство получит доступ ко всем его агентам';
 
   @override
   String get computerPairErrNotLink => 'Это не ссылка сопряжения компьютера.';
 
   @override
-  String get computerPairErrExpired => 'Код сопряжения истёк или уже использован. Создайте новый на компьютере.';
+  String get computerPairErrExpired => 'Код больше не действует. Создайте новый на компьютере';
 
   @override
   String get computerPairErrUnreachable =>
-      'Не удаётся связаться с этим компьютером. Убедитесь, что он включён и находится в той же сети.';
+      'Не удаётся подключиться к компьютеру. Проверьте, что он включён и в той же сети';
 
   @override
-  String get computerPairErrRefused => 'Компьютер отклонил сопряжение (несовместимая версия или неизвестный код).';
+  String get computerPairErrRefused => 'Компьютер отклонил сопряжение. Обновите обе стороны и отсканируйте снова';
 
   @override
   String computerRemoveTitle(String name) {
@@ -12743,7 +12672,7 @@ class L10nRu extends L10n {
 
   @override
   String get computerRemoveBody =>
-      'Это устройство перестанет подключаться к нему; для повторного подключения потребуется новое сопряжение. Запись на компьютере при этом не удаляется.';
+      'Для подключения понадобится новое сопряжение. Запись на компьютере удалите на нём самом.';
 
   @override
   String get computerRemove => 'Удалить';
@@ -12752,7 +12681,7 @@ class L10nRu extends L10n {
   String get computerRename => 'Название';
 
   @override
-  String get computerScanConnectSubtitle => 'Автоматически распознаёт QR-коды DSH Go для ПК и DSH Remote';
+  String get computerScanConnectSubtitle => 'Подходят коды настольной версии и DSH Remote';
 
   @override
   String computerErrRelayAuth(String name) {
@@ -12771,8 +12700,7 @@ class L10nRu extends L10n {
   String get computerPairRelayTokenTitle => 'Требуется токен доступа ретранслятора';
 
   @override
-  String get computerPairRelayTokenBody =>
-      'Этот собственный ретранслятор требует токен доступа. Введите его для продолжения сопряжения — токен хранится только в защищённом хранилище этого устройства.';
+  String get computerPairRelayTokenBody => 'Этому ретранслятору нужен токен доступа. Он хранится только на устройстве.';
 
   @override
   String get computerPairRelayTokenHint => 'Введите токен доступа ретранслятора';
@@ -12794,7 +12722,7 @@ class L10nRu extends L10n {
   String get computerRelayUrlLabel => 'URL своего ретранслятора (необязательно)';
 
   @override
-  String get computerRelayUrlHelp => 'Пусто — только локальная сеть; без входа и независимо от DSH Remote';
+  String get computerRelayUrlHelp => 'Пусто — только LAN';
 
   @override
   String get computerRelayTokenLabel => 'Токен доступа ретранслятора (необязательно)';
@@ -12813,19 +12741,18 @@ class L10nRu extends L10n {
 
   @override
   String get computerPairLanOnlyHint =>
-      'Этот QR-код работает только в одной локальной сети. Для доступа из других сетей включите «Свой ретранслятор» (без входа) или войдите в DSH Remote в разделе «Устройства» на компьютере.';
+      'Код работает только в одной LAN. Для доступа извне включите свой ретранслятор или DSH Remote в разделе «Устройства» на компьютере';
 
   @override
-  String get computerPairRelayCrossNetHint =>
-      'В одной LAN подключается напрямую, а вне дома автоматически переходит на зашифрованный свой ретранслятор.';
+  String get computerPairRelayCrossNetHint => 'В одной LAN напрямую, извне — через шифрованный ретранслятор';
 
   @override
   String get computerSectionLanOnlyFooter =>
-      'Компьютерам с пометкой «Только LAN» нужна та же сеть Wi-Fi. Для доступа извне включите «Свой ретранслятор» (без входа) или DSH Remote в «Устройствах» на компьютере либо укажите адрес ретранслятора справа.';
+      'Компьютерам «Только LAN» нужна та же сеть Wi-Fi. Для доступа извне включите свой ретранслятор или DSH Remote в разделе «Устройства» на компьютере';
 
   @override
   String computerPairedLanOnlyNotice(String name) {
-    return 'Подключено к «$name» (только LAN) · Для доступа извне включите свой ретранслятор или DSH Remote на компьютере';
+    return 'Подключено к «$name», только LAN';
   }
 
   @override
@@ -13013,19 +12940,16 @@ class L10nRu extends L10n {
   String get desktopHiveActivity => 'Активность';
 
   @override
-  String get desktopDshNotFound =>
-      'Команда dsh не найдена. Выполните dsh --version в терминале на целевом компьютере. Убедитесь, что dsh установлен и доступен через PATH, затем повторите попытку.';
+  String get desktopDshNotFound => 'Команда dsh не найдена. Проверьте установку и PATH и повторите';
 
   @override
   String get desktopDshStartCancelled => 'Запуск DSH отменён. Вы можете запустить его снова.';
 
   @override
-  String get desktopDshNotResponding =>
-      'DSH запущен, но не отвечает. Повторите попытку позже или проверьте журналы DSH на целевом компьютере.';
+  String get desktopDshNotResponding => 'DSH не отвечает. Повторите позже или проверьте журнал';
 
   @override
-  String get desktopDshNpmMissing =>
-      'На этом компьютере не найден npm. Установите Node.js с npm, перезапустите DSH Go на этом компьютере и повторите попытку.';
+  String get desktopDshNpmMissing => 'npm не найден. Установите Node.js, перезапустите DSH Go и повторите';
 
   @override
   String get desktopDshRunning => 'Работает';
@@ -13160,7 +13084,7 @@ class L10nRu extends L10n {
 
   @override
   String get desktopFirewallMissingBody =>
-      'Чтобы телефоны в той же сети Wi-Fi видели этот компьютер, нужно разово разрешить хосту DSH Go доступ в частных сетях Windows.';
+      'Чтобы телефоны в той же сети Wi-Fi нашли компьютер, нужно один раз разрешить это в Windows.';
 
   @override
   String get desktopFirewallMissingAction => 'Разрешить в брандмауэре';
@@ -13170,7 +13094,7 @@ class L10nRu extends L10n {
 
   @override
   String get desktopFirewallBlockedBody =>
-      'Правило брандмауэра Windows мешает телефонам в той же сети Wi-Fi найти этот компьютер. После подтверждения оно автоматически заменится разрешением для частных сетей.';
+      'Телефоны не видят этот компьютер. После подтверждения запрет заменится разрешением для частных сетей.';
 
   @override
   String get desktopFirewallBlockedAction => 'Исправить правило брандмауэра';
@@ -13179,8 +13103,7 @@ class L10nRu extends L10n {
   String get desktopFirewallAllowing => 'Ожидание подтверждения…';
 
   @override
-  String get desktopFirewallCancelled =>
-      'Подтверждение отменено. Компьютер работает как обычно, но телефоны по Wi-Fi пока не подключатся — можно попробовать снова в любой момент.';
+  String get desktopFirewallCancelled => 'Не разрешено — телефоны пока не подключатся';
 
   @override
   String get desktopFirewallFailed => 'Не удалось добавить правило брандмауэра. Попробуйте позже.';
@@ -13189,19 +13112,16 @@ class L10nRu extends L10n {
   String get desktopCloseToTray => 'Сворачивать в трей при закрытии';
 
   @override
-  String get desktopCloseToTrayHint =>
-      'Хост продолжит работу в фоне, окно можно вернуть из трея; если выключить, закрытие окна завершит приложение';
+  String get desktopCloseToTrayHint => 'Продолжает работать в трее; если выключено — выход';
 
   @override
-  String get desktopFeelSoundsHint =>
-      'Короткие звуки при отправке, завершении или остановке ответа, запросах подтверждения, вопросах, ошибках и переключении режима';
+  String get desktopFeelSoundsHint => 'При отправке, завершении, запросе и ошибке';
 
   @override
   String get desktopEnterSends => 'Отправлять по Enter';
 
   @override
-  String get desktopEnterSendsHint =>
-      'Включено: Enter отправляет, Shift+Enter переносит строку. Выключено: отправка по Ctrl/⌘+Enter.';
+  String get desktopEnterSendsHint => 'Shift+Enter — новая строка. Если выключено, отправка Ctrl/⌘+Enter';
 
   @override
   String get desktopSoundsSection => 'Звуки';
@@ -13244,25 +13164,25 @@ class L10nRu extends L10n {
   String get desktopAutoStart => 'Запускать при входе';
 
   @override
-  String get desktopAutoStartHint => 'Запускать свёрнутым в системный трей при входе в систему';
+  String get desktopAutoStartHint => 'Запускается в трее при входе в систему';
 
   @override
   String get desktopReopenWizard => 'Открыть мастер настройки снова';
 
   @override
-  String get desktopReopenWizardHint => 'Повторно проверить локальных агентов, параметры и подключение телефона';
+  String get desktopReopenWizardHint => 'Агенты, настройки и сопряжение телефона';
 
   @override
-  String get desktopPrefsTitle => 'Настройте приложение под себя';
+  String get desktopPrefsTitle => 'Настройте под себя';
 
   @override
-  String get desktopPrefsText => 'Оцените тему и фоновое поведение сразу — всё можно изменить позже в настройках.';
+  String get desktopPrefsText => 'Всё можно изменить позже в настройках';
 
   @override
   String get desktopPrefsAutoUpdate => 'Автоматически проверять обновления';
 
   @override
-  String get desktopPrefsAutoUpdateHint => 'Ежедневная тихая проверка и обновление в один клик прямо из приложения';
+  String get desktopPrefsAutoUpdateHint => 'Проверяет раз в день';
 
   @override
   String desktopScanSummaryReady(int count) {
@@ -13289,8 +13209,7 @@ class L10nRu extends L10n {
   String get desktopPhoneStep2 => 'Нажмите «Сканировать» и наведите камеру на QR-код слева';
 
   @override
-  String get desktopPhoneStep3 =>
-      'Мгновенное подключение в одной LAN; для доступа извне включите свой ретранслятор или DSH Remote в «Устройствах»';
+  String get desktopPhoneStep3 => 'В одной LAN подключится сразу после сканирования';
 
   @override
   String get desktopFirewallAllowed => 'Входящее правило LAN разрешено';
@@ -13330,11 +13249,10 @@ class L10nRu extends L10n {
   String get desktopRelayNoLoginBadge => 'Без входа';
 
   @override
-  String get desktopRelayHint => 'Без аккаунта — укажите свой URL ретранслятора для шифрованного доступа между сетями';
+  String get desktopRelayHint => 'Укажите свой ретранслятор, чтобы подключаться извне';
 
   @override
-  String get desktopRelayDeployNote =>
-      'Разворачивается отдельно в Docker или Cloudflare Workers, не зависит от DSH Remote';
+  String get desktopRelayDeployNote => 'Разворачивается через Docker или Cloudflare Worker';
 
   @override
   String get desktopRelayStatusOff => 'Выкл.';
@@ -13361,14 +13279,13 @@ class L10nRu extends L10n {
   String get desktopRelayUrlHint => 'https://relay.example.com';
 
   @override
-  String get desktopRelayInvalidUrl =>
-      'Введите корректный https:// URL ретранслятора (http:// разрешён только для локальных адресов)';
+  String get desktopRelayInvalidUrl => 'Введите адрес https://. Для локальных хостов и LAN подходит http://';
 
   @override
   String get desktopRelayTokenLabel => 'Токен доступа (необязательно)';
 
   @override
-  String get desktopRelayTokenHint => 'Только если ретранслятор требует RELAY_TOKEN';
+  String get desktopRelayTokenHint => 'Только если он задан на ретрансляторе';
 
   @override
   String get desktopRelayTokenKeepHint => 'Настроен — оставьте пустым, чтобы сохранить';
@@ -13386,8 +13303,7 @@ class L10nRu extends L10n {
   String get desktopRelaySaveFailed => 'Не удалось сохранить настройки ретранслятора. Повторите попытку.';
 
   @override
-  String get desktopJoinRelayTokenBody =>
-      'Ретранслятор из этой ссылки требует токен доступа. Введите его для продолжения.';
+  String get desktopJoinRelayTokenBody => 'Этому ретранслятору нужен токен доступа';
 
   @override
   String get desktopJoinRelayAuthFailed => 'Не удалось присоединиться — ретранслятор отклонил токен доступа';
@@ -13399,8 +13315,7 @@ class L10nRu extends L10n {
   String get desktopRemoteOptionalBadge => 'Необязательно';
 
   @override
-  String get desktopRemoteAccountHint =>
-      'Подключайте несколько компьютеров между сетями под одним аккаунтом или на своём сервере';
+  String get desktopRemoteAccountHint => 'Один аккаунт соединяет ваши компьютеры из разных сетей';
 
   @override
   String get desktopRemoteHostOnline => 'Хост в сети';
@@ -13410,7 +13325,7 @@ class L10nRu extends L10n {
 
   @override
   String get desktopRemoteHostOnlyHint =>
-      'В сети через QR-сопряжение с телефоном. Войдите в аккаунт, чтобы подключать другие хосты в Улей.';
+      'Телефоны могут подключаться удалённо. Войдите, чтобы присоединиться к Hive других хостов';
 
   @override
   String get desktopRemoteServerLabel => 'Адрес сервера';
@@ -13419,8 +13334,7 @@ class L10nRu extends L10n {
   String get desktopRemoteServerApply => 'Применить';
 
   @override
-  String get desktopRemoteInvalidServer =>
-      'Введите корректный https:// адрес сервера (http:// разрешён только для локальных адресов)';
+  String get desktopRemoteInvalidServer => 'Введите адрес https://. Для локальных хостов и LAN подходит http://';
 
   @override
   String get desktopRemoteOAuthWaiting => 'Завершите вход в браузере…';
@@ -13429,7 +13343,7 @@ class L10nRu extends L10n {
   String get desktopRemotePairStart => 'Привязать по QR с телефона';
 
   @override
-  String get desktopRemotePairQrHint => 'Отсканируйте в DSH Go на телефоне и введите показанный 8-значный код';
+  String get desktopRemotePairQrHint => 'Отсканируйте телефоном и введите показанный 8-значный код';
 
   @override
   String desktopRemotePairClaimedBy(String name) {
@@ -13476,7 +13390,7 @@ class L10nRu extends L10n {
   String get desktopSshTitle => 'SSH-хосты';
 
   @override
-  String get desktopSshHint => 'Прямое подключение к своим серверам — без ретранслятора и без установки DSH';
+  String get desktopSshHint => 'Прямое подключение к вашему серверу, даже без DSH';
 
   @override
   String get desktopSshLeaveHive => 'Из Улья';
@@ -13488,18 +13402,17 @@ class L10nRu extends L10n {
   String get desktopSshHiveUnverified => 'Отпечаток не подтверждён';
 
   @override
-  String get desktopPairScopeLanOnly =>
-      'QR только для LAN · Включите справа «Свой ретранслятор» или DSH Remote для доступа извне';
+  String get desktopPairScopeLanOnly => 'Только LAN. Включите ретранслятор справа для доступа извне';
 
   @override
-  String get desktopPairScopeRelay => 'Со своим ретранслятором · Доступ из других сетей';
+  String get desktopPairScopeRelay => 'С вашим ретранслятором, работает из любых сетей';
 
   @override
-  String get desktopPairScopeLanWithRemote => 'QR для LAN · Удалённый доступ работает через DSH Remote';
+  String get desktopPairScopeLanWithRemote => 'Код только для LAN; извне — через DSH Remote';
 
   @override
   String get desktopNextIntro =>
-      'В настройках DSH NEXT включите доступ через браузер и скопируйте локальную ссылку для входа. Кнопка вставки ниже заполнит адрес и токен. Доступ по локальной сети не нужен.';
+      'Включите доступ из браузера в настройках DSH NEXT, скопируйте локальную ссылку входа и вставьте её';
 
   @override
   String get macAutoStartHint => 'Запускать в фоне при входе';
@@ -27952,17 +27865,17 @@ class L10nRu extends L10n {
 
   @override
   String pullRequestRateLimited(String time) {
-    return 'Без входа GitHub даёт 60 запросов в час с одной сети; лимит обновится в $time. После входа — 5000 в час.';
+    return 'Достигнут лимит запросов GitHub до $time. После входа он выше';
   }
 
   @override
   String pullRequestSignInNeeded(String repo) {
-    return 'Репозиторий $repo может быть приватным. Войдите в GitHub, чтобы видеть PR и проверки.';
+    return 'Не видно PR в $repo. Войдите в GitHub и повторите';
   }
 
   @override
   String pullRequestNoAccess(String login, String repo) {
-    return 'Аккаунт GitHub @$login не видит $repo. Возможно, организация должна одобрить это приложение на GitHub, или нужен другой аккаунт.';
+    return 'У @$login нет доступа к $repo. Смените аккаунт или попросите организацию одобрить приложение';
   }
 
   @override
@@ -27977,8 +27890,7 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get pullRequestAnonymous =>
-      'Вход в GitHub не выполнен: доступны только публичные репозитории и 60 запросов в час с сети';
+  String get pullRequestAnonymous => 'Вход не выполнен: только публичные репозитории';
 
   @override
   String get pullRequestSignOut => 'Выйти';
@@ -27988,7 +27900,7 @@ class L10nRu extends L10n {
 
   @override
   String get pullRequestSignInLead =>
-      'После входа отображаются PR и CI приватных репозиториев. Право repo в GitHub включает запись, но приложение использует его только для чтения PR, проверок и ревью. Токен хранится на этом устройстве и отправляется только на api.github.com. Его можно отозвать в любой момент в «Settings › Applications» на GitHub.';
+      'Доступны PR и CI приватных репозиториев. Право включает запись, но приложение только читает; токен хранится на устройстве и отправляется только в GitHub. Отозвать можно в Settings › Applications.';
 
   @override
   String get readListUpdating => 'Обновление · прошлые данные';
@@ -28009,7 +27921,7 @@ class L10nRu extends L10n {
   String get remoteAttentionEmpty => 'На этом хосте нет ожидающих сеансов';
 
   @override
-  String get remoteAttentionChanged => 'Соединение изменилось. Снова откройте входящие из списка чатов.';
+  String get remoteAttentionChanged => 'Соединение изменилось. Откройте снова из списка чатов';
 
   @override
   String get remoteAttentionPending => 'Ожидают';
@@ -28027,12 +27939,10 @@ class L10nRu extends L10n {
   String get remoteAgentsOnly => 'Агенты';
 
   @override
-  String get remoteManagedHelp =>
-      'Автоматически запускает или использует управляемый DSH. Живой экземпляр, который нельзя переиспользовать, не заменяется автоматически.';
+  String get remoteManagedHelp => 'Запускает DSH или использует уже запущенный';
 
   @override
-  String get remoteAttachOnlyHelp =>
-      'Перенаправлять через SSH на заданный адрес и порт DSH без запуска, остановки и перезапуска DSH.';
+  String get remoteAttachOnlyHelp => 'Подключается к запущенному DSH, не управляя им';
 
   @override
   String get remoteAgentsOnlyConnected => 'Подключено по SSH (только Agent)';
@@ -28053,38 +27963,34 @@ class L10nRu extends L10n {
   String get remoteTokenFileRequired => 'Укажите путь к файлу токена на хосте.';
 
   @override
-  String get remoteTokenFileHelp =>
-      'Укажите путь на SSH-хосте. При каждом подключении приложение читает одну строку токена по SFTP. Телефон хранит только путь. Обновляйте файл на хосте.';
+  String get remoteTokenFileHelp => 'Путь на SSH-хосте; в файле одна строка с токеном';
 
   @override
-  String get remoteErrAttachTokenFile =>
-      'Не удалось прочитать токен на хосте. Проверьте SFTP, путь и права на чтение. В файле должна быть только одна строка с токеном.';
+  String get remoteErrAttachTokenFile => 'Не удалось прочитать файл токена на хосте. Проверьте путь и права на чтение';
 
   @override
-  String get remoteDshTokenHelp =>
-      'Вставьте токен из ссылки запуска существующего экземпляра. Хранится безопасно только на этом телефоне.';
+  String get remoteDshTokenHelp => 'Токен из ссылки запуска; хранится только на устройстве';
 
   @override
-  String get remoteAttachWorkingDirectoryHelp =>
-      'Для существующих экземпляров домашняя папка не определяется автоматически. Укажите абсолютный путь или оставьте пустым для папки DSH по умолчанию.';
+  String get remoteAttachWorkingDirectoryHelp => 'Абсолютный путь на хосте; пусто — по умолчанию DSH';
 
   @override
   String get remoteSshCompression => 'Сжатие SSH';
 
   @override
-  String get remoteSshCompressionHelp =>
-      'Включено по умолчанию. Согласуется после авторизации; если сервер не поддерживает, автоматически отключается.';
+  String get remoteSshCompressionHelp => 'Экономит трафик в медленной сети';
+
+  @override
+  String remoteRestartManagedTitle(String name) {
+    return 'Перезапустить DSH на «$name»?';
+  }
 
   @override
   String get remoteRestartManaged => 'Перезапустить управляемый DSH';
 
   @override
-  String get remoteRestartManagedWarning =>
-      'Удалённый DSH, отслеживаемый приложением, будет остановлен и перезапущен — это может прервать другие клиенты и активные чаты.\n\nУбедитесь, что им сейчас никто не пользуется. Обычная проверка подключения этого не делает.';
-
-  @override
   String get remoteErrSharedInstance =>
-      'Управляемый DSH уже запущен на хосте, но его команда запуска отличается или отсутствует журнал запуска.\n\nЧтобы не мешать общему использованию, он не был перезапущен автоматически. Проверьте настройки, выберите «Только подключение» или нажмите «Перезапустить управляемый DSH» в «Изменить хост».';
+      'Управляемый DSH запущен, но подключиться к нему не удалось.\n\nВыберите «Готовый DSH» или перезапустите его в «Изменить хост».';
 
   @override
   String get remoteErrAttachSettings => 'Укажите корректный удалённый порт DSH и токен запуска';
@@ -28221,8 +28127,7 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get remoteErrDshMissing =>
-      'На этом хосте не установлен dsh. Установите его или укажите полный путь в команде запуска.';
+  String get remoteErrDshMissing => 'На хосте нет dsh. Установите его или укажите полный путь в команде запуска';
 
   @override
   String get remoteStartCommandExample => 'Пример команды запуска: ~/.nvm/versions/node/v22.0.0/bin/dsh web';
@@ -28231,8 +28136,7 @@ class L10nRu extends L10n {
   String get remoteErrDshStartTimeout => 'Превышено время запуска удалённого DSH';
 
   @override
-  String get remoteErrDshLaunchPending =>
-      'Управляемый DSH уже запущен на хосте, но адрес пока недоступен. Подожди или проверь журнал запуска.';
+  String get remoteErrDshLaunchPending => 'DSH запущен, но адрес ещё не готов. Повторите чуть позже';
 
   @override
   String get remoteErrDshExited => 'Удалённый DSH сразу завершился после запуска';
@@ -28268,10 +28172,6 @@ class L10nRu extends L10n {
 
   @override
   String get remoteDshStarted => 'DSH запущен на хосте';
-
-  @override
-  String get remoteErrDshTokenRejected =>
-      'Удалённый DSH отклонил токен и не был перезапущен автоматически. Проверьте токен или перезапустите управляемый экземпляр в «Изменить хост».';
 
   @override
   String get remoteErrDshSignIn => 'Не удалось войти в удалённый DSH';
@@ -28883,7 +28783,7 @@ class L10nRu extends L10n {
 
   @override
   String remoteHostKeyFirstConnection(String name, String address) {
-    return 'Первое подключение к «$name» ($address). Сверьте отпечаток, чтобы убедиться, что это ваш хост.';
+    return 'Первое подключение к «$name» ($address). Сверьте отпечаток.';
   }
 
   @override
@@ -28894,16 +28794,13 @@ class L10nRu extends L10n {
 
   @override
   String remoteRelayKeyChangedBody(String name) {
-    return 'Ключ идентификации «$name» изменился.\n\nПродолжайте только если вы переустанавливали плагин Remote на хосте — иначе возможна подмена хоста.';
+    return 'Ключ «$name» изменился — возможно, кто-то выдаёт себя за этот хост. Не продолжайте, если вы не переустанавливали на нём удалённый плагин.';
   }
 
   @override
   String remoteRelayKeyFirstBody(String name) {
-    return 'Первое подключение к «$name». Перед продолжением убедитесь, что отпечаток совпадает с плагином Remote на хосте.';
+    return 'Первое подключение к «$name». Отпечаток должен совпадать с показанным в удалённом плагине хоста.';
   }
-
-  @override
-  String get remoteHostKeyChangeWarning => 'В дальнейшем при изменении отпечатка приложение отклонит подключение.';
 
   @override
   String get remoteHostKeyTrustAgain => 'Доверять снова';
@@ -28949,8 +28846,7 @@ class L10nRu extends L10n {
   String get remoteSelfHostedServer => 'Свой сервер';
 
   @override
-  String get remoteSelfHostedSignInHelp =>
-      'Введите адрес сервера, чтобы войти по email и паролю, или переключитесь на него для других способов входа.';
+  String get remoteSelfHostedSignInHelp => 'Войдите по почте или просто переключитесь на сервер';
 
   @override
   String get remoteUseServer => 'Использовать этот сервер';
@@ -28977,8 +28873,7 @@ class L10nRu extends L10n {
   String get remoteSshHosts => 'SSH-хосты';
 
   @override
-  String get remoteSshRequirements =>
-      'Достаточно SSH на хосте — поддерживается режим «Только агенты» (без DSH) или полный DSH';
+  String get remoteSshRequirements => 'Нужен только SSH; агенты работают и без DSH';
 
   @override
   String get remoteAddSshHost => 'Добавить SSH-хост';
@@ -29061,15 +28956,14 @@ class L10nRu extends L10n {
 
   @override
   String remoteRelaySetupHelp(String packageName) {
-    return 'На хосте установите $packageName из npm в менеджере плагинов DSH и войдите в тот же аккаунт.';
+    return 'Установите $packageName в DSH на хосте и войдите в тот же аккаунт';
   }
 
   @override
   String get remoteRelaySignOutTitle => 'Выйти из DSH Remote?';
 
   @override
-  String get remoteRelaySignOutBody =>
-      'Этот телефон будет удалён из аккаунта. DSH и чаты на ваших хостах не пострадают, вы сможете войти снова в любой момент.';
+  String get remoteRelaySignOutBody => 'Телефон будет удалён из аккаунта. Чаты на хостах останутся.';
 
   @override
   String get remoteRelaySignInTitle => 'Вход в DSH Remote';
@@ -29127,8 +29021,7 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get remoteDeleteHostBody =>
-      'Настройки хоста, сохранённый пароль и приватный ключ будут удалены с телефона. DSH и чаты на хосте не пострадают.';
+  String get remoteDeleteHostBody => 'Настройки, пароль и приватный ключ удалятся с телефона. Чаты на хосте останутся.';
 
   @override
   String remoteErrReadKey(String error) {
@@ -29170,18 +29063,10 @@ class L10nRu extends L10n {
   String get remoteAuthentication => 'Способ входа';
 
   @override
-  String get remotePasswordStorageHelp => 'Хранится только на этом телефоне и шифруется через Android Keystore';
+  String get remotePasswordStorageHelp => 'Хранится на устройстве в зашифрованном виде';
 
   @override
-  String get remoteKeyStorageHelp =>
-      'Хранится только на этом телефоне и шифруется через Android Keystore. Поддерживаются Ed25519, RSA и ECDSA.';
-
-  @override
-  String get remotePasswordStorageHelpIos => 'Хранится только на этом телефоне и шифруется в системной связке ключей';
-
-  @override
-  String get remoteKeyStorageHelpIos =>
-      'Хранится только на этом телефоне и шифруется в системной связке ключей. Поддерживаются Ed25519, RSA и ECDSA.';
+  String get remoteKeyStorageHelp => 'Хранится на устройстве в зашифрованном виде. Ed25519, RSA, ECDSA';
 
   @override
   String get remotePrivateKey => 'Приватный ключ';
@@ -29326,8 +29211,7 @@ class L10nRu extends L10n {
   String get remoteDirectoryPathHint => 'D:/work или /home/me';
 
   @override
-  String get remoteDirectoryDriveHelp =>
-      'Начните с любой папки. В Windows введите D:/ и нажмите «Перейти», чтобы открыть корневую папку диска D.';
+  String get remoteDirectoryDriveHelp => 'В Windows введите D:/, чтобы начать с диска D';
 
   @override
   String get remoteDirectoryEnterPath => 'Ввести путь';
@@ -29531,7 +29415,7 @@ class L10nRu extends L10n {
 
   @override
   String remoteHostKeyMismatchDetail(String saved, String received, String type) {
-    return 'Если хост переустановили или заменили, сбросьте его отпечаток в настройках хоста.\nСохранён: $saved\nПолучен: $received ($type)';
+    return 'Сбрасывайте отпечаток в настройках хоста, только если хост переустановили или заменили.\nСохранён: $saved\nПолучен: $received ($type)';
   }
 
   @override
@@ -29630,7 +29514,7 @@ class L10nRu extends L10n {
 
   @override
   String remoteHostKeyVerifyCommand(String command) {
-    return 'Выполните $command на хосте, чтобы сверить этот отпечаток. Если отпечаток изменится, DSH заблокирует подключение.';
+    return 'Для сверки выполните на хосте $command';
   }
 
   @override
@@ -29680,19 +29564,16 @@ class L10nRu extends L10n {
   String get remoteTransportRelay => 'Только Relay';
 
   @override
-  String get remoteTransportAutoHint =>
-      'При следующем подключении сначала используется прямое соединение, затем TURN и Relay.';
+  String get remoteTransportAutoHint => 'Напрямую, TURN, затем Relay. Со следующего подключения';
 
   @override
-  String get remoteTransportTurnHint =>
-      'При следующем подключении пропустим прямое соединение и попробуем TURN → Relay.';
+  String get remoteTransportTurnHint => 'Без прямого: TURN → Relay. Со следующего подключения';
 
   @override
-  String get remoteTransportRelayHint => 'При следующем подключении будет использоваться только Relay.';
+  String get remoteTransportRelayHint => 'Только Relay. Со следующего подключения';
 
   @override
-  String get remoteNetworkAutomatic =>
-      'Автоматически пробует LAN → P2P → TURN → Relay со сквозным шифрованием на всём пути.';
+  String get remoteNetworkAutomatic => 'LAN → P2P → TURN → Relay, всегда со сквозным шифрованием';
 
   @override
   String get remoteNetworkCurrentPath => 'Текущий маршрут';
@@ -29715,13 +29596,13 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get remoteNetworkMeasure => 'Обновить сеть / измерить задержку';
+  String get remoteNetworkMeasure => 'Измерить задержку';
 
   @override
   String get remoteNetworkMeasuring => 'Измерение…';
 
   @override
-  String get remoteNetworkMeasureFailed => 'Не удалось измерить задержку. Попробуйте позже.';
+  String get remoteNetworkMeasureFailed => 'Не удалось измерить. Повторите позже';
 
   @override
   String get remoteNetworkDisconnected => 'Отключено. Переподключитесь для замера задержки.';
@@ -29758,10 +29639,6 @@ class L10nRu extends L10n {
   String get remoteNetworkFallbackPathUnverified => 'Тип маршрута WebRTC ещё не подтверждён.';
 
   @override
-  String get remoteNetworkSnapshotHint =>
-      'Показаны последний замеренный маршрут и задержка. Обновите для повторной проверки.';
-
-  @override
   String get remoteNetworkObservedAt => 'Последняя проверка';
 
   @override
@@ -29775,15 +29652,15 @@ class L10nRu extends L10n {
 
   @override
   String get remoteHostedUndoUnsaved =>
-      'Удаление пока отменено, но отмена не сохранилась и может продолжиться после перезапуска. Повторите сохранение в «Моих ссылках обмена».';
+      'Удаление отменено, но не сохранено и может продолжиться после перезапуска. Повторите в «Мои ссылки обмена»';
 
   @override
   String get remoteHostedUndoFailed =>
-      'Не удалось восстановить доступ — удаление уже могло начаться. Проверьте «Мои ссылки обмена».';
+      'Не удалось вернуть: ссылка, возможно, уже удаляется. Проверьте «Мои ссылки обмена»';
 
   @override
   String get remoteHostedCreatedUnsaved =>
-      'Ссылка создана и готова к отправке, но не сохранилась на устройстве. Скопируйте её и повторите сохранение в «Моих ссылках обмена».';
+      'Ссылка создана, но не сохранена здесь. Скопируйте её и повторите в «Мои ссылки обмена»';
 
   @override
   String get remoteHostedStopFailed => 'Не удалось закрыть доступ — ссылка всё ещё активна. Попробуйте снова.';
@@ -29802,11 +29679,11 @@ class L10nRu extends L10n {
 
   @override
   String get remoteErrHistoryModeChanged =>
-      'Этот хост больше не поддерживает сжатую историю. Переключите хост туда и обратно или перезапустите приложение.';
+      'Хост больше не поддерживает сжатую историю. Смените хост или перезапустите приложение';
 
   @override
   String get remoteCompactHistoryHint =>
-      'Сокращает детали инструментов в старых сообщениях, не затрагивая живые ответы и подтверждения.\n\nВступает в силу после смены хоста или перезапуска; старые хосты по-прежнему отправляют полную историю.';
+      'Без подробностей инструментов в старых сообщениях. После смены хоста или перезапуска';
 
   @override
   String get searchKwRemoteCompactHistory => 'сжатая история компактная трафик инструменты удалённый compact slim lite';
@@ -29815,8 +29692,7 @@ class L10nRu extends L10n {
   String get devicesTitle => 'Авторизованные устройства';
 
   @override
-  String get devicesHint =>
-      'Телефоны, компьютеры и браузеры, входившие на этот хост. Незнакомые устройства можно отключить.';
+  String get devicesHint => 'Незнакомые устройства можно отключить';
 
   @override
   String get devicesEntryHint => 'Посмотреть устройства, подключённые к этому хосту';
@@ -29832,15 +29708,14 @@ class L10nRu extends L10n {
 
   @override
   String get devicesSignOutBlocked =>
-      'Это подключение не поддерживает удалённый выход. Используй другое устройство, на котором выполнен вход.';
+      'Это подключение не может отключать устройства. Используйте другое устройство с входом';
 
   @override
-  String get devicesReadOnly =>
-      'Хост не распознал это устройство. Список доступен только для чтения. Используй другое устройство, на котором выполнен вход.';
+  String get devicesReadOnly => 'Хост не узнал это устройство — доступен только просмотр';
 
   @override
   String get devicesCurrentHint =>
-      'Здесь нельзя выйти на этом устройстве. Для DSH Remote используй карточку аккаунта на странице «Удалённый хост» или другое устройство.';
+      'Это устройство отключается в карточке аккаунта удалённых хостов или с другого устройства';
 
   @override
   String get devicesOnline => 'В сети';
@@ -29883,7 +29758,7 @@ class L10nRu extends L10n {
 
   @override
   String devicesSignOutUnconfirmed(String name) {
-    return 'Не удалось подтвердить полный выход «$name». Часть сессий уже могла быть отозвана — проверьте чуть позже.';
+    return 'Не удалось подтвердить полный выход «$name». Проверьте чуть позже';
   }
 
   @override
@@ -29903,7 +29778,7 @@ class L10nRu extends L10n {
 
   @override
   String dsImportHint(int max) {
-    return 'История чатов DeepSeek импортируется в эту рабочую область — по сессии на чат, до $max за раз.';
+    return 'Прошлые чаты попадут в эту рабочую область, до $max за раз';
   }
 
   @override
@@ -29913,14 +29788,13 @@ class L10nRu extends L10n {
   String get dsImportFromAccount => 'Из аккаунта DeepSeek на хосте';
 
   @override
-  String get dsImportFromAccountHint =>
-      'Хост запросит экспорт у DeepSeek, затем скачает и импортирует его — это может занять несколько минут';
+  String get dsImportFromAccountHint => 'DeepSeek подготовит экспорт, это может занять несколько минут';
 
   @override
   String get dsImportFromArchive => 'Выбрать ZIP-архив экспорта';
 
   @override
-  String get dsImportFromArchiveHint => 'Файл из пункта «Экспортировать все чаты» в настройках DeepSeek';
+  String get dsImportFromArchiveHint => 'Файл из пункта экспорта всех чатов в настройках DeepSeek';
 
   @override
   String get dsImportStarting => 'Запуск…';
@@ -30042,8 +29916,7 @@ class L10nRu extends L10n {
   String get execHostLocalHint => 'Команды и файлы остаются на машине, где запущен DSH';
 
   @override
-  String get execHostHint =>
-      'Где выполняются команды и работа с файлами этой сессии. Другие компьютеры подключаются по SSH: выберите компьютер, затем папку.';
+  String get execHostHint => 'Выберите, где выполнять команды и работать с файлами';
 
   @override
   String get execHostPickFolder => 'Выбрать папку';
@@ -30078,11 +29951,10 @@ class L10nRu extends L10n {
   String get execHostEmptyTitle => 'Пока нет компьютеров для выполнения';
 
   @override
-  String get execHostEmptyRemote => 'Добавьте Host в ~/.ssh/config на компьютере с DSH, и он появится здесь.';
+  String get execHostEmptyRemote => 'Добавьте Host в ~/.ssh/config на компьютере с DSH, и он появится здесь';
 
   @override
-  String get execHostEmptyLocal =>
-      'Здесь появятся компьютеры, добавленные в «Удалённых хостах». После выбора команды выполняются там, а чат остаётся на телефоне.';
+  String get execHostEmptyLocal => 'Команды выполняются на том компьютере, а чат остаётся на телефоне';
 
   @override
   String get execHostAdd => 'Добавить компьютер';
@@ -30093,8 +29965,7 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get execHostPreparing =>
-      'При первом подключении на компьютере готовится среда выполнения — это может занять полминуты';
+  String get execHostPreparing => 'Первая настройка займёт около полминуты';
 
   @override
   String get execHostHome => 'Домашняя папка';
@@ -30155,18 +30026,16 @@ class L10nRu extends L10n {
   String get remoteSshConnectionMode => 'Режим подключения';
 
   @override
-  String get remoteSshModeAgentHostHelp =>
-      'Без установки DSH — нужен только Node 22+ на хосте; автоматически управляет агентами и может войти в Улей';
+  String get remoteSshModeAgentHostHelp => 'DSH не нужен, достаточно Node 22+ на хосте';
 
   @override
-  String get remoteSshAgentHostFooter =>
-      'Достаточно Node 22+ на хосте — лёгкий хост агентов развернётся при первом подключении.';
+  String get remoteSshAgentHostFooter => 'При первом подключении на хост установится лёгкая служба агентов';
 
   @override
   String get remoteSshJoinHive => 'Автоматически входить в Улей';
 
   @override
-  String get remoteSshJoinHiveHelp => 'Позволяет вызывать агентов этого хоста прямо в Улье без переключения хоста';
+  String get remoteSshJoinHiveHelp => 'Агенты этого хоста доступны прямо в Hive';
 
   @override
   String get remoteHostAlias => 'Задать имя хоста на устройстве';
@@ -30184,7 +30053,7 @@ class L10nRu extends L10n {
 
   @override
   String get remoteRemoveHostBody =>
-      'Это отзовёт авторизацию между этим устройством и хостом, не затрагивая другие устройства аккаунта. Позже можно снова выполнить сопряжение или вход.';
+      'Для повторного подключения нужно сопряжение или вход. Другие устройства аккаунта не затронуты.';
 
   @override
   String remoteHostRemoved(String name) {
@@ -30208,22 +30077,20 @@ class L10nRu extends L10n {
   String get remoteTransportSkipTurn => 'Без TURN';
 
   @override
-  String get remoteTransportSkipTurnHint =>
-      'При следующем подключении сначала попробовать LAN или P2P. При неудаче перейти к Relay.';
+  String get remoteTransportSkipTurnHint => 'Напрямую, затем сразу Relay. Со следующего подключения';
 
   @override
   String get remoteCellularRelay => 'Только Relay в мобильной сети';
 
   @override
-  String get remoteCellularRelayHint =>
-      'При следующем подключении через мобильную сеть пропускать прямое соединение и TURN. В сетях Wi-Fi и Ethernet будет использоваться выбранный режим.';
+  String get remoteCellularRelayHint => 'В мобильной сети без прямого и TURN. Со следующего подключения';
 
   @override
   String get remoteSshNoCredentials => 'Нет';
 
   @override
   String get remoteSshNoCredentialsHelp =>
-      'Только для серверов, принимающих одно имя пользователя. При сохранении пароль и закрытый ключ SSH этого хоста будут удалены.';
+      'Для серверов со входом только по имени. При сохранении сохранённые пароль и ключ удалятся';
 
   @override
   String get remoteSshCredentialsRequired => 'Сервер требует учётные данные SSH. Выберите пароль или закрытый ключ.';
@@ -30232,8 +30099,7 @@ class L10nRu extends L10n {
   String get remoteDshHost => 'Адрес удалённого DSH';
 
   @override
-  String get remoteDshHostHint =>
-      'Хост SSH передаст токен входа на этот адрес по HTTP. Подключайтесь к DSH только в доверенной сети.';
+  String get remoteDshHostHint => 'Токен входа отправляется сюда по открытому HTTP. Только для доверенных сетей';
 
   @override
   String get remoteDirectServers => 'Прямое подключение';
@@ -30242,22 +30108,20 @@ class L10nRu extends L10n {
   String get remoteDirectAdd => 'Добавить прямое подключение';
 
   @override
-  String get remoteDirectIntro => 'Подключитесь к DSH Web по адресу и токену входа без SSH и ретранслятора.';
+  String get remoteDirectIntro => 'Подключение по адресу DSH Web и токену входа';
 
   @override
   String get remoteDirectAddress =>
-      'Введите HTTPS-адрес без учётных данных, параметров и фрагмента. Для локальной петли допустим HTTP.';
+      'Введите адрес HTTPS без учётных данных и параметров. HTTP — только для этого устройства';
 
   @override
-  String get remoteDirectTokenHint =>
-      'Токен отправляется по этому адресу. В защищённом хранилище остаётся только сеанс. Используйте доверенный сервер.';
+  String get remoteDirectTokenHint => 'Токен входа отправится на этот сервер. Убедитесь, что доверяете ему';
 
   @override
-  String get remoteDirectExpired => 'Сеанс истёк. В настройках узла введите новый токен входа.';
+  String get remoteDirectExpired => 'Вход истёк. Введите токен заново в «Изменить хост»';
 
   @override
-  String get remoteDirectRemove =>
-      'С этого устройства будут удалены подключение и сохранённый сеанс. Данные на сервере останутся.';
+  String get remoteDirectRemove => 'Настройки и вход удалятся с устройства. Данные на сервере останутся.';
 
   @override
   String get remoteDirectNative => 'Для прямого подключения используйте нативный режим.';
@@ -30269,8 +30133,7 @@ class L10nRu extends L10n {
   String get remotePasteDshLink => 'Вставить ссылку запуска';
 
   @override
-  String get remotePasteDshSshError =>
-      'Вставьте HTTP-ссылку запуска DSH Web. Для HTTPS используйте прямое подключение.';
+  String get remotePasteDshSshError => 'Нужна HTTP-ссылка запуска DSH Web. Для HTTPS используйте прямое подключение';
 
   @override
   String get remoteWorkspacePathTree => 'По папкам';
@@ -30282,8 +30145,7 @@ class L10nRu extends L10n {
   String get remoteRetainSsh => 'Сохранять SSH-подключения';
 
   @override
-  String get remoteRetainSshHint =>
-      'При смене хоста используются открытые SSH-подключения. После 5 минут в фоновом режиме неиспользуемые подключения закрываются.';
+  String get remoteRetainSshHint => 'Не отключается при смене хоста; закрывается через 5 минут в фоне';
 
   @override
   String get remoteSshReleased => 'Отключено';
@@ -30295,52 +30157,52 @@ class L10nRu extends L10n {
   String get remoteNetworkNextRetry => 'Следующая попытка';
 
   @override
+  String remoteStopManagedTitle(String name) {
+    return 'Остановить DSH на «$name»?';
+  }
+
+  @override
   String get remoteStopManaged => 'Остановить управляемый DSH';
 
   @override
-  String get remoteStopManagedWarning =>
-      'Отключить SSH и остановить сервер DSH, запущенный приложением на этом хосте? Это прервёт работу других клиентов, диалоги и передачу файлов. Сервер можно запустить при повторном подключении.';
+  String get remoteStopManagedWarning => 'Текущие чаты и передачи прервутся, другие устройства отключатся.';
 
   @override
   String get remoteManagedStopped => 'Управляемый DSH остановлен';
 
   @override
-  String get remoteManagedStopFailed => 'Не удалось подтвердить остановку DSH. Проверьте процесс на хосте.';
+  String get remoteManagedStopFailed => 'Не удалось подтвердить остановку DSH. Проверьте на хосте';
 
   @override
   String get remoteTmuxStartHelp =>
-      'Для управляемого запуска нужна команда, работающая на переднем плане. Запустите DSH в tmux на хосте, выберите «Готовый DSH» и вставьте ссылку запуска.';
+      'С tmux сначала запустите DSH на хосте, затем выберите «Готовый DSH» и вставьте ссылку запуска';
 
   @override
-  String get remoteManagedRestartConfirm =>
-      'Приложение остановит и заново запустит свой сервер DSH на этом хосте. Диалоги и передача файлов на других устройствах могут прерваться. Убедитесь, что никто не работает с сервером. После подключения останется выбран текущий диалог.';
+  String get remoteManagedRestartConfirm => 'Текущие чаты и передачи прервутся, в том числе на других устройствах.';
 
   @override
-  String get remoteManagedRestarting =>
-      'Удалённый DSH перезапускается. После подключения можно будет снова отправлять сообщения.';
+  String get remoteManagedRestarting => 'Перезапуск DSH…';
 
   @override
-  String get remoteManagedRestarted => 'Удалённый DSH перезапущен, соединение восстановлено.';
+  String get remoteManagedRestarted => 'DSH перезапущен';
 
   @override
   String get remoteManagedRestartFailed =>
-      'Не удалось перезапустить удалённый DSH. Проверьте соединение в разделе удалённых хостов и повторите попытку.';
+      'Не удалось перезапустить DSH. Проверьте подключение в разделе удалённых хостов и повторите';
 
   @override
-  String get remoteManagedRestartChanged =>
-      'Хост или соединение изменились. Перезапуск прерван. Проверьте адрес перед повторным подключением.';
+  String get remoteManagedRestartChanged => 'Хост или соединение изменились, перезапуск не продолжен';
 
   @override
   String remoteWindowsJobHint(String command, String mode) {
-    return 'Windows не удалось запустить инструмент командной строки. Убедитесь, что никто не использует управляемый DSH, остановите его и попробуйте выполнить эту команду в терминале на рабочем столе Windows.\n$command\nОставьте терминал открытым. В настройках SSH-хоста выберите «$mode», вставьте ссылку запуска и повторите попытку.';
+    return 'Windows не удалось запустить средство команд. Остановите управляемый DSH и выполните в терминале Windows\n$command\nНе закрывайте терминал, выберите «$mode» в настройках хоста и вставьте ссылку запуска.';
   }
 
   @override
   String get remoteNetworkDirectDetails => 'Сведения о прямом подключении';
 
   @override
-  String get remoteNetworkDirectExplain =>
-      'Время с момента запроса. Обмен локальными адресами не гарантирует прямое подключение.';
+  String get remoteNetworkDirectExplain => 'Отсчёт от запроса на подключение';
 
   @override
   String get remoteNetworkAccepted => 'Запрос принят';
@@ -30373,42 +30235,38 @@ class L10nRu extends L10n {
   String get remoteWorkspaceNewSubgroup => 'Новая подгруппа';
 
   @override
-  String get remoteSshSingleHostBlock =>
-      'Вставьте один блок Host с полями HostName, User, Port или IdentityFile. Шаблоны, ProxyJump и ProxyCommand не поддерживаются.';
+  String get remoteSshSingleHostBlock => 'Вставьте один блок Host. Шаблоны, ProxyJump и ProxyCommand не поддерживаются';
 
   @override
-  String get remoteSshChooseKeyHere =>
-      'Адрес SSH заполнен. IdentityFile указывает на исходное устройство. Выберите закрытый ключ на этом устройстве.';
+  String get remoteSshChooseKeyHere => 'Адрес SSH заполнен. Выберите приватный ключ на этом устройстве';
 
   @override
-  String get remoteNetworkWifiRetry =>
-      'Когда вы вернётесь в сеть Wi-Fi хоста, нажмите «Переподключиться», чтобы повторить попытку прямого подключения. Текущее соединение ненадолго прервётся.';
+  String get remoteNetworkWifiRetry => 'Вернувшись в сеть Wi-Fi хоста, переподключитесь, чтобы попробовать напрямую';
 
   @override
   String get remoteSshCredentialsReadFailed => 'Не удалось прочитать данные для входа на этот хост.';
+
+  @override
+  String get remoteSshReenterTitle => 'Ввести данные заново?';
 
   @override
   String get remoteSshReenter => 'Ввести данные заново';
 
   @override
   String get remoteSshReenterHint =>
-      'Приложение повторит попытку и сохранит доступные данные. Введите остальные заново, включая пароль ключа. При сохранении непрочитанные поля, оставленные пустыми, будут удалены. Отмена редактирования не меняет сохранённые данные.';
-
-  @override
-  String get remotePairEntry => 'Сопрячь компьютер по QR';
+      'Прочитанные данные сохранятся, остальные введите заново. При сохранении пустые будут удалены.';
 
   @override
   String get remotePairTitle => 'Сопряжение с компьютером';
 
   @override
-  String get remotePairSubtitle => 'Без аккаунта Remote; пароль и токены DeepSeek не передаются.';
+  String get remotePairSubtitle => 'Без аккаунта Remote; пароль не передаётся';
 
   @override
   String get remotePairNeedsDeepSeek => 'Сначала войдите в DeepSeek';
 
   @override
-  String get remotePairNeedsDeepSeekBody =>
-      'Сначала войдите в аккаунт DeepSeek в DSH Go.\n\nПри сопряжении передаётся только ID аккаунта для подписи этого телефона — без пароля, Cookie и токенов.';
+  String get remotePairNeedsDeepSeekBody => 'Сопряжение помечает телефон ID вашего аккаунта. Пароль не передаётся.';
 
   @override
   String get remotePairScanHint => 'Наведите камеру на QR-код сопряжения в плагине Remote на компьютере';
@@ -30429,12 +30287,10 @@ class L10nRu extends L10n {
   String get remotePairImageNoCode => 'На этом изображении не найден QR-код';
 
   @override
-  String get remotePairCameraDenied =>
-      'Нет доступа к камере. Включите его в системных настройках или выберите «Из галереи» / «Вставить ссылку сопряжения».';
+  String get remotePairCameraDenied => 'Нет доступа к камере. Включите его в настройках или выберите фото из галереи';
 
   @override
-  String get remotePairCameraFailed =>
-      'Не удалось открыть камеру. Попробуйте «Из галереи» или «Вставить ссылку сопряжения».';
+  String get remotePairCameraFailed => 'Не удалось открыть камеру. Выберите фото или вставьте ссылку сопряжения';
 
   @override
   String get remotePairSystemScan => 'Сканировать';
@@ -30458,7 +30314,8 @@ class L10nRu extends L10n {
   String get remotePairFingerprint => 'Отпечаток компьютера';
 
   @override
-  String get remotePairFingerprintHint => 'Сверьте с отпечатком в плагине Remote на компьютере перед продолжением.';
+  String get remotePairFingerprintHint =>
+      'Продолжайте, только если совпадает с отпечатком в плагине Remote на компьютере';
 
   @override
   String get remotePairConfirm => 'Да, сопрячь этот компьютер';
@@ -30478,12 +30335,10 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get remotePairCodeHint =>
-      'Введите его в плагине Remote на компьютере и нажмите «Подтвердить привязку». На телефоне больше ничего делать не нужно.';
+  String get remotePairCodeHint => 'Введите его в плагине Remote на компьютере и подтвердите';
 
   @override
-  String get remotePairOneAttempt =>
-      'Только одна попытка: при ошибке код сгорит и понадобится новый QR-код на компьютере.';
+  String get remotePairOneAttempt => 'Только одна попытка. При ошибке отсканируйте новый код';
 
   @override
   String remotePairWaiting(String countdown) {
@@ -30506,7 +30361,7 @@ class L10nRu extends L10n {
 
   @override
   String remotePairOtherServerBody(String server) {
-    return 'Этот QR-код с сервера $server, который отличается от текущего сервера Remote.\n\nПереключиться и продолжить? Оба входа сохранятся.';
+    return 'Этот код с $server. При переключении оба входа сохранятся.';
   }
 
   @override
@@ -30528,15 +30383,14 @@ class L10nRu extends L10n {
   String get remotePairErrExpired => 'QR-код истёк или уже использован. Создайте новый на компьютере.';
 
   @override
-  String get remotePairErrCodeRejected =>
-      'Введён неверный код — сопряжение аннулировано. Создайте новый QR-код на компьютере.';
+  String get remotePairErrCodeRejected => 'Код неверный, сопряжение отменено. Создайте новый QR-код на компьютере';
 
   @override
   String get remotePairErrCancelled => 'Сопряжение отменено';
 
   @override
   String get remotePairErrAccountConflict =>
-      'На телефоне выполнен вход в другой аккаунт Remote, отличный от компьютера.\n\nТекущий вход сохранён; чтобы перепривязать, сначала выйдите из аккаунта Remote.';
+      'На компьютере другой аккаунт Remote. Чтобы сменить, сначала выйдите из текущего.';
 
   @override
   String get remotePairErrIdentity =>
@@ -30564,8 +30418,7 @@ class L10nRu extends L10n {
   String get remotePairDone => 'Готово';
 
   @override
-  String get remotePairErrPinSave =>
-      'Сопряжено, но не удалось сохранить отпечаток компьютера. Создайте новый QR-код и отсканируйте снова.';
+  String get remotePairErrPinSave => 'Сопряжено, но отпечаток компьютера не сохранён. Отсканируйте ещё раз';
 
   @override
   String get stateWorkspaceFilesHint => 'Файлы, загруженные в текущую рабочую область:';
@@ -30608,7 +30461,7 @@ class L10nRu extends L10n {
 
   @override
   String get remoteWebHostNotReady =>
-      'Веб-версия хоста ещё не готова. Запустите DSH Web и обновите плагин Remote до версии 0.6.6 или выше.';
+      'Веб-версия хоста не готова. Запустите DSH Web и обновите плагин Remote до 0.6.6 или новее';
 
   @override
   String get remoteWebReconnect => 'Подключение прервано. Переподключитесь к хосту и откройте снова.';
@@ -31422,7 +31275,7 @@ class L10nRu extends L10n {
 
   @override
   String get backupRecordFailed =>
-      'Не удалось сохранить запись о восстановлении локально. Запишите ID чата выше и проверьте целевой хост — не импортируйте повторно.';
+      'Запись о восстановлении не сохранена. Запишите ID чата выше и проверьте хост; не импортируйте повторно.';
 
   @override
   String get backupSearchKeywords =>
@@ -31432,39 +31285,45 @@ class L10nRu extends L10n {
   String get backupTitle => 'Резервные копии чатов';
 
   @override
-  String get backupHint =>
-      'Сохраняйте чаты на этот телефон и восстанавливайте их в рабочую область любого хоста. При восстановлении создаётся новый чат без вложений, исходников и связей между чатами.';
+  String get backupHint => 'Хранится на телефоне, можно восстановить на другом хосте. Без вложений и исходников';
 
   @override
-  String get backupCancelled => 'Отменено. Ранее сохранённые резервные копии по-прежнему доступны.';
+  String get backupCancelled => 'Отменено. Сохранённые копии остались';
 
   @override
-  String get backupUnknown =>
-      'Результат восстановления неизвестен (автоповтор отключён). Переподключитесь к целевому хосту или проверьте там напрямую.';
+  String get backupUnknown => 'Неизвестно, завершилось ли восстановление. Подключитесь к тому хосту и проверьте';
 
   @override
   String backupPartial(String id) {
-    return 'На целевом хосте создан чат (ID: $id), но его история может быть неполной. Проверьте его перед повторным импортом.';
+    return 'Чат создан (ID: $id), но история может быть неполной. Проверьте его и не импортируйте повторно';
   }
 
   @override
   String backupFailed(String code) {
-    return 'Ошибка ($code). Проверьте соединение или память и попробуйте снова.';
+    return 'Ошибка ($code). Проверьте сеть и память и повторите';
   }
 
   @override
   String backupSaved(int count) {
-    return 'Сохранено резервных копий: $count.';
+    return 'Сохранено копий: $count';
   }
 
   @override
   String backupSavedCloseFailed(int count) {
-    return 'Сохранено резервных копий: $count. Сессия экспорта на исходном хосте не закрылась вовремя и освободится после отключения или простоя.';
+    return 'Сохранено копий: $count. Хост скоро завершит экспорт';
   }
 
   @override
-  String backupRestoreConfirm(String title, String workspace) {
-    return 'Восстановить «$title» в «$workspace»? Будет создан новый чат без перезаписи существующей истории.';
+  String get backupRestoreAction => 'Восстановить';
+
+  @override
+  String backupRestoreBody(String workspace) {
+    return 'В «$workspace» будет создан новый чат. Ничего не перезапишется.';
+  }
+
+  @override
+  String backupRestoreTitle(String title) {
+    return 'Восстановить «$title»?';
   }
 
   @override
@@ -31474,23 +31333,20 @@ class L10nRu extends L10n {
 
   @override
   String backupRestoredDetached(String id) {
-    return 'История восстановлена, но не привязана к рабочей области (ID: $id). Найдите её на целевом хосте — не импортируйте повторно.';
+    return 'Восстановлено (ID: $id), но не в рабочей области. Найдите чат на хосте';
   }
 
   @override
-  String get backupOriginalDevice =>
-      'Переподключитесь с исходным идентификатором устройства Remote, чтобы проверить результат.';
+  String get backupOriginalDevice => 'Проверьте с тем же входом Remote, что и при восстановлении';
 
   @override
-  String get backupStorageFailed =>
-      'Не удаётся прочитать резервные копии. Проверьте хранилище приложения и системные ключи — существующие копии в сохранности.';
+  String get backupStorageFailed => 'Не удалось прочитать копии. Они на месте';
 
   @override
-  String get backupConnectHost => 'Подключите привязанный хост Remote для резервного копирования или восстановления.';
+  String get backupConnectHost => 'Подключитесь к хосту Remote, чтобы сохранять и восстанавливать';
 
   @override
-  String get backupNoWorkspace =>
-      'Загрузка рабочих областей хоста… Создайте рабочую область на хосте, если их ещё нет.';
+  String get backupNoWorkspace => 'На хосте пока нет рабочих областей';
 
   @override
   String get backupWorkspace => 'Вся рабочая область';
@@ -31499,10 +31355,10 @@ class L10nRu extends L10n {
   String get backupToPhone => 'Сохранить на телефон';
 
   @override
-  String get backupExportUnsupported => 'Этот хост пока не поддерживает экспорт. Обновите на нём плагин Remote.';
+  String get backupExportUnsupported => 'Для копирования обновите плагин Remote на хосте';
 
   @override
-  String get backupImportUnsupported => 'Этот хост пока не поддерживает восстановление. Обновите на нём плагин Remote.';
+  String get backupImportUnsupported => 'Для восстановления обновите плагин Remote на хосте';
 
   @override
   String get backupPending => 'Восстановления на проверку';
@@ -31511,28 +31367,34 @@ class L10nRu extends L10n {
   String get backupCheck => 'Проверить';
 
   @override
-  String get backupAcknowledge => 'Проверено на целевом хосте';
+  String get backupAcknowledgeBody => 'После очистки можно импортировать снова, но чат может продублироваться.';
 
   @override
-  String get backupAcknowledgeConfirm =>
-      'Уже проверили на целевом хосте? Очистка этой записи позволит импортировать снова вручную, что может создать дубликат чата.';
+  String get backupAcknowledgeTitle => 'Уже проверили на хосте?';
+
+  @override
+  String get backupAcknowledge => 'Проверено на хосте';
 
   @override
   String get backupOnPhone => 'Копии на этом телефоне';
 
   @override
-  String get backupEmpty =>
-      'Резервных копий пока нет. Они хранятся только на этом телефоне и удаляются вместе с приложением.';
+  String get backupEmptyTitle => 'Копий пока нет';
+
+  @override
+  String get backupEmpty => 'Копии хранятся только на телефоне и удаляются вместе с приложением';
 
   @override
   String get backupRestore => 'Восстановить в текущую рабочую область';
 
   @override
-  String get backupDeleteConfirm =>
-      'Удалить эту локальную резервную копию и записи о восстановлении? Чат на хосте останется в сохранности.';
+  String get backupDeleteBody => 'Записи о восстановлении тоже удалятся. Чат на хосте останется.';
 
   @override
-  String get backupOnlyNew => 'Пропускать чаты без новых сообщений, если их копия уже сохранена';
+  String get backupDeleteTitle => 'Удалить эту копию?';
+
+  @override
+  String get backupOnlyNew => 'Пропускать чаты без новых сообщений';
 
   @override
   String get backupNoNewMessages => 'Резервные копии выбранных чатов уже актуальны.';
@@ -31541,20 +31403,22 @@ class L10nRu extends L10n {
   String get backupOfflineTitle => 'Офлайн-чаты';
 
   @override
-  String get backupOfflineSave => 'Сохранить или обновить офлайн-чат';
+  String get backupOfflineSave => 'Сохранить офлайн';
 
   @override
-  String get backupOfflineHint =>
-      'Выберите чат, чтобы сохранить на этом устройстве только текст вопросов и ответов в зашифрованном виде. Читайте его при выключенном компьютере и обновляйте вручную после подключения.';
+  String get backupOfflineHint => 'Выберите чат: текст сохранится в зашифрованном виде для чтения офлайн';
 
   @override
-  String get backupOfflineDelete => 'Удалить офлайн-копию с этого устройства? Оригинал чата останется на хосте.';
+  String get backupOfflineDeleteBody => 'Чат на хосте останется.';
+
+  @override
+  String get backupOfflineDelete => 'Удалить этот офлайн-чат?';
 
   @override
   String get backupOfflineUpdated => 'Офлайн-чат обновлён.';
 
   @override
-  String get backupOfflineFailed => 'Не удалось прочитать копию. Подключитесь к исходному хосту и обновите её.';
+  String get backupOfflineFailed => 'Не удалось прочитать. Подключитесь к хосту и обновите';
 
   @override
   String get backupOfflineSearch => 'Поиск по вопросам и ответам';

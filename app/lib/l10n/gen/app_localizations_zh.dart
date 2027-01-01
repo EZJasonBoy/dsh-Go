@@ -1900,9 +1900,6 @@ class L10nZh extends L10n {
   String get agentBackendNotInstalled => '未安装';
 
   @override
-  String get agentBackendInstallComponent => '点按安装组件';
-
-  @override
   String get agentBackendInstalling => '正在安装…';
 
   @override
@@ -1928,7 +1925,7 @@ class L10nZh extends L10n {
 
   @override
   String agentBackendLoginHint(String name) {
-    return '$name 还没登录。在主机上运行它登录一次，或者开始对话后按它的提示登录。';
+    return '$name 还没登录。在主机上登录一次，或开始对话后按提示登录';
   }
 
   @override
@@ -1956,18 +1953,18 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get agentBackendHistory => '历史会话';
+  String get agentBackendHistory => '历史对话';
 
   @override
   String agentBackendHistoryTitle(String name) {
-    return '$name 的历史会话';
+    return '$name 的历史对话';
   }
 
   @override
-  String get agentBackendHistoryEmpty => '还没有能继续的会话';
+  String get agentBackendHistoryEmpty => '还没有能继续的对话';
 
   @override
-  String get agentBackendHistoryFailed => '读不到历史会话';
+  String get agentBackendHistoryFailed => '读不到历史对话';
 
   @override
   String get agentBackendDetectFailed => '检测失败，点按重试';
@@ -1979,7 +1976,7 @@ class L10nZh extends L10n {
   String get agentBackendUseAnyway => '仍然使用';
 
   @override
-  String get agentOpenTooMany => '主机上同时运行的 Agent 会话满了，先结束一个';
+  String get agentOpenTooMany => '主机上同时运行的 Agent 对话满了，先结束一个';
 
   @override
   String agentOpenNotInstalled(String name) {
@@ -1995,7 +1992,7 @@ class L10nZh extends L10n {
   String get agentOpenTimeout => '主机迟迟没有回应，稍后再试';
 
   @override
-  String get agentSubmitUnsure => '不确定这条消息有没有送到。先看一下对话里有没有它，没有再发一次';
+  String get agentSubmitUnsure => '没确认消息是否送到，先看看对话里有没有，再决定重发';
 
   @override
   String get agentProvidersNone => '还没有连接任何模型服务';
@@ -2026,7 +2023,7 @@ class L10nZh extends L10n {
   String get agentProvidersCustom => '自定义地址';
 
   @override
-  String get agentProvidersCustomHint => '填 URL 和 Key，接兼容 OpenAI 或 Anthropic 接口的服务';
+  String get agentProvidersCustomHint => '接兼容 OpenAI 或 Anthropic 的服务';
 
   @override
   String get agentProvidersNote => '登录和 Key 都保存在主机上，新对话生效';
@@ -2076,7 +2073,7 @@ class L10nZh extends L10n {
   String get agentProviderBrowserHint => '在浏览器里完成登录，然后回到这里';
 
   @override
-  String get agentProviderPasteHint => '登录完成后，把浏览器地址栏里的地址或页面给的代码粘贴到这里';
+  String get agentProviderPasteHint => '登录后，把浏览器地址或页面上的代码粘贴到这里';
 
   @override
   String agentProviderDone(String name) {
@@ -2099,7 +2096,7 @@ class L10nZh extends L10n {
   String get agentEndpointsEdit => '编辑地址';
 
   @override
-  String get agentEndpointsHint => '兼容 OpenAI 或 Anthropic 接口的服务：填地址、Key 和模型名';
+  String get agentEndpointsHint => '填地址、Key 和模型名，兼容 OpenAI 或 Anthropic';
 
   @override
   String get agentEndpointsNote => '保存后，它的模型会出现在新对话的模型列表里';
@@ -2120,11 +2117,6 @@ class L10nZh extends L10n {
   String get agentEndpointModelsMissing => '至少填一个模型名';
 
   @override
-  String agentEndpointSaved(String name) {
-    return '已保存 $name';
-  }
-
-  @override
   String get modelChannelsTitle => '模型渠道';
 
   @override
@@ -2134,9 +2126,6 @@ class L10nZh extends L10n {
   String modelChannelsOf(String name) {
     return '$name 的模型渠道';
   }
-
-  @override
-  String get modelChannelsOneHint => '新对话走账号，或下面的一条渠道';
 
   @override
   String get modelChannelsManyHint => '可以同时挂多条渠道，模型在对话里选';
@@ -2155,15 +2144,6 @@ class L10nZh extends L10n {
 
   @override
   String get modelChannelsAccounts => '各 Agent 走哪条路';
-
-  @override
-  String get modelChannelsAccountsNote => '账号登录是各家自己的，不能共用；点一下去登录或换渠道。';
-
-  @override
-  String get modelChannelsAccount => '账号登录';
-
-  @override
-  String get modelChannelsAll => '管理全部渠道';
 
   @override
   String get modelChannelsDshHint => 'DSH 自己的渠道和订阅';
@@ -2185,21 +2165,12 @@ class L10nZh extends L10n {
   String get modelChannelsUnsupported => '这台主机还不支持模型渠道，先更新它';
 
   @override
-  String get modelChannelAddresses => '地址';
-
-  @override
-  String get modelChannelOfficial => '官方地址';
-
-  @override
   String get modelChannelGeminiUrlHint => '留空用 Google 官方地址';
 
   @override
   String modelChannelKeyKeep(String tail) {
-    return '留空保持现在的 Key（$tail）；填新的会同步给正在用它的 Agent';
+    return '留空保持现在的 Key（$tail），换了会同步给正在用它的 Agent';
   }
-
-  @override
-  String get modelChannelUsers => '给谁用';
 
   @override
   String get modelChannelNoUsers => '按现在填的，还没有 Agent 能用这条渠道';
@@ -2208,7 +2179,7 @@ class L10nZh extends L10n {
   String get modelChannelSwitches => '打开后，它的新对话改走这条渠道';
 
   @override
-  String get modelChannelDshNote => 'DSH 自己保管 Key：要打开，先在上面再填一次这个 Key';
+  String get modelChannelDshNote => 'DSH 自己保管 Key，打开前要在上面再填一次';
 
   @override
   String get modelChannelDshNeedsKey => '给 DSH 用需要再填一次这个 Key';
@@ -2216,14 +2187,6 @@ class L10nZh extends L10n {
   @override
   String modelChannelGiveFailed(String names) {
     return '渠道已保存，但没能交给 $names';
-  }
-
-  @override
-  String get modelChannelModelsWait => '填好地址和 Key 后自动获取';
-
-  @override
-  String modelChannelModelsFound(int count) {
-    return '找到 $count 个模型，点「选择」挑要用的';
   }
 
   @override
@@ -2239,35 +2202,32 @@ class L10nZh extends L10n {
 
   @override
   String modelChannelModelsManual(String reason) {
-    return '没能自动获取（$reason），可以手动填模型名，多个用逗号隔开';
+    return '没能获取模型（$reason），请手动填写，多个用逗号隔开';
   }
-
-  @override
-  String get modelChannelModelsPick => '选一下要用的模型';
 
   @override
   String get modelChannelRemove => '删除渠道';
 
   @override
-  String get modelChannelRemoveBody => '会从正在用它的 Agent 那里一并拿走，它们回到账号登录。';
+  String get modelChannelRemoveBody => '正在用它的 Agent 会改回账号登录。';
 
   @override
   String get agentSettingsChannels => '模型渠道';
 
   @override
-  String get agentOpenGone => '这个会话在主机上已经不在了，开个新对话吧';
+  String get agentOpenGone => '这个对话在主机上已经不在了，开个新对话吧';
 
   @override
-  String get agentSessionEnded => '这个会话在主机上停了，再发消息会接着它继续';
+  String get agentSessionEnded => '这个对话在主机上停了，再发消息会接着它继续';
 
   @override
-  String get agentOpeningSession => '正在打开会话';
+  String get agentOpeningSession => '正在打开对话';
 
   @override
   String get agentAsleep => '已休眠';
 
   @override
-  String get agentWake => '唤醒会话';
+  String get agentWake => '唤醒对话';
 
   @override
   String get agentWaking => '正在唤醒';
@@ -2345,18 +2305,18 @@ class L10nZh extends L10n {
   String get agentScanOffPathTag => '不在 PATH 中';
 
   @override
-  String get agentScanOffPathHint => '这个 CLI 在本机常见工具目录中找到，但不在当前终端的 PATH 中。DSH Go 可以直接调用它。';
+  String get agentScanOffPathHint => '不在终端 PATH 里，但 DSH Go 可以直接用';
 
   @override
   String agentScanNeedsComponentHint(String name) {
-    return '已检测到本机 $name CLI，补装运行组件后即可在 DSH Go 中使用。';
+    return '装上运行组件就能用 $name';
   }
 
   @override
   String get agentScanInstallComponent => '安装运行组件';
 
   @override
-  String get agentScanBrokenFallback => '找到了程序，但检查版本或启动时出错。可以重试扫描，或在下方指定正确的可执行路径。';
+  String get agentScanBrokenFallback => '找到了程序，但没能运行。重新扫描，或在下方指定路径';
 
   @override
   String get agentScanCustomPath => '自定义 CLI 路径';
@@ -2365,7 +2325,7 @@ class L10nZh extends L10n {
   String get agentScanAutoDetect => '自动检测';
 
   @override
-  String get agentScanCustomPathHint => '填入可执行文件的完整路径，留空将恢复自动检测。';
+  String get agentScanCustomPathHint => '留空就自动检测';
 
   @override
   String get agentScanBrowseFile => '选择文件';
@@ -2386,7 +2346,7 @@ class L10nZh extends L10n {
   String get agentScanManualConfig => '手动配置引擎路径';
 
   @override
-  String get agentScanManualConfigHint => '为 Claude、Codex 等指定主机上的可执行文件路径';
+  String get agentScanManualConfigHint => '自动检测不到时，指定程序路径';
 
   @override
   String get agentWslTitle => 'WSL 环境';
@@ -2395,7 +2355,7 @@ class L10nZh extends L10n {
   String get agentWslScanToggle => '扫描 WSL 中的 CLI';
 
   @override
-  String get agentWslNoAutoWake => '仅扫描正在运行的发行版；休眠中的发行版显示上次快照，不会自动唤醒。';
+  String get agentWslNoAutoWake => '只扫描运行中的发行版，休眠的显示上次结果';
 
   @override
   String get agentWslRunning => '运行中';
@@ -2424,7 +2384,7 @@ class L10nZh extends L10n {
   String get agentStartupSubtitle => '打开应用时直接进入的引擎';
 
   @override
-  String get agentStartupNote => '按主机单独保存；临时切换聊天或打开历史会话不会覆盖此设置。';
+  String get agentStartupNote => '每台主机单独保存';
 
   @override
   String get agentStartupLastUsed => '跟随上次';
@@ -2436,7 +2396,7 @@ class L10nZh extends L10n {
   String get agentStartupUnavailable => '当前未检测到，可保留或重新选择';
 
   @override
-  String get agentOpenCwdMissing => '主机上的工作目录不存在或无法访问。请恢复目录后重试。';
+  String get agentOpenCwdMissing => '主机上的工作目录打不开，恢复后再试';
 
   @override
   String agentRemoveNpm(String name) {
@@ -2444,7 +2404,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get agentRemoveNpmConfirm => '只卸载 DSH Go 在这台主机上安装的全局 npm 包。其他应用和设备也会失去这些命令。独立安装的组件、登录信息和历史会话都会保留。';
+  String get agentRemoveNpmConfirm => 'DSH Go 装的全局 npm 包会删除，其他应用也用不了这些命令。登录信息和历史对话会保留。';
 
   @override
   String get channelOfficial => '官方登录';
@@ -2483,13 +2443,13 @@ class L10nZh extends L10n {
   String get channelTransportDirect => '直连';
 
   @override
-  String get channelGatewayUrlInvalid => '请填写 HTTPS 地址。本地网关也支持本机和内网 IP 的 HTTP 地址。请勿在地址中填写账号、查询参数或密钥。';
+  String get channelGatewayUrlInvalid => '请填 HTTPS 地址，不带账号和参数；本机和内网可用 HTTP';
 
   @override
-  String get channelTransportGatewayHint => '经主机本地网关转发：能跨协议互转、切换不用重启、可设故障转移';
+  String get channelTransportGatewayHint => '经主机转发，可跨协议、即时切换、故障转移';
 
   @override
-  String get channelTransportDirectHint => '把地址和 Key 直接写进 Agent 配置；只给协议对得上的 Agent 用，切换要重启会话';
+  String get channelTransportDirectHint => '只给协议相同的 Agent 用，切换后要重启对话';
 
   @override
   String get channelTranslated => '协议转译';
@@ -2541,7 +2501,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get channelAgentNote => '走网关的渠道切换后下条消息就生效；直连或从官方登录切过来，正在进行的会话要重启才换。';
+  String get channelAgentNote => '网关渠道下条消息就生效，其他切换要重启正在进行的对话';
 
   @override
   String get channelAgentSubtitle => '官方登录和下面的渠道，点一下就切换';
@@ -2550,7 +2510,7 @@ class L10nZh extends L10n {
   String get channelAllView => '全部渠道';
 
   @override
-  String get channelAccountsNote => '官方登录是各家自己的，不能共用；点一下 Agent 看它的全部选择。';
+  String get channelAccountsNote => '官方登录各用各的，不能共用';
 
   @override
   String channelProtocolCount(int count) {
@@ -2600,46 +2560,46 @@ class L10nZh extends L10n {
   String get channelCodexWindow => 'Codex 输入上限（token）';
 
   @override
-  String get channelCodexWindowHint => '点选自定义模型，填写服务商确认的可用输入量。留空自动读取，重启对话后生效。';
+  String get channelCodexWindowHint => '填服务商确认的上限，留空自动读取，重启对话后生效';
 
   @override
   String get channelCodexWindowInvalid => '请填写正整数，留空可恢复自动读取';
 
   @override
-  String get channelCodexWindowRaw => '请先检查下方附加环境变量中的 DSH_GO_CODEX_MODEL_WINDOWS，值应为 JSON 对象。';
+  String get channelCodexWindowRaw => '下方环境变量 DSH_GO_CODEX_MODEL_WINDOWS 格式不对，应为 JSON 对象';
 
   @override
-  String get channelCatalogRestartTitle => '网关已切换，模型窗口待更新';
+  String get channelCatalogRestartTitle => '重启 Codex 对话？';
 
   @override
   String channelCatalogRestartBody(String name) {
-    return '网关上的新请求已走「$name」。运行中的 Codex 仍使用启动时的上下文上限。重启后会重新读取模型目录，保留对话记录和工作目录。';
+    return '已切到「$name」。重启后才会更新上下文上限，对话记录会保留。';
   }
 
   @override
   String get channelCatalogRestartHint => '网关已切换，重启 Codex 对话后更新上下文上限';
 
   @override
-  String get channelRestartTitle => '正在进行的会话还走旧的路';
+  String get channelRestartTitle => '重启正在进行的对话？';
 
   @override
   String channelRestartBody(String agent, String name) {
-    return '$agent 有会话正在运行。现在重启，它们会改走「$name」，对话记录和工作目录都保留；也可以只让新对话生效。';
+    return '$agent 正在运行的对话重启后改走「$name」，记录会保留。';
   }
 
   @override
   String get channelRestartLater => '仅新对话生效';
 
   @override
-  String get channelRestartNow => '立即重启当前会话';
+  String get channelRestartNow => '立即重启';
 
   @override
   String channelRestarted(String name) {
-    return '会话已重启，改走 $name';
+    return '对话已重启，改走 $name';
   }
 
   @override
-  String get channelSavedRestartHint => '渠道已保存；正在进行的会话重启后改走它';
+  String get channelSavedRestartHint => '渠道已保存；正在进行的对话重启后改走它';
 
   @override
   String get channelSheetTitle => '切换渠道';
@@ -2670,7 +2630,7 @@ class L10nZh extends L10n {
   String get channelSignInRow => '自定义渠道 / API Key';
 
   @override
-  String get channelSignInRowHint => '第三方中转、聚合站或自己的 Key，和官方登录随时切换';
+  String get channelSignInRowHint => '用第三方中转或自己的 Key';
 
   @override
   String get channelPreset => '快捷预设';
@@ -2696,7 +2656,7 @@ class L10nZh extends L10n {
   String get channelEndpointAdd => '添加其他协议地址';
 
   @override
-  String get channelEndpointAddHint => '聚合中转站可以同时填几种协议，同一把 Key 给多个 Agent 复用';
+  String get channelEndpointAddHint => '中转站可以填多种协议，共用一把 Key';
 
   @override
   String get channelModelsHint => '点「拉取模型」从服务商获取，或在下面手动添加';
@@ -2723,7 +2683,7 @@ class L10nZh extends L10n {
   String get channelAdvanced => '高级配置';
 
   @override
-  String get channelAdvancedHint => '接入方式、分档模型、鉴权头、故障转移、请求头';
+  String get channelAdvancedHint => '接入方式、分档模型、故障转移';
 
   @override
   String get channelTransport => '接入方式';
@@ -2732,7 +2692,7 @@ class L10nZh extends L10n {
   String get channelSlots => '分档模型（Claude Code）';
 
   @override
-  String get channelSlotsHint => 'Claude Code 按档位要模型时各用哪个；留空用默认模型';
+  String get channelSlotsHint => '各档位用哪个模型，留空用默认';
 
   @override
   String get channelSlotSubagent => '子代理';
@@ -2794,7 +2754,7 @@ class L10nZh extends L10n {
   String get channelUsers => '启用到哪些 Agent';
 
   @override
-  String get channelUsersNote => '开着的 Agent 新对话走这条渠道；走网关时协议不同的 Agent 也能用。';
+  String get channelUsersNote => '新对话走这条渠道，走网关时不限协议';
 
   @override
   String get channelModelDeclared => '服务端声明';
@@ -2972,7 +2932,7 @@ class L10nZh extends L10n {
   String get agentHandoffTitle => '换个 Agent 接着做';
 
   @override
-  String get agentHandoffIntro => '选一个接手的 Agent。会先给你看要带过去的内容，你确认后才发出去。';
+  String get agentHandoffIntro => '先看要带过去的内容，确认后才发送';
 
   @override
   String get agentHandoffNone => '这台主机上还没有别的可用 Agent。';
@@ -2983,7 +2943,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get agentHandoffPreview => '会作为第一条消息放进新对话的输入框，你可以改完再发。';
+  String get agentHandoffPreview => '会放进新对话的输入框，改好再发';
 
   @override
   String agentHandoffStart(String name) {
@@ -2994,7 +2954,7 @@ class L10nZh extends L10n {
   String get agentHandoffBack => '换一个';
 
   @override
-  String get agentHandoffFailed => '没取到这次会话的记录，稍后再试。';
+  String get agentHandoffFailed => '没取到这次对话的记录，稍后再试。';
 
   @override
   String agentHandoffLead(String source) {
@@ -3034,10 +2994,10 @@ class L10nZh extends L10n {
   String get agentAlreadyRefused => '已经在另一台设备上拒绝了';
 
   @override
-  String get agentForkSession => '分叉会话';
+  String get agentForkSession => '分叉对话';
 
   @override
-  String get agentForkCreated => '已创建分叉，可在历史会话中查看。';
+  String get agentForkCreated => '已创建分叉，可在历史对话中查看。';
 
   @override
   String get agentControlModel => '模型';
@@ -3084,13 +3044,13 @@ class L10nZh extends L10n {
   String get agentControlModeCustom => '沿用配置文件里的沙箱和审批设置';
 
   @override
-  String get agentControlModeCodexPhone => '手机无沙箱，运行命令仍会询问；免确认请选「完全访问」';
+  String get agentControlModeCodexPhone => '手机上没有沙箱，运行命令前会问你';
 
   @override
   String get agentControlModeAsleepHint => '当前对话休眠中，切换仅在本对话唤醒后生效';
 
   @override
-  String get agentControlModeSyntheticNote => '当前由主机自动放行工具权限，提问与方案确认仍会由你决定。';
+  String get agentControlModeSyntheticNote => '主机会自动放行工具，提问和方案仍由你决定';
 
   @override
   String get agentControlModeResetBypass => '关闭全部放行';
@@ -3144,7 +3104,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get agentControlCost => '本会话花费';
+  String get agentControlCost => '本对话花费';
 
   @override
   String get agentControlAccount => '账号';
@@ -3252,39 +3212,38 @@ class L10nZh extends L10n {
   String get agentModelsRefresh => '刷新可用模型';
 
   @override
-  String get agentModelsRefreshed => '已读取当前会话提供的模型列表';
+  String get agentModelsRefreshed => '已读取当前对话提供的模型列表';
 
   @override
   String get agentModelsRefreshFailed => '未能刷新模型，已保留原列表';
 
   @override
-  String get agentModelsRefreshEmpty => '当前会话没有返回可选模型';
+  String get agentModelsRefreshEmpty => '当前对话没有返回可选模型';
 
   @override
-  String get agentModelStartEmpty => '启动空会话并读取模型';
+  String get agentModelStartEmpty => '启动空对话并读取模型';
 
   @override
-  String get agentModelStartHint => '发消息前就能选择主机提供的模型和思考深度。启动会话不会发送草稿或附件。';
+  String get agentModelStartHint => '先启动对话才能选模型，草稿不会发出去';
 
   @override
   String agentModelLater(String name) {
-    return '开一次对话后，这里会列出 $name 能用的模型和思考深度。在那之前，新对话用它自己的默认设置。';
+    return '和 $name 开一次对话后，就能在这里选模型和思考深度';
   }
 
   @override
   String agentModelOwn(String name) {
-    return '$name 没有给出可选的模型，用的是它自己的设置。';
+    return '$name 没有可选模型，用它自己的设置';
   }
 
   @override
-  String get agentPiChannelModels => 'Pi 目前只列出了 DSH Go 渠道模型。若要使用 Pi 原生模型，请检查主机上 Pi 的登录状态和 API 密钥配置。';
+  String get agentPiChannelModels => '这里只有 DSH Go 渠道的模型。要用 Pi 自己的，请在主机上检查 Pi 的登录和 API Key';
 
   @override
-  String get agentDshAcpModels => '此会话使用主机上的 DSH acp 配置方案。网页模型设置通常只修改 web 配置方案，两边可用的模型可能不同。';
+  String get agentDshAcpModels => '这里用主机的 DSH acp 配置，模型可能和网页版不同';
 
   @override
-  String get agentAgyGatewayModels =>
-      '可选模型和思考档位由 Antigravity 的 ACP 服务提供。切换网关不会自动添加渠道模型。若缺少模型，请检查主机上的 ACP 网关配置，再重新打开会话。';
+  String get agentAgyGatewayModels => '模型由 Antigravity 提供。缺少时，检查主机上的 ACP 网关配置，再重开对话';
 
   @override
   String agentImagesUnsupported(String name) {
@@ -3298,7 +3257,7 @@ class L10nZh extends L10n {
   String get agentGatewayFallback => '未匹配时使用的网关模型';
 
   @override
-  String get agentPiNoLevels => 'Pi 没有返回这个渠道模型的思考档位。可在主机的 Pi models.json 中检查模型的推理设置。';
+  String get agentPiNoLevels => 'Pi 没给出这个模型的思考深度，可在主机的 models.json 里设置';
 
   @override
   String get agentCustomTitle => '自定义 Agent';
@@ -3371,7 +3330,7 @@ class L10nZh extends L10n {
   String get agentHostUse => '在这台电脑上运行 Agent';
 
   @override
-  String get agentHostUseHint => 'Claude、Codex 等直接在电脑上工作，手机断开也会接着做';
+  String get agentHostUseHint => '手机断开也会接着做';
 
   @override
   String get agentHostTitle => '电脑上的 Agent 服务';
@@ -3426,7 +3385,7 @@ class L10nZh extends L10n {
   String get agentHostRemoveTitle => '从电脑上移除 Agent 服务？';
 
   @override
-  String get agentHostRemoveBody => '正在运行的 Agent 会停止，程序和自动启动会删掉。对话记录、渠道和设置留在电脑上。';
+  String get agentHostRemoveBody => '正在运行的 Agent 会停止，程序会删除。对话、渠道和设置会保留。';
 
   @override
   String get agentHostRemoveAction => '移除';
@@ -3435,7 +3394,7 @@ class L10nZh extends L10n {
   String get agentHostStopTitle => '停止电脑上的 Agent？';
 
   @override
-  String get agentHostStopBody => '有 Agent 还在工作，停止后这一轮不会做完。对话记录会留着。';
+  String get agentHostStopBody => '正在进行的这一轮不会做完，对话记录会保留。';
 
   @override
   String get agentHostStopAction => '停止';
@@ -3460,7 +3419,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get agentInventoryAcpNote => '仅列出 DSH Go 提供的 MCP 服务，连接状态未知。尚未读取命令行工具自身的 MCP、技能、子代理和指令配置。';
+  String get agentInventoryAcpNote => '这里只列出 DSH Go 提供的 MCP 服务，看不到连接状态';
 
   @override
   String get agentInventoryUnread => '未读取';
@@ -3694,7 +3653,7 @@ class L10nZh extends L10n {
 
   @override
   String agentSettingsDefaultsHint(String name) {
-    return '只对之后新开的对话生效；「默认」就是用 $name 自己的设置。';
+    return '只影响新对话，「默认」用 $name 自己的设置';
   }
 
   @override
@@ -3715,15 +3674,17 @@ class L10nZh extends L10n {
   String get agentSettingsInstall => '安装';
 
   @override
-  String get agentCodexPackageMissing =>
-      'Codex 缺少当前平台的程序包。请检查 npm 源是否提供这个包，再到 Agent 设置里重新探测，或在「自定义 CLI 路径」中指定可用的 Codex。';
+  String get agentCodexPackageMissing => 'Codex 缺少这个平台的程序包。检查 npm 源后重新扫描，或指定可用的 Codex 路径';
+
+  @override
+  String get agentCodexReinstallTitle => '重新安装 Codex？';
 
   @override
   String get agentCodexReinstall => '重新安装 Codex';
 
   @override
   String agentCodexReinstallConfirm(String version) {
-    return '将在本机用 npm 全局安装 @openai/codex@$version，替换现有的全局版本。如果 npm 源缺少平台包，安装后仍可能无法启动。';
+    return 'npm 会全局安装 @openai/codex@$version，替换现有版本。';
   }
 
   @override
@@ -3765,7 +3726,7 @@ class L10nZh extends L10n {
 
   @override
   String agentSignInSwitchBody(String name) {
-    return '$name 会先退出现在的账号；新账号没登录完之前，主机上它就没有账号可用。';
+    return '$name 会先退出现在的账号，登录新账号前暂时不能用。';
   }
 
   @override
@@ -3782,7 +3743,7 @@ class L10nZh extends L10n {
 
   @override
   String agentSignInTerminalHint(String name) {
-    return '$name 只能在主机上登录：在主机的终端里运行这条命令，按提示登录后再开始对话。';
+    return '在主机的终端里运行这条命令，登录 $name 后再开始对话';
   }
 
   @override
@@ -3856,7 +3817,7 @@ class L10nZh extends L10n {
   String get agentsUse => '用它聊天';
 
   @override
-  String get agentsNote => '编程 Agent 在这台主机上运行，各用自己的账号或 API Key。';
+  String get agentsNote => 'Agent 在这台主机上运行，各用自己的账号或 API Key';
 
   @override
   String get agentsManage => '管理 Agent';
@@ -3906,7 +3867,7 @@ class L10nZh extends L10n {
   String get agentSettingsDefaultsUnknownModels => '模型和思考深度';
 
   @override
-  String get agentsAfterInstall => '装好以后，在这里登录、配置 API Key，并设置新对话用的模型和权限。';
+  String get agentsAfterInstall => '装好后，在这里登录并选择模型和权限';
 
   @override
   String get agentsPick => '选择 Agent';
@@ -3927,19 +3888,19 @@ class L10nZh extends L10n {
   String get agentLiveEndAll => '全部结束';
 
   @override
-  String get agentLiveEndSession => '结束会话';
+  String get agentLiveEndSession => '结束对话';
 
   @override
-  String get agentLiveEndTitle => '结束这个会话？';
+  String get agentLiveEndTitle => '结束这个对话？';
 
   @override
   String agentLiveEndAllTitle(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '结束这 $count 个会话？');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '结束这 $count 个对话？');
     return '$_temp0';
   }
 
   @override
-  String get agentLiveEndBody => '它还在工作，结束后这一轮不会做完。对话记录会留着，之后发消息可以接着聊。';
+  String get agentLiveEndBody => '正在进行的这一轮不会做完，对话记录会保留。';
 
   @override
   String agentLiveEndFailed(String detail) {
@@ -3947,7 +3908,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get agentLiveNote => 'Agent 只在对话用到时启动，空闲一阵后自动结束。结束后记录还在，发消息会接着它继续。';
+  String get agentLiveNote => '空闲一阵会自动结束，发消息就能接着聊';
 
   @override
   String get terminalOpenFailed => '现在打不开终端';
@@ -3983,7 +3944,7 @@ class L10nZh extends L10n {
   String get agentLimitsMax => '最多同时运行';
 
   @override
-  String get agentLimitsNote => '只有空闲、而且没有打开着的会话才会被结束；正在工作或等你确认的不会。';
+  String get agentLimitsNote => '正在工作、等你确认或打开着的对话不会被结束';
 
   @override
   String agentLimitsFailed(String detail) {
@@ -3991,25 +3952,30 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get agentCodexServerCrash => 'Codex 服务进程崩溃了（SIGSEGV / 139）。请在主机上核对 CLI 版本和启动环境，反馈时附上崩溃时间。';
+  String get agentCodexServerCrash => 'Codex 服务崩溃了（SIGSEGV / 139），请检查主机上的 CLI 版本和启动环境';
 
   @override
-  String get agentRemoveComponent => '卸载组件';
+  String agentRemoveTitle(String name) {
+    return '卸载 $name？';
+  }
+
+  @override
+  String get agentRemoveComponent => '卸载';
 
   @override
   String get agentRemoveSdk => '卸载 Claude SDK';
 
   @override
-  String get agentRemoveSdkConfirm => '只移除这台主机上由 DSH Go 安装的 Claude SDK 和随附程序。独立安装的 CLI、登录信息、渠道和历史会话都会保留。之后可以重新安装。';
+  String get agentRemoveSdkConfirm => 'DSH Go 安装的 Claude SDK 会删除。登录信息和历史对话会保留，之后可以重装。';
 
   @override
-  String get agentComponentBusy => '组件正在使用中。请先关闭相关会话，等登录或安装结束后再试。';
+  String get agentComponentBusy => '组件正在使用，先结束相关对话再试';
 
   @override
   String get agentRemoveAgy => '卸载 Antigravity CLI';
 
   @override
-  String get agentRemoveAgyConfirm => '只移除 DSH Go 下载到这台主机的 agy 程序。保留登录信息和历史对话。其他设备也要等重新安装后才能再用它。';
+  String get agentRemoveAgyConfirm => 'DSH Go 下载的 agy 会删除，其他设备也用不了。登录信息和历史对话会保留。';
 
   @override
   String get agentSlashGroupApp => 'App';
@@ -4165,7 +4131,7 @@ class L10nZh extends L10n {
   String get agentTipDetails => '点顶部的标题，看进度、子代理和改动';
 
   @override
-  String get agentTipHistory => '之前的会话在侧栏里，点一下就能接着做';
+  String get agentTipHistory => '之前的对话在侧栏里，点一下就能接着做';
 
   @override
   String get agentSuggestExplain => '讲讲这个项目';
@@ -11621,24 +11587,24 @@ class L10nZh extends L10n {
 
   @override
   String computerErrUnknown(String name) {
-    return '$name 已经不认识这台设备了，可能在电脑上被移除过。请重新扫码配对。';
+    return '$name 不认识这台设备了，请重新扫码配对';
   }
 
   @override
   String computerErrVersion(String name) {
-    return '$name 的版本和这个 App 不兼容，请把两边都更新到最新。';
+    return '和 $name 的版本不兼容，请把两边都更新';
   }
 
   @override
   String computerErrUnreachable(String name) {
-    return '连不上 $name。请确认它开着，并且和这台设备在同一个网络里。';
+    return '连不上 $name，确认它开着并在同一个网络';
   }
 
   @override
-  String get computerNoDshTitle => '这台电脑上没有 DSH。其他 Agent 和蜂巢照常可用，对话、文件这些要 DSH。';
+  String get computerNoDshTitle => '这台电脑上没有 DSH';
 
   @override
-  String get computerDshIdleTitle => 'DSH 还没启动。其他 Agent 和蜂巢照常可用，对话和文件要先启动它。';
+  String get computerDshIdleTitle => 'DSH 还没启动';
 
   @override
   String get computerNoChatsYet => '启动 DSH 后，对话会列在这里';
@@ -11658,31 +11624,31 @@ class L10nZh extends L10n {
   String get computerSectionTitle => '电脑';
 
   @override
-  String get computerSectionFooter => '装有 DSH Go 桌面版的电脑，扫它的配对二维码即可，不需要账号和 SSH。';
+  String get computerSectionFooter => '扫电脑上 DSH Go 的配对码，不用账号';
 
   @override
   String get computerPairEntry => '扫一扫连接电脑';
 
   @override
-  String get computerPairSubtitle => '扫描电脑上 DSH Go 显示的二维码，或粘贴它的配对链接';
+  String get computerPairSubtitle => '扫电脑上的二维码，或粘贴配对链接';
 
   @override
   String get computerPairAddress => '地址';
 
   @override
-  String get computerPairHint => '只配对你自己的电脑：这条链接让这台设备获得它的全部 Agent。';
+  String get computerPairHint => '只配对自己的电脑，配对后能用它的全部 Agent';
 
   @override
   String get computerPairErrNotLink => '这不是电脑的配对链接。';
 
   @override
-  String get computerPairErrExpired => '配对码过期或已经用过了。请在电脑上重新生成一个。';
+  String get computerPairErrExpired => '配对码已失效，请在电脑上换一个';
 
   @override
-  String get computerPairErrUnreachable => '连不上这台电脑。请确认它开着，并且和这台设备在同一个网络里。';
+  String get computerPairErrUnreachable => '连不上这台电脑，确认它开着并在同一个网络';
 
   @override
-  String get computerPairErrRefused => '这台电脑拒绝了配对（版本不兼容或不认识这个码）。';
+  String get computerPairErrRefused => '电脑拒绝了配对，更新两边版本后重新扫码';
 
   @override
   String computerRemoveTitle(String name) {
@@ -11690,7 +11656,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get computerRemoveBody => '移除后这台设备不再连它；要再连需要重新配对。电脑那边的记录不会自动删除。';
+  String get computerRemoveBody => '再连要重新配对，电脑上的记录需在电脑上移除。';
 
   @override
   String get computerRemove => '移除';
@@ -11699,7 +11665,7 @@ class L10nZh extends L10n {
   String get computerRename => '名称';
 
   @override
-  String get computerScanConnectSubtitle => '支持桌面版配对码与 DSH Remote 二维码，自动识别';
+  String get computerScanConnectSubtitle => '桌面版和 DSH Remote 的二维码都能扫';
 
   @override
   String computerErrRelayAuth(String name) {
@@ -11718,7 +11684,7 @@ class L10nZh extends L10n {
   String get computerPairRelayTokenTitle => '需要中继访问令牌';
 
   @override
-  String get computerPairRelayTokenBody => '该自建中继启用了访问令牌校验。请输入中继令牌以继续配对，令牌仅保存在本机安全存储中。';
+  String get computerPairRelayTokenBody => '这个中继需要访问令牌，令牌只存在本机。';
 
   @override
   String get computerPairRelayTokenHint => '输入中继访问令牌';
@@ -11739,7 +11705,7 @@ class L10nZh extends L10n {
   String get computerRelayUrlLabel => '自建中继地址（可选）';
 
   @override
-  String get computerRelayUrlHelp => '留空仅走局域网；免登录，不依赖 DSH Remote';
+  String get computerRelayUrlHelp => '留空就只走局域网';
 
   @override
   String get computerRelayTokenLabel => '中继访问令牌（可选）';
@@ -11757,18 +11723,17 @@ class L10nZh extends L10n {
   String get computerPairScope => '范围';
 
   @override
-  String get computerPairLanOnlyHint => '当前二维码仅支持同一局域网直连；如需移动网络跨网访问，请在电脑端「设备」开启「自建中继（免登录）」或登录「DSH Remote」。';
+  String get computerPairLanOnlyHint => '这个码只能在同一局域网用。要在外面连，先在电脑「设备」里开启自建中继或 DSH Remote';
 
   @override
-  String get computerPairRelayCrossNetHint => '同一局域网优先直连，切到外部网络时自动经自建中继端到端加密连接。';
+  String get computerPairRelayCrossNetHint => '同一局域网直连，在外走加密中继';
 
   @override
-  String get computerSectionLanOnlyFooter =>
-      '标有「仅局域网」的电脑需与手机同 Wi-Fi；如需外出跨网，请在电脑端「设备」开启自建中继（免登录）或登录 DSH Remote，也可点右侧设置补填中继地址。';
+  String get computerSectionLanOnlyFooter => '「仅局域网」的电脑要连同一个 Wi-Fi。在外使用，先在电脑「设备」里开启自建中继或 DSH Remote';
 
   @override
   String computerPairedLanOnlyNotice(String name) {
-    return '已连接「$name」（仅局域网）· 跨网请在电脑端开启自建中继或 DSH Remote';
+    return '已连接「$name」，仅限局域网';
   }
 
   @override
@@ -11948,16 +11913,16 @@ class L10nZh extends L10n {
   String get desktopHiveActivity => '动态';
 
   @override
-  String get desktopDshNotFound => '目标电脑上找不到 dsh 命令。请在那台电脑的终端运行 dsh --version，确认已安装并加入 PATH 后重试。';
+  String get desktopDshNotFound => '找不到 dsh 命令，确认已安装并加入 PATH 后重试';
 
   @override
   String get desktopDshStartCancelled => 'DSH 启动已取消，可以重新启动。';
 
   @override
-  String get desktopDshNotResponding => 'DSH 正在运行，但没有响应。请稍后重试，或查看目标电脑上的 DSH 日志。';
+  String get desktopDshNotResponding => 'DSH 没有响应，稍后重试或查看日志';
 
   @override
-  String get desktopDshNpmMissing => '这台电脑上找不到 npm。请安装含 npm 的 Node.js，重启这台电脑上的 DSH Go 后重试。';
+  String get desktopDshNpmMissing => '找不到 npm，装好 Node.js 并重启 DSH Go 后重试';
 
   @override
   String get desktopDshRunning => '在运行';
@@ -12080,7 +12045,7 @@ class L10nZh extends L10n {
   String get desktopFirewallMissingTitle => '允许局域网访问';
 
   @override
-  String get desktopFirewallMissingBody => '要让同一个 Wi-Fi 里的手机找到这台电脑，Windows 需要允许 DSH Go 主机接入专用网络，要你确认一次。';
+  String get desktopFirewallMissingBody => '同一 Wi-Fi 里的手机要找到这台电脑，需要 Windows 放行一次。';
 
   @override
   String get desktopFirewallMissingAction => '允许通过防火墙';
@@ -12089,7 +12054,7 @@ class L10nZh extends L10n {
   String get desktopFirewallBlockedTitle => 'Windows 防火墙正在阻止连接';
 
   @override
-  String get desktopFirewallBlockedBody => 'Windows 里有一条阻止规则，同一个 Wi-Fi 里的手机暂时找不到这台电脑。确认后会自动换成专用网络放行规则。';
+  String get desktopFirewallBlockedBody => '手机暂时找不到这台电脑。确认后，阻止规则会换成专用网络放行规则。';
 
   @override
   String get desktopFirewallBlockedAction => '修复防火墙规则';
@@ -12098,7 +12063,7 @@ class L10nZh extends L10n {
   String get desktopFirewallAllowing => '等待确认…';
 
   @override
-  String get desktopFirewallCancelled => '已取消确认。这台电脑照常用，只是手机暂时连不上，随时可再点一次。';
+  String get desktopFirewallCancelled => '没有放行，手机暂时连不上';
 
   @override
   String get desktopFirewallFailed => '没能添加防火墙规则，请稍后再试。';
@@ -12107,16 +12072,16 @@ class L10nZh extends L10n {
   String get desktopCloseToTray => '关闭窗口时收进托盘';
 
   @override
-  String get desktopCloseToTrayHint => '主机继续在后台运行，从托盘可随时重新打开；关闭后点窗口关闭键会直接退出';
+  String get desktopCloseToTrayHint => '留在托盘继续运行；关掉则直接退出';
 
   @override
-  String get desktopFeelSoundsHint => '发送、回复完成或停下、等你确认、提问、出错和切换模式时的提示音';
+  String get desktopFeelSoundsHint => '发送、完成、等你确认和出错时提示';
 
   @override
   String get desktopEnterSends => '按 Enter 发送';
 
   @override
-  String get desktopEnterSendsHint => '开启后，Enter 发送、Shift+Enter 换行；关闭后，Ctrl/⌘+Enter 发送。';
+  String get desktopEnterSendsHint => 'Shift+Enter 换行；关闭后用 Ctrl/⌘+Enter 发送';
 
   @override
   String get desktopSoundsSection => '声音';
@@ -12151,25 +12116,25 @@ class L10nZh extends L10n {
   String get desktopAutoStart => '开机自动启动';
 
   @override
-  String get desktopAutoStartHint => '登录系统时自动启动并最小化到系统托盘，保持本机主机随时在线';
+  String get desktopAutoStartHint => '登录系统后在托盘里启动';
 
   @override
   String get desktopReopenWizard => '重新打开安装向导';
 
   @override
-  String get desktopReopenWizardHint => '再次检查本机 Agent、桌面偏好与手机配对';
+  String get desktopReopenWizardHint => '检查 Agent、偏好和手机配对';
 
   @override
-  String get desktopPrefsTitle => '按你的习惯配置桌面端';
+  String get desktopPrefsTitle => '按你的习惯来';
 
   @override
-  String get desktopPrefsText => '现在就能即时预览外观与后台习惯，之后随时可在设置里调整。';
+  String get desktopPrefsText => '之后随时能在设置里改';
 
   @override
   String get desktopPrefsAutoUpdate => '自动检查桌面端更新';
 
   @override
-  String get desktopPrefsAutoUpdateHint => '每天静默检查新版本，支持应用内一键下载并无感覆盖升级';
+  String get desktopPrefsAutoUpdateHint => '每天检查一次新版本';
 
   @override
   String desktopScanSummaryReady(int count) {
@@ -12196,7 +12161,7 @@ class L10nZh extends L10n {
   String get desktopPhoneStep2 => '点右上角扫码，对准左侧二维码';
 
   @override
-  String get desktopPhoneStep3 => '同一局域网即扫即连；如需外出跨网，可在「设备」开启自建中继或 DSH Remote';
+  String get desktopPhoneStep3 => '在同一局域网里，扫完就连上';
 
   @override
   String get desktopFirewallAllowed => '已放行局域网入站连接';
@@ -12236,10 +12201,10 @@ class L10nZh extends L10n {
   String get desktopRelayNoLoginBadge => '免登录';
 
   @override
-  String get desktopRelayHint => '无需账号，填自己的中继地址即可跨网加密直连';
+  String get desktopRelayHint => '填自己的中继地址，在外也能连';
 
   @override
-  String get desktopRelayDeployNote => '支持 Docker 或 Cloudflare Worker 独立部署，不依赖 DSH Remote';
+  String get desktopRelayDeployNote => '可以用 Docker 或 Cloudflare Worker 部署';
 
   @override
   String get desktopRelayStatusOff => '已关闭';
@@ -12266,13 +12231,13 @@ class L10nZh extends L10n {
   String get desktopRelayUrlHint => 'https://relay.example.com';
 
   @override
-  String get desktopRelayInvalidUrl => '请输入有效的 https:// 中继地址（仅本机或局域网允许 http://）';
+  String get desktopRelayInvalidUrl => '请填 https:// 地址，本机和局域网可用 http://';
 
   @override
   String get desktopRelayTokenLabel => '访问令牌（可选）';
 
   @override
-  String get desktopRelayTokenHint => '仅中继启用 RELAY_TOKEN 时填写';
+  String get desktopRelayTokenHint => '中继设了令牌才要填';
 
   @override
   String get desktopRelayTokenKeepHint => '已配置，留空保持不变';
@@ -12290,7 +12255,7 @@ class L10nZh extends L10n {
   String get desktopRelaySaveFailed => '没能保存中继配置，请稍后再试';
 
   @override
-  String get desktopJoinRelayTokenBody => '该链接指向的中继需要访问令牌，请输入后继续加入。';
+  String get desktopJoinRelayTokenBody => '这个中继需要访问令牌';
 
   @override
   String get desktopJoinRelayAuthFailed => '中继访问令牌无效，没能加入';
@@ -12302,7 +12267,7 @@ class L10nZh extends L10n {
   String get desktopRemoteOptionalBadge => '可选';
 
   @override
-  String get desktopRemoteAccountHint => '用同一账号跨网连多台电脑，也支持自建服务端';
+  String get desktopRemoteAccountHint => '用同一账号跨网连多台电脑';
 
   @override
   String get desktopRemoteHostOnline => '主机已上线';
@@ -12311,7 +12276,7 @@ class L10nZh extends L10n {
   String get desktopRemoteHostOnlyBadge => '配对主机模式';
 
   @override
-  String get desktopRemoteHostOnlyHint => '当前通过手机扫码配对上线，手机可远程连接此电脑；完整账号登录后可加入其他主机的蜂巢';
+  String get desktopRemoteHostOnlyHint => '手机可以远程连接。登录账号后，能加入其他主机的蜂巢';
 
   @override
   String get desktopRemoteServerLabel => '服务器地址';
@@ -12320,7 +12285,7 @@ class L10nZh extends L10n {
   String get desktopRemoteServerApply => '应用';
 
   @override
-  String get desktopRemoteInvalidServer => '请输入有效的 https:// 服务器地址（仅本机或局域网允许 http://）';
+  String get desktopRemoteInvalidServer => '请填 https:// 地址，本机和局域网可用 http://';
 
   @override
   String get desktopRemoteOAuthWaiting => '请在浏览器中完成授权登录…';
@@ -12329,7 +12294,7 @@ class L10nZh extends L10n {
   String get desktopRemotePairStart => '手机扫码配对';
 
   @override
-  String get desktopRemotePairQrHint => '用手机版 DSH Go 扫一扫，输入手机上显示的 8 位验证码完成绑定';
+  String get desktopRemotePairQrHint => '用手机扫码，再输入手机上的 8 位验证码';
 
   @override
   String desktopRemotePairClaimedBy(String name) {
@@ -12376,7 +12341,7 @@ class L10nZh extends L10n {
   String get desktopSshTitle => 'SSH 主机';
 
   @override
-  String get desktopSshHint => '直连自有服务器，无需中继，也可免装 DSH';
+  String get desktopSshHint => '直连自己的服务器，不装 DSH 也行';
 
   @override
   String get desktopSshLeaveHive => '移出蜂巢';
@@ -12388,16 +12353,16 @@ class L10nZh extends L10n {
   String get desktopSshHiveUnverified => '待验证指纹';
 
   @override
-  String get desktopPairScopeLanOnly => '当前二维码仅限局域网 · 开启右侧「自建中继」或「DSH Remote」即可跨网';
+  String get desktopPairScopeLanOnly => '仅限局域网，开启右侧中继后可跨网';
 
   @override
-  String get desktopPairScopeRelay => '已附带自建中继 · 支持跨网连接';
+  String get desktopPairScopeRelay => '已附带自建中继，可跨网连接';
 
   @override
-  String get desktopPairScopeLanWithRemote => '二维码仅局域网 · 已通过 DSH Remote 支持跨网';
+  String get desktopPairScopeLanWithRemote => '二维码限局域网，跨网走 DSH Remote';
 
   @override
-  String get desktopNextIntro => '在 DSH NEXT 设置中开启浏览器访问，复制本机登录链接，点下方粘贴按钮填入地址和令牌。无需开启局域网访问。';
+  String get desktopNextIntro => '在 DSH NEXT 设置里开启浏览器访问，复制本机登录链接，再点粘贴';
 
   @override
   String get macAutoStartHint => '登录时在后台启动';
@@ -25847,17 +25812,17 @@ class L10nZh extends L10n {
 
   @override
   String pullRequestRateLimited(String time) {
-    return '没登录时 GitHub 对同一网络每小时只给 60 次请求，$time 后恢复。登录后每小时 5000 次。';
+    return 'GitHub 限制了查询次数，$time 后恢复。登录后额度更高';
   }
 
   @override
   String pullRequestSignInNeeded(String repo) {
-    return '$repo 可能是私有仓库，登录 GitHub 后才能看到它的 PR 和检查。';
+    return '看不到 $repo 的 PR，登录 GitHub 后再试';
   }
 
   @override
   String pullRequestNoAccess(String login, String repo) {
-    return 'GitHub 账号 @$login 看不到 $repo。组织的仓库可能要先在 GitHub 上批准这个应用，或者换一个有权限的账号。';
+    return '@$login 没有 $repo 的权限，可换个账号，或让组织批准这个应用';
   }
 
   @override
@@ -25872,7 +25837,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get pullRequestAnonymous => '没登录 GitHub：只能看公开仓库，GitHub 对同一网络每小时只给 60 次请求';
+  String get pullRequestAnonymous => '未登录，只能看公开仓库';
 
   @override
   String get pullRequestSignOut => '退出';
@@ -25882,7 +25847,7 @@ class L10nZh extends L10n {
 
   @override
   String get pullRequestSignInLead =>
-      '登录后能看私有仓库的 PR 和 CI。GitHub 的 repo 权限也包括写入，App 只用它读 PR、检查和评审；令牌只存在这台设备上，只发给 api.github.com。不用了可以在 GitHub 的「Settings › Applications」里撤销。';
+      '登录后能看私有仓库的 PR 和 CI。授权包含写入权限，App 只用来读取；令牌只存在本机，只发给 GitHub。可随时在 GitHub「Settings › Applications」撤销。';
 
   @override
   String get readListUpdating => '更新中 · 上次结果';
@@ -25903,7 +25868,7 @@ class L10nZh extends L10n {
   String get remoteAttentionEmpty => '当前主机没有待处理的对话';
 
   @override
-  String get remoteAttentionChanged => '连接已变更，请从对话列表重新打开收件箱。';
+  String get remoteAttentionChanged => '连接变了，请从对话列表重新打开';
 
   @override
   String get remoteAttentionPending => '待处理';
@@ -25921,10 +25886,10 @@ class L10nZh extends L10n {
   String get remoteAgentsOnly => '仅 Agent';
 
   @override
-  String get remoteManagedHelp => '自动启动或复用托管 DSH；若已有实例无法复用，不会自动替换。';
+  String get remoteManagedHelp => '自动启动，或接着用正在运行的';
 
   @override
-  String get remoteAttachOnlyHelp => '通过 SSH 转发到指定的 DSH 地址和端口，不启停或重启 DSH。';
+  String get remoteAttachOnlyHelp => '连接正在运行的 DSH，不启停它';
 
   @override
   String get remoteAgentsOnlyConnected => '已连接 SSH（仅 Agent）';
@@ -25945,32 +25910,33 @@ class L10nZh extends L10n {
   String get remoteTokenFileRequired => '请填写远端令牌文件路径';
 
   @override
-  String get remoteTokenFileHelp => '填写 SSH 主机上的文件路径。每次连接通过 SFTP 读取一行令牌，手机只保存路径。文件由你在远端更新。';
+  String get remoteTokenFileHelp => '填 SSH 主机上的路径，文件里只放一行令牌';
 
   @override
-  String get remoteErrAttachTokenFile => '无法读取远端登录令牌。请检查 SFTP、文件路径和读取权限，文件中应只有一行令牌。';
+  String get remoteErrAttachTokenFile => '读不到远端令牌文件，检查路径和读取权限';
 
   @override
-  String get remoteDshTokenHelp => '填入既有实例启动链接中的 token，仅存于本机安全存储。';
+  String get remoteDshTokenHelp => '启动链接里的 token，只存在本机';
 
   @override
-  String get remoteAttachWorkingDirectoryHelp => '既有实例不自动探测目录；请填远端绝对路径，留空则用 DSH 默认目录。';
+  String get remoteAttachWorkingDirectoryHelp => '填远端绝对路径，留空用 DSH 的默认目录';
 
   @override
   String get remoteSshCompression => 'SSH 压缩';
 
   @override
-  String get remoteSshCompressionHelp => '默认开启；认证后协商压缩，服务器不支持时自动回退无压缩。';
+  String get remoteSshCompressionHelp => '网速慢时更省流量';
+
+  @override
+  String remoteRestartManagedTitle(String name) {
+    return '重启「$name」上的 DSH？';
+  }
 
   @override
   String get remoteRestartManaged => '重启托管 DSH';
 
   @override
-  String get remoteRestartManagedWarning => '将停止并重启 App 记录的远端 DSH，可能中断其他客户端和进行中的对话。\n\n请确认无人使用后再继续。普通测试连接不会触发此操作。';
-
-  @override
-  String get remoteErrSharedInstance =>
-      '远端托管 DSH 仍在运行，但启动命令不一致或缺少启动日志。\n\n为保护共享实例未自动重启。请核对配置、改用「只连接」，或在「编辑主机」中手动选择「重启托管 DSH」。';
+  String get remoteErrSharedInstance => '托管 DSH 正在运行，但没能接上它。\n\n改用「已有 DSH」，或在「编辑主机」里重启它。';
 
   @override
   String get remoteErrAttachSettings => '请填写有效的远端 DSH 端口和登录令牌';
@@ -26107,7 +26073,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get remoteErrDshMissing => '主机未安装 dsh，请安装后重试，或在启动命令填完整路径';
+  String get remoteErrDshMissing => '主机上没有 dsh，装好后重试，或在启动命令里填完整路径';
 
   @override
   String get remoteStartCommandExample => '启动命令示例：~/.nvm/versions/node/v22.0.0/bin/dsh web';
@@ -26116,7 +26082,7 @@ class L10nZh extends L10n {
   String get remoteErrDshStartTimeout => '远端 DSH 启动超时';
 
   @override
-  String get remoteErrDshLaunchPending => '远端托管 DSH 正在运行，尚未读到启动地址。请稍候或检查启动日志。';
+  String get remoteErrDshLaunchPending => 'DSH 已在运行，还没读到地址，稍后再试';
 
   @override
   String get remoteErrDshExited => '远端 DSH 启动后立即退出';
@@ -26152,9 +26118,6 @@ class L10nZh extends L10n {
 
   @override
   String get remoteDshStarted => '已在远端启动 DSH';
-
-  @override
-  String get remoteErrDshTokenRejected => '远端 DSH 拒绝了登录令牌，未自动重启。请检查令牌，或在「编辑主机」中手动重启托管实例';
 
   @override
   String get remoteErrDshSignIn => '没能登录远端 DSH';
@@ -26686,7 +26649,7 @@ class L10nZh extends L10n {
 
   @override
   String remoteHostKeyFirstConnection(String name, String address) {
-    return '首次连接「$name」（$address），请核对指纹确认是你的主机。';
+    return '首次连接「$name」（$address），请核对指纹。';
   }
 
   @override
@@ -26697,16 +26660,13 @@ class L10nZh extends L10n {
 
   @override
   String remoteRelayKeyChangedBody(String name) {
-    return '「$name」的身份密钥已变化。\n\n仅在确认主机重装过远程插件时继续，否则可能存在冒充风险。';
+    return '「$name」的身份密钥变了，可能有人在冒充它。除非你重装过它的远程插件，否则不要继续。';
   }
 
   @override
   String remoteRelayKeyFirstBody(String name) {
-    return '首次连接「$name」，请核对指纹与主机远程插件上一致再继续。';
+    return '首次连接「$name」，请核对指纹和主机远程插件上的一致。';
   }
-
-  @override
-  String get remoteHostKeyChangeWarning => '之后指纹一旦变化，App 会拒绝连接。';
 
   @override
   String get remoteHostKeyTrustAgain => '重新信任';
@@ -26752,7 +26712,7 @@ class L10nZh extends L10n {
   String get remoteSelfHostedServer => '自建服务器';
 
   @override
-  String get remoteSelfHostedSignInHelp => '填入服务器地址后，可直接用邮箱密码登录，或先切到该服务器再选其他登录方式。';
+  String get remoteSelfHostedSignInHelp => '用邮箱登录，或先切到这台服务器';
 
   @override
   String get remoteUseServer => '使用此服务器';
@@ -26779,7 +26739,7 @@ class L10nZh extends L10n {
   String get remoteSshHosts => 'SSH 主机';
 
   @override
-  String get remoteSshRequirements => '只需远端开启 SSH；支持仅 Agent（免装 DSH）或完整 DSH';
+  String get remoteSshRequirements => '主机开着 SSH 就能连，不装 DSH 也能用 Agent';
 
   @override
   String get remoteAddSshHost => '添加 SSH 主机';
@@ -26862,14 +26822,14 @@ class L10nZh extends L10n {
 
   @override
   String remoteRelaySetupHelp(String packageName) {
-    return '在主机的 DSH 插件管理中从 npm 安装 $packageName，用同一账号登录。';
+    return '在主机的 DSH 里装 $packageName，登录同一账号';
   }
 
   @override
   String get remoteRelaySignOutTitle => '退出 DSH Remote？';
 
   @override
-  String get remoteRelaySignOutBody => '将从账号移除这台手机；主机上的 DSH 和对话不受影响，随时可重登。';
+  String get remoteRelaySignOutBody => '这台手机会从账号里移除，主机上的对话不受影响。';
 
   @override
   String get remoteRelaySignInTitle => '登录 DSH Remote';
@@ -26926,7 +26886,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get remoteDeleteHostBody => '将删除这台主机的配置及手机上保存的密码与私钥；主机上的 DSH 和对话不受影响。';
+  String get remoteDeleteHostBody => '配置和保存的密码、私钥会从手机删除，主机上的对话不受影响。';
 
   @override
   String remoteErrReadKey(String error) {
@@ -26967,16 +26927,10 @@ class L10nZh extends L10n {
   String get remoteAuthentication => '登录方式';
 
   @override
-  String get remotePasswordStorageHelp => '只保存在这台手机上，由 Android Keystore 加密';
+  String get remotePasswordStorageHelp => '加密保存在这台设备上';
 
   @override
-  String get remoteKeyStorageHelp => '只保存在这台手机上，由 Android Keystore 加密。支持 Ed25519、RSA、ECDSA';
-
-  @override
-  String get remotePasswordStorageHelpIos => '只保存在这台手机上，由系统钥匙串加密';
-
-  @override
-  String get remoteKeyStorageHelpIos => '只保存在这台手机上，由系统钥匙串加密。支持 Ed25519、RSA、ECDSA';
+  String get remoteKeyStorageHelp => '加密保存在这台设备上，支持 Ed25519、RSA、ECDSA';
 
   @override
   String get remotePrivateKey => '私钥';
@@ -27121,7 +27075,7 @@ class L10nZh extends L10n {
   String get remoteDirectoryPathHint => 'D:/work 或 /home/me';
 
   @override
-  String get remoteDirectoryDriveHelp => '可从任意文件夹开始浏览。在 Windows 上，输入 D:/ 后点「前往」即可从 D 盘根目录开始。';
+  String get remoteDirectoryDriveHelp => 'Windows 上输入 D:/ 可以从 D 盘开始';
 
   @override
   String get remoteDirectoryEnterPath => '输入路径';
@@ -27301,7 +27255,7 @@ class L10nZh extends L10n {
 
   @override
   String remoteHostKeyMismatchDetail(String saved, String received, String type) {
-    return '确认主机重装或更换后，可在主机设置中重置指纹。\n已记住：$saved\n这次收到：$received（$type）';
+    return '只有重装或更换过主机，才在主机设置里重置指纹。\n已记住：$saved\n这次收到：$received（$type）';
   }
 
   @override
@@ -27341,7 +27295,7 @@ class L10nZh extends L10n {
 
   @override
   String remoteHostKeyVerifyCommand(String command) {
-    return '在主机运行 $command 可核对同一指纹。此后指纹若有变化，App 会拒绝连接。';
+    return '在主机上运行 $command 核对';
   }
 
   @override
@@ -27391,16 +27345,16 @@ class L10nZh extends L10n {
   String get remoteTransportRelay => '仅 Relay';
 
   @override
-  String get remoteTransportAutoHint => '下次连接时自动尝试直连、TURN 和 Relay。';
+  String get remoteTransportAutoHint => '依次尝试直连、TURN、Relay，下次连接生效';
 
   @override
-  String get remoteTransportTurnHint => '下次连接跳过直连，按 TURN → Relay 的顺序尝试。';
+  String get remoteTransportTurnHint => '跳过直连，TURN → Relay，下次连接生效';
 
   @override
-  String get remoteTransportRelayHint => '下次连接只使用 Relay 中继。';
+  String get remoteTransportRelayHint => '只使用 Relay，下次连接生效';
 
   @override
-  String get remoteNetworkAutomatic => '自动依次尝试 LAN → P2P → TURN → Relay，连接全程端到端加密。';
+  String get remoteNetworkAutomatic => '依次尝试 LAN → P2P → TURN → Relay，全程端到端加密';
 
   @override
   String get remoteNetworkCurrentPath => '当前路径';
@@ -27423,13 +27377,13 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get remoteNetworkMeasure => '刷新网络信息 / 测量延迟';
+  String get remoteNetworkMeasure => '测量延迟';
 
   @override
   String get remoteNetworkMeasuring => '正在测量…';
 
   @override
-  String get remoteNetworkMeasureFailed => '暂时无法测量，可以稍后重试';
+  String get remoteNetworkMeasureFailed => '没能测量，稍后再试';
 
   @override
   String get remoteNetworkDisconnected => '连接已断开，重新连接后可测量';
@@ -27465,9 +27419,6 @@ class L10nZh extends L10n {
   String get remoteNetworkFallbackPathUnverified => '尚未确认 WebRTC 路径类型';
 
   @override
-  String get remoteNetworkSnapshotHint => '显示上次检测的路径与延迟，刷新可重测';
-
-  @override
   String get remoteNetworkObservedAt => '最近观测';
 
   @override
@@ -27480,13 +27431,13 @@ class L10nZh extends L10n {
   String get remoteHostedDeleteSaveFailed => '删除未生效，链接依然有效，请重试';
 
   @override
-  String get remoteHostedUndoUnsaved => '本次删除已取消，但撤销未保存，重启后可能继续删除。请到「我的分享链接」重试保存。';
+  String get remoteHostedUndoUnsaved => '已取消删除，但没存下来，重启后可能继续删除。请到「我的分享链接」重试';
 
   @override
-  String get remoteHostedUndoFailed => '无法恢复分享，删除可能已启动，请查看「我的分享链接」。';
+  String get remoteHostedUndoFailed => '没能恢复，链接可能已在删除。到「我的分享链接」看看';
 
   @override
-  String get remoteHostedCreatedUnsaved => '链接已生成可用，但未存入本机。请先保存好链接，并到「我的分享链接」重试保存。';
+  String get remoteHostedCreatedUnsaved => '链接已生成，但没存到本机。先复制保存，再到「我的分享链接」重试';
 
   @override
   String get remoteHostedStopFailed => '没能停止分享，链接依然有效，请重试';
@@ -27504,10 +27455,10 @@ class L10nZh extends L10n {
   String get remoteCompactHistory => '精简历史';
 
   @override
-  String get remoteErrHistoryModeChanged => '主机不再支持精简历史。请切到别的主机再切回，或重启 App 重新加载';
+  String get remoteErrHistoryModeChanged => '主机不再支持精简历史，切换主机或重启 App 后重试';
 
   @override
-  String get remoteCompactHistoryHint => '精简历史消息里的工具详情，实时回复和审批不受影响。\n\n切换主机或重启 App 后生效；旧版主机仍传完整历史。';
+  String get remoteCompactHistoryHint => '省略旧消息里的工具详情，切换主机或重启 App 后生效';
 
   @override
   String get searchKwRemoteCompactHistory => '精简 简洁 历史 工具 传输 流量 远程 compact slim lite';
@@ -27516,7 +27467,7 @@ class L10nZh extends L10n {
   String get devicesTitle => '已登录的设备';
 
   @override
-  String get devicesHint => '登录过这台主机的手机、电脑和浏览器。不认识的设备可以让它退出。';
+  String get devicesHint => '不认识的设备可以让它退出';
 
   @override
   String get devicesEntryHint => '看看哪些设备连着这台主机';
@@ -27531,13 +27482,13 @@ class L10nZh extends L10n {
   String get devicesThisDevice => '当前设备';
 
   @override
-  String get devicesSignOutBlocked => '当前连接不支持远程退出，请从另一台已登录的设备操作。';
+  String get devicesSignOutBlocked => '当前连接不能远程退出，请换一台已登录的设备操作';
 
   @override
-  String get devicesReadOnly => '主机未识别当前设备，此列表只读。请用已登录的其他设备操作。';
+  String get devicesReadOnly => '主机没认出这台设备，只能查看';
 
   @override
-  String get devicesCurrentHint => '不能在这里退出当前设备。使用 DSH Remote 时，可回到「远程主机」的账号卡片退出，也可从另一台设备操作。';
+  String get devicesCurrentHint => '当前设备请在「远程主机」的账号卡片里退出，或换一台设备操作';
 
   @override
   String get devicesOnline => '在线';
@@ -27580,7 +27531,7 @@ class L10nZh extends L10n {
 
   @override
   String devicesSignOutUnconfirmed(String name) {
-    return '没能确认「$name」已完全退出，部分登录可能已失效，稍后再看看';
+    return '没能确认「$name」已完全退出，稍后再看看';
   }
 
   @override
@@ -27600,7 +27551,7 @@ class L10nZh extends L10n {
 
   @override
   String dsImportHint(int max) {
-    return 'DeepSeek 里的历史对话会导进这个工作区，每段成为一个会话，一次最多 $max 段。';
+    return '历史对话会导进这个工作区，一次最多 $max 段';
   }
 
   @override
@@ -27610,13 +27561,13 @@ class L10nZh extends L10n {
   String get dsImportFromAccount => '从主机登录的 DeepSeek 账号导入';
 
   @override
-  String get dsImportFromAccountHint => '主机会请 DeepSeek 打包导出，再下载导入，可能要等几分钟';
+  String get dsImportFromAccountHint => '由 DeepSeek 打包导出，可能要等几分钟';
 
   @override
   String get dsImportFromArchive => '选择导出的 ZIP';
 
   @override
-  String get dsImportFromArchiveHint => '在 DeepSeek 设置里「导出所有历史对话」得到的文件';
+  String get dsImportFromArchiveHint => 'DeepSeek 设置里「导出所有历史对话」的文件';
 
   @override
   String get dsImportStarting => '正在开始…';
@@ -27698,7 +27649,7 @@ class L10nZh extends L10n {
   String get dsImportPhaseWrite => '写入';
 
   @override
-  String get dsImportWriting => '正在写入会话';
+  String get dsImportWriting => '正在写入对话';
 
   @override
   String get devicesSignOutShort => '退出';
@@ -27713,7 +27664,7 @@ class L10nZh extends L10n {
   String get execHostLocalHint => '命令和文件读写都在 DSH 所在的机器上';
 
   @override
-  String get execHostHint => '这个会话的命令和文件读写在哪台机器上进行。其他电脑通过 SSH 连接，选好电脑再选目录。';
+  String get execHostHint => '选命令和文件读写在哪台机器上进行';
 
   @override
   String get execHostPickFolder => '选一个目录';
@@ -27748,10 +27699,10 @@ class L10nZh extends L10n {
   String get execHostEmptyTitle => '还没有可以用来执行的电脑';
 
   @override
-  String get execHostEmptyRemote => '在 DSH 所在电脑的 ~/.ssh/config 里写一个 Host，它就会出现在这里。';
+  String get execHostEmptyRemote => '在 DSH 所在电脑的 ~/.ssh/config 里加一个 Host，就会出现在这里';
 
   @override
-  String get execHostEmptyLocal => '在「远程」里添加的电脑会出现在这里。选中之后，命令在那台电脑上跑，对话还留在手机上。';
+  String get execHostEmptyLocal => '添加后，命令在那台电脑上跑，对话还留在手机上';
 
   @override
   String get execHostAdd => '添加电脑';
@@ -27762,7 +27713,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get execHostPreparing => '第一次连接要在这台电脑上准备执行环境，可能要半分钟';
+  String get execHostPreparing => '首次连接要准备环境，大约半分钟';
 
   @override
   String get execHostHome => '主目录';
@@ -27788,7 +27739,7 @@ class L10nZh extends L10n {
   String get execHostErrUnknownHost => '这台电脑已经不在可选列表里了';
 
   @override
-  String get execHostErrRefused => '这个会话现在不能换执行的地方';
+  String get execHostErrRefused => '这个对话现在不能换执行的地方';
 
   @override
   String get execHostErrHostKey => '这台电脑的主机指纹和记下的对不上，没有连接';
@@ -27815,16 +27766,16 @@ class L10nZh extends L10n {
   String get remoteSshConnectionMode => '连接方式';
 
   @override
-  String get remoteSshModeAgentHostHelp => '免装 DSH，只需远端有 Node 22+，自动托管 Agent 并可加入蜂巢';
+  String get remoteSshModeAgentHostHelp => '不用装 DSH，主机有 Node 22+ 就行';
 
   @override
-  String get remoteSshAgentHostFooter => '仅需远端已安装 Node 22+，首次连接时自动部署轻量 Agent 主机。';
+  String get remoteSshAgentHostFooter => '首次连接时会在主机上装一个轻量 Agent 服务';
 
   @override
   String get remoteSshJoinHive => '自动加入蜂巢';
 
   @override
-  String get remoteSshJoinHiveHelp => '打开后无需切换主机，蜂巢里也能直接调度它的 Agent';
+  String get remoteSshJoinHiveHelp => '在蜂巢里直接调度它的 Agent';
 
   @override
   String get remoteHostAlias => '设置主机备注';
@@ -27841,7 +27792,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get remoteRemoveHostBody => '将解除当前设备与该主机的连接授权，不影响账号下的其他设备。需要重连时可重新配对或登录。';
+  String get remoteRemoveHostBody => '再连需要重新配对或登录，账号下的其他设备不受影响。';
 
   @override
   String remoteHostRemoved(String name) {
@@ -27864,19 +27815,19 @@ class L10nZh extends L10n {
   String get remoteTransportSkipTurn => '跳过 TURN';
 
   @override
-  String get remoteTransportSkipTurnHint => '下次连接先尝试局域网或 P2P 直连，失败直接使用 Relay。';
+  String get remoteTransportSkipTurnHint => '先试直连，失败直接使用 Relay，下次连接生效';
 
   @override
   String get remoteCellularRelay => '蜂窝网络仅用 Relay';
 
   @override
-  String get remoteCellularRelayHint => '下次用蜂窝网络连接时跳过直连和 TURN。Wi-Fi 和以太网沿用所选的连接方式。';
+  String get remoteCellularRelayHint => '蜂窝网络下跳过直连和 TURN，下次连接生效';
 
   @override
   String get remoteSshNoCredentials => '免凭据';
 
   @override
-  String get remoteSshNoCredentialsHelp => '仅适用于接受用户名直接登录的服务器。保存时移除此主机已存的 SSH 密码和私钥。';
+  String get remoteSshNoCredentialsHelp => '服务器只凭用户名就能登录时用。保存后，已存的密码和私钥会删除';
 
   @override
   String get remoteSshCredentialsRequired => '这台服务器不接受免凭据登录，请改用密码或私钥';
@@ -27885,7 +27836,7 @@ class L10nZh extends L10n {
   String get remoteDshHost => '远端 DSH 地址';
 
   @override
-  String get remoteDshHostHint => '从 SSH 主机到此地址的连接使用 HTTP，登录令牌会发到该地址。仅连接可信网络中的 DSH。';
+  String get remoteDshHostHint => '登录令牌会以 HTTP 明文发到这个地址，只用于可信网络';
 
   @override
   String get remoteDirectServers => '直连服务器';
@@ -27894,19 +27845,19 @@ class L10nZh extends L10n {
   String get remoteDirectAdd => '添加直连服务器';
 
   @override
-  String get remoteDirectIntro => '使用已有 DSH Web 的地址和登录令牌，无需 SSH 或中继。';
+  String get remoteDirectIntro => '用 DSH Web 的地址和登录令牌连接';
 
   @override
-  String get remoteDirectAddress => '输入 HTTPS 地址，不要包含账号、参数或片段。本机回环也可使用 HTTP。';
+  String get remoteDirectAddress => '填 HTTPS 地址，不带账号和参数；连本机可用 HTTP';
 
   @override
-  String get remoteDirectTokenHint => '只向此地址发送登录令牌，设备仅在安全存储中保留会话。请确认服务器可信。';
+  String get remoteDirectTokenHint => '登录令牌会发给这台服务器，请确认它可信';
 
   @override
-  String get remoteDirectExpired => '直连会话已失效，请在编辑主机里重新输入登录令牌。';
+  String get remoteDirectExpired => '登录已失效，请在编辑主机里重填登录令牌';
 
   @override
-  String get remoteDirectRemove => '仅删除此设备上的直连配置和登录会话，服务器上的数据不受影响。';
+  String get remoteDirectRemove => '本机的配置和登录会删除，服务器上的数据不受影响。';
 
   @override
   String get remoteDirectNative => '直连服务器可在原生模式下使用。';
@@ -27918,7 +27869,7 @@ class L10nZh extends L10n {
   String get remotePasteDshLink => '粘贴启动链接';
 
   @override
-  String get remotePasteDshSshError => '请粘贴 DSH Web 输出的 HTTP 启动链接。HTTPS 地址可使用直连服务器。';
+  String get remotePasteDshSshError => '这里要 DSH Web 的 HTTP 启动链接；HTTPS 地址请用直连服务器';
 
   @override
   String get remoteWorkspacePathTree => '按目录查看';
@@ -27930,7 +27881,7 @@ class L10nZh extends L10n {
   String get remoteRetainSsh => '保留 SSH 连接';
 
   @override
-  String get remoteRetainSshHint => '切换主机时复用已连接的 SSH。进入后台 5 分钟后释放闲置连接。';
+  String get remoteRetainSshHint => '切换主机时不断开，后台 5 分钟后释放';
 
   @override
   String get remoteSshReleased => '已断开';
@@ -27942,45 +27893,50 @@ class L10nZh extends L10n {
   String get remoteNetworkNextRetry => '下次重试';
 
   @override
+  String remoteStopManagedTitle(String name) {
+    return '停止「$name」上的 DSH？';
+  }
+
+  @override
   String get remoteStopManaged => '停止托管 DSH';
 
   @override
-  String get remoteStopManagedWarning => '将断开 SSH，并停止这台主机上由应用启动的 DSH。其他客户端、进行中的对话和传输也会中断。下次连接时可以重新启动。';
+  String get remoteStopManagedWarning => '正在进行的对话和传输会中断，其他设备也会断开。';
 
   @override
   String get remoteManagedStopped => '已停止托管 DSH';
 
   @override
-  String get remoteManagedStopFailed => '未能确认托管 DSH 已停止，请在远端检查进程。';
+  String get remoteManagedStopFailed => '没能确认 DSH 已停止，请在主机上检查';
 
   @override
-  String get remoteTmuxStartHelp => '托管启动需要前台命令。请先在远端用 tmux 启动 DSH，再选「已有 DSH」并粘贴启动链接。';
+  String get remoteTmuxStartHelp => '用 tmux 的话，先在主机上启动 DSH，再选「已有 DSH」粘贴启动链接';
 
   @override
-  String get remoteManagedRestartConfirm => '即将停止并重新启动这台主机上由本应用启动的 DSH。其他客户端的对话和文件传输也可能中断。请先确认无人使用。重新连接后会保留当前对话。';
+  String get remoteManagedRestartConfirm => '正在进行的对话和传输会中断，其他设备也受影响。';
 
   @override
-  String get remoteManagedRestarting => '正在重启远端 DSH，重新连接后可以继续发送消息。';
+  String get remoteManagedRestarting => '正在重启 DSH…';
 
   @override
-  String get remoteManagedRestarted => '远端 DSH 已重启并重新连接。';
+  String get remoteManagedRestarted => 'DSH 已重启';
 
   @override
-  String get remoteManagedRestartFailed => '未能重启远端 DSH。请在「远程主机」查看连接状态并重试。';
+  String get remoteManagedRestartFailed => '没能重启 DSH，到「远程主机」查看连接后重试';
 
   @override
-  String get remoteManagedRestartChanged => '主机或连接已变更，未继续重启。请确认目标后重新连接。';
+  String get remoteManagedRestartChanged => '主机或连接变了，重启没有继续';
 
   @override
   String remoteWindowsJobHint(String command, String mode) {
-    return 'Windows 未能启动命令工具。可先确认无人使用并停止托管 DSH，再在 Windows 桌面终端运行\n$command\n保持终端打开。在 SSH 主机设置中选择“$mode”，粘贴启动链接后重试。';
+    return 'Windows 没能启动命令工具。先停止托管 DSH，再在 Windows 终端里运行\n$command\n保持终端打开，然后在主机设置里选「$mode」，粘贴启动链接重试。';
   }
 
   @override
   String get remoteNetworkDirectDetails => '直连协商详情';
 
   @override
-  String get remoteNetworkDirectExplain => '时间从发出连接请求算起。交换了本地网络候选地址，也可能因网络隔离等原因无法直连。';
+  String get remoteNetworkDirectExplain => '从发出连接请求算起';
 
   @override
   String get remoteNetworkAccepted => '请求获准';
@@ -28013,38 +27969,37 @@ class L10nZh extends L10n {
   String get remoteWorkspaceNewSubgroup => '新建子组';
 
   @override
-  String get remoteSshSingleHostBlock =>
-      '请只粘贴一个不含通配符的 Host 段。支持 HostName、User、Port 和 IdentityFile，暂不支持 ProxyJump 或 ProxyCommand。';
+  String get remoteSshSingleHostBlock => '只粘贴一个 Host 段，不支持通配符、ProxyJump 和 ProxyCommand';
 
   @override
-  String get remoteSshChooseKeyHere => '已填入 SSH 地址。IdentityFile 指向原设备，请在此设备上手动选择私钥。';
+  String get remoteSshChooseKeyHere => '已填入 SSH 地址，请在这台设备上选择私钥';
 
   @override
-  String get remoteNetworkWifiRetry => '回到与主机相同的 Wi-Fi 后，点「重新连接」可再试直连，当前连接会短暂中断。';
+  String get remoteNetworkWifiRetry => '回到与主机相同的 Wi-Fi 后，重新连接可以再试直连';
 
   @override
   String get remoteSshCredentialsReadFailed => '无法读取这台主机的登录凭据。';
 
   @override
+  String get remoteSshReenterTitle => '重新填写凭据？';
+
+  @override
   String get remoteSshReenter => '重新填写凭据';
 
   @override
-  String get remoteSshReenterHint => '应用会重试读取并保留能读到的凭据。请重新填写其余项目，尤其是私钥密码。保存时，未能读取且留空的项目会被移除。取消编辑不会改动已存的凭据。';
-
-  @override
-  String get remotePairEntry => '扫码配对电脑';
+  String get remoteSshReenterHint => '读得到的凭据会保留，其余请重新填写。保存后，没读到又留空的会删除。';
 
   @override
   String get remotePairTitle => '扫码配对电脑';
 
   @override
-  String get remotePairSubtitle => '免注册 Remote 账号，不传 DeepSeek 密码或登录凭据';
+  String get remotePairSubtitle => '不用 Remote 账号，也不会传出密码';
 
   @override
   String get remotePairNeedsDeepSeek => '先登录 DeepSeek 账号';
 
   @override
-  String get remotePairNeedsDeepSeekBody => '请先在 DSH Go 登录 DeepSeek 账号。\n\n配对只附带账号 ID 来标记这台手机，不传密码、Cookie 或 Token。';
+  String get remotePairNeedsDeepSeekBody => '配对用账号 ID 标记这台手机，不会传出密码。';
 
   @override
   String get remotePairScanHint => '对准电脑 Remote 插件上的配对二维码';
@@ -28065,10 +28020,10 @@ class L10nZh extends L10n {
   String get remotePairImageNoCode => '这张图里没找到二维码';
 
   @override
-  String get remotePairCameraDenied => '没有相机权限。请在系统设置开启，或改用「从相册识别」「粘贴配对链接」';
+  String get remotePairCameraDenied => '没有相机权限，可去系统设置开启，或从相册识别';
 
   @override
-  String get remotePairCameraFailed => '相机打不开，请改用「从相册识别」或「粘贴配对链接」';
+  String get remotePairCameraFailed => '相机打不开，可从相册识别或粘贴配对链接';
 
   @override
   String get remotePairSystemScan => '扫码';
@@ -28092,7 +28047,7 @@ class L10nZh extends L10n {
   String get remotePairFingerprint => '电脑指纹';
 
   @override
-  String get remotePairFingerprintHint => '请核对与电脑 Remote 插件上的指纹一致后再继续';
+  String get remotePairFingerprintHint => '和电脑 Remote 插件上的指纹一致再继续';
 
   @override
   String get remotePairConfirm => '是这台电脑，开始配对';
@@ -28112,10 +28067,10 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get remotePairCodeHint => '在电脑 Remote 插件输入后点「确认绑定」，手机这边等着就行';
+  String get remotePairCodeHint => '填到电脑的 Remote 插件里，点「确认绑定」';
 
   @override
-  String get remotePairOneAttempt => '仅一次机会：输错即作废，需在电脑重新生成二维码再扫';
+  String get remotePairOneAttempt => '只能输一次，输错要重新扫码';
 
   @override
   String remotePairWaiting(String countdown) {
@@ -28138,7 +28093,7 @@ class L10nZh extends L10n {
 
   @override
   String remotePairOtherServerBody(String server) {
-    return '二维码来自 $server，与当前 Remote 服务器不同。\n\n要切过去继续配对吗？两边登录各自保留。';
+    return '二维码来自 $server。切换后，两边的登录都会保留。';
   }
 
   @override
@@ -28160,13 +28115,13 @@ class L10nZh extends L10n {
   String get remotePairErrExpired => '二维码已过期或已使用，请在电脑重新生成';
 
   @override
-  String get remotePairErrCodeRejected => '验证码输错，本次配对已作废。请在电脑重新生成二维码再扫';
+  String get remotePairErrCodeRejected => '验证码输错，配对已作废。请在电脑上换一个二维码';
 
   @override
   String get remotePairErrCancelled => '配对已取消';
 
   @override
-  String get remotePairErrAccountConflict => '手机已登录另一个 Remote 账号，与这台电脑不一致。\n\n原有登录会保留；如需换绑，请先退出当前 Remote 账号。';
+  String get remotePairErrAccountConflict => '这台电脑用的是另一个 Remote 账号。要换绑，先退出现在的账号。';
 
   @override
   String get remotePairErrIdentity => '设备校验不一致，配对已停止。请在电脑重新生成二维码';
@@ -28192,7 +28147,7 @@ class L10nZh extends L10n {
   String get remotePairDone => '完成';
 
   @override
-  String get remotePairErrPinSave => '已配对，但电脑指纹保存失败。请在电脑重新生成二维码再扫一次';
+  String get remotePairErrPinSave => '已配对，但没存下电脑指纹，请重新扫码';
 
   @override
   String get stateWorkspaceFilesHint => '已上传到当前工作区的文件：';
@@ -28234,7 +28189,7 @@ class L10nZh extends L10n {
   String get remoteWebPairingRequired => '连接授权失效，请重新连接或配对主机。';
 
   @override
-  String get remoteWebHostNotReady => '主机网页版尚未就绪。请启动 DSH Web，并将 Remote 插件更新到 0.6.6 或更新版本。';
+  String get remoteWebHostNotReady => '主机的网页版没就绪。请启动 DSH Web，并把 Remote 插件更新到 0.6.6 或以上';
 
   @override
   String get remoteWebReconnect => '连接已断开，请重新连接主机后再打开。';
@@ -29023,7 +28978,7 @@ class L10nZh extends L10n {
   String get selfUpdateEndWaiting => '不再等待';
 
   @override
-  String get backupRecordFailed => '本地没存下恢复记录。请记好上面的对话 ID，先去目标主机核对，别重复导入。';
+  String get backupRecordFailed => '没存下恢复记录。请记下上面的对话 ID，先去主机核对，别重复导入。';
 
   @override
   String get backupSearchKeywords => '备份,恢复,迁移,复制对话,同步,backup,restore';
@@ -29032,37 +28987,45 @@ class L10nZh extends L10n {
   String get backupTitle => '对话备份';
 
   @override
-  String get backupHint => '把对话存到手机，换台主机也能恢复到已有工作区。恢复时会新建对话，不含附件、源码和关联关系。';
+  String get backupHint => '存到手机，可恢复到其他主机；不含附件和源码';
 
   @override
-  String get backupCancelled => '已取消，此前存好的备份照常可用。';
+  String get backupCancelled => '已取消，存好的备份还在';
 
   @override
-  String get backupUnknown => '恢复结果未知，不会自动重导。请连回目标主机查询，或直接去目标端确认。';
+  String get backupUnknown => '不确定恢复是否完成，请连回原主机查询';
 
   @override
   String backupPartial(String id) {
-    return '目标主机已创建对话（ID：$id），但历史可能不完整。请先核对，别重复导入。';
+    return '已创建对话（ID：$id），但历史可能不完整。请先核对，别重复导入';
   }
 
   @override
   String backupFailed(String code) {
-    return '操作失败（$code），请检查网络和存储空间后重试。';
+    return '操作失败（$code），检查网络和存储空间后重试';
   }
 
   @override
   String backupSaved(int count) {
-    return '已保存 $count 条备份。';
+    return '已保存 $count 条备份';
   }
 
   @override
   String backupSavedCloseFailed(int count) {
-    return '已存好 $count 条备份。源主机导出会话未及时关闭，断线或闲置后会自动释放。';
+    return '已保存 $count 条备份，主机稍后会结束导出';
   }
 
   @override
-  String backupRestoreConfirm(String title, String workspace) {
-    return '把「$title」恢复到「$workspace」？将新建对话，不会覆盖原有记录。';
+  String get backupRestoreAction => '恢复';
+
+  @override
+  String backupRestoreBody(String workspace) {
+    return '会在「$workspace」里新建一个对话，不覆盖原有记录。';
+  }
+
+  @override
+  String backupRestoreTitle(String title) {
+    return '恢复「$title」？';
   }
 
   @override
@@ -29072,20 +29035,20 @@ class L10nZh extends L10n {
 
   @override
   String backupRestoredDetached(String id) {
-    return '历史已恢复，但未挂进工作区（ID：$id）。请直接去目标端找，别重复导入。';
+    return '已恢复（ID：$id），但没放进工作区，请在主机上查找';
   }
 
   @override
-  String get backupOriginalDevice => '请用原来的 Remote 设备身份连回目标主机再查询。';
+  String get backupOriginalDevice => '请用当初恢复时的 Remote 登录查询';
 
   @override
-  String get backupStorageFailed => '读取备份失败，请检查存储和系统密钥。原有备份完好，不会被清空。';
+  String get backupStorageFailed => '没能读取备份，原有备份还在';
 
   @override
-  String get backupConnectHost => '连上已配对的 Remote 主机就能备份或恢复。';
+  String get backupConnectHost => '连上 Remote 主机后才能备份和恢复';
 
   @override
-  String get backupNoWorkspace => '正在拉取工作区…如果还没有，先在主机上建一个。';
+  String get backupNoWorkspace => '主机上还没有工作区';
 
   @override
   String get backupWorkspace => '整个工作区';
@@ -29094,10 +29057,10 @@ class L10nZh extends L10n {
   String get backupToPhone => '备份到手机';
 
   @override
-  String get backupExportUnsupported => '这台主机暂不支持导出，请先更新它的 Remote 插件。';
+  String get backupExportUnsupported => '更新主机的 Remote 插件后才能备份';
 
   @override
-  String get backupImportUnsupported => '这台主机暂不支持恢复，请先更新它的 Remote 插件。';
+  String get backupImportUnsupported => '更新主机的 Remote 插件后才能恢复';
 
   @override
   String get backupPending => '待核对的恢复';
@@ -29106,25 +29069,34 @@ class L10nZh extends L10n {
   String get backupCheck => '查询';
 
   @override
-  String get backupAcknowledge => '已在目标端核对';
+  String get backupAcknowledgeBody => '清除后可以重新导入，但可能多出一条重复的对话。';
 
   @override
-  String get backupAcknowledgeConfirm => '确认已经在目标端核对好了？清掉这条待确认记录后可以再手动导入，但可能产生重复对话。';
+  String get backupAcknowledgeTitle => '已经在主机上核对过了？';
+
+  @override
+  String get backupAcknowledge => '已在主机上核对';
 
   @override
   String get backupOnPhone => '手机上的备份';
 
   @override
-  String get backupEmpty => '这里空空的，还没有备份。备份只存在这台手机上，卸载 App 会一起丢掉。';
+  String get backupEmptyTitle => '还没有备份';
+
+  @override
+  String get backupEmpty => '备份只存在这台手机上，卸载 App 会一起删除';
 
   @override
   String get backupRestore => '恢复到当前工作区';
 
   @override
-  String get backupDeleteConfirm => '删掉手机上这条备份及恢复记录？主机上的原对话不会受影响。';
+  String get backupDeleteBody => '恢复记录也会删除，主机上的对话不受影响。';
 
   @override
-  String get backupOnlyNew => '跳过已备份且没有新消息的对话';
+  String get backupDeleteTitle => '删除这条备份？';
+
+  @override
+  String get backupOnlyNew => '跳过没有新消息的对话';
 
   @override
   String get backupNoNewMessages => '所选对话的备份已是最新。';
@@ -29133,19 +29105,22 @@ class L10nZh extends L10n {
   String get backupOfflineTitle => '离线对话';
 
   @override
-  String get backupOfflineSave => '保存或更新离线对话';
+  String get backupOfflineSave => '保存离线对话';
 
   @override
-  String get backupOfflineHint => '选择一条对话，只在本机加密保存提问和回复的文字。电脑关机后也能读，重新连接后可手动更新。';
+  String get backupOfflineHint => '选一条对话，加密保存文字，断网也能看';
 
   @override
-  String get backupOfflineDelete => '删除本机上的离线副本？主机上的对话会保留。';
+  String get backupOfflineDeleteBody => '主机上的对话会保留。';
+
+  @override
+  String get backupOfflineDelete => '删除这份离线对话？';
 
   @override
   String get backupOfflineUpdated => '离线对话已是最新。';
 
   @override
-  String get backupOfflineFailed => '无法读取离线副本，请连回原主机更新。';
+  String get backupOfflineFailed => '没能读取，请连回主机更新';
 
   @override
   String get backupOfflineSearch => '搜索提问和回复';
