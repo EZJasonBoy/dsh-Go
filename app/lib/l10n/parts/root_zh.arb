@@ -45,7 +45,7 @@
   "rootTerminalRiskBody": "每条命令都直接作用于系统，改错可能让手机无法启动。",
   "rootTerminalRiskAction": "打开 Root 终端",
   "androidShellRootRiskTitle": "让 AI Shell 用 Root 运行命令？",
-  "androidShellRootRiskBody": "AI 的命令能改动任何系统文件。默认每条都先问你；选「本轮允许」后，本轮不再询问。",
+  "androidShellRootRiskBody": "AI 发起的命令以 UID 0 执行，能改动任何系统文件。请核对命令。选「本轮允许」后，本轮通过 Root 通道执行的后续命令不再询问。",
   "androidShellRootRiskAction": "使用 Root",
   "selfUpdateRootRiskTitle": "用 Root 静默安装更新？",
   "selfUpdateRootRiskBody": "更新会直接安装，系统不再弹出确认。",

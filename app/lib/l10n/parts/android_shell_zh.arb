@@ -2,7 +2,7 @@
   "androidShellTitle": "Android Shell",
   "androidShellEntryHint": "独立的系统命令通道，默认关闭",
   "androidShellEnable": "允许 Android Shell",
-  "androidShellConfirmationNote": "命令可能修改系统和文件，默认逐条确认。选「本轮允许」后，本轮后续命令不再询问。",
+  "androidShellConfirmationNote": "命令可能修改系统和文件。默认逐条确认。选「本轮允许」后，本轮同一通道、同一 UID 的后续命令不再询问。",
   "androidShellMasterOff": "先在上一页打开「手机操控」。",
   "androidShellRiskTitle": "允许执行 Android 系统命令？",
   "androidShellRiskBody": "AI 能用命令修改应用、系统设置和共享文件，应用名单拦不住所有命令。默认每条命令都先问你。",

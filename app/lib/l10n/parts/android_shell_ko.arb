@@ -2,7 +2,7 @@
   "androidShellTitle": "Android Shell",
   "androidShellEntryHint": "독립된 시스템 명령 채널, 기본 꺼짐",
   "androidShellEnable": "Android Shell 허용",
-  "androidShellConfirmationNote": "명령이 시스템과 파일을 바꿀 수 있어 하나씩 확인해요. '이번 턴 허용'을 고르면 턴이 끝날 때까지 묻지 않아요.",
+  "androidShellConfirmationNote": "명령으로 시스템과 파일이 바뀔 수 있어요. 기본적으로 매번 확인해요. ‘이번 턴 허용’을 선택하면 이 턴이 끝날 때까지 같은 채널과 UID로 실행하는 후속 명령은 묻지 않아요.",
   "androidShellMasterOff": "먼저 이전 페이지에서 '휴대폰 제어'를 켜주세요.",
   "androidShellRiskTitle": "Android 시스템 명령 실행을 허용할까요?",
   "androidShellRiskBody": "AI가 명령으로 앱, 시스템 설정, 공유 파일을 바꿀 수 있어요. 앱 규칙으로 모든 명령을 막을 수는 없어요. 기본적으로 명령마다 먼저 물어봐요.",

@@ -2,7 +2,7 @@
   "androidShellTitle": "Android Shell",
   "androidShellEntryHint": "Canal independiente de comandos del sistema, desactivado por defecto",
   "androidShellEnable": "Permitir Android Shell",
-  "androidShellConfirmationNote": "Los comandos pueden cambiar el sistema y los archivos, así que cada uno pide permiso. «Permitir este turno» deja de preguntar hasta que termine.",
+  "androidShellConfirmationNote": "Los comandos pueden cambiar el sistema y los archivos. Por defecto se confirma cada uno. «Permitir este turno» autoriza los comandos posteriores del mismo canal y UID hasta que termine el turno.",
   "androidShellMasterOff": "Activa primero \"Control del teléfono\" en la página anterior.",
   "androidShellRiskTitle": "¿Permitir comandos del sistema Android?",
   "androidShellRiskBody": "La IA podrá cambiar apps, ajustes del sistema y archivos compartidos con comandos. Las reglas de apps no frenan todo. Por defecto, cada comando pide permiso.",

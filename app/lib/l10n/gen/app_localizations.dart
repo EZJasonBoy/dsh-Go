@@ -127,12 +127,6 @@ abstract class L10n {
   /// **'服务从启用列表中消失时，应用会尝试补回自己的无障碍服务，不改系统总开关。要关闭手机操控，请在 DSH Go 里关。'**
   String get a11yRestoreNotice;
 
-  /// No description provided for @a11yRestoreForceStop.
-  ///
-  /// In zh, this message translates to:
-  /// **'被强制停止后，重新打开 DSH Go 才能恢复。'**
-  String get a11yRestoreForceStop;
-
   /// No description provided for @a11yRestoreGrant.
   ///
   /// In zh, this message translates to:
@@ -156,12 +150,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'通过自连 ADB 授予'**
   String get a11yRestoreGrantAdb;
-
-  /// No description provided for @a11yRestoreRootNote.
-  ///
-  /// In zh, this message translates to:
-  /// **'通过已授权的 root 连接，只授予这一项权限。'**
-  String get a11yRestoreRootNote;
 
   /// No description provided for @a11yRestoreSetup.
   ///
@@ -202,13 +190,13 @@ abstract class L10n {
   /// No description provided for @a11yRestoreIndependentSetup.
   ///
   /// In zh, this message translates to:
-  /// **'在这里配置 Shizuku 或配对自连 ADB，无需打开 Android Shell。完成后返回「自动恢复无障碍」，再点按授权。'**
+  /// **'配置好 Shizuku 或 ADB 后，返回「自动恢复无障碍」授权。不用开启 Android Shell。'**
   String get a11yRestoreIndependentSetup;
 
   /// No description provided for @a11yRestorePause.
   ///
   /// In zh, this message translates to:
-  /// **'停用 DSH 无障碍并暂停恢复'**
+  /// **'暂停并停用'**
   String get a11yRestorePause;
 
   /// No description provided for @a11yRestorePaused.
@@ -226,26 +214,38 @@ abstract class L10n {
   /// No description provided for @a11yRestorePauseHint.
   ///
   /// In zh, this message translates to:
-  /// **'会停止依赖此服务的操控任务。其他无障碍服务不受影响。要恢复时，请回到这里手动开启。'**
+  /// **'正在进行的手机任务会停止，之后要回到这里手动恢复。'**
   String get a11yRestorePauseHint;
 
   /// No description provided for @a11yRestoreProfile.
   ///
   /// In zh, this message translates to:
-  /// **'当前 Android 用户为 {userId}。授权只对当前用户生效。如果列表中没有“DSH 手机操控”，请检查此空间是否允许使用无障碍服务。'**
+  /// **'当前是用户 {userId} 的空间，授权只在这里生效。找不到「DSH 手机操控」时，检查这个空间是否允许无障碍。'**
   String a11yRestoreProfile(int userId);
 
   /// No description provided for @a11yRestoreUnlisted.
   ///
   /// In zh, this message translates to:
-  /// **'自动恢复已获授权，系统尚未启用 DSH 无障碍服务。'**
+  /// **'已授权，但系统还没启用 DSH 无障碍服务。'**
   String get a11yRestoreUnlisted;
 
   /// No description provided for @a11yRestoreManualResume.
   ///
   /// In zh, this message translates to:
-  /// **'自动恢复权限已撤销。解除暂停后，请在系统设置中手动启用 DSH 无障碍服务。'**
+  /// **'自动恢复的权限没有了，需要在系统设置里手动开启无障碍。'**
   String get a11yRestoreManualResume;
+
+  /// No description provided for @a11yRestorePauseTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'停用 DSH 无障碍？'**
+  String get a11yRestorePauseTitle;
+
+  /// No description provided for @a11yRestorePauseAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'停用'**
+  String get a11yRestorePauseAction;
 
   /// No description provided for @accessPickTitle.
   ///
@@ -571,12 +571,6 @@ abstract class L10n {
   /// **'在应用信息里点右上角的三个点，选「允许受限制的设置」'**
   String get accessRestrictedMenu;
 
-  /// No description provided for @accessRestrictedAdvanced.
-  ///
-  /// In zh, this message translates to:
-  /// **'在应用信息的「高级设置」里打开「允许受限制的设置」'**
-  String get accessRestrictedAdvanced;
-
   /// No description provided for @accessRestrictedBack.
   ///
   /// In zh, this message translates to:
@@ -652,7 +646,7 @@ abstract class L10n {
   /// No description provided for @accessVoiceDownload.
   ///
   /// In zh, this message translates to:
-  /// **'语音模型（约 {size} MB）会在引擎就绪后开始下载，进度在「设置 › 通用 › 语音输入」里查看'**
+  /// **'引擎就绪后开始下载语音模型（约 {size} MB），进度在「设置 › 通用 › 语音输入」'**
   String accessVoiceDownload(int size);
 
   /// No description provided for @accessPageTitle.
@@ -670,7 +664,7 @@ abstract class L10n {
   /// No description provided for @accessRestrictedXiaomi.
   ///
   /// In zh, this message translates to:
-  /// **'HyperOS 4 在应用信息的 ⋮ 里允许受限制的设置，HyperOS 3 在「权限管理 → ⋮」里允许应用获取权限。旧版 MIUI 请点「看图示」。'**
+  /// **'HyperOS 4：应用信息右上角 ⋮。HyperOS 3：「权限管理」右上角 ⋮。旧版 MIUI 点「看图示」。'**
   String get accessRestrictedXiaomi;
 
   /// No description provided for @activityThinkingUntangle.
@@ -7795,23 +7789,11 @@ abstract class L10n {
   /// **'独立的系统命令通道，默认关闭'**
   String get androidShellEntryHint;
 
-  /// No description provided for @androidShellSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'通过所选通道在本机执行 Android 系统命令，独立于 Ubuntu 的 bash。'**
-  String get androidShellSubtitle;
-
   /// No description provided for @androidShellEnable.
   ///
   /// In zh, this message translates to:
   /// **'允许 Android Shell'**
   String get androidShellEnable;
-
-  /// No description provided for @androidShellEnableHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'独立开关，不随不打扰模式或屏幕免确认联动。\n\n仅新增 Android 命令通道，不影响 Ubuntu 的 bash / run_code，可同时使用。'**
-  String get androidShellEnableHint;
 
   /// No description provided for @androidShellConfirmationNote.
   ///
@@ -7834,7 +7816,7 @@ abstract class L10n {
   /// No description provided for @androidShellRiskBody.
   ///
   /// In zh, this message translates to:
-  /// **'命令按所选通道的实际 UID 执行，可修改应用、系统设置和共享文件。屏幕操控的应用名单无法限制所有命令。\n\n请核对命令和身份。选「本轮允许」后，本轮同一通道、同一 UID 的后续命令不再询问。'**
+  /// **'AI 能用命令修改应用、系统设置和共享文件，应用名单拦不住所有命令。默认每条命令都先问你。'**
   String get androidShellRiskBody;
 
   /// No description provided for @androidShellRiskAction.
@@ -7864,7 +7846,7 @@ abstract class L10n {
   /// No description provided for @androidShellShizukuHint.
   ///
   /// In zh, this message translates to:
-  /// **'使用已启动的 Shizuku（需单独授权），不要求 Android 14、无障碍或不打扰模式。'**
+  /// **'先安装并启动 Shizuku，再授权 DSH Go。'**
   String get androidShellShizukuHint;
 
   /// No description provided for @androidShellAdb.
@@ -7876,7 +7858,7 @@ abstract class L10n {
   /// No description provided for @androidShellAdbHint.
   ///
   /// In zh, this message translates to:
-  /// **'连本机无线调试，用 App 私有 ADB 身份，不连其他设备。'**
+  /// **'通过本机无线调试连接，不连其他设备。'**
   String get androidShellAdbHint;
 
   /// No description provided for @androidShellInstalled.
@@ -7915,12 +7897,6 @@ abstract class L10n {
   /// **'申请 Shizuku 授权'**
   String get androidShellAuthorize;
 
-  /// No description provided for @androidShellAuthorizeHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'先安装并启动 Shizuku，再点此授权 dsh-Go；打开或刷新本页不会自动弹窗。'**
-  String get androidShellAuthorizeHint;
-
   /// No description provided for @androidShellStatus.
   ///
   /// In zh, this message translates to:
@@ -7954,13 +7930,13 @@ abstract class L10n {
   /// No description provided for @androidShellStopHint.
   ///
   /// In zh, this message translates to:
-  /// **'取消当前命令并停用独立 Shell，不影响屏幕操控。'**
+  /// **'停止会中断当前命令并关闭 Android Shell，屏幕操控不受影响。'**
   String get androidShellStopHint;
 
   /// No description provided for @androidShellPairingGuide.
   ///
   /// In zh, this message translates to:
-  /// **'在「开发者选项 → 无线调试」中点「使用配对码配对设备」。配对码仅本次有效，不保存、不写入日志。'**
+  /// **'配对码在「开发者选项 → 无线调试 → 使用配对码配对设备」里。'**
   String get androidShellPairingGuide;
 
   /// No description provided for @androidShellStartPairing.
@@ -7996,7 +7972,7 @@ abstract class L10n {
   /// No description provided for @androidShellPairPortHint.
   ///
   /// In zh, this message translates to:
-  /// **'填配对弹窗里的端口（非无线调试主页的连接端口），留空则自动发现。'**
+  /// **'配对弹窗里的端口，留空自动查找'**
   String get androidShellPairPortHint;
 
   /// No description provided for @androidShellConnect.
@@ -8020,7 +7996,7 @@ abstract class L10n {
   /// No description provided for @androidShellConnectPortHint.
   ///
   /// In zh, this message translates to:
-  /// **'填无线调试主页「IP 地址和端口」里的端口（非配对端口）。仅连本机，留空则自动发现。'**
+  /// **'无线调试首页的端口，留空自动查找'**
   String get androidShellConnectPortHint;
 
   /// No description provided for @androidShellErrorCode.
@@ -8074,31 +8050,31 @@ abstract class L10n {
   /// No description provided for @androidShellErrorServiceConnectFailed.
   ///
   /// In zh, this message translates to:
-  /// **'无法连接到所选通道。请确认对应服务正在运行后重试。'**
+  /// **'连不上所选通道。确认对应服务在运行，再重试。'**
   String get androidShellErrorServiceConnectFailed;
 
   /// No description provided for @androidShellErrorConnectFailed.
   ///
   /// In zh, this message translates to:
-  /// **'连接失败。请核对所选通道和无线调试连接端口后重试。'**
+  /// **'连接失败。核对无线调试的端口后重试。'**
   String get androidShellErrorConnectFailed;
 
   /// No description provided for @androidShellErrorIdentityChanged.
   ///
   /// In zh, this message translates to:
-  /// **'通道身份已改变，请停止后重新授权或连接。'**
+  /// **'连接的权限变了。停止后重新授权或连接。'**
   String get androidShellErrorIdentityChanged;
 
   /// No description provided for @androidShellErrorHelperStartFailed.
   ///
   /// In zh, this message translates to:
-  /// **'Android Shell 辅助进程未能启动，命令未执行。'**
+  /// **'Android Shell 没能启动，命令没有执行。'**
   String get androidShellErrorHelperStartFailed;
 
   /// No description provided for @androidShellErrorBusy.
   ///
   /// In zh, this message translates to:
-  /// **'有操作正在进行，请稍后重试或先停止 Android Shell。'**
+  /// **'有操作正在进行，稍后再试'**
   String get androidShellErrorBusy;
 
   /// No description provided for @androidShellErrorInvalidArguments.
@@ -8116,7 +8092,7 @@ abstract class L10n {
   /// No description provided for @androidShellErrorTimeout.
   ///
   /// In zh, this message translates to:
-  /// **'操作超时。先核实结果；已派发的命令不要自动重试。'**
+  /// **'操作超时。命令可能已经执行，先看看结果再重试。'**
   String get androidShellErrorTimeout;
 
   /// No description provided for @androidShellErrorConfirmationDenied.
@@ -8128,13 +8104,13 @@ abstract class L10n {
   /// No description provided for @androidShellErrorShizukuCleanup.
   ///
   /// In zh, this message translates to:
-  /// **'Shizuku 旧连接清理未完成。请确认服务已运行并授权，再点连接重试。'**
+  /// **'Shizuku 旧连接没断开。确认 Shizuku 在运行，再重新连接。'**
   String get androidShellErrorShizukuCleanup;
 
   /// No description provided for @androidShellErrorCleanupFailed.
   ///
   /// In zh, this message translates to:
-  /// **'停止清理未完成，请重试停止，暂勿执行新命令。'**
+  /// **'没能完全停止。先再停一次，别急着执行新命令。'**
   String get androidShellErrorCleanupFailed;
 
   /// No description provided for @androidShellErrorLocked.
@@ -8146,31 +8122,31 @@ abstract class L10n {
   /// No description provided for @androidShellErrorConfirmationUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'当前无法显示原生确认，请回到 App 并检查通知权限。'**
+  /// **'弹不出确认窗口。回到 App，并检查通知权限。'**
   String get androidShellErrorConfirmationUnavailable;
 
   /// No description provided for @androidShellErrorTransportLost.
   ///
   /// In zh, this message translates to:
-  /// **'通道已断开。先核实结果，切勿自动重试已派发命令；需要时重连。'**
+  /// **'连接断了。命令可能已经执行，先看看结果再重连。'**
   String get androidShellErrorTransportLost;
 
   /// No description provided for @androidShellErrorProtocolMismatch.
   ///
   /// In zh, this message translates to:
-  /// **'当前版本不支持此 Shell 协议，请更新 App。'**
+  /// **'版本不匹配，请更新 App。'**
   String get androidShellErrorProtocolMismatch;
 
   /// No description provided for @androidShellErrorNativeUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'此构建的 Android Shell 原生模块不可用。'**
+  /// **'这个版本不含 Android Shell。'**
   String get androidShellErrorNativeUnavailable;
 
   /// No description provided for @androidShellErrorInvalidResponse.
   ///
   /// In zh, this message translates to:
-  /// **'没有收到有效的原生状态，请刷新或更新 App。'**
+  /// **'读不到状态，请刷新或更新 App。'**
   String get androidShellErrorInvalidResponse;
 
   /// No description provided for @androidShellErrorStopped.
@@ -8182,31 +8158,31 @@ abstract class L10n {
   /// No description provided for @androidShellErrorStopFailed.
   ///
   /// In zh, this message translates to:
-  /// **'未确认已停止，请刷新状态并重试停止。'**
+  /// **'没能确认已停止，请再试一次。'**
   String get androidShellErrorStopFailed;
 
   /// No description provided for @androidShellErrorUnknown.
   ///
   /// In zh, this message translates to:
-  /// **'未能确认操作结果。先核实结果；已派发的命令不要自动重试。'**
+  /// **'不确定是否执行成功，先看看结果再重试。'**
   String get androidShellErrorUnknown;
 
   /// No description provided for @androidShellErrorConfirmationTimeout.
   ///
   /// In zh, this message translates to:
-  /// **'等待确认超时，命令未执行。仍需执行时请重新发起请求。'**
+  /// **'没有等到你确认，命令没有执行。'**
   String get androidShellErrorConfirmationTimeout;
 
   /// No description provided for @androidShellErrorShizukuBindTimeout.
   ///
   /// In zh, this message translates to:
-  /// **'等待 Shizuku 启动 Android Shell 用户服务超时。若服务已运行且已授权，反复超时可能与系统兼容性有关。'**
+  /// **'Shizuku 没有响应。重启 Shizuku 再试；反复出现可能是系统不兼容。'**
   String get androidShellErrorShizukuBindTimeout;
 
   /// No description provided for @androidShellErrorShizukuRequestFailed.
   ///
   /// In zh, this message translates to:
-  /// **'未能向 Shizuku 发出授权请求。请确认服务正在运行后重试。'**
+  /// **'没能请求 Shizuku 授权。确认它在运行，再重试。'**
   String get androidShellErrorShizukuRequestFailed;
 
   /// No description provided for @androidBackgroundProtectionTitle.
@@ -23534,13 +23510,13 @@ abstract class L10n {
   /// No description provided for @engineNewChatDefaultsHint.
   ///
   /// In zh, this message translates to:
-  /// **'保存在当前主机，仅影响新对话的模型与思考深度。\n\n权限维持独立默认，不继承临时会话授权。'**
+  /// **'只影响新对话的模型和思考深度，权限另设'**
   String get engineNewChatDefaultsHint;
 
   /// No description provided for @engineNewChatDefaultsLegacy.
   ///
   /// In zh, this message translates to:
-  /// **'此引擎仅支持沿用上次选择，不支持固定默认，也无法确认切换时是否保存成功。'**
+  /// **'这个引擎会沿用上次的选择，不能设固定默认值。'**
   String get engineNewChatDefaultsLegacy;
 
   /// No description provided for @engineNewChatDefaultsUnsupported.
@@ -23558,7 +23534,7 @@ abstract class L10n {
   /// No description provided for @engineNewChatDefaultsInheritedEffort.
   ///
   /// In zh, this message translates to:
-  /// **'主机基础配置已固定思考深度，此处无法为无思考模型清除，请先修改主机配置。'**
+  /// **'主机配置固定了思考深度，但这个模型不支持思考。先改主机配置。'**
   String get engineNewChatDefaultsInheritedEffort;
 
   /// No description provided for @engineNewChatDefaultsSaving.
@@ -23570,13 +23546,13 @@ abstract class L10n {
   /// No description provided for @engineNewChatDefaultsUnconfirmed.
   ///
   /// In zh, this message translates to:
-  /// **'未能确认完整默认值（可能被主机配置或其他客户端改过），请刷新检查模型与思考深度。'**
+  /// **'默认值可能被别处改过，刷新后核对一下。'**
   String get engineNewChatDefaultsUnconfirmed;
 
   /// No description provided for @engineModelDefaultSaveFailed.
   ///
   /// In zh, this message translates to:
-  /// **'当前对话已切换模型，但新对话默认未保存，请到「设置 › 模型」重试。'**
+  /// **'这个对话已切换，但新对话的默认模型没保存。到「设置 › 模型」重试。'**
   String get engineModelDefaultSaveFailed;
 
   /// No description provided for @engineAccountSignedIn.
@@ -23594,19 +23570,19 @@ abstract class L10n {
   /// No description provided for @engineAccountSignOutBusy.
   ///
   /// In zh, this message translates to:
-  /// **'退出会立即中断正在使用账号模型的任务，对话和文件会保留。'**
+  /// **'正在用账号模型的任务会立即中断，对话和文件保留。'**
   String get engineAccountSignOutBusy;
 
   /// No description provided for @engineAccountSignOutBody.
   ///
   /// In zh, this message translates to:
-  /// **'退出后账号模型不可用；对话、文件和 API Key 均会保留，随时可重登。'**
+  /// **'账号模型将不可用。对话、文件和 API Key 都保留。'**
   String get engineAccountSignOutBody;
 
   /// No description provided for @engineAccountSignOutUnknown.
   ///
   /// In zh, this message translates to:
-  /// **'无法确认是否有运行中的账号模型任务；若有，退出会立即中断。'**
+  /// **'如果有任务在用账号模型，会立即中断。'**
   String get engineAccountSignOutUnknown;
 
   /// No description provided for @engineAccountSignOutFailed.
@@ -23726,7 +23702,7 @@ abstract class L10n {
   /// No description provided for @engineAccountClearKeyBody.
   ///
   /// In zh, this message translates to:
-  /// **'删除 App 内保存的 Key；若本机引擎正在运行，引擎里的 Key 也会一并清除。'**
+  /// **'App 和正在运行的本机引擎里的 Key 都会删除。'**
   String get engineAccountClearKeyBody;
 
   /// No description provided for @engineAccountBrowserFailed.
@@ -24824,7 +24800,7 @@ abstract class L10n {
   /// No description provided for @engineProviderDeleteBody.
   ///
   /// In zh, this message translates to:
-  /// **'将一并删除该渠道及其 API Key，正在用它的对话需切换模型。'**
+  /// **'渠道和它的 API Key 会删除，正在用它的对话需要换模型。'**
   String get engineProviderDeleteBody;
 
   /// No description provided for @engineProviderReadFailed.
@@ -24878,7 +24854,7 @@ abstract class L10n {
   /// No description provided for @engineProviderHeadersWarning.
   ///
   /// In zh, this message translates to:
-  /// **'请求头以明文保存且不做日志脱敏；敏感凭据请改用 API Key 或凭据引用。'**
+  /// **'请求头明文保存，也会写进日志。密钥请填在 API Key 里。'**
   String get engineProviderHeadersWarning;
 
   /// No description provided for @engineProviderHeaderName.
@@ -24902,7 +24878,7 @@ abstract class L10n {
   /// No description provided for @engineProviderHeaderInvalidName.
   ///
   /// In zh, this message translates to:
-  /// **'名称仅限英文字母、数字和 HTTP 符号，不能含空格或冒号'**
+  /// **'名称只能用英文字母、数字和符号，不含空格和冒号'**
   String get engineProviderHeaderInvalidName;
 
   /// No description provided for @engineProviderHeaderReserved.
@@ -24926,7 +24902,7 @@ abstract class L10n {
   /// No description provided for @engineProviderHeaderInvalidValue.
   ///
   /// In zh, this message translates to:
-  /// **'值仅限单行 Latin-1 文本，不可含换行或控制字符（Tab 除外）'**
+  /// **'只能填一行西文字符'**
   String get engineProviderHeaderInvalidValue;
 
   /// No description provided for @engineProviderDefaultUrl.
@@ -25166,7 +25142,7 @@ abstract class L10n {
   /// No description provided for @engineProvidersUnavailableBody.
   ///
   /// In zh, this message translates to:
-  /// **'主机没有提供自定义渠道的设置。常见原因是模型插件没有启动成功，比如导入的模型配置有误；也可能是主机上的 DSH 低于 0.2.1。可以到插件页看看哪个插件没加载成功，或重启引擎后再试。'**
+  /// **'通常是模型插件没启动，或主机的 DSH 低于 0.2.1。到插件页看看，或重启引擎。'**
   String get engineProvidersUnavailableBody;
 
   /// No description provided for @engineProvidersNotConfiguredHere.
@@ -25220,7 +25196,7 @@ abstract class L10n {
   /// No description provided for @engineSubscriptionRevocationUnconfirmed.
   ///
   /// In zh, this message translates to:
-  /// **'本机已退出，但未能确认 OpenAI 是否已撤销授权。'**
+  /// **'本机已退出。OpenAI 那边的授权可能还在，可到账号设置里撤销。'**
   String get engineSubscriptionRevocationUnconfirmed;
 
   /// No description provided for @engineProvidersSubscription.
@@ -25646,7 +25622,7 @@ abstract class L10n {
   /// No description provided for @engineModelContextOverrideHint.
   ///
   /// In zh, this message translates to:
-  /// **'留空用渠道默认值。上下文长度用于估算用量和压缩时机，超长请求仍可能发送。'**
+  /// **'留空用渠道默认值。用于估算用量和决定何时压缩。'**
   String get engineModelContextOverrideHint;
 
   /// No description provided for @engineModelMaxOutput.
@@ -25778,7 +25754,7 @@ abstract class L10n {
   /// No description provided for @enginePersonaFooter.
   ///
   /// In zh, this message translates to:
-  /// **'加在系统提示词的最前和最后，下一轮对话生效。可以用双花括号引用变量，变量名写错这一轮会失败。'**
+  /// **'加在系统提示词的开头和结尾，下一轮生效。可用双花括号引用变量，名称写错会导致这一轮失败。'**
   String get enginePersonaFooter;
 
   /// No description provided for @engineActionCards.
@@ -25814,7 +25790,7 @@ abstract class L10n {
   /// No description provided for @engineUbuntuToolsHint.
   ///
   /// In zh, this message translates to:
-  /// **'在新终端预填 curl、unzip、zstd、jq、less、file 的安装命令。按回车后联网安装。'**
+  /// **'在终端填好安装命令，按回车后联网安装'**
   String get engineUbuntuToolsHint;
 
   /// No description provided for @engineExitUnconfirmed.
@@ -25826,13 +25802,13 @@ abstract class L10n {
   /// No description provided for @engineExitUnconfirmedHint.
   ///
   /// In zh, this message translates to:
-  /// **'退出码为 {code}，无法据此判断原因。请重试，若反复出现，可从「诊断」导出日志。'**
+  /// **'引擎意外退出（退出码 {code}）。反复出现时，到「诊断」导出日志。'**
   String engineExitUnconfirmedHint(int code);
 
   /// No description provided for @engineThreadStartFailed.
   ///
   /// In zh, this message translates to:
-  /// **'Node 无法创建启动线程。请关闭闲置应用和终端后重试。若仍然失败，请导出诊断。'**
+  /// **'系统资源不足，引擎没能启动。关掉闲置的应用和终端再试。'**
   String get engineThreadStartFailed;
 
   /// No description provided for @engineAccountAppearance.
@@ -25844,7 +25820,7 @@ abstract class L10n {
   /// No description provided for @engineAccountAppearanceHint.
   ///
   /// In zh, this message translates to:
-  /// **'仅在这台设备上显示，不会同步到 DeepSeek 账号。清空昵称可恢复原名。'**
+  /// **'只在这台设备上显示。清空昵称恢复原名。'**
   String get engineAccountAppearanceHint;
 
   /// No description provided for @engineAccountNickname.
@@ -25862,25 +25838,25 @@ abstract class L10n {
   /// No description provided for @engineProviderLimitsHint.
   ///
   /// In zh, this message translates to:
-  /// **'单独设置的模型优先。留空用引擎默认值，可填精确值如 64000。上下文长度用于估算用量和压缩时机，超长请求仍可能发送。'**
+  /// **'留空用引擎默认值，例如可填 64000。单独设置过的模型以自己的为准。'**
   String get engineProviderLimitsHint;
 
   /// No description provided for @engineSkippedSessionFiles.
   ///
   /// In zh, this message translates to:
-  /// **'本机引擎跳过了无法读取的对话文件。若对话缺失，请保留原件和备份，在本机引擎页查看日志。'**
+  /// **'有些对话文件读不出来，已跳过。发现对话缺失时，保留原文件，到引擎页看日志。'**
   String get engineSkippedSessionFiles;
 
   /// No description provided for @engineProviderSwitchOpenAi.
   ///
   /// In zh, this message translates to:
-  /// **'填写服务商提供的基础地址，通常含 /v1，不含 /chat/completions 或 /responses。'**
+  /// **'填基础地址，通常以 /v1 结尾'**
   String get engineProviderSwitchOpenAi;
 
   /// No description provided for @engineProviderSwitchAnthropic.
   ///
   /// In zh, this message translates to:
-  /// **'填写 Anthropic 兼容服务的基础地址，去掉末尾的 /v1/messages 或 /v1。'**
+  /// **'填基础地址，不带末尾的 /v1/messages'**
   String get engineProviderSwitchAnthropic;
 
   /// No description provided for @engineProviderTrimEndpoint.
@@ -25910,7 +25886,7 @@ abstract class L10n {
   /// No description provided for @engineSearchBillingHint.
   ///
   /// In zh, this message translates to:
-  /// **'联网搜索单独使用这里的服务和密钥。即使对话选用其他模型，搜索仍可能产生费用。'**
+  /// **'联网搜索用这里的服务和密钥，可能单独收费。'**
   String get engineSearchBillingHint;
 
   /// No description provided for @engineModelsNotListed.
@@ -25922,25 +25898,25 @@ abstract class L10n {
   /// No description provided for @engineModelsNotListedHint.
   ///
   /// In zh, this message translates to:
-  /// **'渠道可能只返回部分模型。勾选要移除的模型，保存渠道后生效。'**
+  /// **'渠道这次没有列出这些模型。勾选要移除的，保存后生效。'**
   String get engineModelsNotListedHint;
 
   /// No description provided for @engineBundledOverlayInvalid.
   ///
   /// In zh, this message translates to:
-  /// **'内置 DSH 的网页配置解析失败。可尝试仅重装引擎层，保留工作区、个人配置和插件。无需重置 Linux 环境。'**
+  /// **'内置网页配置损坏。试试「仅重装引擎层」，工作区和插件都会保留。'**
   String get engineBundledOverlayInvalid;
 
   /// No description provided for @engineProviderVertexHint.
   ///
   /// In zh, this message translates to:
-  /// **'Vertex Express 使用 API Key。填写项目 ID 连接 global 区域，或填写含区域的完整 Base URL。请手动添加模型。'**
+  /// **'填项目 ID 用 global 区域，或填带区域的完整地址。模型要手动添加。'**
   String get engineProviderVertexHint;
 
   /// No description provided for @engineProotTraceFailed.
   ///
   /// In zh, this message translates to:
-  /// **'PRoot 跟踪系统调用时中断，可能与当前内核不兼容。重试时会使用标准跟踪方式。如果仍然失败，可导出诊断或连接远程主机。'**
+  /// **'PRoot 可能和手机内核不兼容。重试会改用标准跟踪方式，还不行就连接远程主机。'**
   String get engineProotTraceFailed;
 
   /// No description provided for @engineWebPluginKeys.
@@ -25958,13 +25934,13 @@ abstract class L10n {
   /// No description provided for @engineExitSignalHint.
   ///
   /// In zh, this message translates to:
-  /// **'PRoot 记录了终止信号，无法据此判断谁发出了信号。请重试，若反复出现，可从「诊断」导出日志。'**
+  /// **'引擎被强制结束了。反复出现时，到「诊断」导出日志。'**
   String get engineExitSignalHint;
 
   /// No description provided for @engineAutoRestartHistory.
   ///
   /// In zh, this message translates to:
-  /// **'上次安排自动重启的时间为 {time}。退出码 {code}，10 分钟内第 {attempt} 次，计划等待 {delay} 秒。'**
+  /// **'上次自动重启：{time}，退出码 {code}，10 分钟内第 {attempt} 次，等待 {delay} 秒'**
   String engineAutoRestartHistory(String time, int code, int attempt, int delay);
 
   /// No description provided for @engineGuestDns.
@@ -25982,7 +25958,7 @@ abstract class L10n {
   /// No description provided for @engineGuestDnsHelp.
   ///
   /// In zh, this message translates to:
-  /// **'填入最多 3 个可信的 DNS 服务器 IP，用空格或逗号分隔。切换网络后仍会使用，可能影响内网解析。留空可恢复自动设置。'**
+  /// **'最多 3 个 IP，用空格或逗号分隔。换网络后仍会使用，留空恢复自动。'**
   String get engineGuestDnsHelp;
 
   /// No description provided for @engineGuestDnsInvalid.
@@ -26012,13 +25988,13 @@ abstract class L10n {
   /// No description provided for @engineProviderRetryNote.
   ///
   /// In zh, this message translates to:
-  /// **'仅在主机判定为可重试时生效。填 0 关闭重试，留空沿用主机设置。'**
+  /// **'填 0 不重试，留空用主机设置。'**
   String get engineProviderRetryNote;
 
   /// No description provided for @engineProviderRetryManaged.
   ///
   /// In zh, this message translates to:
-  /// **'此渠道使用主机的自定义重试策略，保存时将保留该策略。'**
+  /// **'这个渠道用的是主机自己的重试设置，保存时不会改动。'**
   String get engineProviderRetryManaged;
 
   /// No description provided for @engineProviderRetryInvalid.
@@ -26036,7 +26012,7 @@ abstract class L10n {
   /// No description provided for @engineModelOffHint.
   ///
   /// In zh, this message translates to:
-  /// **'留空使用协议默认值。OpenAI 兼容接口若拒绝 reasoning_effort 为 off，清空此项即可。'**
+  /// **'留空用默认值。关闭思考时接口报错，就清空这一项。'**
   String get engineModelOffHint;
 
   /// No description provided for @engineSearchViewSettings.
@@ -26054,7 +26030,7 @@ abstract class L10n {
   /// No description provided for @engineNetworkProxyCaption.
   ///
   /// In zh, this message translates to:
-  /// **'本机 DSH 的 HTTP 和 HTTPS 请求将使用这个代理。继承这些设置的工具也会使用它。请只填写信任的地址，不要包含账号密码。清空后沿用原有配置。'**
+  /// **'本机 DSH 和它运行的工具都走这个代理。只填信任的地址，不含账号密码；清空后恢复原配置。'**
   String get engineNetworkProxyCaption;
 
   /// No description provided for @engineNetworkProxyInvalid.
@@ -26072,13 +26048,13 @@ abstract class L10n {
   /// No description provided for @engineIllegalInstruction.
   ///
   /// In zh, this message translates to:
-  /// **'本机引擎启动时遇到非法指令（SIGILL）。使用虚拟机时，请检查处理器架构和指令转译是否兼容。也可改在宿主设备上运行，或连接远程主机。'**
+  /// **'处理器不支持引擎需要的指令（SIGILL）。虚拟机请检查架构，或连接远程主机。'**
   String get engineIllegalInstruction;
 
   /// No description provided for @engineLocalScriptInvalid.
   ///
   /// In zh, this message translates to:
-  /// **'本机启动脚本找不到 existsSync。可尝试仅重装引擎层，保留个人配置和工作区。'**
+  /// **'启动脚本损坏。试试「仅重装引擎层」，配置和工作区都会保留。'**
   String get engineLocalScriptInvalid;
 
   /// No description provided for @engineSubscriptionFreshLogin.
@@ -26090,13 +26066,13 @@ abstract class L10n {
   /// No description provided for @engineSubscriptionFreshHint.
   ///
   /// In zh, this message translates to:
-  /// **'浏览器反复要求授权？先关闭旧页面，再重新发起授权。旧链接将失效。'**
+  /// **'反复要求授权时，关掉旧页面再重新发起。'**
   String get engineSubscriptionFreshHint;
 
   /// No description provided for @engineGuestLibcMissing.
   ///
   /// In zh, this message translates to:
-  /// **'运行环境在启动 /usr/bin/env 时找不到 libc.so.6。请检查运行时文件是否完整，以及当前系统能否加载该版本的库。'**
+  /// **'运行环境缺少 libc.so.6，文件可能不完整。可以先连接远程主机，并导出诊断反馈。'**
   String get engineGuestLibcMissing;
 
   /// No description provided for @engineSubscriptionLinkReplaced.
@@ -27986,7 +27962,7 @@ abstract class L10n {
   /// No description provided for @featuresScheduleDeleteHint.
   ///
   /// In zh, this message translates to:
-  /// **'会停止之后的运行，并删掉它的运行记录。原来的对话不受影响。'**
+  /// **'之后不再运行，运行记录一并删除。原来的对话保留。'**
   String get featuresScheduleDeleteHint;
 
   /// No description provided for @featuresScheduleDeleted.
@@ -28052,7 +28028,7 @@ abstract class L10n {
   /// No description provided for @featuresScheduleMuteChatHint.
   ///
   /// In zh, this message translates to:
-  /// **'同一对话里的其他任务也会静音。确认和提问仍按原设置提醒。'**
+  /// **'这个对话的所有任务都静音，确认和提问照常提醒'**
   String get featuresScheduleMuteChatHint;
 
   /// No description provided for @featuresScheduleEdit.
@@ -28124,7 +28100,7 @@ abstract class L10n {
   /// No description provided for @featuresExportRemoteHint.
   ///
   /// In zh, this message translates to:
-  /// **'经 DSH Remote 中转时拿不到日志，可以在电脑上的网页版导出'**
+  /// **'远程连接拿不到日志，请在电脑的网页版导出'**
   String get featuresExportRemoteHint;
 
   /// No description provided for @featuresExportShareHint.
@@ -28388,7 +28364,7 @@ abstract class L10n {
   /// No description provided for @featuresSkillImportHint.
   ///
   /// In zh, this message translates to:
-  /// **'请选择含有 name 字段的 SKILL.md 或含技能的 .dshgo 方案文件。'**
+  /// **'选择 SKILL.md（要有 name 字段）或含技能的 .dshgo 文件'**
   String get featuresSkillImportHint;
 
   /// No description provided for @featuresSkillRead.
@@ -28418,7 +28394,7 @@ abstract class L10n {
   /// No description provided for @featuresPresetHostOnlyHint.
   ///
   /// In zh, this message translates to:
-  /// **'此预设用于专用入口。设为主机默认后，普通新对话仍会使用可选列表中的第一个预设。'**
+  /// **'专用入口的预设。普通新对话仍用列表里的第一个。'**
   String get featuresPresetHostOnlyHint;
 
   /// No description provided for @featuresPresetHostDefaultSet.
@@ -28700,13 +28676,13 @@ abstract class L10n {
   /// No description provided for @fileSharingWorkspaceHint.
   ///
   /// In zh, this message translates to:
-  /// **'允许外部文件管理器或其他应用读写 /root/workspace（支持引擎运行期并发访问）。'**
+  /// **'让其他应用读写 /root/workspace'**
   String get fileSharingWorkspaceHint;
 
   /// No description provided for @fileSharingWorkspaceActive.
   ///
   /// In zh, this message translates to:
-  /// **'已开放：外部支持 SAF 的应用可读写 /root/workspace。'**
+  /// **'已开放，其他应用可读写 /root/workspace'**
   String get fileSharingWorkspaceActive;
 
   /// No description provided for @fileSharingRootMaintenanceTitle.
@@ -28718,13 +28694,13 @@ abstract class L10n {
   /// No description provided for @fileSharingRootMaintenanceHint.
   ///
   /// In zh, this message translates to:
-  /// **'高危：停机并锁定引擎启动，供外部文件管理器读写完整 rootfs 抢修系统库或配置。'**
+  /// **'停掉引擎，开放整个系统目录供修复。改错可能无法启动'**
   String get fileSharingRootMaintenanceHint;
 
   /// No description provided for @fileSharingRootMaintenanceActive.
   ///
   /// In zh, this message translates to:
-  /// **'已开启维护模式：引擎启动已锁定，用完请及时关闭。'**
+  /// **'引擎已锁定，修好后关闭这里'**
   String get fileSharingRootMaintenanceActive;
 
   /// No description provided for @fileSharingOpenFilesTitle.
@@ -28736,7 +28712,7 @@ abstract class L10n {
   /// No description provided for @fileSharingOpenFilesHint.
   ///
   /// In zh, this message translates to:
-  /// **'仅通过 Android 存储访问框架（SAF）开放，电脑 USB（MTP）不会显示此目录。'**
+  /// **'用 USB 连电脑时看不到这些目录'**
   String get fileSharingOpenFilesHint;
 
   /// No description provided for @fileSharingWorking.
@@ -28748,26 +28724,20 @@ abstract class L10n {
   /// No description provided for @fileSharingEnableRootTitle.
   ///
   /// In zh, this message translates to:
-  /// **'开启 Ubuntu 根目录维护模式？'**
+  /// **'停掉引擎并开启维护模式？'**
   String get fileSharingEnableRootTitle;
 
   /// No description provided for @fileSharingEnableRootBody.
   ///
   /// In zh, this message translates to:
-  /// **'开启后将先彻底停止 Ubuntu 与 DSH 引擎，维护期间会锁定引擎启动入口，防止外部修改系统文件时冲突。\n\n完整 rootfs（含系统库、脚本和配置目录）将通过 SAF 对你授权的外部文件管理器开放读写。抢修或替换文件完成后，请立即关闭维护模式恢复启动。'**
+  /// **'你授权的文件管理器能读写全部系统文件，改错可能无法启动。关闭维护模式前，引擎不能启动。'**
   String get fileSharingEnableRootBody;
 
   /// No description provided for @fileSharingEnableRootConfirm.
   ///
   /// In zh, this message translates to:
-  /// **'停机并开启维护模式'**
+  /// **'停止并开启'**
   String get fileSharingEnableRootConfirm;
-
-  /// No description provided for @fileSharingDisableRootTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'关闭维护模式并恢复启动'**
-  String get fileSharingDisableRootTitle;
 
   /// No description provided for @fileSharingBannerTitle.
   ///
@@ -28778,7 +28748,7 @@ abstract class L10n {
   /// No description provided for @fileSharingBannerBody.
   ///
   /// In zh, this message translates to:
-  /// **'引擎启动已锁定，外部文件管理器现可读写 rootfs。修复完成后请关闭维护模式。'**
+  /// **'引擎已锁定。修好后关闭维护模式，再启动引擎。'**
   String get fileSharingBannerBody;
 
   /// No description provided for @fileSharingBannerOpen.
@@ -28793,12 +28763,6 @@ abstract class L10n {
   /// **'关闭并恢复启动'**
   String get fileSharingBannerExitAndStart;
 
-  /// No description provided for @fileSharingBannerExitOnly.
-  ///
-  /// In zh, this message translates to:
-  /// **'仅关闭维护模式'**
-  String get fileSharingBannerExitOnly;
-
   /// No description provided for @fileSharingMountGuideTitle.
   ///
   /// In zh, this message translates to:
@@ -28808,13 +28772,13 @@ abstract class L10n {
   /// No description provided for @fileSharingMountGuideBody.
   ///
   /// In zh, this message translates to:
-  /// **'当前系统未提供原生文件选择器入口（常见于部分国产定制系统），请使用支持 SAF 的外部文件管理器手动挂载：\n\n1. 打开 MT 管理器或 Material Files\n2. 在侧边栏选择「添加本地存储」/「存储访问框架」\n3. 在列表中选择「DSH Go」对应的工作区或根目录完成授权\n\n提示：电脑通过 USB（MTP）连接手机时不会显示此目录；关闭上方开关后会立即断开旧书签权限。'**
+  /// **'系统没有自带入口，用文件管理器手动添加：\n\n1. 打开 MT 管理器或 Material Files\n2. 在侧边栏选「添加本地存储」\n3. 选「DSH Go」里的目录并授权\n\n关闭共享开关后，授权立即失效。'**
   String get fileSharingMountGuideBody;
 
   /// No description provided for @fileSharingMountGuideEnableFirst.
   ///
   /// In zh, this message translates to:
-  /// **'请先开启「开放工作区共享」或「Ubuntu 根目录（维护模式）」，再前往外部文件管理器挂载。'**
+  /// **'先开启上面的任意一个共享开关。'**
   String get fileSharingMountGuideEnableFirst;
 
   /// No description provided for @fileSharingFailureAction.
@@ -28844,7 +28808,7 @@ abstract class L10n {
   /// No description provided for @fileSharingErrorLocked.
   ///
   /// In zh, this message translates to:
-  /// **'根目录维护模式已开启，请先关闭维护模式再启动引擎。'**
+  /// **'维护模式已开启，关闭后才能启动引擎。'**
   String get fileSharingErrorLocked;
 
   /// No description provided for @fileSharingErrorFailed.
@@ -28862,13 +28826,13 @@ abstract class L10n {
   /// No description provided for @fileSharingBackupHint.
   ///
   /// In zh, this message translates to:
-  /// **'将 /root 下的文件另存为 ZIP，包含隐藏文件。'**
+  /// **'把 /root 存成 ZIP，含隐藏文件'**
   String get fileSharingBackupHint;
 
   /// No description provided for @fileSharingBackupBody.
   ///
   /// In zh, this message translates to:
-  /// **'ZIP 未加密，可能包含聊天记录、密钥和登录信息。请选择你信任的位置，不要把备份发给别人。\n\n会跳过符号链接和特殊文件。保存完成前请保持维护模式，避免编辑文件。'**
+  /// **'ZIP 没有加密，可能含聊天记录、密钥和登录信息，请存到可信的位置。保存完成前别改文件，也别退出维护模式。'**
   String get fileSharingBackupBody;
 
   /// No description provided for @fileSharingBackupSaved.
@@ -28880,7 +28844,7 @@ abstract class L10n {
   /// No description provided for @fileSharingBackupFailed.
   ///
   /// In zh, this message translates to:
-  /// **'未完成备份。请检查维护模式和可用空间，删除不完整的 ZIP 后重试。'**
+  /// **'备份没完成。检查剩余空间，删掉不完整的 ZIP 再试。'**
   String get fileSharingBackupFailed;
 
   /// No description provided for @fileSharingBackupDestination.
@@ -28892,7 +28856,7 @@ abstract class L10n {
   /// No description provided for @fileSharingBackupUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'无法选择保存位置。请确认维护模式已开启，或用文件管理器手动复制。'**
+  /// **'选不了保存位置。确认维护模式已开启，或用文件管理器手动复制。'**
   String get fileSharingBackupUnavailable;
 
   /// No description provided for @fileSharingBackupDshOnly.
@@ -28904,13 +28868,25 @@ abstract class L10n {
   /// No description provided for @fileSharingBackupDshOnlyHint.
   ///
   /// In zh, this message translates to:
-  /// **'包含此目录下可读的会话、历史缓存和配置，不含工作区等其他目录。'**
+  /// **'对话、历史和配置，不含工作区'**
   String get fileSharingBackupDshOnlyHint;
+
+  /// No description provided for @fileSharingBackupAsk.
+  ///
+  /// In zh, this message translates to:
+  /// **'备份家目录？'**
+  String get fileSharingBackupAsk;
+
+  /// No description provided for @fileSharingBackupConfirm.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择位置'**
+  String get fileSharingBackupConfirm;
 
   /// No description provided for @harmonyUnknownResults.
   ///
   /// In zh, this message translates to:
-  /// **'有工具调用中断、结果未知（可能已执行）。先处理它们，才能继续在此对话调用工具。'**
+  /// **'有操作中断了，可能已经执行。处理后才能继续用工具。'**
   String get harmonyUnknownResults;
 
   /// No description provided for @harmonyUnknownResultsReview.
@@ -28928,7 +28904,7 @@ abstract class L10n {
   /// No description provided for @harmonyUnknownResultsBody.
   ///
   /// In zh, this message translates to:
-  /// **'{tools}\n\n等待结果时应用中断，上述操作可能已执行，建议先核实（例如文件是否已改）。\n\n选择继续不会重跑这些调用，也不会将它们记为成功。'**
+  /// **'{tools}\n\n这些操作可能已经执行，先看看结果。继续不会重新执行它们。'**
   String harmonyUnknownResultsBody(String tools);
 
   /// No description provided for @harmonyUnknownResultsContinue.
@@ -28952,7 +28928,7 @@ abstract class L10n {
   /// No description provided for @harmonyCallsNotRecorded.
   ///
   /// In zh, this message translates to:
-  /// **'本机引擎无法记录工具状态，工具调用已暂停，请重启引擎后重试。'**
+  /// **'引擎记不住工具状态，已暂停调用。重启引擎后再试。'**
   String get harmonyCallsNotRecorded;
 
   /// No description provided for @harmonyAccessSubtitle.
@@ -28988,7 +28964,7 @@ abstract class L10n {
   /// No description provided for @harmonyBackgroundLocal.
   ///
   /// In zh, this message translates to:
-  /// **'进行中的对话短暂运行后会随应用暂停（时长由系统决定），切回 App 后会尽量续跑'**
+  /// **'切走后对话很快会暂停，回到 App 后继续'**
   String get harmonyBackgroundLocal;
 
   /// No description provided for @harmonyBackgroundRemoteTitle.
@@ -29042,7 +29018,7 @@ abstract class L10n {
   /// No description provided for @harmonyAlertsRequirement.
   ///
   /// In zh, this message translates to:
-  /// **'仅在应用运行时能发出提醒；切到后台很快会被系统挂起，期间无法提醒'**
+  /// **'App 切到后台后不久就收不到提醒'**
   String get harmonyAlertsRequirement;
 
   /// No description provided for @harmonyLiveUnavailable.
@@ -29054,7 +29030,7 @@ abstract class L10n {
   /// No description provided for @harmonySchedulesLocal.
   ///
   /// In zh, this message translates to:
-  /// **'本机定时任务仅在应用运行时触发；应用挂起期间到点不会执行'**
+  /// **'只在 App 运行时触发，挂起期间会错过'**
   String get harmonySchedulesLocal;
 
   /// No description provided for @harmonyPageUnavailable.
@@ -29102,7 +29078,7 @@ abstract class L10n {
   /// No description provided for @harmonyCredentialsClearBody.
   ///
   /// In zh, this message translates to:
-  /// **'重试无法恢复，必须清除重来。\n\n将删除本机保存的 API Key、DSH Remote 登录、SSH 密码/私钥和论坛登录（需重填重登）；已发分享链接仍在，但本机无法再删除。对话与主机列表保留。此操作不可撤销。'**
+  /// **'会删除本机的 API Key、DSH Remote 登录、SSH 密码和私钥、论坛登录，无法撤销。对话和主机列表保留；已分享的链接之后不能从本机删除。'**
   String get harmonyCredentialsClearBody;
 
   /// No description provided for @harmonyCredentialsClearAction.
@@ -29126,7 +29102,7 @@ abstract class L10n {
   /// No description provided for @harmonyIconChangeFailed.
   ///
   /// In zh, this message translates to:
-  /// **'没能更换。使用自定义主题或应用分身时不能换桌面图标'**
+  /// **'没能更换。自定义主题或应用分身下不能换图标'**
   String get harmonyIconChangeFailed;
 
   /// No description provided for @harmonyEngineUnclean.
@@ -29144,19 +29120,19 @@ abstract class L10n {
   /// No description provided for @harmonyFailureUncleanHint.
   ///
   /// In zh, this message translates to:
-  /// **'可能是被系统回收、手动关闭，或引擎异常，具体原因不明。'**
+  /// **'可能被系统关闭，也可能是引擎出错'**
   String get harmonyFailureUncleanHint;
 
   /// No description provided for @harmonyFailureHeld.
   ///
   /// In zh, this message translates to:
-  /// **'已连续异常多次，引擎暂停自动启动。可手动重试，或换方式启动。'**
+  /// **'连续出错多次，已停止自动启动。可以手动重试。'**
   String get harmonyFailureHeld;
 
   /// No description provided for @harmonyResetKept.
   ///
   /// In zh, this message translates to:
-  /// **'主机列表、App 设置和已保存密钥不受影响。确认后会重启 App 并在启动时完成重置。'**
+  /// **'主机、App 设置和密钥都保留。App 会重新打开。'**
   String get harmonyResetKept;
 
   /// No description provided for @harmonyResetReopening.
@@ -29174,7 +29150,7 @@ abstract class L10n {
   /// No description provided for @harmonyResetCommittedBody.
   ///
   /// In zh, this message translates to:
-  /// **'重置已登记，将在下次打开 App 时完成。可立即重开，或稍后手动重开。'**
+  /// **'下次打开 App 时完成重置。'**
   String get harmonyResetCommittedBody;
 
   /// No description provided for @harmonyResetUnknownTitle.
@@ -29186,7 +29162,7 @@ abstract class L10n {
   /// No description provided for @harmonyResetUnknownBody.
   ///
   /// In zh, this message translates to:
-  /// **'请重开 App：已记下会自动重置，未记下则对话和文件都在。'**
+  /// **'重新打开 App 看看。没有重置的话，对话和文件都还在。'**
   String get harmonyResetUnknownBody;
 
   /// No description provided for @harmonyResetNotCommittedTitle.
@@ -29216,7 +29192,7 @@ abstract class L10n {
   /// No description provided for @harmonyResetOlderPendingBody.
   ///
   /// In zh, this message translates to:
-  /// **'重新打开 App 完成它。这次的选择没有生效。'**
+  /// **'上一次重置还没完成，重新打开 App 继续。这次的选择没有生效。'**
   String get harmonyResetOlderPendingBody;
 
   /// No description provided for @harmonyReopenApp.
@@ -29234,7 +29210,7 @@ abstract class L10n {
   /// No description provided for @harmonyResetPendingBody.
   ///
   /// In zh, this message translates to:
-  /// **'重新打开 App 继续。在这之前本机引擎不会启动。'**
+  /// **'重新打开 App 完成重置，之后引擎才能启动。'**
   String get harmonyResetPendingBody;
 
   /// No description provided for @harmonyResetFinishing.
@@ -29252,7 +29228,7 @@ abstract class L10n {
   /// No description provided for @harmonyResetMaybeDone.
   ///
   /// In zh, this message translates to:
-  /// **'App 已重开。若旧对话仍在，说明重置未生效，可再试一次。'**
+  /// **'App 已重开。旧对话还在的话，再重置一次'**
   String get harmonyResetMaybeDone;
 
   /// No description provided for @harmonyUninstallHint.
@@ -29264,7 +29240,7 @@ abstract class L10n {
   /// No description provided for @harmonyUninstallBody.
   ///
   /// In zh, this message translates to:
-  /// **'将一并删除本机对话、工作区、插件、设置、界面配置与技能，随后重开 App。\n\n安装包自带的运行环境仍会保留，需卸载 App 才能释放。'**
+  /// **'本机的对话、工作区、插件、设置和技能会一并删除，App 随后重新打开。'**
   String get harmonyUninstallBody;
 
   /// No description provided for @harmonyKwEngineUninstall.
@@ -29282,7 +29258,7 @@ abstract class L10n {
   /// No description provided for @harmonyUpdateNoticeText.
   ///
   /// In zh, this message translates to:
-  /// **'鸿蒙版不能在应用内更新。发布页可能还没有鸿蒙安装包。'**
+  /// **'鸿蒙版要从发布页下载更新'**
   String get harmonyUpdateNoticeText;
 
   /// No description provided for @harmonyUpdateNoticeNoPage.
@@ -29318,7 +29294,7 @@ abstract class L10n {
   /// No description provided for @harmonyLockScreenPrivacy.
   ///
   /// In zh, this message translates to:
-  /// **'锁屏显示内容由系统控制，见「设置 › 通知和状态栏 › 锁屏通知」'**
+  /// **'锁屏内容在「设置 › 通知和状态栏」里改'**
   String get harmonyLockScreenPrivacy;
 
   /// No description provided for @harmonyLiveBlockedTitle.
@@ -29396,7 +29372,7 @@ abstract class L10n {
   /// No description provided for @harmonyKeyStorageHelp.
   ///
   /// In zh, this message translates to:
-  /// **'只保存在这台手机上，由系统密钥库加密。支持 Ed25519、RSA、ECDSA'**
+  /// **'加密保存在本机，支持 Ed25519、RSA、ECDSA'**
   String get harmonyKeyStorageHelp;
 
   /// No description provided for @harmonyUsageNotSent.
@@ -29420,7 +29396,7 @@ abstract class L10n {
   /// No description provided for @harmonyVoiceAutoHint.
   ///
   /// In zh, this message translates to:
-  /// **'有 DeepSeek 账号或 API Key 时用 DeepSeek，否则用系统识别'**
+  /// **'优先用 DeepSeek，没有账号时用系统识别'**
   String get harmonyVoiceAutoHint;
 
   /// No description provided for @harmonyVoiceSystemUnavailable.
@@ -29486,7 +29462,7 @@ abstract class L10n {
   /// No description provided for @harmonyBackgroundLocalLong.
   ///
   /// In zh, this message translates to:
-  /// **'支持申请系统长时任务，让对话在后台继续跑（通知栏会有提示）。\n\n若被系统拒绝或收回，对话会暂停，切回 App 后尽量续跑'**
+  /// **'对话会尽量在后台继续，通知栏有提示。被系统停掉时，回到 App 后继续'**
   String get harmonyBackgroundLocalLong;
 
   /// No description provided for @harmonyEngineBackgroundHintLong.
@@ -29498,7 +29474,7 @@ abstract class L10n {
   /// No description provided for @harmonyAlertsRequirementLong.
   ///
   /// In zh, this message translates to:
-  /// **'对话在后台继续跑时可正常提醒；一旦应用被系统挂起，期间将不再提醒'**
+  /// **'后台运行时可以提醒，被系统挂起后收不到'**
   String get harmonyAlertsRequirementLong;
 
   /// No description provided for @harmonySaveToFile.
@@ -29540,7 +29516,7 @@ abstract class L10n {
   /// No description provided for @harmonySafeEnterBody.
   ///
   /// In zh, this message translates to:
-  /// **'以随包默认配置启动，暂不加载自装插件；对话和原配置均不受影响。'**
+  /// **'用自带的默认配置启动，不加载你装的插件。对话和原配置都保留。'**
   String get harmonySafeEnterBody;
 
   /// No description provided for @harmonySafeReopenNote.
@@ -29570,7 +29546,7 @@ abstract class L10n {
   /// No description provided for @harmonyRemindersCanHint.
   ///
   /// In zh, this message translates to:
-  /// **'到点由系统直接提醒，不会唤醒引擎；若被系统拒绝，AI 会告知你'**
+  /// **'由系统到点提醒，App 不用开着'**
   String get harmonyRemindersCanHint;
 
   /// No description provided for @harmonyRemindersNoBuild.
@@ -29594,7 +29570,7 @@ abstract class L10n {
   /// No description provided for @harmonyReminderRefused.
   ///
   /// In zh, this message translates to:
-  /// **'系统未接受提醒，未设置（可能达上限或本版未开通）。'**
+  /// **'系统没有接受，提醒未设置。可能数量已达上限。'**
   String get harmonyReminderRefused;
 
   /// No description provided for @harmonyPluginVoiceUnavailable.
@@ -33128,7 +33104,7 @@ abstract class L10n {
   /// No description provided for @iosRemoteAlertsRequirement.
   ///
   /// In zh, this message translates to:
-  /// **'远程主机提醒需保持 App 在前台，切到后台片刻后会被系统挂起；本机任务可借助后台保活继续运行'**
+  /// **'远程主机的提醒要 App 开着才收得到；本机任务可在后台继续'**
   String get iosRemoteAlertsRequirement;
 
   /// No description provided for @iosVoiceSystemHint.
@@ -33146,13 +33122,13 @@ abstract class L10n {
   /// No description provided for @iosPluginsPermissionLocalThirdParty.
   ///
   /// In zh, this message translates to:
-  /// **'插件与 DSH 同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n第三方提供，未经 DSH 官方审核。'**
+  /// **'这个第三方插件能读写文件、执行命令、读取 API Key，不受工作区限制。'**
   String get iosPluginsPermissionLocalThirdParty;
 
   /// No description provided for @iosPluginsPermissionLocalTrusted.
   ///
   /// In zh, this message translates to:
-  /// **'插件与 DSH 同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n请只装你信任的插件。'**
+  /// **'插件能读写文件、执行命令、读取 API Key，不受工作区限制。只装你信任的。'**
   String get iosPluginsPermissionLocalTrusted;
 
   /// No description provided for @iosIconChanged.
@@ -33170,13 +33146,13 @@ abstract class L10n {
   /// No description provided for @iosRelocationOriginUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'检测到旧对话，但原路径已找不到。数据完好，这些对话暂无法继续。'**
+  /// **'有些旧对话的原文件夹找不到了。内容还在，但暂时不能继续聊。'**
   String get iosRelocationOriginUnavailable;
 
   /// No description provided for @iosRelocationSessionIsolated.
   ///
   /// In zh, this message translates to:
-  /// **'部分对话迁移失败，已单独保留原文件与日志，可在「诊断」中导出反馈。'**
+  /// **'部分对话没能迁移，原文件已保留。可在「诊断」里导出反馈。'**
   String get iosRelocationSessionIsolated;
 
   /// No description provided for @iosAccessSubtitle.
@@ -33194,7 +33170,7 @@ abstract class L10n {
   /// No description provided for @iosLinuxIntro.
   ///
   /// In zh, this message translates to:
-  /// **'装好并重启本机引擎后，普通命令会在 Linux 中运行，Python 等可用 apk 另装。\n\n改系统仍需单次审批，App 只开放工作区和临时目录。'**
+  /// **'装好并重启引擎后，命令会在 Linux 里运行。能访问的只有工作区和临时目录。'**
   String get iosLinuxIntro;
 
   /// No description provided for @iosLinuxInstall.
@@ -33254,7 +33230,7 @@ abstract class L10n {
   /// No description provided for @iosLinuxUninstallBody.
   ///
   /// In zh, this message translates to:
-  /// **'将删除 Linux 环境及其中已装软件，工作区文件不受影响。'**
+  /// **'里面装的软件会一并删除，工作区文件保留。'**
   String get iosLinuxUninstallBody;
 
   /// No description provided for @iosLinuxUninstallConfirm.
@@ -33320,7 +33296,7 @@ abstract class L10n {
   /// No description provided for @iosLinuxSuspendedBody.
   ///
   /// In zh, this message translates to:
-  /// **'上次退出时 Linux 有命令未结束，可能导致了闪退。\n\n为防再次闪退，已先暂停 Linux（不影响其他功能），需要时可重新启用。'**
+  /// **'上次退出时有 Linux 命令没结束，可能引起了闪退，所以先暂停了 Linux。需要时可以重新启用。'**
   String get iosLinuxSuspendedBody;
 
   /// No description provided for @iosLinuxResume.
@@ -33350,7 +33326,7 @@ abstract class L10n {
   /// No description provided for @iosPhoneLinkIntro.
   ///
   /// In zh, this message translates to:
-  /// **'通过本机开发者服务读屏、点按与输入，无需一直连电脑。请先开启开发者模式，并接通本机回环 VPN。\n\n每个任务首次授权一次，单次最长 30 分钟，可随时暂停。'**
+  /// **'用这台手机自己的开发者服务读屏和点按，不用连电脑。先开启开发者模式，并接通本机回环 VPN。每个任务授权一次，最长 30 分钟。'**
   String get iosPhoneLinkIntro;
 
   /// No description provided for @iosPhoneLinkUnavailable.
@@ -33416,7 +33392,7 @@ abstract class L10n {
   /// No description provided for @iosPhoneLinkLegacyHint.
   ///
   /// In zh, this message translates to:
-  /// **'迁移时按你选的方式保存，然后删掉旧文件。迁移前不会用它。'**
+  /// **'迁移后旧文件会删除，迁移前不会使用它'**
   String get iosPhoneLinkLegacyHint;
 
   /// No description provided for @iosPhoneLinkMigrate.
@@ -33434,7 +33410,7 @@ abstract class L10n {
   /// No description provided for @iosPhoneLinkEnableHint.
   ///
   /// In zh, this message translates to:
-  /// **'默认关闭。关掉会立刻停下正在进行的手机任务。'**
+  /// **'关掉会立刻停下手机任务'**
   String get iosPhoneLinkEnableHint;
 
   /// No description provided for @iosPhoneLinkStepCheck.
@@ -33458,19 +33434,19 @@ abstract class L10n {
   /// No description provided for @iosPhoneLinkChecked.
   ///
   /// In zh, this message translates to:
-  /// **'上次连接检查通过，未测试应用列表查询、读屏或打开应用'**
+  /// **'上次检查正常'**
   String get iosPhoneLinkChecked;
 
   /// No description provided for @iosPhoneLinkReadOnly.
   ///
   /// In zh, this message translates to:
-  /// **'上次连接检查通过，未测试应用列表查询。点按、滚动和输入需 XCTest 增强'**
+  /// **'上次检查正常。点按、滚动和输入需要 XCTest 增强'**
   String get iosPhoneLinkReadOnly;
 
   /// No description provided for @iosPhoneLinkErrorServices.
   ///
   /// In zh, this message translates to:
-  /// **'当前开发者服务不支持此 CoreDevice 连接（已有镜像时重下未必有效）。\n\n请改用 XCTest 增强或手动操作。'**
+  /// **'开发者服务不支持这种连接。改用 XCTest 增强，或手动操作。'**
   String get iosPhoneLinkErrorServices;
 
   /// No description provided for @iosPhoneLinkDdi.
@@ -33482,7 +33458,7 @@ abstract class L10n {
   /// No description provided for @iosPhoneLinkDdiHint.
   ///
   /// In zh, this message translates to:
-  /// **'部分功能需要，约 17 MB。下载自第三方 DeveloperDiskImage 镜像仓库（非 Apple 官网），经固定哈希校验后再由 Apple 为本机个性化。'**
+  /// **'约 17 MB，部分功能需要。来自第三方镜像仓库（非 Apple 官网），下载后会校验。'**
   String get iosPhoneLinkDdiHint;
 
   /// No description provided for @iosPhoneLinkDdiPrepare.
@@ -33512,7 +33488,7 @@ abstract class L10n {
   /// No description provided for @iosPhoneLinkDdiCachedHint.
   ///
   /// In zh, this message translates to:
-  /// **'镜像已缓存在本机。接通本机回环 VPN 后点「挂载」，由 Apple 个性化并挂载。'**
+  /// **'已下载。接通本机回环 VPN 后点「挂载」'**
   String get iosPhoneLinkDdiCachedHint;
 
   /// No description provided for @iosPhoneLinkDdiDownloadOnly.
@@ -33524,7 +33500,7 @@ abstract class L10n {
   /// No description provided for @iosPhoneLinkDdiDownloadOnlyHint.
   ///
   /// In zh, this message translates to:
-  /// **'下载时无需本机回环 VPN。可先在能访问 GitHub 的网络下下载，再接通回环 VPN 挂载。'**
+  /// **'在能访问 GitHub 的网络下载，再接通本机回环 VPN 挂载'**
   String get iosPhoneLinkDdiDownloadOnlyHint;
 
   /// No description provided for @iosPhoneLinkDdiDownload.
@@ -33554,7 +33530,7 @@ abstract class L10n {
   /// No description provided for @iosPhoneLinkClearHint.
   ///
   /// In zh, this message translates to:
-  /// **'同时关掉开发者连接。电脑和「文件」里的原文件需要你自己删。'**
+  /// **'同时关掉开发者连接。电脑和「文件」里的原文件要自己删。'**
   String get iosPhoneLinkClearHint;
 
   /// No description provided for @iosPhoneLinkClearConfirm.
@@ -33578,7 +33554,7 @@ abstract class L10n {
   /// No description provided for @iosPhoneLinkXctestHint.
   ///
   /// In zh, this message translates to:
-  /// **'需另装并签名 PhoneRunner 以读取界面元素，关闭时用本机连接。\n\n部分 App 可能要求重登或拒用。'**
+  /// **'能读到更多界面元素，要另外安装并签名 PhoneRunner。部分 App 可能要求重新登录或拒绝使用。'**
   String get iosPhoneLinkXctestHint;
 
   /// No description provided for @iosPhoneLinkClipboardTitle.
@@ -33590,7 +33566,7 @@ abstract class L10n {
   /// No description provided for @iosPhoneLinkClipboardHint.
   ///
   /// In zh, this message translates to:
-  /// **'输入时临时借用了剪贴板，请确认目标 App 已粘贴完毕或取消后再恢复。'**
+  /// **'输入时借用了剪贴板。目标 App 粘贴完后再恢复。'**
   String get iosPhoneLinkClipboardHint;
 
   /// No description provided for @iosPhoneLinkClipboardRestore.
@@ -33614,7 +33590,7 @@ abstract class L10n {
   /// No description provided for @iosPhoneLinkErrorBusy.
   ///
   /// In zh, this message translates to:
-  /// **'另一项连接准备仍在进行。请回「本机连接」点取消，确认本机回环 VPN 接通后再检查。'**
+  /// **'另一项准备还在进行。到「本机连接」点取消，再重新检查。'**
   String get iosPhoneLinkErrorBusy;
 
   /// No description provided for @iosPhoneLinkErrorForeground.
@@ -33632,7 +33608,7 @@ abstract class L10n {
   /// No description provided for @iosPhoneLinkErrorStorage.
   ///
   /// In zh, this message translates to:
-  /// **'保存失败：「记住在这台手机上」需设手机锁屏密码。'**
+  /// **'没保存成功。先给手机设置锁屏密码，才能记住。'**
   String get iosPhoneLinkErrorStorage;
 
   /// No description provided for @iosPhoneLinkErrorPairingRequired.
@@ -33644,19 +33620,19 @@ abstract class L10n {
   /// No description provided for @iosPhoneLinkErrorTunnel.
   ///
   /// In zh, this message translates to:
-  /// **'连不上本机服务。请开启开发者模式，确认 VPN 将 10.7.0.1 回送到这台 iPhone。若刚切换 Wi-Fi 或蜂窝网络，请重连 VPN 后再检查。'**
+  /// **'连不上本机服务。确认开发者模式已开启，VPN 能把 10.7.0.1 回送到本机；换过网络就重连 VPN。'**
   String get iosPhoneLinkErrorTunnel;
 
   /// No description provided for @iosSpeechCallEndNoRecognizer.
   ///
   /// In zh, this message translates to:
-  /// **'尚无可用的语音识别方式：请登录 DeepSeek 账号、填 API Key 或配置其他云端识别。\n\niOS 暂不支持下载本地语音模型。'**
+  /// **'没有可用的语音识别。登录 DeepSeek 账号、填 API Key，或配置其他云端识别。'**
   String get iosSpeechCallEndNoRecognizer;
 
   /// No description provided for @iosSpeechCallEndNoRecognizerSignedIn.
   ///
   /// In zh, this message translates to:
-  /// **'当前连接无法用已登录账号识别录音（如经 DSH Remote 中继）。\n\n请填 DeepSeek API Key 或配置其他云端识别（iOS 暂不支持本地语音模型）。'**
+  /// **'当前连接不能用已登录的账号识别语音。填 DeepSeek API Key，或配置其他云端识别。'**
   String get iosSpeechCallEndNoRecognizerSignedIn;
 
   /// No description provided for @iosPhoneLinkErrorPairingRejected.
@@ -33668,7 +33644,7 @@ abstract class L10n {
   /// No description provided for @iosPhoneLinkErrorDdiNeeded.
   ///
   /// In zh, this message translates to:
-  /// **'请先挂载开发者镜像。检查连接不会自动下载或挂载。'**
+  /// **'先挂载开发者镜像，再重新检查。'**
   String get iosPhoneLinkErrorDdiNeeded;
 
   /// No description provided for @iosPhoneLinkErrorDdiDownload.
@@ -33680,7 +33656,7 @@ abstract class L10n {
   /// No description provided for @iosPhoneLinkErrorDdiIntegrity.
   ///
   /// In zh, this message translates to:
-  /// **'镜像未通过校验。请重新下载镜像缓存，应用会校验并复用有效文件。'**
+  /// **'镜像校验失败，请重新下载。'**
   String get iosPhoneLinkErrorDdiIntegrity;
 
   /// No description provided for @iosPhoneLinkErrorDdiUnsupported.
@@ -33728,7 +33704,7 @@ abstract class L10n {
   /// No description provided for @iosPhoneLinkFaultedHint.
   ///
   /// In zh, this message translates to:
-  /// **'为避免两条连接同时控机，已暂停新连接。\n\n若旧连接稍后确认关闭会自动恢复；若一直未恢复，请从后台划掉 App 并重新打开。'**
+  /// **'上一条连接还没关闭，新连接先暂停。一直没恢复的话，从后台划掉 App 再打开。'**
   String get iosPhoneLinkFaultedHint;
 
   /// No description provided for @iosPhoneLinkErrorOther.
@@ -33746,7 +33722,7 @@ abstract class L10n {
   /// No description provided for @iosPetPipHint.
   ///
   /// In zh, this message translates to:
-  /// **'可选的宠物小窗，可辅助后台保活。手机操控走系统持续任务，无需提前开画中画或选宠物。'**
+  /// **'开着宠物小窗，App 在后台更不容易被关闭。手机操控不需要它。'**
   String get iosPetPipHint;
 
   /// No description provided for @iosPetPipRequired.
@@ -33878,25 +33854,25 @@ abstract class L10n {
   /// No description provided for @iosPhoneLinkPickerHelpBody.
   ///
   /// In zh, this message translates to:
-  /// **'在「文件」中把配对文件复制到「我的 iPhone」或「我的 iPad」下的 DSH Go 文件夹，将副本命名为 pairingFile.plist。返回本页后点「迁移」。迁移成功后会删除这份副本。'**
+  /// **'1. 在「文件」里把配对文件拷到「我的 iPhone」或「我的 iPad」的 DSH Go 文件夹\n2. 改名为 pairingFile.plist\n3. 回到这里点「迁移」\n\n迁移成功后，这份副本会删除。'**
   String get iosPhoneLinkPickerHelpBody;
 
   /// No description provided for @iosPhoneLinkVpnSetup.
   ///
   /// In zh, this message translates to:
-  /// **'请单独连接能将 10.7.0.1 回送到这台 iPhone 的 VPN。打开开发者连接不会创建 VPN 配置。'**
+  /// **'要自备一个能把 10.7.0.1 回送到本机的 VPN'**
   String get iosPhoneLinkVpnSetup;
 
   /// No description provided for @iosPhoneLinkPeerReached.
   ///
   /// In zh, this message translates to:
-  /// **'本次检查已连到本机服务，尚未确认配对通过。保持手机解锁并检查配对凭据。'**
+  /// **'连上了本机服务，配对还没通过。保持解锁，检查配对凭据。'**
   String get iosPhoneLinkPeerReached;
 
   /// No description provided for @iosPhoneLinkPairingReached.
   ///
   /// In zh, this message translates to:
-  /// **'本次检查已验证配对，开发者连接尚未就绪。保持手机解锁，确认开发者模式已开启后再检查。'**
+  /// **'配对正常，开发者连接还没就绪。保持解锁，确认开发者模式已开启。'**
   String get iosPhoneLinkPairingReached;
 
   /// No description provided for @iosPhoneLinkPromptUnavailable.
@@ -33922,6 +33898,12 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'没找到 pairingFile.plist，请检查副本的文件名和位置。'**
   String get iosPhoneLinkCopyNotFound;
+
+  /// No description provided for @iosLinuxUninstallTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'卸载 Linux 环境？'**
+  String get iosLinuxUninstallTitle;
 
   /// No description provided for @launchScreenTitle.
   ///
@@ -34262,13 +34244,13 @@ abstract class L10n {
   /// No description provided for @linuxFirstHint.
   ///
   /// In zh, this message translates to:
-  /// **'首次开启需下载约 3.5 MB 基础系统，耗时一两分钟；之后几秒就能启动。'**
+  /// **'首次开启要下载约 3.5 MB，需一两分钟'**
   String get linuxFirstHint;
 
   /// No description provided for @linuxMemoryNote.
   ///
   /// In zh, this message translates to:
-  /// **'开启后大约多占 100 MB 以上内存；关闭即可释放，但需要重新打开 App 才能再次开启。'**
+  /// **'多占 100 MB 以上内存。关闭后要重新打开 App 才能再开启。'**
   String get linuxMemoryNote;
 
   /// No description provided for @linuxStateOn.
@@ -34346,7 +34328,7 @@ abstract class L10n {
   /// No description provided for @linuxAssetsUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'当前安装包缺少可用的 Linux 组件。请换用包含 Linux 组件的 App 版本。重启 App 或重装 Linux 都无法补齐组件。'**
+  /// **'这个安装包不含 Linux，请换用包含它的版本。'**
   String get linuxAssetsUnavailable;
 
   /// No description provided for @linuxRestartRequired.
@@ -34388,7 +34370,7 @@ abstract class L10n {
   /// No description provided for @linuxReinstallAfterRestart.
   ///
   /// In zh, this message translates to:
-  /// **'本次启动已运行过 Linux，请完全退出并重开 App 后再重装'**
+  /// **'完全退出 App 再打开，才能重装'**
   String get linuxReinstallAfterRestart;
 
   /// No description provided for @linuxReinstallTitle.
@@ -34400,19 +34382,19 @@ abstract class L10n {
   /// No description provided for @linuxReinstallBody.
   ///
   /// In zh, this message translates to:
-  /// **'将清空 Linux 内所有数据：已装软件与 Python 包、仅存于 Linux 的文件，以及其中的账号登录态（如 gh）。对话工作区文件不受影响。\n\n重装后开关保持关闭，下次开启会重新下载安装。'**
+  /// **'Linux 里的软件、文件和登录状态都会删除，无法恢复。对话工作区不受影响。'**
   String get linuxReinstallBody;
 
   /// No description provided for @linuxRetainedRefused.
   ///
   /// In zh, this message translates to:
-  /// **'旧的 Linux 数据已不兼容（常见于 App 更新后），为防误删不会自动覆盖。请点「重新安装 Linux」清除后重新开启。（{code}）'**
+  /// **'旧的 Linux 数据和新版 App 不兼容。点「重新安装 Linux」清除后再开启。（{code}）'**
   String linuxRetainedRefused(String code);
 
   /// No description provided for @linuxReinstallRestart.
   ///
   /// In zh, this message translates to:
-  /// **'本次启动已运行过 Linux，数据可能仍被占用。请彻底退出并重开 App，再点「重新安装 Linux」。'**
+  /// **'Linux 数据可能还在使用。完全退出 App 再打开，然后重装。'**
   String get linuxReinstallRestart;
 
   /// No description provided for @linuxReinstallFailed.
@@ -34430,7 +34412,7 @@ abstract class L10n {
   /// No description provided for @linuxProxyFooter.
   ///
   /// In zh, this message translates to:
-  /// **'只作用于 Linux 里的命令。gitee、华为云等国内源始终直连。'**
+  /// **'只对 Linux 里的命令生效，国内源始终直连。'**
   String get linuxProxyFooter;
 
   /// No description provided for @linuxProxyMode.
@@ -34508,7 +34490,7 @@ abstract class L10n {
   /// No description provided for @linuxCloseUnconfirmed.
   ///
   /// In zh, this message translates to:
-  /// **'上次未能确认 Linux 正常关闭，原有数据已保留。关闭开关可停止自动恢复。重新安装会清空 Linux 内所有数据。'**
+  /// **'Linux 上次没有正常关闭，数据还在。关掉开关可停止自动恢复；重新安装会清空全部数据。'**
   String get linuxCloseUnconfirmed;
 
   /// No description provided for @notifyHideDetails.
@@ -34520,7 +34502,7 @@ abstract class L10n {
   /// No description provided for @notifyHideDetailsHint.
   ///
   /// In zh, this message translates to:
-  /// **'对话通知、实时活动和桌宠的对话提醒只显示状态。打开对话查看详情并确认。'**
+  /// **'通知和桌宠只显示状态，打开对话看详情'**
   String get notifyHideDetailsHint;
 
   /// No description provided for @searchKwNotifyHideDetails.
@@ -34706,7 +34688,7 @@ abstract class L10n {
   /// No description provided for @liveSettingsSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'干活、等你确认或操控手机时，把进度挂在状态栏、锁屏或灵动岛上'**
+  /// **'把任务进度挂在状态栏、锁屏或灵动岛上'**
   String get liveSettingsSubtitle;
 
   /// No description provided for @liveChipStatus.
@@ -34718,7 +34700,7 @@ abstract class L10n {
   /// No description provided for @liveChipStatusHint.
   ///
   /// In zh, this message translates to:
-  /// **'普通对话运行时，状态栏胶囊用简短状态代替计时。实际显示取决于系统。'**
+  /// **'胶囊里显示状态，不显示计时'**
   String get liveChipStatusHint;
 
   /// No description provided for @searchKwLiveChipStatus.
@@ -34736,7 +34718,7 @@ abstract class L10n {
   /// No description provided for @liveSettingsFooter.
   ///
   /// In zh, this message translates to:
-  /// **'需要系统提供 Android 16 实时更新（Live Updates）或 HyperOS 焦点通知。同一机型的不同系统版本也可能有差异，具体显示位置和样式由系统决定。'**
+  /// **'需要 Android 16 实时更新或 HyperOS 焦点通知，显示位置由系统决定。'**
   String get liveSettingsFooter;
 
   /// No description provided for @liveUnsupported.
@@ -34874,13 +34856,13 @@ abstract class L10n {
   /// No description provided for @liveIosSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'干活或等你确认时，在灵动岛和锁屏显示宠物、进度和用时'**
+  /// **'在灵动岛和锁屏显示任务进度'**
   String get liveIosSubtitle;
 
   /// No description provided for @liveIosFooter.
   ///
   /// In zh, this message translates to:
-  /// **'需 iOS 16.2+（支持灵动岛或锁屏，锁屏隐藏标题）。iOS 17+ 可直接在卡片上停止本轮；App 被系统挂起时会显示「暂停更新」。'**
+  /// **'需要 iOS 16.2 以上，iOS 17 起可在卡片上停止本轮。锁屏不显示标题；App 被挂起时进度暂停更新。'**
   String get liveIosFooter;
 
   /// No description provided for @liveIosUnsupported.
@@ -35192,13 +35174,13 @@ abstract class L10n {
   /// No description provided for @marketDisclaimerTitle.
   ///
   /// In zh, this message translates to:
-  /// **'插件市场风险提示与免责声明'**
+  /// **'插件来自第三方'**
   String get marketDisclaimerTitle;
 
   /// No description provided for @marketDisclaimerBody.
   ///
   /// In zh, this message translates to:
-  /// **'第三方插件由各自的开发者提交和维护。收录、上架或通过自动检查不代表 DSH Go 官方推荐，也不保证插件的安全性、隐私保护或兼容性。插件内的外部链接、推广及付费服务不是 DSH Go 官方服务。\n\n插件可能联网、加载远程内容，或在其运行权限范围内读取、修改或传输数据。安装或更新前，请核对开发者、插件来源、所需权限和隐私说明。不要向不可信的插件提供密码、API 密钥或其他敏感信息，也不要通过不明链接登录或付款。\n\n第三方开发者依法对其插件及服务承担相应责任。本声明不限制用户依法享有的权利，也不免除 DSH Go 依法应承担的责任。发现异常时，请停用插件并通过项目反馈渠道提交插件名称、版本和问题描述。请勿附带密钥或未脱敏的日志。'**
+  /// **'插件由第三方开发者提供，装上后就能在本机运行代码。请只安装信得过的插件。出问题请联系插件作者。'**
   String get marketDisclaimerBody;
 
   /// No description provided for @marketDisclaimerLeave.
@@ -35210,7 +35192,7 @@ abstract class L10n {
   /// No description provided for @marketDisclaimerAccept.
   ///
   /// In zh, this message translates to:
-  /// **'我已阅读，进入市场'**
+  /// **'进入市场'**
   String get marketDisclaimerAccept;
 
   /// No description provided for @marketBookmarks.
@@ -35306,7 +35288,7 @@ abstract class L10n {
   /// No description provided for @marketFlagInstallScriptsBody.
   ///
   /// In zh, this message translates to:
-  /// **'安装时会自动运行包里的脚本（preinstall、install 或 postinstall）'**
+  /// **'安装时会自动运行包里的脚本'**
   String get marketFlagInstallScriptsBody;
 
   /// No description provided for @marketFlagNativeCode.
@@ -35318,7 +35300,7 @@ abstract class L10n {
   /// No description provided for @marketFlagNativeCodeBody.
   ///
   /// In zh, this message translates to:
-  /// **'包里有编译好的原生程序（.node、binding.gyp 或二进制文件），没法直接阅读'**
+  /// **'带有编译好的程序，看不到源码'**
   String get marketFlagNativeCodeBody;
 
   /// No description provided for @marketFlagShell.
@@ -35330,7 +35312,7 @@ abstract class L10n {
   /// No description provided for @marketFlagShellBody.
   ///
   /// In zh, this message translates to:
-  /// **'自动检查发现疑似调用系统命令的代码，可能误报。安装前请核对源码。'**
+  /// **'代码里疑似会调用系统命令'**
   String get marketFlagShellBody;
 
   /// No description provided for @marketFlagNetwork.
@@ -35342,7 +35324,7 @@ abstract class L10n {
   /// No description provided for @marketFlagNetworkBody.
   ///
   /// In zh, this message translates to:
-  /// **'代码里会发起网络请求（fetch、http、WebSocket）'**
+  /// **'代码里会发起网络请求'**
   String get marketFlagNetworkBody;
 
   /// No description provided for @marketFlagFilesystem.
@@ -35354,7 +35336,7 @@ abstract class L10n {
   /// No description provided for @marketFlagFilesystemBody.
   ///
   /// In zh, this message translates to:
-  /// **'自动检查发现写文件的调用，无法确认写入位置是否在工作区内。'**
+  /// **'会写文件，位置可能在工作区之外'**
   String get marketFlagFilesystemBody;
 
   /// No description provided for @marketFlagObfuscated.
@@ -35378,7 +35360,7 @@ abstract class L10n {
   /// No description provided for @marketFlagNotAdaptedBody.
   ///
   /// In zh, this message translates to:
-  /// **'自动检查未发现原生界面。插件仍可能通过工具提供功能。'**
+  /// **'没有发现原生界面，可能只提供工具'**
   String get marketFlagNotAdaptedBody;
 
   /// No description provided for @marketFlagOtherBody.
@@ -35402,7 +35384,7 @@ abstract class L10n {
   /// No description provided for @marketChecksNote.
   ///
   /// In zh, this message translates to:
-  /// **'自动检查发现的特征，不代表插件有恶意'**
+  /// **'自动检查结果，可能误报'**
   String get marketChecksNote;
 
   /// No description provided for @marketCheckedOn.
@@ -35420,7 +35402,7 @@ abstract class L10n {
   /// No description provided for @marketRiskConfirmTitle.
   ///
   /// In zh, this message translates to:
-  /// **'「{name}」有风险特征'**
+  /// **'仍要安装「{name}」？'**
   String marketRiskConfirmTitle(String name);
 
   /// No description provided for @marketRiskConfirmAction.
@@ -35462,7 +35444,7 @@ abstract class L10n {
   /// No description provided for @marketBlockedMessage.
   ///
   /// In zh, this message translates to:
-  /// **'已安装的 {version} 已从插件市场下架，建议卸载'**
+  /// **'已安装的 {version} 已从市场下架，建议卸载'**
   String marketBlockedMessage(String version);
 
   /// No description provided for @marketBlockedRow.
@@ -35492,7 +35474,7 @@ abstract class L10n {
   /// No description provided for @marketMismatchMessage.
   ///
   /// In zh, this message translates to:
-  /// **'npm 上的 {version} 和插件市场检查过的不是同一个包，已停止安装'**
+  /// **'npm 上的 {version} 和市场检查过的不一致，已停止安装'**
   String marketMismatchMessage(String version);
 
   /// No description provided for @marketSubmit.
@@ -35522,7 +35504,7 @@ abstract class L10n {
   /// No description provided for @marketVerificationUnavailableBody.
   ///
   /// In zh, this message translates to:
-  /// **'没能取得 npm 的版本校验信息，尚未开始安装。请检查网络后重试。'**
+  /// **'没能核对 npm 上的版本，还没开始安装。检查网络后重试。'**
   String get marketVerificationUnavailableBody;
 
   /// No description provided for @marketCombinedCount.
@@ -35582,13 +35564,13 @@ abstract class L10n {
   /// No description provided for @marketSourceNotePro.
   ///
   /// In zh, this message translates to:
-  /// **'第三方社区目录由 Bruce Van 以 MIT 协议维护，非 DSH Go 官方服务，收录不代表安全审查。'**
+  /// **'第三方社区目录，由 Bruce Van 维护（MIT），未经安全审查'**
   String get marketSourceNotePro;
 
   /// No description provided for @marketSourceNoteDshfind.
   ///
   /// In zh, this message translates to:
-  /// **'第三方社区目录来自 dshfind，非 DSH Go 官方服务，收录不代表安全审查。'**
+  /// **'第三方社区目录，来自 dshfind，未经安全审查'**
   String get marketSourceNoteDshfind;
 
   /// No description provided for @marketOfficialEmpty.
@@ -35642,7 +35624,7 @@ abstract class L10n {
   /// No description provided for @marketGitInstallNote.
   ///
   /// In zh, this message translates to:
-  /// **'此插件来自 Git 仓库，安装时需要连接 GitHub。'**
+  /// **'从 Git 仓库安装，需要能连上 GitHub'**
   String get marketGitInstallNote;
 
   /// No description provided for @marketSortLabel.
@@ -35822,7 +35804,7 @@ abstract class L10n {
   /// No description provided for @mcpUnsupported.
   ///
   /// In zh, this message translates to:
-  /// **'这台主机的 DSH 不能在这里管理 MCP 服务器'**
+  /// **'这台主机的 DSH 不支持管理 MCP 服务器'**
   String get mcpUnsupported;
 
   /// No description provided for @mcpChangedElsewhere.
@@ -36032,7 +36014,7 @@ abstract class L10n {
   /// No description provided for @mcpInheritedNote.
   ///
   /// In zh, this message translates to:
-  /// **'这个服务器由插件加进来，可以改或关掉，不能删'**
+  /// **'由插件添加，可以修改或关闭，不能删除'**
   String get mcpInheritedNote;
 
   /// No description provided for @mcpDelete.
@@ -36050,7 +36032,7 @@ abstract class L10n {
   /// No description provided for @mcpDeleteBody.
   ///
   /// In zh, this message translates to:
-  /// **'它保存的密钥和 OAuth 授权会一起删掉'**
+  /// **'它的密钥和 OAuth 授权会一起删除。'**
   String get mcpDeleteBody;
 
   /// No description provided for @mcpProblemNameInvalid.
@@ -36062,7 +36044,7 @@ abstract class L10n {
   /// No description provided for @mcpProblemNameTaken.
   ///
   /// In zh, this message translates to:
-  /// **'已经有同名的服务器（大小写、- 和 _ 不算区别）'**
+  /// **'已有同名服务器（不区分大小写、- 和 _）'**
   String get mcpProblemNameTaken;
 
   /// No description provided for @mcpProblemUrlInvalid.
@@ -36098,13 +36080,13 @@ abstract class L10n {
   /// No description provided for @mcpProblemAuthorizationHeader.
   ///
   /// In zh, this message translates to:
-  /// **'用令牌或 OAuth 时，不要再加 Authorization 请求头'**
+  /// **'已用令牌或 OAuth，请去掉 Authorization 请求头'**
   String get mcpProblemAuthorizationHeader;
 
   /// No description provided for @mcpProblemNameOAuth.
   ///
   /// In zh, this message translates to:
-  /// **'用 OAuth 时，名称只能用小写字母、数字和 -，并以字母开头'**
+  /// **'用 OAuth 时，名称以字母开头，只能含小写字母、数字和 -'**
   String get mcpProblemNameOAuth;
 
   /// No description provided for @mcpImportTitle.
@@ -36116,7 +36098,7 @@ abstract class L10n {
   /// No description provided for @mcpImportNote.
   ///
   /// In zh, this message translates to:
-  /// **'只带上名称和地址或命令；请求头、令牌、OAuth 和环境变量导入后再到服务器里设置'**
+  /// **'只导入名称和地址或命令，密钥和登录导入后再设置'**
   String get mcpImportNote;
 
   /// No description provided for @mcpImportMissing.
@@ -36182,7 +36164,7 @@ abstract class L10n {
   /// No description provided for @mcpBlockedAppEntry.
   ///
   /// In zh, this message translates to:
-  /// **'由 Codex 应用提供，只能在 Codex 里运行'**
+  /// **'只能在 Codex 应用里运行'**
   String get mcpBlockedAppEntry;
 
   /// No description provided for @mcpBlockedTemplate.
@@ -36206,7 +36188,7 @@ abstract class L10n {
   /// No description provided for @mcpBlockedEnvironment.
   ///
   /// In zh, this message translates to:
-  /// **'在 Codex 环境 {detail} 里运行，不在这台主机上'**
+  /// **'只在 Codex 环境 {detail} 里运行'**
   String mcpBlockedEnvironment(String detail);
 
   /// No description provided for @mcpBlockedEntry.
@@ -36266,43 +36248,43 @@ abstract class L10n {
   /// No description provided for @connectorFeishuHint.
   ///
   /// In zh, this message translates to:
-  /// **'在对话中使用飞书文档、消息及其他已授权的功能'**
+  /// **'文档、消息等已授权内容'**
   String get connectorFeishuHint;
 
   /// No description provided for @connectorWecomHint.
   ///
   /// In zh, this message translates to:
-  /// **'在对话中使用企业微信的文档、日程、会议、待办和消息'**
+  /// **'文档、日程、会议、待办和消息'**
   String get connectorWecomHint;
 
   /// No description provided for @connectorDingtalkHint.
   ///
   /// In zh, this message translates to:
-  /// **'在对话中使用钉钉的日程、待办、文档、AI 表格、群聊和通讯录'**
+  /// **'日程、待办、文档、AI 表格和群聊'**
   String get connectorDingtalkHint;
 
   /// No description provided for @connectorTencentMeetingHint.
   ///
   /// In zh, this message translates to:
-  /// **'在对话中使用腾讯会议的会议、录制、纪要和会议报告'**
+  /// **'会议、录制、纪要和报告'**
   String get connectorTencentMeetingHint;
 
   /// No description provided for @connectorNotionHint.
   ///
   /// In zh, this message translates to:
-  /// **'在对话中使用 Notion 页面、数据库及其他已授权的内容'**
+  /// **'页面、数据库等已授权内容'**
   String get connectorNotionHint;
 
   /// No description provided for @connectorTencentDocsHint.
   ///
   /// In zh, this message translates to:
-  /// **'在对话中使用有权限的腾讯文档内容'**
+  /// **'你有权限的文档'**
   String get connectorTencentDocsHint;
 
   /// No description provided for @connectorLinearHint.
   ///
   /// In zh, this message translates to:
-  /// **'在对话中使用 Linear 的问题、项目和评论'**
+  /// **'问题、项目和评论'**
   String get connectorLinearHint;
 
   /// No description provided for @connectorStillRemoving.
@@ -36326,13 +36308,13 @@ abstract class L10n {
   /// No description provided for @mcpHostHint.
   ///
   /// In zh, this message translates to:
-  /// **'写在主机设置里的 MCP 服务器，改动立刻生效。'**
+  /// **'存在主机设置里，改动立刻生效'**
   String get mcpHostHint;
 
   /// No description provided for @mcpHostPlainValues.
   ///
   /// In zh, this message translates to:
-  /// **'请求头和环境变量按原样存在主机设置里，不进密钥库；令牌请用「添加 MCP 服务器」。'**
+  /// **'请求头和环境变量会明文存在主机设置里。令牌请用「添加 MCP 服务器」。'**
   String get mcpHostPlainValues;
 
   /// No description provided for @mcpHeaderLines.
@@ -36380,7 +36362,7 @@ abstract class L10n {
   /// No description provided for @mcpToolLoadingHint.
   ///
   /// In zh, this message translates to:
-  /// **'工具很多的服务器适合「用到时再加载」：模型先只看到目录，要用时再取。'**
+  /// **'工具很多时，选「用到时再加载」更省'**
   String get mcpToolLoadingHint;
 
   /// No description provided for @mcpTimeouts.
@@ -36452,7 +36434,7 @@ abstract class L10n {
   /// No description provided for @mcpHostOAuthHelp.
   ///
   /// In zh, this message translates to:
-  /// **'这里只改 OAuth 选项。要在 App 里登录，请用「添加 MCP 服务器」添加这个服务器'**
+  /// **'这里只有 OAuth 选项。要登录，请用「添加 MCP 服务器」'**
   String get mcpHostOAuthHelp;
 
   /// No description provided for @mcpOAuthRequestTimeout.
@@ -36476,13 +36458,13 @@ abstract class L10n {
   /// No description provided for @mcpHostInherited.
   ///
   /// In zh, this message translates to:
-  /// **'这个服务器来自主机的默认配置，可以改或关掉，不能删'**
+  /// **'主机自带，可以修改或关闭，不能删除'**
   String get mcpHostInherited;
 
   /// No description provided for @mcpHostDeleteBody.
   ///
   /// In zh, this message translates to:
-  /// **'它会从主机设置里删掉，已保存的 OAuth 授权不受影响'**
+  /// **'会从主机设置里删除，已保存的 OAuth 授权保留。'**
   String get mcpHostDeleteBody;
 
   /// No description provided for @mcpWholeNumber.
@@ -36518,13 +36500,13 @@ abstract class L10n {
   /// No description provided for @mcpAdvancedUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'现在改不了这些：服务器没有在运行，或者这台主机还不支持。'**
+  /// **'暂时改不了：服务器没在运行，或主机不支持。'**
   String get mcpAdvancedUnavailable;
 
   /// No description provided for @mcpAdvancedReadOnly.
   ///
   /// In zh, this message translates to:
-  /// **'这台主机上，这些设置只能看，不能在 App 里改。'**
+  /// **'这台主机上只能查看，不能修改。'**
   String get mcpAdvancedReadOnly;
 
   /// No description provided for @mcpReconnectOrder.
@@ -36542,7 +36524,7 @@ abstract class L10n {
   /// No description provided for @mcpPlaywrightHint.
   ///
   /// In zh, this message translates to:
-  /// **'需在主机上预装 Playwright MCP 和浏览器。后台运行，关闭浏览器后不保留登录状态。'**
+  /// **'主机需先装好 Playwright MCP 和浏览器'**
   String get mcpPlaywrightHint;
 
   /// No description provided for @mcpJsonImport.
@@ -36554,13 +36536,19 @@ abstract class L10n {
   /// No description provided for @mcpJsonHint.
   ///
   /// In zh, this message translates to:
-  /// **'粘贴 mcpServers 或单个服务器配置。保存前请核对命令和密钥。'**
+  /// **'粘贴 mcpServers 或单个服务器的配置'**
   String get mcpJsonHint;
+
+  /// No description provided for @mcpJsonUnsupported.
+  ///
+  /// In zh, this message translates to:
+  /// **'不支持这种配置'**
+  String get mcpJsonUnsupported;
 
   /// No description provided for @mcpJsonInvalid.
   ///
   /// In zh, this message translates to:
-  /// **'配置格式不匹配。请填写带 command 的 stdio 或带 url 的 HTTP 服务器。'**
+  /// **'格式不对：本地服务器要有 command，HTTP 服务器要有 url'**
   String get mcpJsonInvalid;
 
   /// No description provided for @mcpPlaywrightProfile.
@@ -36572,7 +36560,7 @@ abstract class L10n {
   /// No description provided for @mcpPlaywrightProfileHint.
   ///
   /// In zh, this message translates to:
-  /// **'留空则关闭浏览器后清除登录状态。要保留登录状态，请填主机上的专用目录，避免使用个人浏览器目录。'**
+  /// **'留空则每次重新登录。别用个人浏览器的目录'**
   String get mcpPlaywrightProfileHint;
 
   /// No description provided for @mcpPlaywrightOutput.
@@ -37436,13 +37424,13 @@ abstract class L10n {
   /// No description provided for @mediaConfigKeyNote.
   ///
   /// In zh, this message translates to:
-  /// **'密钥状态以主机为准，保存不代表已验证身份或模型权限。'**
+  /// **'密钥状态由主机提供，是否可用以实际生成为准'**
   String get mediaConfigKeyNote;
 
   /// No description provided for @mediaConfigConsumers.
   ///
   /// In zh, this message translates to:
-  /// **'共用此密钥的服务：{services}。修改或删除会影响它们，主机上其他集成也可能在用。'**
+  /// **'{services} 共用这个密钥，主机上的其他集成也可能在用。修改或删除会一起影响。'**
   String mediaConfigConsumers(String services);
 
   /// No description provided for @mediaConfigCheck.
@@ -37454,7 +37442,7 @@ abstract class L10n {
   /// No description provided for @mediaConfigCheckNote.
   ///
   /// In zh, this message translates to:
-  /// **'仅检查本地配置，不联网也不产生费用。\n\n不验证密钥、连通性、余额、模型权限或地区，最终是否生效以主机为准。'**
+  /// **'只检查本地配置，不联网、不扣费。密钥和模型能不能用，要实际生成才知道。'**
   String get mediaConfigCheckNote;
 
   /// No description provided for @mediaConfigCheckReady.
@@ -37472,7 +37460,7 @@ abstract class L10n {
   /// No description provided for @mediaConfigCheckModels.
   ///
   /// In zh, this message translates to:
-  /// **'尚未选模型，或部分所选模型不在目录/协议不匹配。'**
+  /// **'没选模型，或所选模型不可用。'**
   String get mediaConfigCheckModels;
 
   /// No description provided for @mediaConfigCheckDisabled.
@@ -37484,25 +37472,25 @@ abstract class L10n {
   /// No description provided for @mediaConfigUrlInvalid.
   ///
   /// In zh, this message translates to:
-  /// **'请填含主机名的 HTTPS API 根地址，不含凭据、参数、# 片段或空格。'**
+  /// **'请填 https:// 开头的 API 根地址，不带参数和密钥'**
   String get mediaConfigUrlInvalid;
 
   /// No description provided for @mediaConfigUrlEndpoint.
   ///
   /// In zh, this message translates to:
-  /// **'这像是完整请求路径，请只填 API 根地址，主机会自动补全路径。'**
+  /// **'这是完整的请求地址，只填根地址就行'**
   String get mediaConfigUrlEndpoint;
 
   /// No description provided for @mediaConfigUrlRoot.
   ///
   /// In zh, this message translates to:
-  /// **'此协议只需域名根地址（https://主机名），无需 API 路径。'**
+  /// **'只填域名就行，如 https://主机名'**
   String get mediaConfigUrlRoot;
 
   /// No description provided for @mediaConfigUrlHint.
   ///
   /// In zh, this message translates to:
-  /// **'填 API 根地址，不要填完整生成路径；OpenAI 兼容服务保留前缀（如 /v1）。'**
+  /// **'填 API 根地址。OpenAI 兼容服务保留前缀，如 /v1'**
   String get mediaConfigUrlHint;
 
   /// No description provided for @mediaConfigPreview.
@@ -37514,7 +37502,7 @@ abstract class L10n {
   /// No description provided for @mediaConfigPreviewNote.
   ///
   /// In zh, this message translates to:
-  /// **'仅预览创建/生成请求（编辑与查状态可能走其他路径），不代表已连通或主机已接受。'**
+  /// **'生成请求会发到这里'**
   String get mediaConfigPreviewNote;
 
   /// No description provided for @mediaConfigPreviewUnavailable.
@@ -37532,7 +37520,7 @@ abstract class L10n {
   /// No description provided for @mediaConfigTargetBody.
   ///
   /// In zh, this message translates to:
-  /// **'目标将从 {before} 改为 {after}，后续请求会把所选密钥发往新地址。\n\n仅在信任该目标时继续；最终仍由主机校验。'**
+  /// **'密钥和请求以后会发到 {after}，不再发到 {before}。只在信任新地址时继续。'**
   String mediaConfigTargetBody(String before, String after);
 
   /// No description provided for @mediaConfigTargetConfirm.
@@ -38624,7 +38612,7 @@ abstract class L10n {
   /// No description provided for @phoneResetAlsoDeletes.
   ///
   /// In zh, this message translates to:
-  /// **'/root 目录下未勾选保留的内容会一并清除，包括工作区文件、AGENTS.md 及插件数据（如记忆）。'**
+  /// **'没勾选保留的 /root 文件也会清除，如 AGENTS.md 和记忆。'**
   String get phoneResetAlsoDeletes;
 
   /// No description provided for @phoneEngineKeepUiSkills.
@@ -38714,7 +38702,7 @@ abstract class L10n {
   /// No description provided for @phoneEngineRuntimeCorrupt.
   ///
   /// In zh, this message translates to:
-  /// **'内置运行环境包未通过 SHA-256 校验。请从官方发布页重新下载并覆盖安装，保留现有数据。请勿卸载或重置环境。'**
+  /// **'安装包校验失败。从官方发布页重新下载并覆盖安装，数据会保留；不要卸载 App。'**
   String get phoneEngineRuntimeCorrupt;
 
   /// No description provided for @phoneEngineExited.
@@ -38771,83 +38759,11 @@ abstract class L10n {
   /// **'去放行'**
   String get phoneBackgroundAllow;
 
-  /// No description provided for @phoneToolScreen.
-  ///
-  /// In zh, this message translates to:
-  /// **'看屏幕'**
-  String get phoneToolScreen;
-
-  /// No description provided for @phoneToolCollect.
-  ///
-  /// In zh, this message translates to:
-  /// **'滚动收集'**
-  String get phoneToolCollect;
-
-  /// No description provided for @phoneToolTap.
-  ///
-  /// In zh, this message translates to:
-  /// **'点按'**
-  String get phoneToolTap;
-
-  /// No description provided for @phoneToolType.
-  ///
-  /// In zh, this message translates to:
-  /// **'输入'**
-  String get phoneToolType;
-
-  /// No description provided for @phoneToolScroll.
-  ///
-  /// In zh, this message translates to:
-  /// **'滑动'**
-  String get phoneToolScroll;
-
-  /// No description provided for @phoneToolKey.
-  ///
-  /// In zh, this message translates to:
-  /// **'按键'**
-  String get phoneToolKey;
-
-  /// No description provided for @phoneToolTapCoordinates.
-  ///
-  /// In zh, this message translates to:
-  /// **'点坐标'**
-  String get phoneToolTapCoordinates;
-
-  /// No description provided for @phoneToolHandoff.
-  ///
-  /// In zh, this message translates to:
-  /// **'交还给你'**
-  String get phoneToolHandoff;
-
-  /// No description provided for @phoneToolOpenApp.
-  ///
-  /// In zh, this message translates to:
-  /// **'打开 App'**
-  String get phoneToolOpenApp;
-
   /// No description provided for @phoneToolListApps.
   ///
   /// In zh, this message translates to:
   /// **'查看应用'**
   String get phoneToolListApps;
-
-  /// No description provided for @phoneToolIntent.
-  ///
-  /// In zh, this message translates to:
-  /// **'系统动作'**
-  String get phoneToolIntent;
-
-  /// No description provided for @phoneToolNotify.
-  ///
-  /// In zh, this message translates to:
-  /// **'发通知'**
-  String get phoneToolNotify;
-
-  /// No description provided for @phoneToolClipboard.
-  ///
-  /// In zh, this message translates to:
-  /// **'剪贴板'**
-  String get phoneToolClipboard;
 
   /// No description provided for @phoneToolAction.
   ///
@@ -38936,7 +38852,7 @@ abstract class L10n {
   /// No description provided for @phoneActionLogEmptyHint.
   ///
   /// In zh, this message translates to:
-  /// **'这里会显示 DSH 最近的手机操作，应用进程结束后记录会清空。'**
+  /// **'DSH 最近的手机操作会显示在这里'**
   String get phoneActionLogEmptyHint;
 
   /// No description provided for @phoneAppRuleDeny.
@@ -38966,7 +38882,7 @@ abstract class L10n {
   /// No description provided for @phoneAppRuleConfirmHint.
   ///
   /// In zh, this message translates to:
-  /// **'允许尝试读屏，点按和输入前先问你。可读内容取决于页面。'**
+  /// **'可以读屏，点按和输入前先问你'**
   String get phoneAppRuleConfirmHint;
 
   /// No description provided for @phoneAppRuleNormalHint.
@@ -39074,7 +38990,7 @@ abstract class L10n {
   /// No description provided for @phoneAlwaysAllowWarning.
   ///
   /// In zh, this message translates to:
-  /// **'开启后，DSH 会跳过确认直接向这些应用发送内容，且发出无法撤回。'**
+  /// **'DSH 会直接向你选的应用发送内容，发出后无法撤回。'**
   String get phoneAlwaysAllowWarning;
 
   /// No description provided for @phoneAlwaysAllowConfirm.
@@ -39314,14 +39230,8 @@ abstract class L10n {
   /// No description provided for @phoneDndSuiMissing.
   ///
   /// In zh, this message translates to:
-  /// **'未检测到 Sui。请在 Magisk 或 KernelSU 装好 Sui 模块并重启手机后再来。'**
+  /// **'没找到 Sui。在 Magisk 或 KernelSU 装好 Sui，再重启手机。'**
   String get phoneDndSuiMissing;
-
-  /// No description provided for @phoneDndSuiRunning.
-  ///
-  /// In zh, this message translates to:
-  /// **'Sui 接口可用'**
-  String get phoneDndSuiRunning;
 
   /// No description provided for @phoneDndSuiStopped.
   ///
@@ -39350,7 +39260,7 @@ abstract class L10n {
   /// No description provided for @phoneDndRootConnected.
   ///
   /// In zh, this message translates to:
-  /// **'root 已连上。断开后需回这里重选；若在「更多设置」开启「保持 root 通道」，断开时会自动重新申请。'**
+  /// **'root 已连上。断开后要回这里重选，或在「更多设置」开启「保持 root 通道」。'**
   String get phoneDndRootConnected;
 
   /// No description provided for @phoneDndRootConnectedKept.
@@ -39380,7 +39290,7 @@ abstract class L10n {
   /// No description provided for @phoneDndStartShizuku.
   ///
   /// In zh, this message translates to:
-  /// **'打开 Shizuku，连着 Wi‑Fi 按「通过无线调试启动」走一遍，回来后会自动刷新。'**
+  /// **'打开 Shizuku，连着 Wi‑Fi 点「通过无线调试启动」。'**
   String get phoneDndStartShizuku;
 
   /// No description provided for @phoneDndGrantShizukuHint.
@@ -39401,35 +39311,11 @@ abstract class L10n {
   /// **'Shizuku 已启动并授权，接下来连接后台屏。'**
   String get phoneDndShizukuAllSet;
 
-  /// No description provided for @phoneDndShizukuInstalled.
-  ///
-  /// In zh, this message translates to:
-  /// **'已安装 Shizuku'**
-  String get phoneDndShizukuInstalled;
-
-  /// No description provided for @phoneDndShizukuRunning.
-  ///
-  /// In zh, this message translates to:
-  /// **'Shizuku 正在运行'**
-  String get phoneDndShizukuRunning;
-
-  /// No description provided for @phoneDndShizukuGranted.
-  ///
-  /// In zh, this message translates to:
-  /// **'已授权给 DSH Go'**
-  String get phoneDndShizukuGranted;
-
   /// No description provided for @phoneDndShizukuCompatibility.
   ///
   /// In zh, this message translates to:
   /// **'这版 Android 与官方版 Shizuku 存在兼容问题。'**
   String get phoneDndShizukuCompatibility;
-
-  /// No description provided for @phoneDndWirelessDebuggingOn.
-  ///
-  /// In zh, this message translates to:
-  /// **'无线调试已打开'**
-  String get phoneDndWirelessDebuggingOn;
 
   /// No description provided for @phoneDndPaired.
   ///
@@ -39470,7 +39356,7 @@ abstract class L10n {
   /// No description provided for @phoneAdbMissingCodeHint.
   ///
   /// In zh, this message translates to:
-  /// **'系统未提供配对码时，无法用此方式配对。无线调试主页的连接端口不能代替配对码。'**
+  /// **'需要系统给出的 6 位配对码。无线调试首页的端口不是配对码。'**
   String get phoneAdbMissingCodeHint;
 
   /// No description provided for @phoneDndEnterPairingCodeStep.
@@ -39578,7 +39464,7 @@ abstract class L10n {
   /// No description provided for @phoneConfirmAlwaysHint.
   ///
   /// In zh, this message translates to:
-  /// **'普通操作不再问，读不到页面内容时仍逐次确认坐标手势'**
+  /// **'普通操作不再问；读不到页面时，坐标手势仍会问'**
   String get phoneConfirmAlwaysHint;
 
   /// No description provided for @phoneConfirmTitle.
@@ -39596,7 +39482,7 @@ abstract class L10n {
   /// No description provided for @phoneConfirmAlwaysBody.
   ///
   /// In zh, this message translates to:
-  /// **'打开 App、点按、发送和删除都可直接执行。读不到页面内容时，每次坐标手势仍需确认。Android Shell 需单独授权。'**
+  /// **'打开 App、点按、发送和删除都会直接执行，不再问你。读不到页面时，坐标手势仍会确认。'**
   String get phoneConfirmAlwaysBody;
 
   /// No description provided for @phoneConfirmSaveFailed.
@@ -39779,16 +39665,10 @@ abstract class L10n {
   /// **'无障碍服务'**
   String get phoneControlAccessibilityService;
 
-  /// No description provided for @phoneControlAccessibilityReady.
-  ///
-  /// In zh, this message translates to:
-  /// **'能看屏幕、帮你点按了'**
-  String get phoneControlAccessibilityReady;
-
   /// No description provided for @phoneControlAccessibilityReconnect.
   ///
   /// In zh, this message translates to:
-  /// **'开关已打开，服务未连接。若持续如此，请在系统设置中关闭再开启此服务。'**
+  /// **'服务未连接。在系统设置里关掉开关，再重新打开。'**
   String get phoneControlAccessibilityReconnect;
 
   /// No description provided for @phoneControlAccessibilityHint.
@@ -39818,7 +39698,7 @@ abstract class L10n {
   /// No description provided for @phoneControlRestrictedAfterAttempt.
   ///
   /// In zh, this message translates to:
-  /// **'开关自动关闭时，请先查看系统安全通知。开关变灰时，请检查「受限制的设置」。'**
+  /// **'开关自动关闭，先看系统安全通知；开关变灰，检查「受限制的设置」'**
   String get phoneControlRestrictedAfterAttempt;
 
   /// No description provided for @phoneControlRestrictedHint.
@@ -39833,23 +39713,11 @@ abstract class L10n {
   /// **'通知'**
   String get phoneControlNotifications;
 
-  /// No description provided for @phoneControlNotificationsPairingHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'确认、停止和配对码都走通知'**
-  String get phoneControlNotificationsPairingHint;
-
   /// No description provided for @phoneControlNotificationsHint.
   ///
   /// In zh, this message translates to:
   /// **'确认和「停止」按钮要用到'**
   String get phoneControlNotificationsHint;
-
-  /// No description provided for @phoneControlAllowed.
-  ///
-  /// In zh, this message translates to:
-  /// **'已允许'**
-  String get phoneControlAllowed;
 
   /// No description provided for @phoneControlTry.
   ///
@@ -39992,7 +39860,7 @@ abstract class L10n {
   /// No description provided for @phoneDisclosureWhenBody.
   ///
   /// In zh, this message translates to:
-  /// **'仅在你发起任务或点「读一下当前屏幕」时读取，平时不读。'**
+  /// **'只在你发起任务或点「读一下当前屏幕」时读取。'**
   String get phoneDisclosureWhenBody;
 
   /// No description provided for @phoneDisclosureWhoTitle.
@@ -40016,7 +39884,7 @@ abstract class L10n {
   /// No description provided for @phoneDisclosureNeverBody.
   ///
   /// In zh, this message translates to:
-  /// **'不输密码和验证码、不改系统设置（遇到即交还给你），也不碰银行与支付类 App。'**
+  /// **'不输密码和验证码，不改系统设置，不碰银行和支付 App。'**
   String get phoneDisclosureNeverBody;
 
   /// No description provided for @phoneDisclosureStopTitle.
@@ -40028,7 +39896,7 @@ abstract class L10n {
   /// No description provided for @phoneDisclosureStopBody.
   ///
   /// In zh, this message translates to:
-  /// **'可通过悬浮条随时暂停、停止或插话；操作时手机需保持亮屏解锁。'**
+  /// **'悬浮条上随时能暂停、停止或插话。操作时手机要亮屏解锁。'**
   String get phoneDisclosureStopBody;
 
   /// No description provided for @phoneDisclosureTitle.
@@ -40112,7 +39980,7 @@ abstract class L10n {
   /// No description provided for @phoneRestrictedTryAccessibility.
   ///
   /// In zh, this message translates to:
-  /// **'先在「无障碍」里点一次 DSH 开关，弹出「受限制的设置」后点「确定」——这步做完才会出现下方选项。'**
+  /// **'先在「无障碍」里点一次 DSH 开关，弹出「受限制的设置」后点「确定」，下面的选项才会出现。'**
   String get phoneRestrictedTryAccessibility;
 
   /// No description provided for @phoneRestrictedOpenInfoStep.
@@ -40136,7 +40004,7 @@ abstract class L10n {
   /// No description provided for @phoneRestrictedTryOverlay.
   ///
   /// In zh, this message translates to:
-  /// **'先在「悬浮窗」里点一次 DSH Go 开关，弹出「受限制的设置」后点「确定」——这步做完才会出现下方选项。'**
+  /// **'先在「悬浮窗」里点一次 DSH Go 开关，弹出「受限制的设置」后点「确定」，下面的选项才会出现。'**
   String get phoneRestrictedTryOverlay;
 
   /// No description provided for @phoneRestrictedBackOverlay.
@@ -40148,13 +40016,13 @@ abstract class L10n {
   /// No description provided for @phoneRestrictedHuaweiOverlay.
   ///
   /// In zh, this message translates to:
-  /// **'华为 HarmonyOS 4 及更早版本通常无需此步，直接去「悬浮窗」开启 DSH Go 即可。'**
+  /// **'HarmonyOS 4 及更早版本一般不用这步，直接去「悬浮窗」开启 DSH Go。'**
   String get phoneRestrictedHuaweiOverlay;
 
   /// No description provided for @phoneRestrictedHuaweiAccessibility.
   ///
   /// In zh, this message translates to:
-  /// **'华为 HarmonyOS 4 及更早版本通常无需此步，直接去「无障碍」开启 DSH 即可。'**
+  /// **'HarmonyOS 4 及更早版本一般不用这步，直接去「无障碍」开启 DSH。'**
   String get phoneRestrictedHuaweiAccessibility;
 
   /// No description provided for @phoneRestrictedVivoNote.
@@ -40172,7 +40040,7 @@ abstract class L10n {
   /// No description provided for @phoneRestrictedOppoNote.
   ///
   /// In zh, this message translates to:
-  /// **'ColorOS 若找不到该选项，请用自带「文件管理」找到 DSH 安装包覆盖安装一次（无需卸载，数据保留），再去开无障碍。'**
+  /// **'找不到这个选项时，用自带「文件管理」打开 DSH 安装包覆盖安装一次，数据会保留。'**
   String get phoneRestrictedOppoNote;
 
   /// No description provided for @phoneRestrictedHuaweiNote.
@@ -40220,7 +40088,7 @@ abstract class L10n {
   /// No description provided for @phoneRestrictedFootnote.
   ///
   /// In zh, this message translates to:
-  /// **'名称因机型而异，找不到请在设置里搜「受限制」；仍无效请重启手机再试'**
+  /// **'各机型名称不同，可在设置里搜「受限制」。还不行就重启手机。'**
   String get phoneRestrictedFootnote;
 
   /// No description provided for @phoneRestrictedAppInfo.
@@ -40370,7 +40238,7 @@ abstract class L10n {
   /// No description provided for @phoneFailureTawcHint.
   ///
   /// In zh, this message translates to:
-  /// **'PRoot 启动本机引擎失败，可改用 tawcroot 启动，原有运行环境和数据不受影响。'**
+  /// **'PRoot 启动失败，可改用 tawcroot，数据不受影响。'**
   String get phoneFailureTawcHint;
 
   /// No description provided for @phoneFailureRetryWithTawcroot.
@@ -40388,7 +40256,7 @@ abstract class L10n {
   /// No description provided for @phoneFailureReinstallEngineBody.
   ///
   /// In zh, this message translates to:
-  /// **'将用安装包内的 DSH、Node.js、pnpm 和启动脚本替换现有版本，覆盖对这些文件的修改，然后按当前模式启动。保留 Linux 主目录（/root）、工作区、个人配置和插件。'**
+  /// **'DSH、Node.js、pnpm 和启动脚本会恢复成安装包自带的版本，你对它们的修改会丢失。工作区、配置和插件都保留。'**
   String get phoneFailureReinstallEngineBody;
 
   /// No description provided for @phoneFailureNoSpaceHint.
@@ -40463,16 +40331,10 @@ abstract class L10n {
   /// **'先移开这些文件？'**
   String get phoneSafeMoveAsideTitle;
 
-  /// No description provided for @phoneSafeMoveAsideIntro.
-  ///
-  /// In zh, this message translates to:
-  /// **'它们对所有配置都生效，安全模式也会受影响：'**
-  String get phoneSafeMoveAsideIntro;
-
   /// No description provided for @phoneSafeMoveAsideNote.
   ///
   /// In zh, this message translates to:
-  /// **'仅重命名（加 .off-时间 后缀），不会删除，修好后可改回。'**
+  /// **'它们在安全模式下也会生效。移开只是改名（加 .off-时间），随时能改回。'**
   String get phoneSafeMoveAsideNote;
 
   /// No description provided for @phoneSafeStartDirectly.
@@ -40526,13 +40388,13 @@ abstract class L10n {
   /// No description provided for @phoneSafeStopIncomplete.
   ///
   /// In zh, this message translates to:
-  /// **'未能确认引擎已停止，配置未改。请查看日志后重试。'**
+  /// **'引擎没停下来，配置未改。看看日志后重试。'**
   String get phoneSafeStopIncomplete;
 
   /// No description provided for @phoneSafeRestartIncomplete.
   ///
   /// In zh, this message translates to:
-  /// **'配置已生效，但引擎尚未停止，暂未重启。请等它停稳后再启动。'**
+  /// **'配置已改好，但引擎还没停。等它停下后再启动。'**
   String get phoneSafeRestartIncomplete;
 
   /// No description provided for @phoneSafeRestoreIntro.
@@ -40550,7 +40412,7 @@ abstract class L10n {
   /// No description provided for @phoneSafeRestoreNote.
   ///
   /// In zh, this message translates to:
-  /// **'不卸载插件、无需联网，停用的插件随时可再开。'**
+  /// **'不会卸载插件，也无需联网。'**
   String get phoneSafeRestoreNote;
 
   /// No description provided for @phoneSafeDisableThirdPartyTitle.
@@ -40574,13 +40436,13 @@ abstract class L10n {
   /// No description provided for @phoneSafeDisableThirdPartyIntro.
   ///
   /// In zh, this message translates to:
-  /// **'会从启用列表里移出这些第三方插件，再以正常模式重启：'**
+  /// **'这些第三方插件会停用，然后正常重启：'**
   String get phoneSafeDisableThirdPartyIntro;
 
   /// No description provided for @phoneSafeDisableThirdPartyNote.
   ///
   /// In zh, this message translates to:
-  /// **'不会卸载插件、不删对话和设置，随时可在插件管理里重新启用。'**
+  /// **'不会卸载插件，对话和设置都保留。'**
   String get phoneSafeDisableThirdPartyNote;
 
   /// No description provided for @phoneSafeDisableThirdPartyStarting.
@@ -40616,7 +40478,7 @@ abstract class L10n {
   /// No description provided for @phoneSafeLeaveBody.
   ///
   /// In zh, this message translates to:
-  /// **'恢复原配置与插件启动；安全模式期间改动的网页版设置不会保留。'**
+  /// **'用原来的配置和插件启动。安全模式里改过的网页版设置会丢失。'**
   String get phoneSafeLeaveBody;
 
   /// No description provided for @phoneSafeLeave.
@@ -40970,13 +40832,13 @@ abstract class L10n {
   /// No description provided for @phoneAppRulesLoosenBody.
   ///
   /// In zh, this message translates to:
-  /// **'银行、支付类 App 可能检测自动操作并限制登录或冻结账号；DSH 默认不输密码、不付款。'**
+  /// **'银行、支付类 App 可能把自动操作当成风险，限制登录或冻结账号。'**
   String get phoneAppRulesLoosenBody;
 
   /// No description provided for @phoneAppRulesSkipStepsBody.
   ///
   /// In zh, this message translates to:
-  /// **'微信等 App 存在风控，自动操作可能触发强制下线。\n\n改为「照常」后，仅发消息等敏感操作会先问你。'**
+  /// **'微信等 App 可能因自动操作强制你下线。改为「照常」后，只有发消息等敏感操作会先问你。'**
   String get phoneAppRulesSkipStepsBody;
 
   /// No description provided for @phoneResetDeletesChatsWorkspaces.
@@ -41084,7 +40946,7 @@ abstract class L10n {
   /// No description provided for @phoneAutoCollapseHint.
   ///
   /// In zh, this message translates to:
-  /// **'闲置一会儿自动缩成小球；关闭后仅手动点击才收起'**
+  /// **'闲置一会儿自动缩成小球'**
   String get phoneAutoCollapseHint;
 
   /// No description provided for @phoneEdgeGlow.
@@ -41120,7 +40982,7 @@ abstract class L10n {
   /// No description provided for @phoneSystemIslandHint.
   ///
   /// In zh, this message translates to:
-  /// **'支持 Android 16 实时更新或 HyperOS 焦点通知时，优先使用系统岛或状态栏胶囊。能否显示在 vivo 原子岛等位置由系统决定'**
+  /// **'进度显示在系统岛或状态栏胶囊'**
   String get phoneSystemIslandHint;
 
   /// No description provided for @phoneCheckLiveSettings.
@@ -41132,7 +40994,7 @@ abstract class L10n {
   /// No description provided for @phoneSystemIslandOff.
   ///
   /// In zh, this message translates to:
-  /// **'需先在通知设置开启「实时活动」，未开启时仍显示悬浮条'**
+  /// **'先在通知设置里开启「实时活动」'**
   String get phoneSystemIslandOff;
 
   /// No description provided for @phoneSystemIslandUnsupported.
@@ -41156,7 +41018,7 @@ abstract class L10n {
   /// No description provided for @phoneStartupTimeoutHint.
   ///
   /// In zh, this message translates to:
-  /// **'从下次启动起，等待引擎返回连接信息的时间。启动较慢时可延长，默认 3 分钟。'**
+  /// **'启动慢的手机可以调长，默认 3 分钟'**
   String get phoneStartupTimeoutHint;
 
   /// No description provided for @phoneDirectEngine.
@@ -41168,19 +41030,19 @@ abstract class L10n {
   /// No description provided for @phoneDirectHint.
   ///
   /// In zh, this message translates to:
-  /// **'实验功能，默认关闭，下次启动生效。\n\n部分机型（如 Android 16）会拦截直接启动，届时自动回退兼容启动，数据不受影响。'**
+  /// **'实验功能，下次启动生效。部分机型会拦截，届时自动改用兼容启动。'**
   String get phoneDirectHint;
 
   /// No description provided for @phoneDirectFailedHint.
   ///
   /// In zh, this message translates to:
-  /// **'直接启动未成功，已自动切回兼容启动。停掉引擎后可重新打开再试。'**
+  /// **'直接启动失败，已改用兼容启动。停掉引擎后可重新开启。'**
   String get phoneDirectFailedHint;
 
   /// No description provided for @phoneDirectCompatibleHint.
   ///
   /// In zh, this message translates to:
-  /// **'本次已回退兼容启动（原因见上）；选项保留，下次启动再试。'**
+  /// **'这次用了兼容启动，下次启动再试'**
   String get phoneDirectCompatibleHint;
 
   /// No description provided for @phoneDirectStopFirst.
@@ -41192,7 +41054,7 @@ abstract class L10n {
   /// No description provided for @phoneDirectSafeHint.
   ///
   /// In zh, this message translates to:
-  /// **'安全模式使用兼容启动；恢复正常模式后应用此选项。'**
+  /// **'安全模式用兼容启动，恢复正常模式后生效'**
   String get phoneDirectSafeHint;
 
   /// No description provided for @phoneDirectNeedsRuntime.
@@ -41216,13 +41078,13 @@ abstract class L10n {
   /// No description provided for @phoneTawcHint.
   ///
   /// In zh, this message translates to:
-  /// **'默认开启，下次启动生效，与「直接启动」二选一。启动提速约 3 倍，装包和 apt 也更快；失败会自动回退兼容启动。\n\n关闭后的首次启动需把硬链接整理回普通文件，耗时略长。'**
+  /// **'启动快约 3 倍，装包也更快，失败时自动改用兼容启动。下次启动生效，与「直接启动」二选一。'**
   String get phoneTawcHint;
 
   /// No description provided for @phoneTawcFailedHint.
   ///
   /// In zh, this message translates to:
-  /// **'tawcroot 启动失败，已切回兼容启动。停掉引擎后可重新开启再试。'**
+  /// **'tawcroot 启动失败，已改用兼容启动。停掉引擎后可重新开启。'**
   String get phoneTawcFailedHint;
 
   /// No description provided for @phoneTawcUnavailable.
@@ -41348,7 +41210,7 @@ abstract class L10n {
   /// No description provided for @phoneDndConnectPortHint.
   ///
   /// In zh, this message translates to:
-  /// **'填「无线调试」首页「IP 地址和端口」冒号后的数字（别填配对码弹窗里的端口）。'**
+  /// **'填「无线调试」首页「IP 地址和端口」里冒号后的数字。'**
   String get phoneDndConnectPortHint;
 
   /// No description provided for @phonePreviewTitle.
@@ -41360,7 +41222,7 @@ abstract class L10n {
   /// No description provided for @phonePreviewDescription.
   ///
   /// In zh, this message translates to:
-  /// **'仅预览可见时取帧，画面只留本机，仅供查看不可点按。'**
+  /// **'画面只留在本机，只能看不能点'**
   String get phonePreviewDescription;
 
   /// No description provided for @phonePreviewOpen.
@@ -41408,7 +41270,7 @@ abstract class L10n {
   /// No description provided for @phoneViewportDescription.
   ///
   /// In zh, this message translates to:
-  /// **'下次新建后台屏时生效（当前不变，交还后重建即生效）。不会强制应用旋转。'**
+  /// **'下次新建后台屏时生效。'**
   String get phoneViewportDescription;
 
   /// No description provided for @phoneViewportPortrait.
@@ -41432,7 +41294,7 @@ abstract class L10n {
   /// No description provided for @phoneResumeTaskHint.
   ///
   /// In zh, this message translates to:
-  /// **'放行本对话后续手机操作，不会重放已完成动作。'**
+  /// **'恢复后可继续操作手机，已完成的动作不会重做'**
   String get phoneResumeTaskHint;
 
   /// No description provided for @phoneResumeTaskFailed.
@@ -41456,7 +41318,7 @@ abstract class L10n {
   /// No description provided for @phoneTaskCleanupFailedHint.
   ///
   /// In zh, this message translates to:
-  /// **'资源释放尚未确认，使用同一资源的任务仍需等待。'**
+  /// **'这个任务还占着屏幕，其他任务要等它释放'**
   String get phoneTaskCleanupFailedHint;
 
   /// No description provided for @phoneFinishingTask.
@@ -41474,7 +41336,7 @@ abstract class L10n {
   /// No description provided for @phoneCleanupRetryFailed.
   ///
   /// In zh, this message translates to:
-  /// **'仍未确认上一后台屏已清理，屏幕占用继续保留。'**
+  /// **'后台屏还没清理好，屏幕仍被占用'**
   String get phoneCleanupRetryFailed;
 
   /// No description provided for @phoneSelfCheckTitle.
@@ -41492,7 +41354,7 @@ abstract class L10n {
   /// No description provided for @phoneOperatorModelHint.
   ///
   /// In zh, this message translates to:
-  /// **'选一个快模型专职拆解每步操作（思考开最低），主模型只定目标。\n\n若主模型本身够快，关掉反而更省时间。'**
+  /// **'选一个快模型执行每步操作，主模型只定目标。主模型本身够快时可以关掉。'**
   String get phoneOperatorModelHint;
 
   /// No description provided for @phoneOperatorModelOff.
@@ -41525,28 +41387,22 @@ abstract class L10n {
   /// **'隐私详情'**
   String get phoneLocalOcrPrivacyDetails;
 
-  /// No description provided for @phoneSelfCheckPartial.
-  ///
-  /// In zh, this message translates to:
-  /// **'部分自检：仅已观察的项目有结果'**
-  String get phoneSelfCheckPartial;
-
   /// No description provided for @phoneTraceSelfCheckScope.
   ///
   /// In zh, this message translates to:
-  /// **'本机连读 3 次当前屏幕，并保存、回读各次计时记录（不调用模型），独立于上方后台自检报告。'**
+  /// **'连读 3 次当前屏幕并记录用时，不调用模型。'**
   String get phoneTraceSelfCheckScope;
 
   /// No description provided for @phoneTraceSelfCheckTiming.
   ///
   /// In zh, this message translates to:
-  /// **'T 为本轮读屏发起至执行结束的耗时（不含保存与回读）；Σ 为 3 次读屏区间之和；R = T − Σ。\n\n区间完整有序且 R ≥ 0 时加和通过；实测 0 毫秒保留原值，非零条件单独判断。'**
+  /// **'T 是总用时，Σ 是 3 次读屏之和，R 是其余用时。'**
   String get phoneTraceSelfCheckTiming;
 
   /// No description provided for @phoneSelfCheckScope.
   ///
   /// In zh, this message translates to:
-  /// **'基于当前已连通道和临时展示屏；不测应用启动、文字输入、截图、OCR 及主屏受扰。清理通过不代表曾成功创建展示屏。'**
+  /// **'看后台屏能不能收到触摸'**
   String get phoneSelfCheckScope;
 
   /// No description provided for @phoneSelfCheckStart.
@@ -41558,7 +41414,7 @@ abstract class L10n {
   /// No description provided for @phoneSelfCheckCancel.
   ///
   /// In zh, this message translates to:
-  /// **'请求取消'**
+  /// **'取消'**
   String get phoneSelfCheckCancel;
 
   /// No description provided for @phoneSelfCheckRefresh.
@@ -41570,7 +41426,7 @@ abstract class L10n {
   /// No description provided for @phoneSelfCheckSave.
   ///
   /// In zh, this message translates to:
-  /// **'保存脱敏报告'**
+  /// **'保存报告'**
   String get phoneSelfCheckSave;
 
   /// No description provided for @phoneSelfCheckSaving.
@@ -41594,61 +41450,61 @@ abstract class L10n {
   /// No description provided for @phoneSelfCheckReportHint.
   ///
   /// In zh, this message translates to:
-  /// **'仅在点击保存时导出。报告只含固定结果，不含截图、识别文字、日志、账号数据或运行标识。'**
+  /// **'报告只含检查结果，不含截图、文字和账号信息'**
   String get phoneSelfCheckReportHint;
 
   /// No description provided for @phoneSelfCheckRunState.
   ///
   /// In zh, this message translates to:
-  /// **'{state, select, idle{尚未开始} running{部分自检进行中} cleaning{正在清理（取消不撤销已派发输入）} done{检查结束，结果见「技术详情」} cancelled{已取消，已观察到的操作记录保留} other{状态不可用}}'**
+  /// **'{state, select, idle{还没检查} running{正在检查…} cleaning{正在收尾…} done{检查完成} cancelled{已取消} other{读不到状态}}'**
   String phoneSelfCheckRunState(String state);
 
   /// No description provided for @phoneSelfCheckStepState.
   ///
   /// In zh, this message translates to:
-  /// **'{state, select, not_run{未运行 / 无观察} running{进行中} pass{已观察通过} fail{失败} skipped{已跳过} unknown{未确认} cancelled{已取消} other{未确认}}'**
+  /// **'{state, select, not_run{未检查} running{进行中} pass{正常} fail{失败} skipped{已跳过} unknown{不确定} cancelled{已取消} other{不确定}}'**
   String phoneSelfCheckStepState(String state);
 
   /// No description provided for @phoneSelfCheckStage.
   ///
   /// In zh, this message translates to:
-  /// **'{stage, select, device{设备前置条件} channel{已选通道} display{临时后台屏创建} input_probe{触摸接收核验} launch{应用启动} tree{控件树} tap{应用按钮点按} scroll{应用滚动} back{应用返回} text_ascii{固定 ASCII 输入} text_zh{固定中文输入} capture{本地图样截图} continuity{有限受控刷新} main{有限主屏观察} ocr{本机 OCR} cleanup{严格清理} other{未知项目}}'**
+  /// **'{stage, select, device{手机状态} channel{连接通道} display{新建后台屏} input_probe{收到触摸} launch{打开应用} tree{读取控件} tap{点按按钮} scroll{滚动} back{返回} text_ascii{输入英文} text_zh{输入中文} capture{截图} continuity{画面刷新} main{主屏不受影响} ocr{文字识别} cleanup{清理} other{其他}}'**
   String phoneSelfCheckStage(String stage);
 
   /// No description provided for @phoneSelfCheckReason.
   ///
   /// In zh, this message translates to:
-  /// **'{reason, select, busy{手机或通道正忙。} unsupported{设备或特权端不支持此自检。} cancelled{本次请求已取消或失效。} disabled{手机操控未开启。} locked{设备已锁屏。} identity{原运行或通道身份已变化。} invalid{请求或结果无法核验。} display{临时展示屏未能确认。} input_window{自检的触摸接收窗口未就绪或已关闭，无法核实触摸是否送达。} input{输入送达未确认，不会重放已派发输入。} cleanup{资源清理未确认，请重连通道后再查。} denied{系统拒绝了该操作。} timeout{操作超时，已派发任务仍可能完成。} foreground{自检需要在前台启动。请回到此页，再点开始检查。} receiver{未能监听熄屏事件，自检未启动。请重新打开应用后再试。} channel{自检无法使用所选通道。请在「不打扰模式」中检查连接。} unavailable{本机状态或所选通道不可用。} target_unavailable{无法核实固定目标，请先完成清理再重测。} target_changed{原目标已变化，请仅继续清理。} target_cleanup{目标清理未确认，请重连通道后再查。} target_main{目标曾出现在主屏，已停止后续步骤，请完成清理。} target_readback{固定目标计数或文本回读不符；请勿重复操作，直接完成清理。} tree_cleanup{控件树清理未确认，请重连通道后再查。} target_launch{目标启动被拒或未确认，请检查设备并完成清理。} frame_unavailable{未取得可用本地图样帧，请清理后再开新自检。} frame_mismatch{画面与当前目标或阶段不符，请完成清理。} continuity{有限受控刷新序列未确认（非帧率结果）。} main_changed{主屏采样点有变化（可能含用户操作），请完成清理；不能据此定因。} main_unchanged{有限采样点未见变化，采样间隔内是否受扰未知。} main_incomplete{主屏样本不完整，无法证明未受扰。} not_installed{本自检未接入 OCR，未测识别。} other{收到无法识别的结果。}}'**
+  /// **'{reason, select, busy{手机或通道正忙，稍后再试。} unsupported{这台设备不支持这项检查。} cancelled{检查已取消。} disabled{手机操控没有开启。} locked{请先解锁手机。} identity{连接中途换过，请重新检查。} invalid{没读到有效结果，请重试。} display{没能新建后台屏。} input_window{测试窗口没准备好，请重试。} input{没收到测试触摸。} cleanup{后台屏没清理干净，请重新连接通道。} denied{系统拒绝了这个操作。} timeout{检查超时，请重试。} foreground{请停留在这一页再开始检查。} receiver{检查没能开始，请重新打开 App。} channel{连不上所选通道。到「不打扰模式」检查连接。} unavailable{手机或所选通道暂时不可用。} target_unavailable{测试页没打开，请重试。} target_changed{测试页中途变了，请重新检查。} target_cleanup{测试页没关干净，请重新连接通道。} target_main{测试页跑到了主屏上，检查已停止。} target_readback{点按或输入的结果对不上。} tree_cleanup{读屏没有正常结束，请重新连接通道。} target_launch{测试页没能打开。} frame_unavailable{没拿到后台屏画面，请重试。} frame_mismatch{画面和测试页对不上。} continuity{画面没有正常刷新。} main_changed{检查时主屏有变化，也可能是你在操作。} main_unchanged{检查时主屏没有变化。} main_incomplete{没能完整查看主屏。} not_installed{这项检查不包含文字识别。} other{出了点问题，请重试。}}'**
   String phoneSelfCheckReason(String reason);
 
   /// No description provided for @phoneSelfCheckTargetScope.
   ///
   /// In zh, this message translates to:
-  /// **'用普通临时后台屏和固定本地目标，核验启动、控件树与单次点按（不测文字、滚动、截图与 OCR）。\n\n主屏仅记录实测受扰失败、不给通过结论；清理完成不证明曾创建后台屏。'**
+  /// **'打开测试页，检查读控件和点按'**
   String get phoneSelfCheckTargetScope;
 
   /// No description provided for @phoneSelfCheckProfileChoice.
   ///
   /// In zh, this message translates to:
-  /// **'选择下次自检（不会改变下方报告）'**
+  /// **'检查项目'**
   String get phoneSelfCheckProfileChoice;
 
   /// No description provided for @phoneSelfCheckProfile.
   ///
   /// In zh, this message translates to:
-  /// **'{profile, select, probe_b{输入接收探针（B）} target_c1{固定目标自检（C1）} target_c2{固定输入与画面自检（C2）} other{未知模式}}'**
+  /// **'{profile, select, probe_b{触摸} target_c1{读屏和点按} target_c2{输入和画面} other{未知项目}}'**
   String phoneSelfCheckProfile(String profile);
 
   /// No description provided for @phoneSelfCheckReportProfile.
   ///
   /// In zh, this message translates to:
-  /// **'{profile, select, probe_b{本次报告：输入接收探针（B）} target_c1{本次报告：固定目标（C1）} target_c2{本次报告：固定输入与画面（C2）} other{本次报告模式未确认}}'**
+  /// **'{profile, select, probe_b{检查结果 · 触摸} target_c1{检查结果 · 读屏和点按} target_c2{检查结果 · 输入和画面} other{检查结果}}'**
   String phoneSelfCheckReportProfile(String profile);
 
   /// No description provided for @phoneSelfCheckTargetC2Scope.
   ///
   /// In zh, this message translates to:
-  /// **'用固定本机目标核验启动、控件树、单次点按、ASCII / 中文 ACTION_SET_TEXT 整框替换回读、本地图样截图及有限受控刷新（不测 FPS 或流畅度）。\n\n有限主屏样本不能证明采样间全程无扰；不测 OCR、触摸探针、滚动和返回；清理完成不证明曾创建展示屏。'**
+  /// **'再加上文字输入、截图和画面刷新'**
   String get phoneSelfCheckTargetC2Scope;
 
   /// No description provided for @phoneTaskWaiting.
@@ -41702,13 +41558,13 @@ abstract class L10n {
   /// No description provided for @phoneInterruptionStorageError.
   ///
   /// In zh, this message translates to:
-  /// **'读写任务结束记录失败，请重试；这不代表后台资源已清理。'**
+  /// **'任务记录读写失败，请重试'**
   String get phoneInterruptionStorageError;
 
   /// No description provided for @phoneInterruptionCorrupt.
   ///
   /// In zh, this message translates to:
-  /// **'旧操作可能已生效。重建仅修复损坏记录，不会重放操作。'**
+  /// **'任务记录损坏，上次的操作可能已生效。重建记录不会重做操作。'**
   String get phoneInterruptionCorrupt;
 
   /// No description provided for @phoneInterruptionRebuild.
@@ -41732,7 +41588,7 @@ abstract class L10n {
   /// No description provided for @phoneInterruptionHint.
   ///
   /// In zh, this message translates to:
-  /// **'{count, plural, =1{App 退出时这个任务还没做完，操作结果可能已经发生，请到对应应用里看一眼。} other{App 退出时有 {count} 个任务没做完（上面是最近一个），操作结果可能已经发生，请到对应应用里看一眼。}}\n手机操控照常可用；清掉这条记录不会重做任何操作。'**
+  /// **'{count, plural, =1{App 退出时这个任务没做完，去对应应用看看结果。} other{App 退出时有 {count} 个任务没做完，去对应应用看看结果。}}'**
   String phoneInterruptionHint(int count);
 
   /// No description provided for @phoneInterruptionAcknowledge.
@@ -41768,25 +41624,25 @@ abstract class L10n {
   /// No description provided for @phoneAutoDismissSummary.
   ///
   /// In zh, this message translates to:
-  /// **'等待页面时自动点掉「跳过」「以后再说」「我知道了」等弹窗，省去问模型。'**
+  /// **'自动点掉「跳过」「以后再说」等弹窗'**
   String get phoneAutoDismissSummary;
 
   /// No description provided for @phoneLocalOcrUnknown.
   ///
   /// In zh, this message translates to:
-  /// **'暂时无法读取本机文字识别设置，请刷新后再试。'**
+  /// **'读不到这项设置，请刷新后再试'**
   String get phoneLocalOcrUnknown;
 
   /// No description provided for @phoneLocalOcrDisclosure.
   ///
   /// In zh, this message translates to:
-  /// **'识别在本机完成，截图与文字不发给 Google；Google SDK 会收集机型、应用版本与耗时等统计。'**
+  /// **'识别在本机完成，截图和文字不发给 Google。Google SDK 会收集机型、应用版本和耗时等统计。'**
   String get phoneLocalOcrDisclosure;
 
   /// No description provided for @phoneLocalOcrDetails.
   ///
   /// In zh, this message translates to:
-  /// **'默认开启。关闭后不会加载或初始化文字识别 SDK，也不再发起新识别（进行中的可能继续收尾）；Remote 扫码配对仅按需独立初始化共用 SDK，不会开启文字识别。\n\n截图和识别文字可能发给你配置的模型。关闭不会卸载 SDK，也不承诺清除或停发此前已积累的 SDK 统计。'**
+  /// **'截图和识别出的文字可能发给你配置的模型。关闭后不再识别，但之前积累的统计可能仍会发送。'**
   String get phoneLocalOcrDetails;
 
   /// No description provided for @phoneBackgroundParallelTitle.
@@ -41804,7 +41660,7 @@ abstract class L10n {
   /// No description provided for @phoneBackgroundParallelDescription.
   ///
   /// In zh, this message translates to:
-  /// **'调低上限不影响运行中的任务；新任务仍需等待应用与主屏空闲。'**
+  /// **'只影响新任务，运行中的任务照常'**
   String get phoneBackgroundParallelDescription;
 
   /// No description provided for @phoneBackgroundParallelChoice.
@@ -41816,7 +41672,7 @@ abstract class L10n {
   /// No description provided for @phoneBackgroundParallelOff.
   ///
   /// In zh, this message translates to:
-  /// **'后台通道已关闭。保存此偏好不会开启通道。'**
+  /// **'连接后台通道后生效'**
   String get phoneBackgroundParallelOff;
 
   /// No description provided for @phoneBackgroundParallelUnsupported.
@@ -41828,13 +41684,13 @@ abstract class L10n {
   /// No description provided for @phoneBackgroundParallelConnection.
   ///
   /// In zh, this message translates to:
-  /// **'建立连接后才能接纳新的后台任务。'**
+  /// **'连接后才能开始新的后台任务'**
   String get phoneBackgroundParallelConnection;
 
   /// No description provided for @phoneBackgroundParallelBusy.
   ///
   /// In zh, this message translates to:
-  /// **'后台通道正在准备或维护，暂不能接纳新任务。'**
+  /// **'后台通道正在准备，稍后再试'**
   String get phoneBackgroundParallelBusy;
 
   /// No description provided for @phoneGateRetest.
@@ -41846,20 +41702,8 @@ abstract class L10n {
   /// No description provided for @phoneBackgroundParallelSerial.
   ///
   /// In zh, this message translates to:
-  /// **'此连接支持一个后台槽位，设置偏好仍会保留。'**
+  /// **'这个连接一次只能跑一个后台任务'**
   String get phoneBackgroundParallelSerial;
-
-  /// No description provided for @phoneSkillBundlePublishedUnverified.
-  ///
-  /// In zh, this message translates to:
-  /// **'文件已发布，但尚未通过完整核验。不要重复保存。'**
-  String get phoneSkillBundlePublishedUnverified;
-
-  /// No description provided for @phoneSkillBundleUnknown.
-  ///
-  /// In zh, this message translates to:
-  /// **'保存结果尚未确认，文件可能已经写入。不要重复保存。'**
-  String get phoneSkillBundleUnknown;
 
   /// No description provided for @phoneSkillBundleRevision.
   ///
@@ -41882,7 +41726,7 @@ abstract class L10n {
   /// No description provided for @phoneSkillReplayUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'该路线暂无法在此本机安全执行，仍可作普通技能模板使用。'**
+  /// **'这条路线暂时不能回放，可以当普通技能用。'**
   String get phoneSkillReplayUnavailable;
 
   /// No description provided for @phoneSkillReplayConfirm.
@@ -41912,13 +41756,13 @@ abstract class L10n {
   /// No description provided for @phoneSkillReplayQueued.
   ///
   /// In zh, this message translates to:
-  /// **'路线消息已接收或排队，尚不代表执行成功。'**
+  /// **'已发送，等待执行'**
   String get phoneSkillReplayQueued;
 
   /// No description provided for @phoneSkillReplaySendUncertain.
   ///
   /// In zh, this message translates to:
-  /// **'路线消息发送结果未确认，未自动重放。请回原对话核对。'**
+  /// **'不确定消息有没有发出，回原对话看看。'**
   String get phoneSkillReplaySendUncertain;
 
   /// No description provided for @phoneIosServiceTitle.
@@ -41930,19 +41774,19 @@ abstract class L10n {
   /// No description provided for @phoneIosServiceHint.
   ///
   /// In zh, this message translates to:
-  /// **'授权后按需启动；任务结束自动停服，系统的「Automation Running」提示随之消失。'**
+  /// **'用时启动，任务结束自动停止'**
   String get phoneIosServiceHint;
 
   /// No description provided for @phoneIosSetupHint.
   ///
   /// In zh, this message translates to:
-  /// **'保持本机回环 VPN 已连接，首次使用时允许 30 分钟操控。'**
+  /// **'保持本机回环 VPN 已连接。首次使用要授权，最长 30 分钟。'**
   String get phoneIosSetupHint;
 
   /// No description provided for @phoneIosReturnHint.
   ///
   /// In zh, this message translates to:
-  /// **'任务完成后回到当前对话，并停止手机操控服务。'**
+  /// **'任务完成后回到当前对话'**
   String get phoneIosReturnHint;
 
   /// No description provided for @phoneIosNeedsSetup.
@@ -41954,13 +41798,13 @@ abstract class L10n {
   /// No description provided for @phoneRuntimeUpgradeObservationFailed.
   ///
   /// In zh, this message translates to:
-  /// **'无法确认旧引擎是否已经退出，更新已暂停。请重启手机后再试，仍失败可导出诊断。请勿重置环境或卸载应用。'**
+  /// **'旧引擎可能还在运行，更新已暂停。重启手机后再试；不要重置环境或卸载 App。'**
   String get phoneRuntimeUpgradeObservationFailed;
 
   /// No description provided for @phoneEngineUpdateHint.
   ///
   /// In zh, this message translates to:
-  /// **'本机 DSH 随应用更新。查看新版本的更新说明，了解内置引擎的变化。'**
+  /// **'随 App 一起更新，点开看更新说明'**
   String get phoneEngineUpdateHint;
 
   /// No description provided for @phoneEngineBundledVersion.
@@ -41978,13 +41822,13 @@ abstract class L10n {
   /// No description provided for @phoneScreenshotLabelsSummary.
   ///
   /// In zh, this message translates to:
-  /// **'关闭后，主屏截图不画蓝框和编号，文字列表仍保留编号。隐私遮挡不变。'**
+  /// **'在截图上给元素画框编号'**
   String get phoneScreenshotLabelsSummary;
 
   /// No description provided for @phoneSelfCheckNoReport.
   ///
   /// In zh, this message translates to:
-  /// **'尚无自检结果。请点「开始检查」，再保存报告。'**
+  /// **'检查完成后可以保存报告'**
   String get phoneSelfCheckNoReport;
 
   /// No description provided for @phoneDirectSyscallFilter.
@@ -42002,7 +41846,7 @@ abstract class L10n {
   /// No description provided for @phoneScreenNoControlsHint.
   ///
   /// In zh, this message translates to:
-  /// **'没有读到无障碍控件。能识别文字也不代表页面提供控件。若多个普通页面都这样，可检查手写笔等其他无障碍服务是否影响读屏。'**
+  /// **'没读到可操作的控件。多个页面都这样时，看看是否有其他无障碍服务干扰。'**
   String get phoneScreenNoControlsHint;
 
   /// No description provided for @phoneChatAccessibilityNeeded.
@@ -42020,7 +41864,7 @@ abstract class L10n {
   /// No description provided for @phoneParkedDisplayCloseHint.
   ///
   /// In zh, this message translates to:
-  /// **'关闭会释放这个后台屏，未保存的内容可能丢失。应用进程不会被强制停止。'**
+  /// **'没保存的内容可能丢失。应用本身不会被停止。'**
   String get phoneParkedDisplayCloseHint;
 
   /// No description provided for @phoneRestrictedXiaomiTry.
@@ -42110,13 +41954,13 @@ abstract class L10n {
   /// No description provided for @phoneSelfCheckProbeSendFailed.
   ///
   /// In zh, this message translates to:
-  /// **'发送测试触摸时失败。能在后台屏打开应用，不代表能在里面点按。'**
+  /// **'能打开后台屏，但没法在里面点按。'**
   String get phoneSelfCheckProbeSendFailed;
 
   /// No description provided for @phoneSelfCheckProbeNoReceipt.
   ///
   /// In zh, this message translates to:
-  /// **'发送测试触摸后，未收到接收确认。请先核对实际操作结果，避免重复点按。'**
+  /// **'触摸已发出，但没有回应。继续前先看看实际结果，避免重复点按。'**
   String get phoneSelfCheckProbeNoReceipt;
 
   /// No description provided for @phonePreviewHd.
@@ -42128,13 +41972,13 @@ abstract class L10n {
   /// No description provided for @phonePreviewHdDescription.
   ///
   /// In zh, this message translates to:
-  /// **'应用内预览最高 540 × 1200，可能更耗电。画面过大时自动降低清晰度。'**
+  /// **'更清晰，也更耗电'**
   String get phonePreviewHdDescription;
 
   /// No description provided for @phoneOperatorReviewProvider.
   ///
   /// In zh, this message translates to:
-  /// **'所选自定义模型暂不可用。请核对本机渠道。改过地址、协议或请求头后，请在本机重新输入 API Key 并保存。'**
+  /// **'所选模型用不了。检查渠道设置；改过地址的话，重新输入 API Key 并保存。'**
   String get phoneOperatorReviewProvider;
 
   /// No description provided for @phoneAdbPortInputHint.
@@ -42146,7 +41990,7 @@ abstract class L10n {
   /// No description provided for @phoneDndRouting.
   ///
   /// In zh, this message translates to:
-  /// **'请明确指定后台屏，否则任务可能使用主屏。'**
+  /// **'在任务里说明用后台屏，否则可能用主屏'**
   String get phoneDndRouting;
 
   /// No description provided for @phoneTaskStoppedAccessibility.
@@ -42158,13 +42002,13 @@ abstract class L10n {
   /// No description provided for @phoneSelfCheckProbeStartFailed.
   ///
   /// In zh, this message translates to:
-  /// **'未能确认测试窗口已在临时后台屏打开，本次没有发送测试触摸。'**
+  /// **'测试窗口没能在后台屏打开。'**
   String get phoneSelfCheckProbeStartFailed;
 
   /// No description provided for @phoneSelfCheckProbeScope.
   ///
   /// In zh, this message translates to:
-  /// **'这项检查只针对后台屏。要确认主屏能否点按，请单独在主屏测试。'**
+  /// **'主屏可能仍能正常点按，请单独试一下。'**
   String get phoneSelfCheckProbeScope;
 
   /// No description provided for @phoneViewportDevice.
@@ -42176,7 +42020,7 @@ abstract class L10n {
   /// No description provided for @phoneViewportDeviceHint.
   ///
   /// In zh, this message translates to:
-  /// **'建屏时采样主屏尺寸和密度，大屏按比例缩小。若特权端版本过旧，请更新并重连，或选回竖屏。'**
+  /// **'跟随主屏尺寸，大屏按比例缩小'**
   String get phoneViewportDeviceHint;
 
   /// No description provided for @phoneViewportDeviceLandscape.
@@ -42188,7 +42032,7 @@ abstract class L10n {
   /// No description provided for @phoneRemoteAutoStartHint.
   ///
   /// In zh, this message translates to:
-  /// **'恢复远程主机时默认跳过本机引擎。打开后也会启动本机引擎。'**
+  /// **'用远程主机时也启动本机引擎'**
   String get phoneRemoteAutoStartHint;
 
   /// No description provided for @phoneActionCursor.
@@ -42202,6 +42046,96 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'显示 AI 在主屏上的点按、长按和滑动'**
   String get phoneActionCursorHint;
+
+  /// No description provided for @phoneFailureReinstallEngineAsk.
+  ///
+  /// In zh, this message translates to:
+  /// **'重装引擎层？'**
+  String get phoneFailureReinstallEngineAsk;
+
+  /// No description provided for @phoneFailureReinstallEngineStart.
+  ///
+  /// In zh, this message translates to:
+  /// **'重装并启动'**
+  String get phoneFailureReinstallEngineStart;
+
+  /// No description provided for @phoneParkedDisplayCloseTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'关闭这个后台屏？'**
+  String get phoneParkedDisplayCloseTitle;
+
+  /// No description provided for @phoneAlwaysAllowAsk.
+  ///
+  /// In zh, this message translates to:
+  /// **'不再询问，直接发送？'**
+  String get phoneAlwaysAllowAsk;
+
+  /// No description provided for @phoneToolScreen.
+  ///
+  /// In zh, this message translates to:
+  /// **'看屏幕'**
+  String get phoneToolScreen;
+
+  /// No description provided for @phoneToolCollect.
+  ///
+  /// In zh, this message translates to:
+  /// **'滚动收集'**
+  String get phoneToolCollect;
+
+  /// No description provided for @phoneToolTap.
+  ///
+  /// In zh, this message translates to:
+  /// **'点按'**
+  String get phoneToolTap;
+
+  /// No description provided for @phoneToolType.
+  ///
+  /// In zh, this message translates to:
+  /// **'输入'**
+  String get phoneToolType;
+
+  /// No description provided for @phoneToolScroll.
+  ///
+  /// In zh, this message translates to:
+  /// **'滑动'**
+  String get phoneToolScroll;
+
+  /// No description provided for @phoneToolKey.
+  ///
+  /// In zh, this message translates to:
+  /// **'按键'**
+  String get phoneToolKey;
+
+  /// No description provided for @phoneToolTapCoordinates.
+  ///
+  /// In zh, this message translates to:
+  /// **'点坐标'**
+  String get phoneToolTapCoordinates;
+
+  /// No description provided for @phoneToolHandoff.
+  ///
+  /// In zh, this message translates to:
+  /// **'交还给你'**
+  String get phoneToolHandoff;
+
+  /// No description provided for @phoneToolIntent.
+  ///
+  /// In zh, this message translates to:
+  /// **'系统动作'**
+  String get phoneToolIntent;
+
+  /// No description provided for @phoneToolNotify.
+  ///
+  /// In zh, this message translates to:
+  /// **'发通知'**
+  String get phoneToolNotify;
+
+  /// No description provided for @phoneToolClipboard.
+  ///
+  /// In zh, this message translates to:
+  /// **'剪贴板'**
+  String get phoneToolClipboard;
 
   /// No description provided for @phoneTaskResultReady.
   ///
@@ -42221,29 +42155,17 @@ abstract class L10n {
   /// **'后台确认与返回'**
   String get phoneBackgroundGuideTitle;
 
-  /// No description provided for @phoneBackgroundGuideSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'让确认卡和任务结果及时出现'**
-  String get phoneBackgroundGuideSubtitle;
-
   /// No description provided for @phoneBackgroundGuideBody.
   ///
   /// In zh, this message translates to:
-  /// **'需要确认时会弹出 DSH Go 卡片；卡片不可用则发通知或切回 App。\n\n请在系统设置里允许手机操控通知与弹出提醒。'**
+  /// **'需要你确认时，DSH Go 会弹出卡片或通知。请允许手机操控的通知和弹出提醒。'**
   String get phoneBackgroundGuideBody;
 
   /// No description provided for @phoneBackgroundOemHint.
   ///
   /// In zh, this message translates to:
-  /// **'建议在系统权限页开启「后台弹出界面」（如有，名称因机型而异），可让任务结束后更顺畅地自动返回。'**
+  /// **'再开启「后台弹出界面」，任务结束后才能自动回到 DSH Go。'**
   String get phoneBackgroundOemHint;
-
-  /// No description provided for @phoneBackgroundReturnHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'若任务结束没自动切回，点通知「任务完成 · 查看结果」即可；若系统屏蔽了通知或后台弹出，需手动切回 DSH Go。'**
-  String get phoneBackgroundReturnHint;
 
   /// No description provided for @phoneBackgroundGotIt.
   ///
@@ -42284,13 +42206,13 @@ abstract class L10n {
   /// No description provided for @phonePrivilegedSuiDescription.
   ///
   /// In zh, this message translates to:
-  /// **'走 Sui 模块接口，仅在你主动点击时申请授权。'**
+  /// **'通过 Sui 模块连接，授权后可用。'**
   String get phonePrivilegedSuiDescription;
 
   /// No description provided for @phonePrivilegedRootDescription.
   ///
   /// In zh, this message translates to:
-  /// **'支持 Magisk、KernelSU、APatch；仅在你主动选定后才会首次执行 root 命令。'**
+  /// **'支持 Magisk、KernelSU 和 APatch，选用时会请求授权。'**
   String get phonePrivilegedRootDescription;
 
   /// No description provided for @phonePrivilegedRootPrepare.
@@ -42323,12 +42245,6 @@ abstract class L10n {
   /// **'先授权 Sui，再授予权限'**
   String get phonePrivilegedGrantSuiPermission;
 
-  /// No description provided for @phonePrivilegedSuggested.
-  ///
-  /// In zh, this message translates to:
-  /// **'建议'**
-  String get phonePrivilegedSuggested;
-
   /// No description provided for @phonePrivilegedRootRiskTitle.
   ///
   /// In zh, this message translates to:
@@ -42338,7 +42254,7 @@ abstract class L10n {
   /// No description provided for @phonePrivilegedRootRiskBody.
   ///
   /// In zh, this message translates to:
-  /// **'Magisk、KernelSU 或 APatch 将弹出授权。允许后，DSH Go 以 root 运行后台服务。\n\n仅开启「保持 root 通道」时，断开或重启后才自动重新申请。'**
+  /// **'DSH Go 会以 root 身份运行后台服务，能改动整个系统。root 管理器会再请你授权一次。'**
   String get phonePrivilegedRootRiskBody;
 
   /// No description provided for @phoneKeepTitle.
@@ -42350,19 +42266,19 @@ abstract class L10n {
   /// No description provided for @phoneKeepRootDescription.
   ///
   /// In zh, this message translates to:
-  /// **'断开、重开 App 或重启手机后，DSH Go 会自己再向 root 管理器申请；给不给仍由管理器决定。'**
+  /// **'断开或重启后，自动向 root 管理器重新申请'**
   String get phoneKeepRootDescription;
 
   /// No description provided for @phoneKeepSharedDescription.
   ///
   /// In zh, this message translates to:
-  /// **'断开、重开 App 或重启手机后，DSH Go 用已有的授权自己连回去，不会替你申请授权。'**
+  /// **'断开或重启后，用已有授权自动重连'**
   String get phoneKeepSharedDescription;
 
   /// No description provided for @phoneKeepAdbDescription.
   ///
   /// In zh, this message translates to:
-  /// **'断开、重开 App 或重启手机后，DSH Go 用已有的配对在 Wi‑Fi 下自己连回去；有「自动恢复无障碍」的权限时，还会试着打开一次无线调试。'**
+  /// **'断开或重启后，在 Wi‑Fi 下自动重连；有权限时还会打开无线调试'**
   String get phoneKeepAdbDescription;
 
   /// No description provided for @phoneKeepRestoring.
@@ -42404,7 +42320,7 @@ abstract class L10n {
   /// No description provided for @phoneKeepFailed.
   ///
   /// In zh, this message translates to:
-  /// **'没连上；下次打开 App 或开始操控时再试'**
+  /// **'没连上，下次打开 App 时再试'**
   String get phoneKeepFailed;
 
   /// No description provided for @phoneSkillsTitle.
@@ -42424,18 +42340,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'选择一个 UTF-8 编码的 .md 文件'**
   String get phoneSkillImportHint;
-
-  /// No description provided for @phoneSkillImportPreview.
-  ///
-  /// In zh, this message translates to:
-  /// **'导入预览'**
-  String get phoneSkillImportPreview;
-
-  /// No description provided for @phoneSkillImportPreviewHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'下方是将保存的内容。导入不会运行手机任务。'**
-  String get phoneSkillImportPreviewHint;
 
   /// No description provided for @phoneSkillImportConfirm.
   ///
@@ -42470,7 +42374,7 @@ abstract class L10n {
   /// No description provided for @phoneSkillImportTextTooLong.
   ///
   /// In zh, this message translates to:
-  /// **'技能文本太长，最多 32,768 个 UTF-16 代码单元。'**
+  /// **'技能文本太长，最多 32,768 个字符。'**
   String get phoneSkillImportTextTooLong;
 
   /// No description provided for @phoneSkillImportReadFailed.
@@ -42482,19 +42386,19 @@ abstract class L10n {
   /// No description provided for @phoneSkillImportInvalid.
   ///
   /// In zh, this message translates to:
-  /// **'文件不是有效的手机技能。请检查技能信息和正文格式。'**
+  /// **'这不是有效的手机技能文件，检查一下格式。'**
   String get phoneSkillImportInvalid;
 
   /// No description provided for @phoneSkillImportDuplicate.
   ///
   /// In zh, this message translates to:
-  /// **'已有同名技能，不会覆盖。请修改文件里的技能名后再导入。'**
+  /// **'已有同名技能，改个名字再导入。'**
   String get phoneSkillImportDuplicate;
 
   /// No description provided for @phoneSkillImportCheckList.
   ///
   /// In zh, this message translates to:
-  /// **'保存遇到问题。请先查看列表，确认技能是否已导入。'**
+  /// **'可能没保存成功，先看看列表里有没有。'**
   String get phoneSkillImportCheckList;
 
   /// No description provided for @phoneSkillsSummaryNone.
@@ -42524,7 +42428,7 @@ abstract class L10n {
   /// No description provided for @phoneSkillsLearnHint.
   ///
   /// In zh, this message translates to:
-  /// **'手机操控会尝试把可复用的步骤写成草稿，你收下后才会用。'**
+  /// **'把可复用的步骤写成草稿，你收下后才会用'**
   String get phoneSkillsLearnHint;
 
   /// No description provided for @phoneSkillsLearnOffHint.
@@ -42554,7 +42458,7 @@ abstract class L10n {
   /// No description provided for @phoneSkillsEmpty.
   ///
   /// In zh, this message translates to:
-  /// **'还没有学会的技能。手机操控完成任务后，可以在「待确认」里查看建议的草稿。'**
+  /// **'手机操控完成任务后，草稿会出现在「待确认」'**
   String get phoneSkillsEmpty;
 
   /// No description provided for @phoneSkillsRecentSkip.
@@ -42566,7 +42470,7 @@ abstract class L10n {
   /// No description provided for @phoneSkillsSkipGoal.
   ///
   /// In zh, this message translates to:
-  /// **'没能确认任务目标。下次可以直接说明要办的事。'**
+  /// **'没看懂任务目标。下次直接说要办什么事。'**
   String get phoneSkillsSkipGoal;
 
   /// No description provided for @phoneSkillsSkipOutcome.
@@ -42578,7 +42482,7 @@ abstract class L10n {
   /// No description provided for @phoneSkillsSkipActions.
   ///
   /// In zh, this message translates to:
-  /// **'可用的操作记录不足。最近操作里的条数和可学习的步骤数可能不同。'**
+  /// **'可学习的操作太少。'**
   String get phoneSkillsSkipActions;
 
   /// No description provided for @phoneSkillsSkipModel.
@@ -42608,7 +42512,7 @@ abstract class L10n {
   /// No description provided for @phoneSkillsSkipFailed.
   ///
   /// In zh, this message translates to:
-  /// **'没能生成或保存草稿，可在诊断里查看引擎记录。'**
+  /// **'草稿没能保存，可在诊断里查看记录。'**
   String get phoneSkillsSkipFailed;
 
   /// No description provided for @phoneSkillsDraftsEmpty.
@@ -42620,7 +42524,7 @@ abstract class L10n {
   /// No description provided for @phoneSkillsFootnote.
   ///
   /// In zh, this message translates to:
-  /// **'技能是给 DSH 看的做事说明：下次做同类的事，它会先读一遍再动手。用得越多，它越熟练。'**
+  /// **'下次做同类的事，DSH 会先读技能再动手。'**
   String get phoneSkillsFootnote;
 
   /// No description provided for @phoneSkillStateActive.
@@ -42722,7 +42626,7 @@ abstract class L10n {
   /// No description provided for @phoneSkillLegacyHint.
   ///
   /// In zh, this message translates to:
-  /// **'旧版存下的模板，DSH 不会用它们，可以删掉'**
+  /// **'旧版模板，DSH 已不再使用，可以删掉'**
   String get phoneSkillLegacyHint;
 
   /// No description provided for @phoneSkillDelete.
@@ -42818,7 +42722,7 @@ abstract class L10n {
   /// No description provided for @phoneSkillEditHint.
   ///
   /// In zh, this message translates to:
-  /// **'具体的人名、号码、内容写成 <参数>，DSH 做事时会按这次的要求填进去。'**
+  /// **'人名、号码这类会变的内容写成 <参数>，DSH 会按每次的要求填。'**
   String get phoneSkillEditHint;
 
   /// No description provided for @phoneSkillRecent.
@@ -42860,13 +42764,13 @@ abstract class L10n {
   /// No description provided for @phoneSkillErrorChanged.
   ///
   /// In zh, this message translates to:
-  /// **'这项技能在你改的时候变了，这次修改没有覆盖它。回去重新看看。'**
+  /// **'这个技能刚被改过，你的修改没保存。返回看看最新内容。'**
   String get phoneSkillErrorChanged;
 
   /// No description provided for @phoneSkillErrorInvalid.
   ///
   /// In zh, this message translates to:
-  /// **'有一节是空的或格式不对，每一节都写上内容再存。'**
+  /// **'每一节都要填写，检查后再存。'**
   String get phoneSkillErrorInvalid;
 
   /// No description provided for @phoneSkillErrorSensitive.
@@ -42950,7 +42854,7 @@ abstract class L10n {
   /// No description provided for @phoneSkillScriptNote.
   ///
   /// In zh, this message translates to:
-  /// **'脚本是从你成功做过的一次任务里学来的。回放时手机按顺序执行，哪一步对不上就停下，交给模型接着做。'**
+  /// **'从一次成功的任务里学来，手机会按顺序执行。对不上时就停下，交给模型。'**
   String get phoneSkillScriptNote;
 
   /// No description provided for @phoneSkillScriptRelearn.
@@ -43238,7 +43142,7 @@ abstract class L10n {
   /// No description provided for @phoneSkillScriptRemoveBody.
   ///
   /// In zh, this message translates to:
-  /// **'脚本会删掉，技能留着，之后由模型一步步做。想找回，可以在技能详情里点「恢复上一版」。'**
+  /// **'技能会留着，以后由模型一步步做。可以用「恢复上一版」找回。'**
   String get phoneSkillScriptRemoveBody;
 
   /// No description provided for @phoneSkillScriptRemoveConfirm.
@@ -43276,6 +43180,12 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'这个技能已经没有回放脚本了。'**
   String get phoneSkillScriptGone;
+
+  /// No description provided for @phoneSkillsEmptyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有学会的技能'**
+  String get phoneSkillsEmptyTitle;
 
   /// No description provided for @phoneModeTitle.
   ///
@@ -43322,13 +43232,13 @@ abstract class L10n {
   /// No description provided for @phoneModeAutoNote.
   ///
   /// In zh, this message translates to:
-  /// **'系统设置和权限页面、密码和验证码、DSH Go 自身仍由你来操作；银行、支付类 App 默认不碰，可在设置里调整。'**
+  /// **'系统设置、密码和验证码、DSH Go 自身仍由你操作。银行、支付类 App 默认不碰。'**
   String get phoneModeAutoNote;
 
   /// No description provided for @phoneModeAutoUnlockNote.
   ///
   /// In zh, this message translates to:
-  /// **'如需让 AI 操作系统设置、密码等，可在 设置 › 手机操控 › 解除限制 中开启。'**
+  /// **'想让 AI 操作这些，到「设置 › 手机操控 › 解除限制」开启。'**
   String get phoneModeAutoUnlockNote;
 
   /// No description provided for @phoneModeConfirmAuto.
@@ -43424,7 +43334,7 @@ abstract class L10n {
   /// No description provided for @phoneUnlockFootnote.
   ///
   /// In zh, this message translates to:
-  /// **'开启后的后果由你承担。建议只在需要时开启，用完关闭。'**
+  /// **'建议只在需要时开启，用完关闭。'**
   String get phoneUnlockFootnote;
 
   /// No description provided for @phoneUnlockBanks.
@@ -43514,7 +43424,7 @@ abstract class L10n {
   /// No description provided for @phoneUnlockSystemRisk1.
   ///
   /// In zh, this message translates to:
-  /// **'网页、消息或文件里的恶意指令可能诱导 AI 关掉保护、给其他应用授权或安装应用'**
+  /// **'网页、消息或文件里的恶意指令，可能诱导 AI 关掉保护、授权或安装应用'**
   String get phoneUnlockSystemRisk1;
 
   /// No description provided for @phoneUnlockSystemRisk2.
@@ -44174,7 +44084,7 @@ abstract class L10n {
   /// No description provided for @pluginsReloadLocal.
   ///
   /// In zh, this message translates to:
-  /// **'重启内核以重载'**
+  /// **'重启引擎并重载'**
   String get pluginsReloadLocal;
 
   /// No description provided for @pluginsReloadInterrupts.
@@ -44192,7 +44102,7 @@ abstract class L10n {
   /// No description provided for @pluginsReloadExplanation.
   ///
   /// In zh, this message translates to:
-  /// **'将重启本机内核，重新加载插件。正在运行的任务会中断。'**
+  /// **'会重启引擎，正在运行的任务会中断。'**
   String get pluginsReloadExplanation;
 
   /// No description provided for @pluginsReloadProceed.
@@ -44204,7 +44114,7 @@ abstract class L10n {
   /// No description provided for @pluginsReloadRequested.
   ///
   /// In zh, this message translates to:
-  /// **'已请求重启内核'**
+  /// **'正在重启引擎'**
   String get pluginsReloadRequested;
 
   /// No description provided for @pluginsReloadChanged.
@@ -44216,7 +44126,7 @@ abstract class L10n {
   /// No description provided for @pluginsReloadFailed.
   ///
   /// In zh, this message translates to:
-  /// **'未能重启内核，请查看引擎日志'**
+  /// **'引擎没能重启，请查看引擎日志'**
   String get pluginsReloadFailed;
 
   /// No description provided for @pluginsFile.
@@ -44504,19 +44414,25 @@ abstract class L10n {
   /// No description provided for @pluginsImportLocalConfirm.
   ///
   /// In zh, this message translates to:
-  /// **'包名：{name} · 版本：{version}\n\n插件代码将在本机引擎中运行，请只安装可信来源的包。'**
+  /// **'安装 {name} {version}？'**
   String pluginsImportLocalConfirm(String name, String version);
+
+  /// No description provided for @pluginsImportLocalWarning.
+  ///
+  /// In zh, this message translates to:
+  /// **'插件代码会在本机运行，只安装信得过的包。'**
+  String get pluginsImportLocalWarning;
 
   /// No description provided for @pluginsImportLocalInvalid.
   ///
   /// In zh, this message translates to:
-  /// **'请选择由 npm pack 生成的 .tgz 插件包。'**
+  /// **'请选择 npm pack 生成的 .tgz 文件'**
   String get pluginsImportLocalInvalid;
 
   /// No description provided for @pluginsImportLocalTooLarge.
   ///
   /// In zh, this message translates to:
-  /// **'插件包过大：压缩包上限 32 MB，解压后上限 128 MB。'**
+  /// **'插件包太大：压缩后最多 32 MB，解压后最多 128 MB'**
   String get pluginsImportLocalTooLarge;
 
   /// No description provided for @pluginsImportLocalReadFailed.
@@ -44570,7 +44486,7 @@ abstract class L10n {
   /// No description provided for @pluginsPhoneSkillNotCarried.
   ///
   /// In zh, this message translates to:
-  /// **'已导入文件；手机技能不会随分享生效，要在这台手机上重新学'**
+  /// **'已导入。手机技能要在这台手机上重新学'**
   String get pluginsPhoneSkillNotCarried;
 
   /// No description provided for @pluginsSettingsChanged.
@@ -44672,7 +44588,7 @@ abstract class L10n {
   /// No description provided for @pluginsOfficialToggleOnly.
   ///
   /// In zh, this message translates to:
-  /// **'官方组件只能开关、不能卸载，对这台主机所有对话生效'**
+  /// **'开关对这台主机的所有对话生效'**
   String get pluginsOfficialToggleOnly;
 
   /// No description provided for @pluginsOfficial.
@@ -44822,13 +44738,13 @@ abstract class L10n {
   /// No description provided for @pluginsRestartRequired.
   ///
   /// In zh, this message translates to:
-  /// **'需要重启引擎'**
+  /// **'现在重启引擎？'**
   String get pluginsRestartRequired;
 
   /// No description provided for @pluginsRestartExplanation.
   ///
   /// In zh, this message translates to:
-  /// **'重启引擎后「{name}」生效，进行中的回复会中断。'**
+  /// **'重启后「{name}」生效，进行中的回复会中断。'**
   String pluginsRestartExplanation(String name);
 
   /// No description provided for @pluginsRestartEngine.
@@ -44843,16 +44759,10 @@ abstract class L10n {
   /// **'允许构建脚本？'**
   String get pluginsAllowBuildScripts;
 
-  /// No description provided for @pluginsBuildScriptPackages.
-  ///
-  /// In zh, this message translates to:
-  /// **'下面这些包要在安装时运行脚本：'**
-  String get pluginsBuildScriptPackages;
-
   /// No description provided for @pluginsBuildScriptWarning.
   ///
   /// In zh, this message translates to:
-  /// **'脚本将以 DSH 权限在{host}运行，可读写文件和联网。\n\n仅在你信任此插件时允许。'**
+  /// **'这些包要在{host}运行脚本，可读写文件和联网。只对信任的插件允许。'**
   String pluginsBuildScriptWarning(String host);
 
   /// No description provided for @pluginsThisDevice.
@@ -44882,7 +44792,7 @@ abstract class L10n {
   /// No description provided for @pluginsUninstallExplanation.
   ///
   /// In zh, this message translates to:
-  /// **'将从{host}移除该插件，数据和设置会保留。'**
+  /// **'会从{host}移除，数据和设置保留。'**
   String pluginsUninstallExplanation(String host);
 
   /// No description provided for @pluginsThisHost.
@@ -45128,7 +45038,7 @@ abstract class L10n {
   /// No description provided for @pluginsRequiresDshVersion.
   ///
   /// In zh, this message translates to:
-  /// **'需要 DSH {requiredVersion}，当前 {currentVersion}，未加载'**
+  /// **'未加载：需要 DSH {requiredVersion}，当前 {currentVersion}'**
   String pluginsRequiresDshVersion(String requiredVersion, String currentVersion);
 
   /// No description provided for @pluginsLoadFailure.
@@ -45188,13 +45098,13 @@ abstract class L10n {
   /// No description provided for @pluginsRemoteNativeHint.
   ///
   /// In zh, this message translates to:
-  /// **'通过 DSH Remote 连接时，聊天里不显示主机插件的原生按钮和子代理状态。可在主机上打开桌面版查看。'**
+  /// **'远程连接时，聊天里看不到插件按钮和子代理状态，可在主机的桌面版查看。'**
   String get pluginsRemoteNativeHint;
 
   /// No description provided for @pluginsRelayToggleOnly.
   ///
   /// In zh, this message translates to:
-  /// **'{host} · 经中转只能开关，安装请在那台电脑上进行'**
+  /// **'{host} · 这里只能开关，安装请到那台电脑上'**
   String pluginsRelayToggleOnly(String host);
 
   /// No description provided for @pluginsInstallThisPhone.
@@ -45626,7 +45536,7 @@ abstract class L10n {
   /// No description provided for @pluginsNotificationSettingsFailed.
   ///
   /// In zh, this message translates to:
-  /// **'打不开系统设置，请前往「设置 › 应用 › DSH Go › 通知」开启'**
+  /// **'打不开系统设置。请到「设置 › 应用 › DSH Go › 通知」开启'**
   String get pluginsNotificationSettingsFailed;
 
   /// No description provided for @pluginsSystemNotificationsOff.
@@ -45758,7 +45668,7 @@ abstract class L10n {
   /// No description provided for @pluginsRemoteAlertsRequirement.
   ///
   /// In zh, this message translates to:
-  /// **'接收远程主机提醒，需保持 App 运行且在线'**
+  /// **'App 在后台运行并联网时才能收到'**
   String get pluginsRemoteAlertsRequirement;
 
   /// No description provided for @pluginsTurnComplete.
@@ -46226,13 +46136,13 @@ abstract class L10n {
   /// No description provided for @pluginsUpdateCurrentWarning.
   ///
   /// In zh, this message translates to:
-  /// **'更新会先卸载当前版本，再装 {to}。\n\n若安装失败，插件会被移除，需手动重装。'**
+  /// **'会先卸载当前版本，再装 {to}。安装失败的话需要手动重装。'**
   String pluginsUpdateCurrentWarning(String to);
 
   /// No description provided for @pluginsUpdateVersionWarning.
   ///
   /// In zh, this message translates to:
-  /// **'更新会先卸载 {from}，再装 {to}。\n\n若安装失败，插件会被移除，需手动重装。'**
+  /// **'会先卸载 {from}，再装 {to}。安装失败的话需要手动重装。'**
   String pluginsUpdateVersionWarning(String from, String to);
 
   /// No description provided for @pluginsUninstalledRestartLocal.
@@ -46286,31 +46196,31 @@ abstract class L10n {
   /// No description provided for @pluginsRelayCommandInstruction.
   ///
   /// In zh, this message translates to:
-  /// **'经 DSH Remote 中转时仅支持开关插件，请在{host}终端运行：'**
+  /// **'在{host}的终端运行：'**
   String pluginsRelayCommandInstruction(String host);
 
   /// No description provided for @pluginsPermissionLocalThirdParty.
   ///
   /// In zh, this message translates to:
-  /// **'插件以 DSH 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n由第三方提供，DSH 官方未审核。'**
+  /// **'插件不受沙箱限制：可读写文件、执行命令、读取 API Key和已授权的手机存储。\n第三方插件，未经 DSH 审核。'**
   String get pluginsPermissionLocalThirdParty;
 
   /// No description provided for @pluginsPermissionLocalTrusted.
   ///
   /// In zh, this message translates to:
-  /// **'插件以 DSH 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n请只安装你信任的插件。'**
+  /// **'插件不受沙箱限制：可读写文件、执行命令、读取 API Key和已授权的手机存储。\n只安装你信任的插件。'**
   String get pluginsPermissionLocalTrusted;
 
   /// No description provided for @pluginsPermissionRemoteThirdParty.
   ///
   /// In zh, this message translates to:
-  /// **'插件以 DSH 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n由第三方提供，DSH 官方未审核。'**
+  /// **'插件不受沙箱限制：可读写文件、执行命令、读取 API Key。\n第三方插件，未经 DSH 审核。'**
   String get pluginsPermissionRemoteThirdParty;
 
   /// No description provided for @pluginsPermissionRemoteTrusted.
   ///
   /// In zh, this message translates to:
-  /// **'插件以 DSH 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n请只安装你信任的插件。'**
+  /// **'插件不受沙箱限制：可读写文件、执行命令、读取 API Key。\n只安装你信任的插件。'**
   String get pluginsPermissionRemoteTrusted;
 
   /// No description provided for @pluginsSelectedQrCount.
@@ -46394,7 +46304,7 @@ abstract class L10n {
   /// No description provided for @pluginsLoadNoRuntimeDetail.
   ///
   /// In zh, this message translates to:
-  /// **'主机未返回运行时错误详情，请查看引擎日志。'**
+  /// **'没有错误详情，请查看引擎日志。'**
   String get pluginsLoadNoRuntimeDetail;
 
   /// No description provided for @pluginsLoadRemoteLogs.
@@ -46484,13 +46394,13 @@ abstract class L10n {
   /// No description provided for @connectorsEntrySubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'官方连接器的账号，和主机上的 MCP 服务器'**
+  /// **'官方连接器和 MCP 服务器'**
   String get connectorsEntrySubtitle;
 
   /// No description provided for @connectorsHint.
   ///
   /// In zh, this message translates to:
-  /// **'飞书、钉钉这些官方连接器，和主机上运行的 MCP 服务器。点开一个连接器登录它的账号。'**
+  /// **'官方连接器和 MCP 服务器，点开即可登录'**
   String get connectorsHint;
 
   /// No description provided for @connectorsAccounts.
@@ -46514,7 +46424,7 @@ abstract class L10n {
   /// No description provided for @connectorsEmptyHint.
   ///
   /// In zh, this message translates to:
-  /// **'在插件里打开飞书、钉钉、Notion 这类官方连接器，或在主机配置里加 MCP 服务器'**
+  /// **'在「插件」里打开飞书、钉钉、Notion 等官方连接器'**
   String get connectorsEmptyHint;
 
   /// No description provided for @connectorsFailed.
@@ -46622,7 +46532,7 @@ abstract class L10n {
   /// No description provided for @pluginsRemoteRestartHelp.
   ///
   /// In zh, this message translates to:
-  /// **'此 DSH 不由本应用托管，应用不会自动重启它。请先保存工作并确认无人使用。\n\n桌面端请完全退出并重新打开。若从终端启动，请在原终端按 Ctrl+C，等进程退出后重新执行原命令（如 dsh web），保留原参数。若由系统服务管理，请在服务管理器中重启对应服务。\n\n主机恢复后再重新连接。'**
+  /// **'先保存工作，确认没人在用，再到主机上重启 DSH：\n\n桌面版：完全退出后重新打开\n终端：按 Ctrl+C 退出，再运行原来的命令（如 dsh web）\n系统服务：在服务管理器里重启'**
   String get pluginsRemoteRestartHelp;
 
   /// No description provided for @pluginsRestartPending.
@@ -52184,7 +52094,7 @@ abstract class L10n {
   /// No description provided for @rootTerminalRevokedBody.
   ///
   /// In zh, this message translates to:
-  /// **'Root 插件已停用或卸载，或引擎进入了安全模式，所有 Root 进程都已结束。重新启用 Root 插件后再打开。'**
+  /// **'所有 Root 进程都已结束。重新启用 Root 插件后可再打开。'**
   String get rootTerminalRevokedBody;
 
   /// No description provided for @rootTerminalDenied.
@@ -52274,7 +52184,7 @@ abstract class L10n {
   /// No description provided for @rootSettingsBridgeHint.
   ///
   /// In zh, this message translates to:
-  /// **'关闭后插件发不出任何 Root 请求；打开时每个请求仍按上面的方式确认。'**
+  /// **'关闭后，插件不能发起 Root 请求'**
   String get rootSettingsBridgeHint;
 
   /// No description provided for @rootSettingsOpenTerminal.
@@ -52310,7 +52220,7 @@ abstract class L10n {
   /// No description provided for @rootAuthorizeRiskBody.
   ///
   /// In zh, this message translates to:
-  /// **'Root 管理器会接着请求授权。授权后，已启用的 Root 插件能以 UID 0 读写系统文件、执行命令，每次仍按你设的方式确认。'**
+  /// **'已启用的 Root 插件将能读写系统文件、执行任意命令，并按你设的方式确认。'**
   String get rootAuthorizeRiskBody;
 
   /// No description provided for @rootAuthorizeRiskAction.
@@ -52328,7 +52238,7 @@ abstract class L10n {
   /// No description provided for @rootPolicyRiskBody.
   ///
   /// In zh, this message translates to:
-  /// **'插件的部分 Root 操作将不再逐条询问你，误操作可能改坏系统或泄露数据。随时可以改回每次都确认。'**
+  /// **'部分 Root 操作不再问你，可能改坏系统或泄露数据。'**
   String get rootPolicyRiskBody;
 
   /// No description provided for @rootPolicyRiskAction.
@@ -52346,7 +52256,7 @@ abstract class L10n {
   /// No description provided for @rootTerminalRiskBody.
   ///
   /// In zh, this message translates to:
-  /// **'这是本机的 UID 0 终端，不在沙箱里。输入的每条命令都直接作用于系统，可能让手机无法启动。'**
+  /// **'每条命令都直接作用于系统，改错可能让手机无法启动。'**
   String get rootTerminalRiskBody;
 
   /// No description provided for @rootTerminalRiskAction.
@@ -52382,7 +52292,7 @@ abstract class L10n {
   /// No description provided for @selfUpdateRootRiskBody.
   ///
   /// In zh, this message translates to:
-  /// **'将以 UID 0 直接安装这个已校验签名的更新，不再弹出系统安装确认。Root 管理器可能会先请求授权。'**
+  /// **'更新会直接安装，系统不再弹出确认。'**
   String get selfUpdateRootRiskBody;
 
   /// No description provided for @selfUpdateRootRiskAction.
@@ -52400,7 +52310,7 @@ abstract class L10n {
   /// No description provided for @androidShellErrorRootPluginRequired.
   ///
   /// In zh, this message translates to:
-  /// **'Root 插件已停用或卸载。重新启用它，或切回 Shizuku / ADB。'**
+  /// **'Root 插件没有启用。启用它，或改用 Shizuku / ADB。'**
   String get androidShellErrorRootPluginRequired;
 
   /// No description provided for @androidShellErrorRootCancelled.
@@ -52418,7 +52328,7 @@ abstract class L10n {
   /// No description provided for @androidShellRootHint.
   ///
   /// In zh, this message translates to:
-  /// **'Root 通道以 UID 0 执行命令。仅在本机启用 Root 插件后可用，屏幕免确认不适用。'**
+  /// **'命令以 Root 身份执行，需要启用 Root 插件。'**
   String get androidShellRootHint;
 
   /// No description provided for @androidShellConnectRoot.
@@ -52439,52 +52349,46 @@ abstract class L10n {
   /// **'Root'**
   String get selfUpdateRoot;
 
-  /// No description provided for @selfUpdateSecurityNoteRoot.
-  ///
-  /// In zh, this message translates to:
-  /// **'所有方式都受签名和系统安全策略限制，不保证跳过扫描。Root 路线由已启用的 Root 插件提供，失败也不会自动换路线。'**
-  String get selfUpdateSecurityNoteRoot;
-
   /// No description provided for @selfUpdateRootHint.
   ///
   /// In zh, this message translates to:
-  /// **'仅以 UID 0 安装校验通过的本应用更新，Root 管理器可能会请求授权。'**
+  /// **'用 Root 直接安装，不弹系统确认'**
   String get selfUpdateRootHint;
 
   /// No description provided for @phoneRuntimeUpgradeBase.
   ///
   /// In zh, this message translates to:
-  /// **'无法确认新引擎与现有 Linux 环境兼容，更新已暂停。\n\n请先完整备份，再联系维护者检查环境和迁移方式。请勿直接重置或卸载应用。'**
+  /// **'现有 Linux 环境可能不兼容新引擎，更新已暂停。先备份，再联系维护者；不要重置或卸载。'**
   String get phoneRuntimeUpgradeBase;
 
   /// No description provided for @phoneRuntimeUpgradeManifest.
   ///
   /// In zh, this message translates to:
-  /// **'运行时更新清单校验失败，更新已暂停，原环境完好。请核对安装包并联系维护者，不要重置环境。'**
+  /// **'更新校验失败，已暂停，原环境完好。重新下载官方安装包再试，不要重置。'**
   String get phoneRuntimeUpgradeManifest;
 
   /// No description provided for @phoneRuntimeArchiveExtract.
   ///
   /// In zh, this message translates to:
-  /// **'内置运行环境解压失败。请从官方发布页重新下载安装包并覆盖安装。无需卸载应用或重置环境。'**
+  /// **'运行环境解压失败。从官方发布页重新下载并覆盖安装，不用卸载或重置。'**
   String get phoneRuntimeArchiveExtract;
 
   /// No description provided for @phoneRuntimeUpgradeInterrupted.
   ///
   /// In zh, this message translates to:
-  /// **'运行时升级中途断了，数据和恢复现场都在。请重新安装试试；还不行就导出诊断联系维护者，别重置或删恢复目录。'**
+  /// **'升级中途断了，数据都在。重新安装试试；不行就导出诊断联系维护者，不要重置。'**
   String get phoneRuntimeUpgradeInterrupted;
 
   /// No description provided for @phoneRuntimeUpgradeSymlink.
   ///
   /// In zh, this message translates to:
-  /// **'检测到系统路径被自定义软链替换，已暂停更新以防出错，原环境完好。请先备份再联系维护者。'**
+  /// **'有系统目录被改成了软链接，更新已暂停，原环境完好。先备份，再联系维护者。'**
   String get phoneRuntimeUpgradeSymlink;
 
   /// No description provided for @phoneRuntimeUpgradeRunning.
   ///
   /// In zh, this message translates to:
-  /// **'旧引擎或后台进程还没完全停下，更新未开始。先停掉本机引擎等它清完再试，不用重置环境。'**
+  /// **'旧引擎还没停下，更新未开始。先停掉本机引擎再试。'**
   String get phoneRuntimeUpgradeRunning;
 
   /// No description provided for @schemaDocumentationTitle.
@@ -56768,7 +56672,7 @@ abstract class L10n {
   /// No description provided for @skydiveHintForbidden.
   ///
   /// In zh, this message translates to:
-  /// **'服务器拒绝了连接（403）。可能与客户端版本、账号权限或所在地区有关。'**
+  /// **'服务器拒绝连接（403）。检查账号权限、所在地区和 App 版本。'**
   String get skydiveHintForbidden;
 
   /// No description provided for @skydiveHintAuth.
@@ -56840,13 +56744,13 @@ abstract class L10n {
   /// No description provided for @skydiveInvalidGateway.
   ///
   /// In zh, this message translates to:
-  /// **'请检查 HTTPS 地址、独立 API Key 和模型 ID。地址不能带账号或查询参数，模型 ID 限小写字母、数字、短横线和下划线。'**
+  /// **'检查地址、API Key 和模型 ID。地址要以 https:// 开头，不带账号或参数；模型 ID 只用小写字母、数字、- 和 _。'**
   String get skydiveInvalidGateway;
 
   /// No description provided for @skydiveGatewayConsent.
   ///
   /// In zh, this message translates to:
-  /// **'此服务能接收所选屏幕、任务内容和启用的麦克风音频，并可请求操作手机。优先使用 Skydive 的手机任务也会连接它。请只启用可信的服务。'**
+  /// **'它会收到所选屏幕、任务内容和麦克风声音，并能操作手机。优先使用 Skydive 的任务也会发给它，只启用你信任的服务。'**
   String get skydiveGatewayConsent;
 
   /// No description provided for @skydiveGatewayTrust.
@@ -56876,7 +56780,7 @@ abstract class L10n {
   /// No description provided for @skydiveGatewayProtocol.
   ///
   /// In zh, this message translates to:
-  /// **'此地址未返回兼容 Skydive 的 WebRTC 会话，请检查地址和 H.264 支持。'**
+  /// **'这个地址不是兼容 Skydive 的服务，检查一下地址。'**
   String get skydiveGatewayProtocol;
 
   /// No description provided for @skydiveGatewayAuth.
@@ -56884,6 +56788,18 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'服务拒绝了 API Key，请检查密钥和访问权限。'**
   String get skydiveGatewayAuth;
+
+  /// No description provided for @skydiveEntryHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'ChatGPT 实时看屏，帮你操作'**
+  String get skydiveEntryHint;
+
+  /// No description provided for @skydiveExperimental.
+  ///
+  /// In zh, this message translates to:
+  /// **'实验'**
+  String get skydiveExperimental;
 
   /// No description provided for @slimTitle.
   ///
@@ -61310,7 +61226,7 @@ abstract class L10n {
   /// No description provided for @systemActionsOnScreenBody.
   ///
   /// In zh, this message translates to:
-  /// **'系统限制后台执行这些操作。AI 打开别的应用后，需等你切回 DSH Go 才能继续。'**
+  /// **'AI 打开别的应用后，要等你回到 DSH Go 才能继续。'**
   String get systemActionsOnScreenBody;
 
   /// No description provided for @systemActionsCanTitle.
@@ -61418,7 +61334,7 @@ abstract class L10n {
   /// No description provided for @systemActionsCannotOtherHint.
   ///
   /// In zh, this message translates to:
-  /// **'无可靠系统接口，AI 会直接提示不支持'**
+  /// **'系统没有开放接口，AI 会直接告诉你'**
   String get systemActionsCannotOtherHint;
 
   /// No description provided for @systemActionsConfirmTitle.
@@ -61436,13 +61352,13 @@ abstract class L10n {
   /// No description provided for @systemActionsConfirmHint.
   ///
   /// In zh, this message translates to:
-  /// **'跟随对话权限：默认每次询问，「完全权限」下不问'**
+  /// **'每次先问你，「完全权限」的对话除外'**
   String get systemActionsConfirmHint;
 
   /// No description provided for @systemActionsPermissionNote.
   ///
   /// In zh, this message translates to:
-  /// **'系统操作共用此处权限：「完全权限」时不询问，其余情况每次先问你。'**
+  /// **'每次操作先问你，「完全权限」的对话除外。'**
   String get systemActionsPermissionNote;
 
   /// No description provided for @systemActionsLogHint.
@@ -61502,7 +61418,7 @@ abstract class L10n {
   /// No description provided for @systemActionsDisclosureWhatBody.
   ///
   /// In zh, this message translates to:
-  /// **'打开应用/链接及日历、拨号、分享、导航页，发通知、写剪贴板，或把步骤交还给你。\n\n若当前版本支持系统提醒，还可设闹钟和计时器。'**
+  /// **'打开应用、链接和日历、拨号、分享、导航页，发通知、写剪贴板。部分版本还能设闹钟和计时器。'**
   String get systemActionsDisclosureWhatBody;
 
   /// No description provided for @systemActionsDisclosureWhenTitle.
@@ -61514,7 +61430,7 @@ abstract class L10n {
   /// No description provided for @systemActionsDisclosureWhenBody.
   ///
   /// In zh, this message translates to:
-  /// **'仅在对话需要且 DSH Go 位于前台时执行。默认每次询问，「完全权限」对话除外。'**
+  /// **'对话需要且 DSH Go 在屏幕上时。默认每次先问你，「完全权限」的对话除外。'**
   String get systemActionsDisclosureWhenBody;
 
   /// No description provided for @systemActionsDisclosureWhoTitle.
@@ -61538,7 +61454,7 @@ abstract class L10n {
   /// No description provided for @systemActionsDisclosureNeverBody.
   ///
   /// In zh, this message translates to:
-  /// **'不看屏幕、不点按其他应用、不读剪贴板；拨号、分享、建日程的最后一步由你确认。'**
+  /// **'不看屏幕，不点其他应用，不读剪贴板。拨号、分享和建日程由你最后确认。'**
   String get systemActionsDisclosureNeverBody;
 
   /// No description provided for @systemActionsDisclosureStopTitle.
@@ -61562,7 +61478,7 @@ abstract class L10n {
   /// No description provided for @systemActionsHandoffNote.
   ///
   /// In zh, this message translates to:
-  /// **'处理完切回 DSH Go 点「继续」。「继续」仅代表你已确认，AI 看不到其他应用里的操作。'**
+  /// **'做完后回到 DSH Go 点「继续」。AI 看不到你在其他应用里做了什么。'**
   String get systemActionsHandoffNote;
 
   /// No description provided for @systemActionsHandoffFailed.
@@ -61574,25 +61490,25 @@ abstract class L10n {
   /// No description provided for @systemActionsResultOpened.
   ///
   /// In zh, this message translates to:
-  /// **'已打开界面，但无法确认后续是否办完。'**
+  /// **'已打开，后面的步骤由你完成'**
   String get systemActionsResultOpened;
 
   /// No description provided for @systemActionsResultContinued.
   ///
   /// In zh, this message translates to:
-  /// **'你点了「继续」——仅表示你已确认，不代表其他应用里的步骤已完成。'**
+  /// **'你点了「继续」'**
   String get systemActionsResultContinued;
 
   /// No description provided for @systemActionsResultNotified.
   ///
   /// In zh, this message translates to:
-  /// **'通知已发出，不确定你有没有看到。'**
+  /// **'通知已发出'**
   String get systemActionsResultNotified;
 
   /// No description provided for @systemActionsResultReminder.
   ///
   /// In zh, this message translates to:
-  /// **'已交给系统提醒，到点由系统触发，不会唤醒引擎。'**
+  /// **'已交给系统，到点会提醒你'**
   String get systemActionsResultReminder;
 
   /// No description provided for @systemActionsResultClipboard.
@@ -61604,7 +61520,7 @@ abstract class L10n {
   /// No description provided for @systemActionsResultUnknownDetail.
   ///
   /// In zh, this message translates to:
-  /// **'调用可能已发出但结果未知。不会自动重试，请自行确认实际状态。'**
+  /// **'可能已经执行，请自己确认一下，不会自动重试。'**
   String get systemActionsResultUnknownDetail;
 
   /// No description provided for @systemActionsResultUnsupported.
@@ -61622,7 +61538,7 @@ abstract class L10n {
   /// No description provided for @systemActionsResultUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'系统操作未开或暂连不上，未执行。请到「设置 → 系统操作」查看。'**
+  /// **'系统操作没有开启或暂时不可用，没有执行。到「设置 → 系统操作」看看。'**
   String get systemActionsResultUnavailable;
 
   /// No description provided for @systemActionsResultStopped.
@@ -74560,7 +74476,7 @@ abstract class L10n {
   /// No description provided for @workshopInstalledWithdrawn.
   ///
   /// In zh, this message translates to:
-  /// **'你装的这个版本已经被撤回。它还能用；有新版本就更新，没有的话建议卸载。'**
+  /// **'这个版本已撤回，还能用。有新版就更新，没有就建议卸载。'**
   String get workshopInstalledWithdrawn;
 
   /// No description provided for @workshopPhasePreparing.
@@ -74668,7 +74584,7 @@ abstract class L10n {
   /// No description provided for @workshopThemePreviewApplyHint.
   ///
   /// In zh, this message translates to:
-  /// **'仅内存试看，不写入主题库；关闭预览自动还原。'**
+  /// **'只是试看，关闭后自动还原'**
   String get workshopThemePreviewApplyHint;
 
   /// No description provided for @workshopThemePreviewStop.
@@ -74716,7 +74632,7 @@ abstract class L10n {
   /// No description provided for @workshopReplaceMessage.
   ///
   /// In zh, this message translates to:
-  /// **'本机已有非本工坊条目安装的同名资源。\n\n继续将用「{title}」覆盖它，且无法恢复。'**
+  /// **'本机有一个同名的，会被「{title}」覆盖，不能恢复。'**
   String workshopReplaceMessage(String title);
 
   /// No description provided for @workshopReplaceConfirm.
@@ -74752,7 +74668,7 @@ abstract class L10n {
   /// No description provided for @workshopErrorCapacity.
   ///
   /// In zh, this message translates to:
-  /// **'工坊服务器容量已满，需要维护者处理。请等容量恢复后再试。'**
+  /// **'工坊服务器满了，过些时候再试。'**
   String get workshopErrorCapacity;
 
   /// No description provided for @workshopErrorRateLimited.
@@ -74770,7 +74686,7 @@ abstract class L10n {
   /// No description provided for @workshopErrorCatalogRollback.
   ///
   /// In zh, this message translates to:
-  /// **'新目录比本机缓存更旧，或缺少下架记录，已保留原目录。'**
+  /// **'收到的目录比现在的旧，已保留原目录。'**
   String get workshopErrorCatalogRollback;
 
   /// No description provided for @workshopErrorBadData.
@@ -74848,13 +74764,13 @@ abstract class L10n {
   /// No description provided for @workshopErrorRuntimeMissing.
   ///
   /// In zh, this message translates to:
-  /// **'请先在「伙伴小屋」邀请一位角色，再安装其他伙伴。'**
+  /// **'先在「伙伴小屋」邀请一位角色，再来安装。'**
   String get workshopErrorRuntimeMissing;
 
   /// No description provided for @workshopErrorReadersBusy.
   ///
   /// In zh, this message translates to:
-  /// **'她正在使用中，先退出「伙伴小屋」或关闭悬浮窗再试。'**
+  /// **'她正在使用中。退出「伙伴小屋」或关闭悬浮窗后再试。'**
   String get workshopErrorReadersBusy;
 
   /// No description provided for @workshopErrorInstallRecord.
@@ -74944,7 +74860,7 @@ abstract class L10n {
   /// No description provided for @workshopDisclosureLead.
   ///
   /// In zh, this message translates to:
-  /// **'投稿、管理投稿或举报需确认身份。你的 GitHub 登录凭据会发给下方工坊服务，由它向 GitHub 核对账号。'**
+  /// **'工坊要确认你是谁。你的 GitHub 登录凭据会发给下面的工坊服务，由它向 GitHub 核对。'**
   String get workshopDisclosureLead;
 
   /// No description provided for @workshopDisclosureWorker.
@@ -74962,13 +74878,13 @@ abstract class L10n {
   /// No description provided for @workshopDisclosureUse.
   ///
   /// In zh, this message translates to:
-  /// **'仅在投稿、管理投稿和举报时附带，工坊只用来向 GitHub 核验身份，不会保存。'**
+  /// **'投稿、管理投稿和举报时发送，工坊不会保存。'**
   String get workshopDisclosureUse;
 
   /// No description provided for @workshopDisclosureKept.
   ///
   /// In zh, this message translates to:
-  /// **'凭据仅存于本机，同时记录你已同意上述两个地址；若任一地址变动会重新确认。'**
+  /// **'凭据存在本机。上面的地址变了会再问你。'**
   String get workshopDisclosureKept;
 
   /// No description provided for @workshopDisclosureStale.
@@ -74992,7 +74908,7 @@ abstract class L10n {
   /// No description provided for @workshopDisclosureUnsaved.
   ///
   /// In zh, this message translates to:
-  /// **'这次同意已经生效，但没能记在本机，下次可能再问一遍。'**
+  /// **'这次同意有效，但没能记住，下次会再问。'**
   String get workshopDisclosureUnsaved;
 
   /// No description provided for @workshopSignInTitle.
@@ -75004,7 +74920,7 @@ abstract class L10n {
   /// No description provided for @workshopSignInLead.
   ///
   /// In zh, this message translates to:
-  /// **'工坊用 GitHub 识别作者。本次授权仅读取公开资料（用户名和账号 ID），不会访问你的仓库。'**
+  /// **'工坊用 GitHub 识别作者，只读取你的公开资料。'**
   String get workshopSignInLead;
 
   /// No description provided for @workshopSignInPreparing.
@@ -75016,7 +74932,7 @@ abstract class L10n {
   /// No description provided for @workshopSignInSteps.
   ///
   /// In zh, this message translates to:
-  /// **'在 GitHub 验证页输入验证码并授权，再回到这里。'**
+  /// **'在 GitHub 输入验证码并授权，再回到这里'**
   String get workshopSignInSteps;
 
   /// No description provided for @workshopSignInOpen.
@@ -75082,7 +74998,7 @@ abstract class L10n {
   /// No description provided for @workshopAccountSignedOut.
   ///
   /// In zh, this message translates to:
-  /// **'已退出。如需彻底撤销授权，请前往 GitHub 设置中的「Applications」移除。'**
+  /// **'已退出。要彻底撤销授权，去 GitHub 设置的「Applications」移除。'**
   String get workshopAccountSignedOut;
 
   /// No description provided for @workshopAccountSignOutFailed.
@@ -75424,7 +75340,7 @@ abstract class L10n {
   /// No description provided for @workshopMineConsentMessage.
   ///
   /// In zh, this message translates to:
-  /// **'工坊要用你的 GitHub 登录凭据核对身份，同意后才能看到自己的投稿。'**
+  /// **'需要把 GitHub 登录凭据发给工坊核对身份，同意后才能看到投稿。'**
   String get workshopMineConsentMessage;
 
   /// No description provided for @workshopMineConsentAction.
@@ -75514,13 +75430,13 @@ abstract class L10n {
   /// No description provided for @workshopMineAboutPending.
   ///
   /// In zh, this message translates to:
-  /// **'已经提交，正在等审核。通过后会出现在「发现」里。'**
+  /// **'正在等审核，通过后会出现在「发现」里。'**
   String get workshopMineAboutPending;
 
   /// No description provided for @workshopMineAboutApproved.
   ///
   /// In zh, this message translates to:
-  /// **'审核通过了。现在是否公开，以「发现」里看到的为准。'**
+  /// **'审核通过，上架情况看「发现」。'**
   String get workshopMineAboutApproved;
 
   /// No description provided for @workshopMineAboutRejected.
@@ -75532,7 +75448,7 @@ abstract class L10n {
   /// No description provided for @workshopMineAboutWithdrawn.
   ///
   /// In zh, this message translates to:
-  /// **'撤回后无法恢复。工坊服务端保留这条记录用于审计，不能删除。你可以在「全部」列表中隐藏已撤回的投稿。'**
+  /// **'已撤回，不能恢复。工坊会保留这条记录，你可以在「全部」里隐藏。'**
   String get workshopMineAboutWithdrawn;
 
   /// No description provided for @workshopMineHideWithdrawn.
@@ -75616,7 +75532,7 @@ abstract class L10n {
   /// No description provided for @workshopMineWithdrawConfirmMessage.
   ///
   /// In zh, this message translates to:
-  /// **'撤回后不能恢复。如果「{title}」已经公开，所有人都不能再下载这个版本，同一个版本号也不能重新发布。'**
+  /// **'「{title}」会下架，别人不能再下载这个版本，也不能用同一版本号重发。撤回后不能恢复。'**
   String workshopMineWithdrawConfirmMessage(String title);
 
   /// No description provided for @workshopMineWithdrawConfirm.
@@ -75640,7 +75556,7 @@ abstract class L10n {
   /// No description provided for @workshopMineWithdrawUnknown.
   ///
   /// In zh, this message translates to:
-  /// **'不确定有没有撤回成功。先查询结果，不要重复撤回。'**
+  /// **'不确定撤回是否成功，先查询结果。'**
   String get workshopMineWithdrawUnknown;
 
   /// No description provided for @workshopMineWithdrawQuery.
@@ -75706,7 +75622,7 @@ abstract class L10n {
   /// No description provided for @workshopReportNote.
   ///
   /// In zh, this message translates to:
-  /// **'审核员会查看这条举报。作品不会因为举报自动下架。'**
+  /// **'审核员会查看，作品不会自动下架。'**
   String get workshopReportNote;
 
   /// No description provided for @workshopReportSubmit.
@@ -75742,7 +75658,7 @@ abstract class L10n {
   /// No description provided for @workshopReportConsentMessage.
   ///
   /// In zh, this message translates to:
-  /// **'工坊要用你的 GitHub 登录凭据核对身份，同意后才能举报。'**
+  /// **'需要把 GitHub 登录凭据发给工坊核对身份，同意后才能举报。'**
   String get workshopReportConsentMessage;
 
   /// No description provided for @workshopReportUnknownTitle.
@@ -75754,7 +75670,7 @@ abstract class L10n {
   /// No description provided for @workshopReportUnknownMessage.
   ///
   /// In zh, this message translates to:
-  /// **'上一次举报可能已经收到，也可能没有，现在查不到结果。再发一次可能变成重复举报。'**
+  /// **'上次举报可能已经送达，但查不到结果。再发一次可能重复。'**
   String get workshopReportUnknownMessage;
 
   /// No description provided for @workshopReportUnknownOther.
@@ -75820,7 +75736,7 @@ abstract class L10n {
   /// No description provided for @workshopPublishCheckLocked.
   ///
   /// In zh, this message translates to:
-  /// **'为防止重复投稿，需先读出上次记录才能继续。'**
+  /// **'先读出上次的记录，避免重复投稿。'**
   String get workshopPublishCheckLocked;
 
   /// No description provided for @workshopPublishWaitingPrevious.
@@ -75850,7 +75766,7 @@ abstract class L10n {
   /// No description provided for @workshopPublishSourcesEmptyMessage.
   ///
   /// In zh, this message translates to:
-  /// **'可以投稿本机的主题、像素宠物或伙伴，也可以直接选择 ZIP。'**
+  /// **'做好主题、宠物或伙伴后再来，也可以直接选 ZIP'**
   String get workshopPublishSourcesEmptyMessage;
 
   /// No description provided for @workshopPublishFromFile.
@@ -75982,7 +75898,7 @@ abstract class L10n {
   /// No description provided for @workshopPublishSourceHelper.
   ///
   /// In zh, this message translates to:
-  /// **'选填，留空就用你的 GitHub 主页；以 https:// 开头'**
+  /// **'选填，https:// 开头，留空用 GitHub 主页'**
   String get workshopPublishSourceHelper;
 
   /// No description provided for @workshopPublishSectionAbout.
@@ -76174,7 +76090,7 @@ abstract class L10n {
   /// No description provided for @workshopPublishApprovedMessage.
   ///
   /// In zh, this message translates to:
-  /// **'是否已上架，请以「发现」页为准。'**
+  /// **'上架情况看「发现」。'**
   String get workshopPublishApprovedMessage;
 
   /// No description provided for @workshopPublishRejectedTitle.
@@ -76228,7 +76144,7 @@ abstract class L10n {
   /// No description provided for @workshopPublishPendingMessage.
   ///
   /// In zh, this message translates to:
-  /// **'本机没有保存到确认结果，暂时无法判断工坊是否已收到。继续投稿会核对原来的投稿，未完成时接着提交。'**
+  /// **'不确定工坊有没有收到。继续会先核对原来的投稿，没交完就接着交。'**
   String get workshopPublishPendingMessage;
 
   /// No description provided for @workshopPublishLocalStart.
@@ -76240,19 +76156,19 @@ abstract class L10n {
   /// No description provided for @workshopPublishCapacityUnknown.
   ///
   /// In zh, this message translates to:
-  /// **'工坊服务器容量已满，需要维护者处理。请保留这条记录，等容量恢复后在这里查询结果，沿用原投稿，避免重复提交。'**
+  /// **'工坊服务器满了。留着这条记录，恢复后在这里查询结果，避免重复投稿。'**
   String get workshopPublishCapacityUnknown;
 
   /// No description provided for @workshopPublishPendingLocked.
   ///
   /// In zh, this message translates to:
-  /// **'本次内容已锁定，暂时不能修改或更换；问题解决后可继续提交。'**
+  /// **'内容已锁定，不能修改。问题解决后可继续提交。'**
   String get workshopPublishPendingLocked;
 
   /// No description provided for @workshopPublishPendingUnsent.
   ///
   /// In zh, this message translates to:
-  /// **'这次还没有发出去。问题解决后可继续提交，也可返回修改资料或重选。'**
+  /// **'还没发出去。可以稍后继续，或返回修改、重选。'**
   String get workshopPublishPendingUnsent;
 
   /// No description provided for @workshopPublishEditUnsent.
@@ -76270,7 +76186,7 @@ abstract class L10n {
   /// No description provided for @workshopPublishUnknownMessage.
   ///
   /// In zh, this message translates to:
-  /// **'工坊暂未响应，结果未知。\n\n点「查看结果」会查询同一份投稿：已收到不会重复，未完成则继续提交。'**
+  /// **'工坊没有回应。点「查看结果」会核对这份投稿，没交完就接着交，不会重复。'**
   String get workshopPublishUnknownMessage;
 
   /// No description provided for @workshopPublishContinue.
@@ -76366,7 +76282,7 @@ abstract class L10n {
   /// No description provided for @workshopPublishCoverHelper.
   ///
   /// In zh, this message translates to:
-  /// **'支持 JPEG、PNG、WebP 等，上传前自动缩小。不选就显示名字的第一个字。'**
+  /// **'不选就用名字的第一个字'**
   String get workshopPublishCoverHelper;
 
   /// No description provided for @workshopPublishCoverGenerating.
@@ -76432,13 +76348,13 @@ abstract class L10n {
   /// No description provided for @workshopPublishErrorPreviewPet.
   ///
   /// In zh, this message translates to:
-  /// **'这只宠物的画面超过 512 像素，做不了预览图。关掉预览图可以照常投稿。'**
+  /// **'这只宠物画面太大（超过 512 像素），请关掉预览图再投。'**
   String get workshopPublishErrorPreviewPet;
 
   /// No description provided for @workshopPublishErrorPreviewConflict.
   ///
   /// In zh, this message translates to:
-  /// **'伙伴包里已有 preview.png，无法再添加封面。移除封面即可正常投稿。'**
+  /// **'伙伴包里已有 preview.png，请移除封面再投。'**
   String get workshopPublishErrorPreviewConflict;
 
   /// No description provided for @workshopPublishErrorPreviewMissing.
@@ -76450,7 +76366,7 @@ abstract class L10n {
   /// No description provided for @workshopPublishErrorPreviewUnsupported.
   ///
   /// In zh, this message translates to:
-  /// **'这个工坊现在不收预览图。去掉预览图可以照常投稿。'**
+  /// **'工坊暂不支持预览图，请去掉再投。'**
   String get workshopPublishErrorPreviewUnsupported;
 
   /// No description provided for @workshopPublishLetGo.
@@ -76468,25 +76384,25 @@ abstract class L10n {
   /// No description provided for @workshopPublishLetGoAccount.
   ///
   /// In zh, this message translates to:
-  /// **'只删除这台手机上这个 GitHub 账号在 {worker} 的未完成记录。'**
+  /// **'会删除本机上这个账号在 {worker} 的未完成记录。'**
   String workshopPublishLetGoAccount(String worker);
 
   /// No description provided for @workshopPublishLetGoAll.
   ///
   /// In zh, this message translates to:
-  /// **'本机投稿记录整体读不出来了。继续将清空本机所有账号的未完成记录，不仅限这个 GitHub 账号在 {worker} 的这一条。'**
+  /// **'本机的投稿记录读不出来了，会清空所有账号的未完成记录，不只 {worker} 这一条。'**
   String workshopPublishLetGoAll(String worker);
 
   /// No description provided for @workshopPublishLetGoFacts.
   ///
   /// In zh, this message translates to:
-  /// **'工坊不会收到取消：若已收到，作品仍在「我的投稿」；若没收到需重投（万一其实收到了，重投会多出一份）。'**
+  /// **'工坊那边不会取消：已收到的仍在「我的投稿」，再投会多一份；没收到就要重新投。'**
   String get workshopPublishLetGoFacts;
 
   /// No description provided for @workshopPublishLetGoFactsKnown.
   ///
   /// In zh, this message translates to:
-  /// **'工坊不会收到取消，结果不变，该投稿仍留在「我的投稿」。'**
+  /// **'工坊那边不变，投稿仍在「我的投稿」。'**
   String get workshopPublishLetGoFactsKnown;
 
   /// No description provided for @workshopPublishLetGoConfirm.
@@ -76534,13 +76450,13 @@ abstract class L10n {
   /// No description provided for @workspaceRecoveryHint.
   ///
   /// In zh, this message translates to:
-  /// **'仅本机：原工作区索引坏了时，切到独立救援索引抢救对话。'**
+  /// **'对话列表打不开时，用备用索引找回'**
   String get workspaceRecoveryHint;
 
   /// No description provided for @workspaceRecoveryActive.
   ///
   /// In zh, this message translates to:
-  /// **'已切至救援索引（原索引和救援索引都会保留）。'**
+  /// **'正在使用救援索引，原索引仍保留'**
   String get workspaceRecoveryActive;
 
   /// No description provided for @workspaceRecoveryWorking.
@@ -76552,13 +76468,13 @@ abstract class L10n {
   /// No description provided for @workspaceRecoveryEnableBody.
   ///
   /// In zh, this message translates to:
-  /// **'将重启本机引擎并切到独立救援索引。原索引、对话文件、插件和凭据都不会删。\n\n首次启用会按现存目录重建列表：旧工作区名称、顺序、归档不会继承，空工作区或失效目录可能不显示；本机分组与置顶偏好保留。\n\n注意：这只是绕过故障，并未修复原索引。'**
+  /// **'引擎会重启，并按现有目录重建列表。对话和原索引都保留；工作区的名称、顺序和归档不会带过来，空工作区可能不显示。'**
   String get workspaceRecoveryEnableBody;
 
   /// No description provided for @workspaceRecoveryDisableBody.
   ///
   /// In zh, this message translates to:
-  /// **'将重启本机引擎并切回原工作区索引，原故障可能复现。\n\n救援索引和期间新建的对话都会保留，但两边排序与归属不同步；原索引可能看不到新增会话，随时可再切回。'**
+  /// **'引擎会重启，原来的故障可能再出现。救援索引和期间的新对话都保留，但新对话可能不在原列表里。'**
   String get workspaceRecoveryDisableBody;
 
   /// No description provided for @workspaceRecoveryEnableStart.
@@ -76576,26 +76492,38 @@ abstract class L10n {
   /// No description provided for @workspaceRecoveryUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'当前版本不支持索引救援，请检查引擎状态或更新 App。'**
+  /// **'当前版本不支持索引救援，请更新 App。'**
   String get workspaceRecoveryUnavailable;
 
   /// No description provided for @workspaceRecoveryRestartIncomplete.
   ///
   /// In zh, this message translates to:
-  /// **'模式已切，但还没确认旧引擎停稳，暂未重启。请等它停完再手动启动。'**
+  /// **'已切换，但旧引擎还没停。等它停下后手动启动。'**
   String get workspaceRecoveryRestartIncomplete;
 
   /// No description provided for @workspaceRecoverySaveFailed.
   ///
   /// In zh, this message translates to:
-  /// **'保存索引模式失败，未重启引擎。请看引擎状态和日志。'**
+  /// **'没能切换，引擎没有重启。看看日志后重试。'**
   String get workspaceRecoverySaveFailed;
 
   /// No description provided for @workspaceRecoveryFailed.
   ///
   /// In zh, this message translates to:
-  /// **'操作未完成，请查看引擎状态和日志；当前模式以本页为准。'**
+  /// **'操作未完成，看看引擎日志后重试。'**
   String get workspaceRecoveryFailed;
+
+  /// No description provided for @workspaceRecoveryEnableAsk.
+  ///
+  /// In zh, this message translates to:
+  /// **'改用救援索引？'**
+  String get workspaceRecoveryEnableAsk;
+
+  /// No description provided for @workspaceRecoveryDisableAsk.
+  ///
+  /// In zh, this message translates to:
+  /// **'改回原索引？'**
+  String get workspaceRecoveryDisableAsk;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

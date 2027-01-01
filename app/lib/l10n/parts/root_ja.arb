@@ -45,7 +45,7 @@
   "rootTerminalRiskBody": "コマンドはシステムに直接作用します。誤ると端末が起動しなくなることがあります。",
   "rootTerminalRiskAction": "Root ターミナルを開く",
   "androidShellRootRiskTitle": "AI Shell に Root でコマンドを実行させますか？",
-  "androidShellRootRiskBody": "AI のコマンドがすべてのシステムファイルを変更できます。毎回確認しますが、「このターンで許可」を選ぶとターン終了まで確認しません。",
+  "androidShellRootRiskBody": "AI のコマンドは UID 0 で実行され、すべてのシステムファイルを変更できます。内容をよく確認してください。「このターンで許可」を選ぶと、Root 経由の後続のコマンドはこのターン中、確認を省略します。",
   "androidShellRootRiskAction": "Root を使う",
   "selfUpdateRootRiskTitle": "Root で更新をサイレントインストールしますか？",
   "selfUpdateRootRiskBody": "システムの確認を出さずに、更新を直接インストールします。",

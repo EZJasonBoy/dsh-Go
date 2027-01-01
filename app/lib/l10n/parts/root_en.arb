@@ -45,7 +45,7 @@
   "rootTerminalRiskBody": "Every command acts directly on the system. A mistake could stop your phone from starting.",
   "rootTerminalRiskAction": "Open Root terminal",
   "androidShellRootRiskTitle": "Let AI Shell run commands as Root?",
-  "androidShellRootRiskBody": "AI’s commands can change any system file. Each one asks first; “Allow this turn” skips asking until the turn ends.",
+  "androidShellRootRiskBody": "AI commands run as UID 0 and can change any system file. Check the command carefully. “Allow this turn” also authorizes later commands on the Root channel until the turn ends.",
   "androidShellRootRiskAction": "Use Root",
   "selfUpdateRootRiskTitle": "Install the update silently with Root?",
   "selfUpdateRootRiskBody": "The update installs directly, without the system prompt.",

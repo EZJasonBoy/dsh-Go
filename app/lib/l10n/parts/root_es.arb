@@ -45,7 +45,7 @@
   "rootTerminalRiskBody": "Cada comando actúa directamente sobre el sistema. Un error puede impedir que el teléfono arranque.",
   "rootTerminalRiskAction": "Abrir terminal root",
   "androidShellRootRiskTitle": "¿Dejar que AI Shell ejecute comandos como root?",
-  "androidShellRootRiskBody": "Los comandos de la IA podrán cambiar cualquier archivo del sistema. Cada uno pide permiso; «Permitir este turno» deja de preguntar hasta que termine.",
+  "androidShellRootRiskBody": "Los comandos de la IA se ejecutan con UID 0 y pueden cambiar cualquier archivo del sistema. Revisa el comando con cuidado. «Permitir este turno» autoriza los siguientes comandos del canal Root hasta que termine el turno.",
   "androidShellRootRiskAction": "Usar root",
   "selfUpdateRootRiskTitle": "¿Instalar la actualización en silencio con root?",
   "selfUpdateRootRiskBody": "La actualización se instalará directamente, sin el aviso del sistema.",

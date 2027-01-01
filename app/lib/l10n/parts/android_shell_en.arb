@@ -2,7 +2,7 @@
   "androidShellTitle": "Android Shell",
   "androidShellEntryHint": "Separate system-command channel, off by default",
   "androidShellEnable": "Allow Android Shell",
-  "androidShellConfirmationNote": "Commands can change the system and files, so each one asks first. “Allow this turn” skips asking until the turn ends.",
+  "androidShellConfirmationNote": "Commands may change system settings and files. Each needs approval by default. “Allow this turn” covers later commands on the same channel with the same UID until the turn ends.",
   "androidShellMasterOff": "Turn on Phone control on the previous page first.",
   "androidShellRiskTitle": "Allow Android system commands?",
   "androidShellRiskBody": "AI can use commands to change apps, system settings and shared files. App rules can’t stop every command. Each command asks first by default.",

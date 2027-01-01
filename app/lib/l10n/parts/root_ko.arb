@@ -45,7 +45,7 @@
   "rootTerminalRiskBody": "모든 명령이 시스템에 바로 적용돼요. 잘못하면 휴대폰이 켜지지 않을 수 있어요.",
   "rootTerminalRiskAction": "Root 터미널 열기",
   "androidShellRootRiskTitle": "AI Shell이 Root로 명령을 실행하게 할까요?",
-  "androidShellRootRiskBody": "AI의 명령이 모든 시스템 파일을 바꿀 수 있어요. 하나씩 물어보고, '이번 턴 허용'을 고르면 턴이 끝날 때까지 묻지 않아요.",
+  "androidShellRootRiskBody": "AI 명령이 UID 0으로 실행되어 모든 시스템 파일을 변경할 수 있어요. 명령을 주의 깊게 확인하세요. ‘이번 턴 허용’을 선택하면 이 턴이 끝날 때까지 Root 채널의 후속 명령은 묻지 않아요.",
   "androidShellRootRiskAction": "Root 사용",
   "selfUpdateRootRiskTitle": "Root로 업데이트를 조용히 설치할까요?",
   "selfUpdateRootRiskBody": "시스템 확인 없이 업데이트를 바로 설치해요.",

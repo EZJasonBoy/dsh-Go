@@ -2,7 +2,7 @@
   "androidShellTitle": "Android Shell",
   "androidShellEntryHint": "独立したシステムコマンド経路（デフォルトはオフ）",
   "androidShellEnable": "Android Shellを許可",
-  "androidShellConfirmationNote": "コマンドはシステムやファイルを変更できるため、毎回確認します。「このターンで許可」を選ぶと、ターン終了まで確認しません。",
+  "androidShellConfirmationNote": "コマンドによりシステムやファイルが変更される場合があります。通常は毎回確認します。「このターンで許可」を選ぶと、同じ接続方法と UID での後続のコマンドはこのターン中、確認を省略します。",
   "androidShellMasterOff": "先に前の画面で「スマホ操作」をオンにしてください。",
   "androidShellRiskTitle": "Androidシステムコマンドの実行を許可しますか？",
   "androidShellRiskBody": "AI がコマンドでアプリ、システム設定、共有ファイルを変更できるようになります。アプリルールですべてを防ぐことはできません。初期設定ではコマンドごとに確認します。",

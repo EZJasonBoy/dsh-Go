@@ -24,9 +24,6 @@ class L10nEn extends L10n {
       'If its accessibility service disappears from the enabled list, DSH Go tries to add it back. The system master switch stays unchanged. To stop phone control, turn it off in DSH Go.';
 
   @override
-  String get a11yRestoreForceStop => 'After a force stop, reopen DSH Go to restore the service.';
-
-  @override
   String get a11yRestoreGrant => 'Authorize and enable';
 
   @override
@@ -37,9 +34,6 @@ class L10nEn extends L10n {
 
   @override
   String get a11yRestoreGrantAdb => 'Grant with Direct ADB';
-
-  @override
-  String get a11yRestoreRootNote => 'Uses the authorized root connection to grant only this permission.';
 
   @override
   String get a11yRestoreSetup => 'Set up Shizuku or wireless debugging';
@@ -61,10 +55,10 @@ class L10nEn extends L10n {
 
   @override
   String get a11yRestoreIndependentSetup =>
-      'Set up Shizuku or pair self-ADB here. You can leave Android Shell off. Then go back to Restore accessibility automatically and tap to authorize.';
+      'Set up Shizuku or ADB, then go back to Restore accessibility to grant access. Android Shell can stay off.';
 
   @override
-  String get a11yRestorePause => 'Disable DSH accessibility and pause restoration';
+  String get a11yRestorePause => 'Pause and turn off';
 
   @override
   String get a11yRestorePaused => 'Automatic restoration paused';
@@ -73,21 +67,25 @@ class L10nEn extends L10n {
   String get a11yRestoreResume => 'Restore DSH accessibility';
 
   @override
-  String get a11yRestorePauseHint =>
-      'Tasks that use this service will stop. Other accessibility services stay on. Come back here to restore it manually.';
+  String get a11yRestorePauseHint => 'Running phone tasks will stop. Come back here to turn it on again.';
 
   @override
   String a11yRestoreProfile(int userId) {
-    return 'Current Android user ID is $userId. Permission applies only to this user. If DSH Phone Control is missing from the list, check whether this profile allows accessibility services.';
+    return 'You’re in user $userId’s space; access applies only here. If DSH isn’t listed, check that this space allows accessibility services.';
   }
 
   @override
-  String get a11yRestoreUnlisted =>
-      'Automatic restoration has permission. Android hasn’t enabled the DSH accessibility service yet.';
+  String get a11yRestoreUnlisted => 'Access granted, but the system hasn’t turned on the DSH service yet.';
 
   @override
   String get a11yRestoreManualResume =>
-      'Automatic restoration lost permission. After resuming, turn on the DSH accessibility service in system settings.';
+      'Automatic restore lost its permission. Turn on accessibility yourself in system settings.';
+
+  @override
+  String get a11yRestorePauseTitle => 'Turn off DSH accessibility?';
+
+  @override
+  String get a11yRestorePauseAction => 'Turn off';
 
   @override
   String get accessPickTitle => 'What should DSH Go help with?';
@@ -268,10 +266,6 @@ class L10nEn extends L10n {
       'In App info, tap the three dots at the top right and choose “Allow restricted settings”';
 
   @override
-  String get accessRestrictedAdvanced =>
-      'In App info, open “Advanced settings” and turn on “Allow restricted settings”';
-
-  @override
   String get accessRestrictedBack => 'Back in Accessibility, turn on “DSH Phone Control”';
 
   @override
@@ -312,7 +306,7 @@ class L10nEn extends L10n {
 
   @override
   String accessVoiceDownload(int size) {
-    return 'The voice model (about $size MB) starts downloading once the engine is ready. Follow it in Settings › General › Voice input.';
+    return 'The voice model (about $size MB) downloads once the engine is ready. See Settings › General › Voice input';
   }
 
   @override
@@ -323,7 +317,7 @@ class L10nEn extends L10n {
 
   @override
   String get accessRestrictedXiaomi =>
-      'On HyperOS 4 use App info → ⋮ → Allow restricted settings. On HyperOS 3 use Permissions → ⋮ → Allow app to get permissions. For older MIUI, see the diagrams.';
+      'HyperOS 4: ⋮ in App info. HyperOS 3: ⋮ in Permissions. Older MIUI: see the diagrams.';
 
   @override
   String get activityThinkingUntangle => 'Hmm… let me untangle this';
@@ -4362,15 +4356,7 @@ class L10nEn extends L10n {
   String get androidShellEntryHint => 'Separate system-command channel, off by default';
 
   @override
-  String get androidShellSubtitle =>
-      'Run Android system commands on this phone through the selected channel, independently of Ubuntu bash.';
-
-  @override
   String get androidShellEnable => 'Allow Android Shell';
-
-  @override
-  String get androidShellEnableHint =>
-      'Independent of non-disruptive mode and screen confirmation.\n\nOnly adds an Android command channel; Ubuntu tools like bash and run_code keep working side by side.';
 
   @override
   String get androidShellConfirmationNote =>
@@ -4384,7 +4370,7 @@ class L10nEn extends L10n {
 
   @override
   String get androidShellRiskBody =>
-      'Commands run with the selected channel’s actual UID and can change apps, settings and shared files. Screen control app rules cannot limit every command.\n\nCheck the command and identity. “Allow this turn” also authorizes later commands on the same channel with the same UID until the turn ends.';
+      'AI can use commands to change apps, system settings and shared files. App rules can’t stop every command. Each command asks first by default.';
 
   @override
   String get androidShellRiskAction => 'Allow Android Shell';
@@ -4399,15 +4385,13 @@ class L10nEn extends L10n {
   String get androidShellReady => 'Connected';
 
   @override
-  String get androidShellShizukuHint =>
-      'Uses a running Shizuku (requires separate authorization). Doesn\'t need Android 14, accessibility, or non-disruptive mode.';
+  String get androidShellShizukuHint => 'Install and start Shizuku, then authorize DSH Go.';
 
   @override
   String get androidShellAdb => 'Self-ADB';
 
   @override
-  String get androidShellAdbHint =>
-      'Connects to this phone\'s wireless debugging with the app\'s private ADB identity only.';
+  String get androidShellAdbHint => 'Connects through this phone’s own wireless debugging, never to other devices.';
 
   @override
   String get androidShellInstalled => 'Shizuku installed';
@@ -4428,10 +4412,6 @@ class L10nEn extends L10n {
   String get androidShellAuthorize => 'Request Shizuku authorization';
 
   @override
-  String get androidShellAuthorizeHint =>
-      'Install and start Shizuku first, then tap here to authorize dsh-Go. Opening or refreshing this page won\'t prompt.';
-
-  @override
   String get androidShellStatus => 'Execution status';
 
   @override
@@ -4447,11 +4427,12 @@ class L10nEn extends L10n {
   String get androidShellStop => 'Stop Android Shell';
 
   @override
-  String get androidShellStopHint => 'Cancels running commands and stops Android Shell; screen control stays on.';
+  String get androidShellStopHint =>
+      'Stopping ends the current command and turns off Android Shell. Screen control isn’t affected.';
 
   @override
   String get androidShellPairingGuide =>
-      'In Developer options → Wireless debugging, tap “Pair device with pairing code”. The code is one-time only—never saved or logged.';
+      'Find the code in Developer options → Wireless debugging → Pair device with pairing code.';
 
   @override
   String get androidShellStartPairing => 'Open pairing guidance';
@@ -4469,8 +4450,7 @@ class L10nEn extends L10n {
   String get androidShellPairPort => 'Pairing port (optional)';
 
   @override
-  String get androidShellPairPortHint =>
-      'Port shown in the pairing dialog (not the main Wireless debugging port). Leave blank to auto-discover.';
+  String get androidShellPairPortHint => 'Port in the pairing dialog. Leave blank to find it';
 
   @override
   String get androidShellConnect => 'Connect ADB';
@@ -4482,8 +4462,7 @@ class L10nEn extends L10n {
   String get androidShellConnectPort => 'Connection port (optional)';
 
   @override
-  String get androidShellConnectPortHint =>
-      'Port under “IP address & port” on the Wireless debugging page (not the pairing port). Connects to this phone only; leave blank to auto-discover.';
+  String get androidShellConnectPortHint => 'Port on the Wireless debugging page. Leave blank to find it';
 
   @override
   String androidShellErrorCode(String code) {
@@ -4515,20 +4494,20 @@ class L10nEn extends L10n {
 
   @override
   String get androidShellErrorServiceConnectFailed =>
-      'Could not connect to the selected channel. Check that its service is running, then try again.';
+      'Couldn’t connect to this channel. Make sure its service is running, then try again.';
 
   @override
-  String get androidShellErrorConnectFailed =>
-      'Connection failed. Check the selected channel and wireless debugging port, then try again.';
+  String get androidShellErrorConnectFailed => 'Couldn’t connect. Check the wireless debugging port and try again.';
 
   @override
-  String get androidShellErrorIdentityChanged => 'The channel identity changed. Stop, then authorize or connect again.';
+  String get androidShellErrorIdentityChanged =>
+      'The connection’s access level changed. Stop it, then authorize or connect again.';
 
   @override
-  String get androidShellErrorHelperStartFailed => 'The Android Shell helper failed to start. The command did not run.';
+  String get androidShellErrorHelperStartFailed => 'Android Shell didn’t start, so the command didn’t run.';
 
   @override
-  String get androidShellErrorBusy => 'Another operation is in progress. Try again later or stop Android Shell.';
+  String get androidShellErrorBusy => 'Another action is running. Try again shortly';
 
   @override
   String get androidShellErrorInvalidArguments =>
@@ -4538,61 +4517,57 @@ class L10nEn extends L10n {
   String get androidShellErrorCancelled => 'The operation was cancelled.';
 
   @override
-  String get androidShellErrorTimeout =>
-      'The operation timed out. Verify its outcome first; never automatically retry a dispatched command.';
+  String get androidShellErrorTimeout => 'Timed out. The command may have run, so check the result before retrying.';
 
   @override
   String get androidShellErrorConfirmationDenied => 'The command was not approved.';
 
   @override
   String get androidShellErrorShizukuCleanup =>
-      'The previous Shizuku connection could not be cleared. Check that the service is running and authorized, then tap Connect to retry.';
+      'The old Shizuku connection is still open. Make sure Shizuku is running, then reconnect.';
 
   @override
-  String get androidShellErrorCleanupFailed =>
-      'Cleanup didn\'t finish. Retry stopping before running any new commands.';
+  String get androidShellErrorCleanupFailed => 'It didn’t stop completely. Stop it again before running anything new.';
 
   @override
   String get androidShellErrorLocked => 'The phone is locked. Unlock it and retry.';
 
   @override
   String get androidShellErrorConfirmationUnavailable =>
-      'Native confirmation cannot be shown. Return to the app and check notification permission.';
+      'Couldn’t show the confirmation. Return to the app and check notification permission.';
 
   @override
   String get androidShellErrorTransportLost =>
-      'Channel disconnected. Check the outcome first—never auto-retry a sent command. Reconnect if needed.';
+      'The connection dropped. The command may have run, so check the result before reconnecting.';
 
   @override
-  String get androidShellErrorProtocolMismatch => 'This build doesn\'t support the Shell protocol. Update the app.';
+  String get androidShellErrorProtocolMismatch => 'Version mismatch. Update the app.';
 
   @override
-  String get androidShellErrorNativeUnavailable => 'The Android Shell native module is unavailable in this build.';
+  String get androidShellErrorNativeUnavailable => 'This version doesn’t include Android Shell.';
 
   @override
-  String get androidShellErrorInvalidResponse => 'No valid native status was received. Refresh or update the app.';
+  String get androidShellErrorInvalidResponse => 'Couldn’t read the status. Refresh or update the app.';
 
   @override
   String get androidShellErrorStopped => 'This round has ended or is paused. Turn it on again and retry.';
 
   @override
-  String get androidShellErrorStopFailed => 'Stopping was not confirmed. Refresh the status and retry stopping.';
+  String get androidShellErrorStopFailed => 'Couldn’t confirm it stopped. Try again.';
 
   @override
-  String get androidShellErrorUnknown =>
-      'The outcome could not be confirmed. Verify it first; never automatically retry a dispatched command.';
+  String get androidShellErrorUnknown => 'Not sure whether it worked. Check the result before retrying.';
 
   @override
-  String get androidShellErrorConfirmationTimeout =>
-      'Confirmation timed out. The command did not run. If you still need it, make a new request.';
+  String get androidShellErrorConfirmationTimeout => 'No confirmation in time, so the command didn’t run.';
 
   @override
   String get androidShellErrorShizukuBindTimeout =>
-      'Timed out waiting for Shizuku to start the Android Shell user service. If Shizuku is running and authorized, repeated timeouts may indicate a system compatibility issue.';
+      'Shizuku didn’t respond. Restart it and try again. If it keeps happening, your system may not be compatible.';
 
   @override
   String get androidShellErrorShizukuRequestFailed =>
-      'Couldn’t send the permission request to Shizuku. Check that the service is running and try again.';
+      'Couldn’t ask Shizuku for permission. Make sure it’s running, then try again.';
 
   @override
   String get androidBackgroundProtectionTitle => 'Enhanced background protection';
@@ -13333,12 +13308,10 @@ class L10nEn extends L10n {
   String get engineNewChatUseFixed => 'Fixed default';
 
   @override
-  String get engineNewChatDefaultsHint =>
-      'Saved on this host; applies only to new chats’ model and thinking effort.\n\nPermissions keep their own default and never inherit temporary grants.';
+  String get engineNewChatDefaultsHint => 'Applies to new chats’ model and thinking effort. Permissions are separate';
 
   @override
-  String get engineNewChatDefaultsLegacy =>
-      'This engine only remembers your last choice—fixed defaults aren’t supported, and saves on switch can’t be confirmed.';
+  String get engineNewChatDefaultsLegacy => 'This engine reuses your last choice. Fixed defaults aren’t supported.';
 
   @override
   String get engineNewChatDefaultsUnsupported => 'This host has no editable default model settings';
@@ -13349,18 +13322,17 @@ class L10nEn extends L10n {
 
   @override
   String get engineNewChatDefaultsInheritedEffort =>
-      'Host base config sets a thinking effort that can’t be cleared here for non-thinking models. Update the host config first.';
+      'The host sets a thinking effort this model doesn’t support. Change the host config first.';
 
   @override
   String get engineNewChatDefaultsSaving => 'Saving and confirming defaults…';
 
   @override
-  String get engineNewChatDefaultsUnconfirmed =>
-      'Couldn’t verify all defaults—host config or another client may have changed them. Refresh to check model and thinking effort.';
+  String get engineNewChatDefaultsUnconfirmed => 'The defaults may have been changed elsewhere. Refresh and check.';
 
   @override
   String get engineModelDefaultSaveFailed =>
-      'Switched model for this chat, but failed to save new-chat defaults. Retry in Settings › Models.';
+      'Switched for this chat, but the default for new chats wasn’t saved. Try again in Settings › Models.';
 
   @override
   String get engineAccountSignedIn => 'Signed in to DeepSeek';
@@ -13369,16 +13341,13 @@ class L10nEn extends L10n {
   String get engineAccountSignOutTitle => 'Sign out of DeepSeek?';
 
   @override
-  String get engineAccountSignOutBusy =>
-      'Signing out will immediately interrupt active tasks using account models. Your chats and files stay.';
+  String get engineAccountSignOutBusy => 'Tasks using account models stop right away. Chats and files stay.';
 
   @override
-  String get engineAccountSignOutBody =>
-      'Account models will stop working. Your chats, files, and API key stay, and you can sign in again anytime.';
+  String get engineAccountSignOutBody => 'Account models will stop working. Chats, files and API keys stay.';
 
   @override
-  String get engineAccountSignOutUnknown =>
-      'Can’t check for active account-model tasks; if any are running, signing out will interrupt them.';
+  String get engineAccountSignOutUnknown => 'Any task using account models stops right away.';
 
   @override
   String get engineAccountSignOutFailed => 'Couldn’t sign out. Try again later.';
@@ -13438,8 +13407,7 @@ class L10nEn extends L10n {
   String get engineAccountClearKeyTitle => 'Clear API key?';
 
   @override
-  String get engineAccountClearKeyBody =>
-      'Removes the key saved in the app—and from the local engine too if it’s running.';
+  String get engineAccountClearKeyBody => 'Removes the key from the app and from the running local engine.';
 
   @override
   String get engineAccountBrowserFailed => 'Couldn’t open the browser';
@@ -13988,8 +13956,7 @@ class L10nEn extends L10n {
   String get engineSearchNewApi => 'New search API';
 
   @override
-  String get engineProviderDeleteBody =>
-      'Deletes this provider and its API key. Chats using it will need another model.';
+  String get engineProviderDeleteBody => 'Deletes the channel and its API key. Chats using it need another model.';
 
   @override
   String get engineProviderReadFailed => 'Couldn’t load providers';
@@ -14017,7 +13984,7 @@ class L10nEn extends L10n {
 
   @override
   String get engineProviderHeadersWarning =>
-      'Headers are saved in plain text and aren’t redacted from logs. Use API Key or a credential reference for secrets.';
+      'Headers are stored as plain text and appear in logs. Put secrets in API Key.';
 
   @override
   String get engineProviderHeaderName => 'Name';
@@ -14029,7 +13996,7 @@ class L10nEn extends L10n {
   String get engineProviderHeaderAdd => 'Add header';
 
   @override
-  String get engineProviderHeaderInvalidName => 'Use letters, digits, or HTTP token symbols only—no spaces or colons';
+  String get engineProviderHeaderInvalidName => 'Use letters, digits and symbols, without spaces or colons';
 
   @override
   String get engineProviderHeaderReserved => 'User-Agent is set by the engine; remove this header';
@@ -14041,8 +14008,7 @@ class L10nEn extends L10n {
   String get engineProviderHeaderDuplicate => 'Header names must be unique (case-insensitive)';
 
   @override
-  String get engineProviderHeaderInvalidValue =>
-      'Single-line Latin-1 text only—no line breaks or control characters (except tabs)';
+  String get engineProviderHeaderInvalidValue => 'One line of Latin characters only';
 
   @override
   String get engineProviderDefaultUrl => 'Default URL';
@@ -14163,7 +14129,7 @@ class L10nEn extends L10n {
 
   @override
   String get engineProvidersUnavailableBody =>
-      'The host isn’t offering custom provider settings. Usually the model plugin didn’t start, for example because an imported model setting is invalid. It can also mean the host’s DSH is older than 0.2.1. Check the Plugins page for a plugin that failed to load, or restart the engine and try again.';
+      'Usually the model plugin didn’t start, or the host’s DSH is older than 0.2.1. Check Plugins or restart the engine.';
 
   @override
   String get engineProvidersNotConfiguredHere => 'Not configured on this host';
@@ -14191,7 +14157,7 @@ class L10nEn extends L10n {
 
   @override
   String get engineSubscriptionRevocationUnconfirmed =>
-      'Signed out locally, but couldn’t confirm revocation with OpenAI.';
+      'Signed out here. Access may still exist at OpenAI; revoke it in your account settings.';
 
   @override
   String get engineProvidersSubscription => 'Subscriptions';
@@ -14527,7 +14493,7 @@ class L10nEn extends L10n {
 
   @override
   String get engineModelContextOverrideHint =>
-      'Leave blank for the catalog default. The context window guides usage estimates and compaction. Larger requests may still be sent.';
+      'Leave blank for the channel default. Used to estimate usage and time compaction.';
 
   @override
   String get engineModelMaxOutput => 'Max output';
@@ -14599,7 +14565,7 @@ class L10nEn extends L10n {
 
   @override
   String get enginePersonaFooter =>
-      'Added at the very start and end of the system prompt, from the next turn. Double braces reference a variable; a misspelt one fails the turn.';
+      'Added to the start and end of the system prompt from the next turn. Use double braces for variables; a misspelt one fails the turn.';
 
   @override
   String get engineActionCards => 'Personalized recommendations';
@@ -14617,27 +14583,25 @@ class L10nEn extends L10n {
   String get engineUbuntuTools => 'Install common Ubuntu tools';
 
   @override
-  String get engineUbuntuToolsHint =>
-      'A new terminal opens with an install command for curl, unzip, zstd, jq, less and file. Press Enter to download and install.';
+  String get engineUbuntuToolsHint => 'Fills in the install command; press Enter to download';
 
   @override
   String get engineExitUnconfirmed => 'Engine exited for an unknown reason';
 
   @override
   String engineExitUnconfirmedHint(int code) {
-    return 'Exit code $code does not identify the cause. Try again. If it keeps happening, export the logs from Diagnostics.';
+    return 'The engine quit unexpectedly (exit code $code). If it keeps happening, export logs in Diagnostics.';
   }
 
   @override
   String get engineThreadStartFailed =>
-      'Node could not start a required thread. Close unused apps and terminals, then retry. Export diagnostics if the failure persists.';
+      'Not enough system resources to start the engine. Close unused apps and terminals, then try again.';
 
   @override
   String get engineAccountAppearance => 'Local profile picture and nickname';
 
   @override
-  String get engineAccountAppearanceHint =>
-      'Only shown on this device. Your DeepSeek account stays unchanged. Clear the nickname to restore the original name.';
+  String get engineAccountAppearanceHint => 'Shown only on this device. Clear the nickname to restore the original.';
 
   @override
   String get engineAccountNickname => 'Nickname';
@@ -14647,19 +14611,17 @@ class L10nEn extends L10n {
 
   @override
   String get engineProviderLimitsHint =>
-      'Model settings take priority. Leave blank for engine defaults or enter a count such as 64000. The context window guides usage estimates and compaction. Larger requests may still be sent.';
+      'Leave blank for the engine default, or enter a number such as 64000. Models with their own setting keep it.';
 
   @override
   String get engineSkippedSessionFiles =>
-      'The local engine skipped unreadable chat files. If chats are missing, keep the originals and backups and check the logs on the local engine page.';
+      'Some chat files couldn’t be read and were skipped. If chats are missing, keep the originals and check the engine log.';
 
   @override
-  String get engineProviderSwitchOpenAi =>
-      'Enter the provider\'s base URL, usually with /v1. Omit /chat/completions and /responses.';
+  String get engineProviderSwitchOpenAi => 'Enter the base URL, usually ending in /v1';
 
   @override
-  String get engineProviderSwitchAnthropic =>
-      'Enter the Anthropic-compatible base URL without a trailing /v1/messages or /v1.';
+  String get engineProviderSwitchAnthropic => 'Enter the base URL without /v1/messages';
 
   @override
   String get engineProviderTrimEndpoint => 'Trim suffix';
@@ -14674,27 +14636,25 @@ class L10nEn extends L10n {
   String get engineProviderFindHidden => 'Find hidden models in search';
 
   @override
-  String get engineSearchBillingHint =>
-      'Web search uses the service and key configured here. Searches may incur charges even when the chat uses a different model.';
+  String get engineSearchBillingHint => 'Web search uses this service and key, and may be billed separately.';
 
   @override
   String get engineModelsNotListed => 'Not returned this time';
 
   @override
-  String get engineModelsNotListedHint =>
-      'The provider may return a partial list. Check models to remove them when you save the provider.';
+  String get engineModelsNotListedHint => 'The channel didn’t list these models. Select any to remove, then save.';
 
   @override
   String get engineBundledOverlayInvalid =>
-      'The bundled DSH web configuration could not be parsed. Try reinstalling only the engine layer to keep your workspaces, settings and plugins. You do not need to reset Linux.';
+      'The built-in web config is damaged. Try “Reinstall engine only”; workspaces and plugins stay.';
 
   @override
   String get engineProviderVertexHint =>
-      'Vertex Express uses an API key. Enter a project ID for the global location or a full base URL with a location. Add models manually.';
+      'Enter a project ID for the global region, or a full URL with a region. Add models manually.';
 
   @override
   String get engineProotTraceFailed =>
-      'PRoot stopped while tracing system calls. This kernel may be incompatible. Retrying uses standard tracing. If it still fails, export diagnostics or connect to a remote host.';
+      'PRoot may not work with this phone’s kernel. Retrying uses standard tracing; if that fails, connect to a remote host.';
 
   @override
   String get engineWebPluginKeys => 'Configure keys for third-party services in their respective plugins.';
@@ -14704,11 +14664,11 @@ class L10nEn extends L10n {
 
   @override
   String get engineExitSignalHint =>
-      'PRoot recorded a signal that stopped the engine. The signal alone does not identify the sender. Retry and export the logs from Diagnostics if it happens again.';
+      'The engine was forced to quit. If it keeps happening, export logs in Diagnostics.';
 
   @override
   String engineAutoRestartHistory(String time, int code, int attempt, int delay) {
-    return 'The last automatic restart was scheduled at $time. Exit code $code · Attempt $attempt in 10 minutes · Planned delay of $delay seconds.';
+    return 'Last auto restart: $time, exit code $code, attempt $attempt in 10 minutes, $delay s delay';
   }
 
   @override
@@ -14719,7 +14679,7 @@ class L10nEn extends L10n {
 
   @override
   String get engineGuestDnsHelp =>
-      'Enter up to 3 trusted DNS server IPs, separated by spaces or commas. They stay in use across networks and may affect private names. Clear the field to restore automatic DNS.';
+      'Up to 3 IPs, separated by spaces or commas. Kept across networks; leave blank for automatic.';
 
   @override
   String get engineGuestDnsInvalid => 'Enter 1 to 3 IPv4 or IPv6 addresses';
@@ -14734,12 +14694,10 @@ class L10nEn extends L10n {
   String get engineProviderRetryCount => 'Request retries';
 
   @override
-  String get engineProviderRetryNote =>
-      'Applies to errors the host can retry. Enter 0 to turn off retries or leave blank to use the host setting.';
+  String get engineProviderRetryNote => '0 turns retries off; leave blank to use the host setting.';
 
   @override
-  String get engineProviderRetryManaged =>
-      'This channel uses a custom retry policy on the host. Saving keeps it in place.';
+  String get engineProviderRetryManaged => 'This channel uses the host’s own retry settings. Saving won’t change them.';
 
   @override
   String get engineProviderRetryInvalid => 'Enter zero or a positive whole number';
@@ -14748,8 +14706,7 @@ class L10nEn extends L10n {
   String get engineModelOffValue => 'Value when reasoning is off';
 
   @override
-  String get engineModelOffHint =>
-      'Leave blank for the protocol default. Clear this field if your OpenAI-compatible endpoint rejects off for reasoning_effort.';
+  String get engineModelOffHint => 'Leave blank for the default. If the API fails with thinking off, clear this.';
 
   @override
   String get engineSearchViewSettings => 'View search service settings';
@@ -14759,7 +14716,7 @@ class L10nEn extends L10n {
 
   @override
   String get engineNetworkProxyCaption =>
-      'Local DSH and tools that inherit its settings use this proxy for HTTP and HTTPS. Enter a trusted address without a username or password. Clear it to restore your existing configuration.';
+      'Local DSH and the tools it runs use this proxy. Enter a trusted address without a username or password; clear it to restore your setup.';
 
   @override
   String get engineNetworkProxyInvalid => 'Enter an HTTP or HTTPS proxy address without credentials';
@@ -14769,22 +14726,21 @@ class L10nEn extends L10n {
 
   @override
   String get engineIllegalInstruction =>
-      'The local engine hit an illegal instruction (SIGILL) at startup. In a virtual machine, check CPU architecture and instruction translation. You can also run on the host device or connect to a remote host.';
+      'The processor doesn’t support an instruction the engine needs (SIGILL). On a virtual machine, check its architecture, or connect to a remote host.';
 
   @override
   String get engineLocalScriptInvalid =>
-      'The local startup script could not find existsSync. Try reinstalling just the engine layer to keep your settings and workspace.';
+      'The startup script is damaged. Try “Reinstall engine only”; your settings and workspaces stay.';
 
   @override
   String get engineSubscriptionFreshLogin => 'Start a new sign-in';
 
   @override
-  String get engineSubscriptionFreshHint =>
-      'If the browser keeps asking for permission, close the old page and start again. The previous link will expire.';
+  String get engineSubscriptionFreshHint => 'If it keeps asking, close the old page and start again.';
 
   @override
   String get engineGuestLibcMissing =>
-      'The runtime couldn’t find libc.so.6 when starting /usr/bin/env. Check that the runtime files are complete and that the system can load this version of the library.';
+      'The runtime is missing libc.so.6 and may be incomplete. Connect to a remote host for now, and export diagnostics to report it.';
 
   @override
   String get engineSubscriptionLinkReplaced =>
@@ -15832,8 +15788,7 @@ class L10nEn extends L10n {
   String get featuresScheduleDeleteTitle => 'Delete this automation?';
 
   @override
-  String get featuresScheduleDeleteHint =>
-      'Future runs will stop and run history will be deleted. The original chat stays as it is.';
+  String get featuresScheduleDeleteHint => 'It won’t run again and its history is deleted. The original chat stays.';
 
   @override
   String get featuresScheduleDeleted => 'Automation deleted';
@@ -15866,8 +15821,7 @@ class L10nEn extends L10n {
   String get featuresScheduleChatEachRun => 'Each run starts a new chat';
 
   @override
-  String get featuresScheduleMuteChatHint =>
-      'Affects all tasks in this chat. Approval and question alerts keep their current settings.';
+  String get featuresScheduleMuteChatHint => 'Mutes every task in this chat. Approvals and questions still alert you.';
 
   @override
   String get featuresScheduleEdit => 'Edit automation';
@@ -15905,8 +15859,7 @@ class L10nEn extends L10n {
   String get featuresExportUnavailable => 'Can’t export over this connection';
 
   @override
-  String get featuresExportRemoteHint =>
-      'Logs aren’t available over DSH Remote. Export them from DSH Web on your computer.';
+  String get featuresExportRemoteHint => 'Logs aren’t available remotely. Export from DSH Web on your computer.';
 
   @override
   String get featuresExportShareHint => 'Attach to feedback or send to yourself';
@@ -16121,7 +16074,7 @@ class L10nEn extends L10n {
   String get featuresSkillImport => 'Import skills';
 
   @override
-  String get featuresSkillImportHint => 'Choose a SKILL.md with a name field or a .dshgo profile that includes skills.';
+  String get featuresSkillImportHint => 'Choose a SKILL.md with a name field, or a .dshgo file with skills';
 
   @override
   String get featuresSkillRead => 'View SKILL.md';
@@ -16137,7 +16090,7 @@ class L10nEn extends L10n {
 
   @override
   String get featuresPresetHostOnlyHint =>
-      'This preset is for a dedicated mode. If it becomes the host default, regular new chats will still use the first preset in their own list.';
+      'For a dedicated mode. Regular new chats still use the first preset in the list.';
 
   @override
   String get featuresPresetHostDefaultSet => 'Host default preset updated';
@@ -16286,51 +16239,46 @@ class L10nEn extends L10n {
   String get fileSharingWorkspaceTitle => 'Share workspace directory';
 
   @override
-  String get fileSharingWorkspaceHint =>
-      'Let external file managers or apps read and write /root/workspace while the engine runs.';
+  String get fileSharingWorkspaceHint => 'Let other apps read and write /root/workspace';
 
   @override
-  String get fileSharingWorkspaceActive => 'Enabled: SAF-compatible apps can access /root/workspace.';
+  String get fileSharingWorkspaceActive => 'On: other apps can read and write /root/workspace';
 
   @override
   String get fileSharingRootMaintenanceTitle => 'Ubuntu rootfs (maintenance mode)';
 
   @override
   String get fileSharingRootMaintenanceHint =>
-      'Advanced: stops the engine and locks startup so file managers can repair system libraries or config in rootfs.';
+      'Stops the engine and opens all system files for repair. Mistakes can break startup';
 
   @override
-  String get fileSharingRootMaintenanceActive =>
-      'Maintenance mode active: engine startup is locked. Turn off when done.';
+  String get fileSharingRootMaintenanceActive => 'The engine is locked. Turn this off when you’re done';
 
   @override
   String get fileSharingOpenFilesTitle => 'Open in file manager';
 
   @override
-  String get fileSharingOpenFilesHint => 'Exposed via Android SAF only; this directory will not appear over USB (MTP).';
+  String get fileSharingOpenFilesHint => 'Not visible on a computer over USB';
 
   @override
   String get fileSharingWorking => 'Working…';
 
   @override
-  String get fileSharingEnableRootTitle => 'Turn on Ubuntu rootfs maintenance mode?';
+  String get fileSharingEnableRootTitle => 'Stop the engine and turn on maintenance mode?';
 
   @override
   String get fileSharingEnableRootBody =>
-      'This stops Ubuntu and the DSH engine completely and locks engine startup so external edits won\'t collide with a running container.\n\nThe full rootfs (including system libraries, scripts, and config) will be exposed to SAF file managers you authorize. Turn maintenance mode off right after repairs to resume starting the engine.';
+      'File managers you allow can change every system file, and mistakes can break startup. The engine stays locked until you turn this off.';
 
   @override
-  String get fileSharingEnableRootConfirm => 'Stop engine and enable';
-
-  @override
-  String get fileSharingDisableRootTitle => 'Turn off maintenance mode and resume';
+  String get fileSharingEnableRootConfirm => 'Stop and turn on';
 
   @override
   String get fileSharingBannerTitle => 'Ubuntu rootfs maintenance mode is on';
 
   @override
   String get fileSharingBannerBody =>
-      'Engine startup is locked while rootfs is exposed to external file managers. Turn it off once repairs are done.';
+      'The engine is locked. Turn off maintenance mode when you’re done, then start it.';
 
   @override
   String get fileSharingBannerOpen => 'Mount guide';
@@ -16339,18 +16287,14 @@ class L10nEn extends L10n {
   String get fileSharingBannerExitAndStart => 'Exit and start engine';
 
   @override
-  String get fileSharingBannerExitOnly => 'Exit maintenance';
-
-  @override
   String get fileSharingMountGuideTitle => 'How to mount DSH Go folders';
 
   @override
   String get fileSharingMountGuideBody =>
-      'Your system doesn\'t expose a built-in DocumentsUI picker (common on some custom Android ROMs). Mount manually with a SAF file manager:\n\n1. Open MT Manager or Material Files\n2. Choose \"Add local storage\" / \"Storage Access Framework\" in the sidebar\n3. Select the DSH Go workspace or rootfs entry to grant access\n\nNote: this folder won\'t appear over USB (MTP). Turning the switch off immediately revokes access for saved bookmarks.';
+      'Your system has no built-in way in, so add it in a file manager:\n\n1. Open MT Manager or Material Files\n2. Choose “Add local storage” in the sidebar\n3. Pick a folder under “DSH Go” and allow access\n\nAccess ends as soon as you turn sharing off.';
 
   @override
-  String get fileSharingMountGuideEnableFirst =>
-      'Turn on Workspace sharing or Ubuntu rootfs maintenance mode first, then mount from your file manager.';
+  String get fileSharingMountGuideEnableFirst => 'Turn on one of the sharing switches above first.';
 
   @override
   String get fileSharingFailureAction => 'Rootfs maintenance';
@@ -16365,7 +16309,7 @@ class L10nEn extends L10n {
   String get fileSharingSaveFailed => 'Couldn\'t save directory sharing setting. Try again.';
 
   @override
-  String get fileSharingErrorLocked => 'Rootfs maintenance mode is on. Turn it off before starting the engine.';
+  String get fileSharingErrorLocked => 'Maintenance mode is on. Turn it off to start the engine.';
 
   @override
   String get fileSharingErrorFailed => 'Operation didn\'t finish. Check engine status and logs.';
@@ -16374,11 +16318,11 @@ class L10nEn extends L10n {
   String get fileSharingBackupTitle => 'Back up home directory';
 
   @override
-  String get fileSharingBackupHint => 'Save files from /root, including hidden files, as a ZIP.';
+  String get fileSharingBackupHint => 'Saves /root as a ZIP, hidden files included';
 
   @override
   String get fileSharingBackupBody =>
-      'The ZIP is unencrypted and may contain chats, keys and sign-in details. Choose a trusted location and keep it private.\n\nSymbolic links and special files are skipped. Keep maintenance mode on and avoid editing files until saving finishes.';
+      'The ZIP isn’t encrypted and may hold chats, keys and sign-ins, so save it somewhere you trust. Until it’s done, don’t edit files or leave maintenance mode.';
 
   @override
   String fileSharingBackupSaved(int files, int skipped) {
@@ -16387,25 +16331,30 @@ class L10nEn extends L10n {
 
   @override
   String get fileSharingBackupFailed =>
-      'Backup did not finish. Check maintenance mode and free space, then discard the incomplete ZIP before retrying.';
+      'The backup didn’t finish. Check free space, delete the partial ZIP and try again.';
 
   @override
   String get fileSharingBackupDestination => 'Choose a location outside DSH Go shared folders.';
 
   @override
   String get fileSharingBackupUnavailable =>
-      'Cannot choose a location. Check maintenance mode or copy the files manually in a file manager.';
+      'Couldn’t choose a location. Make sure maintenance mode is on, or copy the files in a file manager.';
 
   @override
   String get fileSharingBackupDshOnly => 'Back up only /root/.dsh';
 
   @override
-  String get fileSharingBackupDshOnlyHint =>
-      'Includes readable chats, history caches and settings in this folder. Excludes the workspace and other folders.';
+  String get fileSharingBackupDshOnlyHint => 'Chats, history and settings, without workspaces';
+
+  @override
+  String get fileSharingBackupAsk => 'Back up the home folder?';
+
+  @override
+  String get fileSharingBackupConfirm => 'Choose location';
 
   @override
   String get harmonyUnknownResults =>
-      'Some tool calls were interrupted with unknown outcomes (they may have run). Review them before using tools again.';
+      'Some actions were interrupted and may have run. Review them to keep using tools.';
 
   @override
   String get harmonyUnknownResultsReview => 'Review';
@@ -16415,7 +16364,7 @@ class L10nEn extends L10n {
 
   @override
   String harmonyUnknownResultsBody(String tools) {
-    return '$tools\n\nThe app was interrupted while waiting, so these calls may have already run—check first (e.g., if files changed).\n\nContinuing won\'t rerun them or mark them as succeeded.';
+    return '$tools\n\nThese may have already run, so check the results first. Continuing won’t run them again.';
   }
 
   @override
@@ -16429,7 +16378,7 @@ class L10nEn extends L10n {
 
   @override
   String get harmonyCallsNotRecorded =>
-      'Local engine can\'t track tool state, so tool calls are paused. Restart the engine and try again.';
+      'The engine couldn’t save tool status, so tools are paused. Restart the engine and try again.';
 
   @override
   String get harmonyAccessSubtitle => 'What each feature needs from HarmonyOS';
@@ -16447,8 +16396,7 @@ class L10nEn extends L10n {
   String get harmonyBackgroundAway => 'When the app leaves the screen';
 
   @override
-  String get harmonyBackgroundLocal =>
-      'Active chats pause shortly after leaving the screen (timing is up to the system) and try to resume when you return';
+  String get harmonyBackgroundLocal => 'Chats pause soon after you leave and resume when you return';
 
   @override
   String get harmonyBackgroundRemoteTitle => 'Connected remote host';
@@ -16475,15 +16423,13 @@ class L10nEn extends L10n {
   String get harmonyPausedInBackground => 'May have paused in the background';
 
   @override
-  String get harmonyAlertsRequirement =>
-      'Alerts only fire while the app is running; HarmonyOS quickly suspends it off-screen, pausing alerts';
+  String get harmonyAlertsRequirement => 'Alerts stop soon after the app goes to the background';
 
   @override
   String get harmonyLiveUnavailable => 'This version has no progress notification';
 
   @override
-  String get harmonySchedulesLocal =>
-      'On-device schedules only fire while the app is running—they won\'t trigger while suspended';
+  String get harmonySchedulesLocal => 'Runs only while the app is open; missed while suspended';
 
   @override
   String get harmonyPageUnavailable => 'This page isn\'t available in this version';
@@ -16510,7 +16456,7 @@ class L10nEn extends L10n {
 
   @override
   String get harmonyCredentialsClearBody =>
-      'Retrying won\'t fix this—you\'ll need to clear and start fresh.\n\nRemoves saved API keys, DSH Remote and forum sign-ins, and SSH passwords/keys (you\'ll need to re-enter them). Existing shared links stay up, but this phone can\'t delete them anymore. Chats and hosts stay. Can\'t be undone.';
+      'Deletes this phone’s API keys, DSH Remote and forum sign-ins, and SSH passwords and keys. This can’t be undone. Chats and hosts stay; links you’ve shared can no longer be deleted from here.';
 
   @override
   String get harmonyCredentialsClearAction => 'Clear keys';
@@ -16522,8 +16468,7 @@ class L10nEn extends L10n {
   String get harmonyCredentialsClearFailed => 'Couldn’t clear. Try again.';
 
   @override
-  String get harmonyIconChangeFailed =>
-      'Couldn’t change it. The launcher icon can’t change under a custom theme or in an app twin.';
+  String get harmonyIconChangeFailed => 'Couldn’t change it. Custom themes and app clones don’t allow it';
 
   @override
   String get harmonyEngineUnclean => 'Didn\'t exit cleanly';
@@ -16532,16 +16477,13 @@ class L10nEn extends L10n {
   String get harmonyFailureUnclean => 'The engine didn\'t exit cleanly';
 
   @override
-  String get harmonyFailureUncleanHint =>
-      'Cause unknown—the system may have closed the app, you may have swiped it away, or the engine crashed.';
+  String get harmonyFailureUncleanHint => 'The system may have closed it, or the engine failed';
 
   @override
-  String get harmonyFailureHeld =>
-      'Failed several times in a row, so auto-start is paused. Try starting manually or use another mode.';
+  String get harmonyFailureHeld => 'It failed several times, so auto start is paused. You can retry yourself.';
 
   @override
-  String get harmonyResetKept =>
-      'Hosts, app settings, and saved keys stay safe. The app will reopen and finish the reset on startup.';
+  String get harmonyResetKept => 'Hosts, app settings and keys stay. The app will reopen.';
 
   @override
   String get harmonyResetReopening => 'Reset saved. The app is reopening';
@@ -16550,15 +16492,14 @@ class L10nEn extends L10n {
   String get harmonyResetCommittedTitle => 'The app still needs to reopen';
 
   @override
-  String get harmonyResetCommittedBody =>
-      'Reset is queued and will finish on next launch. Reopen now, or close and open it yourself.';
+  String get harmonyResetCommittedBody => 'The reset finishes the next time the app opens.';
 
   @override
   String get harmonyResetUnknownTitle => 'Not sure the reset was saved';
 
   @override
   String get harmonyResetUnknownBody =>
-      'Reopen the app: if queued, the reset will finish; otherwise your chats and files are untouched.';
+      'Reopen the app to find out. If it didn’t reset, your chats and files are still there.';
 
   @override
   String get harmonyResetNotCommittedTitle => 'Nothing was reset';
@@ -16574,7 +16515,8 @@ class L10nEn extends L10n {
   String get harmonyResetOlderPendingTitle => 'A reset is already waiting';
 
   @override
-  String get harmonyResetOlderPendingBody => 'Reopen the app to finish it. These choices weren\'t applied.';
+  String get harmonyResetOlderPendingBody =>
+      'An earlier reset is still waiting. Reopen the app to finish it. This request wasn’t applied.';
 
   @override
   String get harmonyReopenApp => 'Reopen';
@@ -16583,7 +16525,7 @@ class L10nEn extends L10n {
   String get harmonyResetPendingTitle => 'The reset isn\'t finished';
 
   @override
-  String get harmonyResetPendingBody => 'Reopen the app to go on. The local engine won\'t start until then.';
+  String get harmonyResetPendingBody => 'Reopen the app to finish. The engine can’t start until then.';
 
   @override
   String get harmonyResetFinishing => 'Finishing the reset';
@@ -16592,14 +16534,14 @@ class L10nEn extends L10n {
   String get harmonyResetDone => 'The runtime has been reset';
 
   @override
-  String get harmonyResetMaybeDone => 'App reopened. If your chats are still here, the reset didn\'t apply—try again.';
+  String get harmonyResetMaybeDone => 'App reopened. If old chats are still here, reset again';
 
   @override
   String get harmonyUninstallHint => 'Deletes the unpacked runtime and local data';
 
   @override
   String get harmonyUninstallBody =>
-      'Also deletes local chats, workspaces, plugins, settings, UI config, and skills, then reopens the app.\n\nThe bundled runtime stays inside the app package until you uninstall the app.';
+      'Deletes this phone’s chats, workspaces, plugins, settings and skills, then reopens the app.';
 
   @override
   String get harmonyKwEngineUninstall => 'uninstall,remove runtime,clear local data';
@@ -16608,8 +16550,7 @@ class L10nEn extends L10n {
   String get harmonyUpdateNoticeTitle => 'See the release page for how to get it';
 
   @override
-  String get harmonyUpdateNoticeText =>
-      'HarmonyOS can\'t update inside the app, and the release page may not have a HarmonyOS package yet.';
+  String get harmonyUpdateNoticeText => 'Download HarmonyOS updates from the release page';
 
   @override
   String get harmonyUpdateNoticeNoPage => 'This version has no download page yet. Check again later.';
@@ -16627,8 +16568,7 @@ class L10nEn extends L10n {
   String get harmonyLiveFooter => 'This is a plain notification. It stops updating once the system suspends the app.';
 
   @override
-  String get harmonyLockScreenPrivacy =>
-      'Lock screen content visibility is controlled by the system—check its lock screen notification settings';
+  String get harmonyLockScreenPrivacy => 'Change lock screen content in Settings › Notifications';
 
   @override
   String get harmonyLiveBlockedTitle => 'The system isn\'t allowing progress notifications';
@@ -16668,8 +16608,7 @@ class L10nEn extends L10n {
   String get harmonyPasswordStorageHelp => 'Saved only on this phone, encrypted by the system keystore';
 
   @override
-  String get harmonyKeyStorageHelp =>
-      'Saved only on this phone, encrypted by the system keystore. Supports Ed25519, RSA and ECDSA.';
+  String get harmonyKeyStorageHelp => 'Encrypted on this phone. Supports Ed25519, RSA and ECDSA';
 
   @override
   String get harmonyUsageNotSent => 'Usage statistics aren\'t sent on HarmonyOS for now';
@@ -16681,8 +16620,7 @@ class L10nEn extends L10n {
   String get harmonyVoiceSystemHintChinese => 'Uses the system\'s speech recognition, Chinese only';
 
   @override
-  String get harmonyVoiceAutoHint =>
-      'Uses DeepSeek when you\'re signed in or have an API key, otherwise the system\'s speech recognition';
+  String get harmonyVoiceAutoHint => 'Uses DeepSeek if signed in, otherwise the system';
 
   @override
   String get harmonyVoiceSystemUnavailable => 'The system\'s speech recognition isn\'t available';
@@ -16717,14 +16655,13 @@ class L10nEn extends L10n {
 
   @override
   String get harmonyBackgroundLocalLong =>
-      'Can request a background task so chats keep running (shown in the notification bar).\n\nIf denied or reclaimed by the system, the chat pauses and tries to resume when you return';
+      'Chats keep running in the background when possible, with a notification. If stopped, they resume when you return';
 
   @override
   String get harmonyEngineBackgroundHintLong => 'A running conversation tries to keep going after you leave the screen';
 
   @override
-  String get harmonyAlertsRequirementLong =>
-      'Alerts work while a chat runs in the background, and stop once the system suspends the app';
+  String get harmonyAlertsRequirementLong => 'Alerts work in the background until the system suspends the app';
 
   @override
   String get harmonySaveToFile => 'Save to file';
@@ -16746,7 +16683,7 @@ class L10nEn extends L10n {
 
   @override
   String get harmonySafeEnterBody =>
-      'Starts with bundled defaults and skips your installed plugins. Your chats and original settings remain untouched.';
+      'Starts with the built-in config and without your plugins. Chats and your own config stay.';
 
   @override
   String get harmonySafeReopenNote => 'Replies in progress stop, and the app reopens.';
@@ -16763,8 +16700,7 @@ class L10nEn extends L10n {
   String get harmonyRemindersTitle => 'Alarms and timers';
 
   @override
-  String get harmonyRemindersCanHint =>
-      'Handled by the system without waking the engine. If the system declines it, the AI will let you know';
+  String get harmonyRemindersCanHint => 'The system reminds you, even with the app closed';
 
   @override
   String get harmonyRemindersNoBuild => 'This version doesn\'t have system reminders';
@@ -16776,8 +16712,7 @@ class L10nEn extends L10n {
   String get harmonyReminderSet => 'Reminder set';
 
   @override
-  String get harmonyReminderRefused =>
-      'System declined the reminder—nothing set (may be at its limit or unavailable here).';
+  String get harmonyReminderRefused => 'The system refused it, so no reminder was set. You may have reached the limit.';
 
   @override
   String get harmonyPluginVoiceUnavailable => 'This device can\'t listen for you';
@@ -18849,7 +18784,7 @@ class L10nEn extends L10n {
 
   @override
   String get iosRemoteAlertsRequirement =>
-      'Remote host alerts need the app open — iOS suspends remote connections shortly after leaving; local tasks keep running with background protection';
+      'Remote host alerts need the app open; local tasks can continue in the background';
 
   @override
   String get iosVoiceSystemHint => 'Use the system’s speech recognition';
@@ -18859,11 +18794,11 @@ class L10nEn extends L10n {
 
   @override
   String get iosPluginsPermissionLocalThirdParty =>
-      'Runs with DSH\'s permissions: can read/write files, run commands, and read API keys outside the sandbox.\n\nThird-party; not reviewed by DSH.';
+      'This third-party plugin can change files, run commands and read API keys, even outside the workspace.';
 
   @override
   String get iosPluginsPermissionLocalTrusted =>
-      'Runs with DSH\'s permissions: can read/write files, run commands, and read API keys outside the sandbox.\n\nOnly install plugins you trust.';
+      'Plugins can change files, run commands and read API keys, even outside the workspace. Install only ones you trust.';
 
   @override
   String get iosIconChanged => 'Icon changed';
@@ -18873,11 +18808,11 @@ class L10nEn extends L10n {
 
   @override
   String get iosRelocationOriginUnavailable =>
-      'Found older chats, but their original location is missing. Your data is safe, though they can\'t resume yet.';
+      'The folders of some older chats are missing. Their content is safe, but you can’t continue them for now.';
 
   @override
   String get iosRelocationSessionIsolated =>
-      'Some chats couldn\'t migrate and were set aside with their files and error info. Export them in Diagnostics to report.';
+      'Some chats couldn’t be moved; the originals are kept. Export a report in Diagnostics.';
 
   @override
   String get iosAccessSubtitle => 'What each feature needs from iOS';
@@ -18887,7 +18822,7 @@ class L10nEn extends L10n {
 
   @override
   String get iosLinuxIntro =>
-      'After install and a local engine restart, regular commands run in Linux (add Python etc. with apk).\n\nSystem changes still need approval; app access stays limited to workspaces and temp files.';
+      'After installing and restarting the engine, commands run in Linux. It can only reach workspaces and temporary files.';
 
   @override
   String get iosLinuxInstall => 'Install the Linux environment';
@@ -18917,8 +18852,7 @@ class L10nEn extends L10n {
   String get iosLinuxUninstall => 'Uninstall the Linux environment';
 
   @override
-  String get iosLinuxUninstallBody =>
-      'Deletes the Linux environment and everything installed in it. Workspace files stay safe.';
+  String get iosLinuxUninstallBody => 'Software installed inside goes too. Workspace files stay.';
 
   @override
   String get iosLinuxUninstallConfirm => 'Uninstall';
@@ -18952,7 +18886,7 @@ class L10nEn extends L10n {
 
   @override
   String get iosLinuxSuspendedBody =>
-      'A Linux command was still running when the app last closed and may have caused a crash.\n\nLinux is paused to prevent repeat crashes (everything else works normally). Re-enable anytime.';
+      'A Linux command was still running when the app last closed and may have caused a crash, so Linux is paused. Turn it back on when you need it.';
 
   @override
   String get iosLinuxResume => 'Turn Linux back on';
@@ -18968,7 +18902,7 @@ class L10nEn extends L10n {
 
   @override
   String get iosPhoneLinkIntro =>
-      'Reads the screen, taps, and types via this iPhone\'s developer services—no computer needed. Turn on Developer Mode and connect the loopback VPN first.\n\nApprove each task once for up to 30 minutes. Pause anytime.';
+      'Reads the screen and taps through this iPhone’s own developer services, no computer needed. Turn on Developer Mode and connect the loopback VPN first. Each task asks once, for up to 30 minutes.';
 
   @override
   String get iosPhoneLinkUnavailable => 'Needs iOS 17 or later.';
@@ -19001,8 +18935,7 @@ class L10nEn extends L10n {
   String get iosPhoneLinkLegacy => 'A pairing file from an earlier version was found';
 
   @override
-  String get iosPhoneLinkLegacyHint =>
-      'Moving it saves it the way you choose, then deletes the old file. It isn\'t used until then.';
+  String get iosPhoneLinkLegacyHint => 'The old file is deleted after moving and isn’t used before then';
 
   @override
   String get iosPhoneLinkMigrate => 'Move';
@@ -19011,7 +18944,7 @@ class L10nEn extends L10n {
   String get iosPhoneLinkStepEnable => 'Turn on the developer connection';
 
   @override
-  String get iosPhoneLinkEnableHint => 'Off by default. Turning it off stops any phone task at once.';
+  String get iosPhoneLinkEnableHint => 'Turning it off stops phone tasks right away';
 
   @override
   String get iosPhoneLinkStepCheck => 'Check the connection';
@@ -19023,23 +18956,21 @@ class L10nEn extends L10n {
   String get iosPhoneLinkCheck => 'Check';
 
   @override
-  String get iosPhoneLinkChecked =>
-      'The last connection check passed. It did not test listing apps, reading the screen or launching apps.';
+  String get iosPhoneLinkChecked => 'Last check passed';
 
   @override
-  String get iosPhoneLinkReadOnly =>
-      'The connection check passed. It did not test listing apps. Tapping, scrolling and typing require XCTest.';
+  String get iosPhoneLinkReadOnly => 'Last check passed. Tapping, scrolling and typing need the XCTest enhancement';
 
   @override
   String get iosPhoneLinkErrorServices =>
-      'Developer services don\'t support this CoreDevice connection (redownloading may not help if mounted).\n\nUse XCTest enhancement or take over manually.';
+      'Developer services don’t support this connection. Use the XCTest enhancement, or do it yourself.';
 
   @override
   String get iosPhoneLinkDdi => 'Developer disk image';
 
   @override
   String get iosPhoneLinkDdiHint =>
-      'Needed for some features (~17 MB). Downloaded from the third-party DeveloperDiskImage mirror (not Apple), verified by fixed hash, then personalized for this iPhone by Apple.';
+      'About 17 MB, needed for some features. Comes from a third-party mirror (not Apple) and is verified after download.';
 
   @override
   String get iosPhoneLinkDdiPrepare => 'Prepare';
@@ -19054,15 +18985,14 @@ class L10nEn extends L10n {
   String get iosPhoneLinkDdiMountedHint => 'Developer disk image is mounted on this iPhone.';
 
   @override
-  String get iosPhoneLinkDdiCachedHint =>
-      'Image cached on this phone. Connect the loopback VPN and tap Mount to personalize and mount.';
+  String get iosPhoneLinkDdiCachedHint => 'Downloaded. Connect the loopback VPN, then tap Mount';
 
   @override
   String get iosPhoneLinkDdiDownloadOnly => 'Download image cache first';
 
   @override
   String get iosPhoneLinkDdiDownloadOnlyHint =>
-      'Doesn\'t need the loopback VPN. Download while GitHub is reachable, then switch to the loopback VPN to mount.';
+      'Download on a network that reaches GitHub, then connect the loopback VPN to mount';
 
   @override
   String get iosPhoneLinkDdiDownload => 'Download';
@@ -19080,7 +19010,7 @@ class L10nEn extends L10n {
 
   @override
   String get iosPhoneLinkClearHint =>
-      'Also turns the developer connection off. Copies on your computer or in Files are yours to delete.';
+      'Also turns off the developer connection. Delete the originals on your computer and in Files yourself.';
 
   @override
   String get iosPhoneLinkClearConfirm => 'Clear the pairing record?';
@@ -19093,14 +19023,14 @@ class L10nEn extends L10n {
 
   @override
   String get iosPhoneLinkXctestHint =>
-      'Needs PhoneRunner installed and signed separately to read UI elements; uses on-device connection when off.\n\nSome apps may require re-login or refuse.';
+      'Reads more of the interface; needs PhoneRunner installed and signed separately. Some apps may ask you to sign in again or refuse to run.';
 
   @override
   String get iosPhoneLinkClipboardTitle => 'Restore your clipboard';
 
   @override
   String get iosPhoneLinkClipboardHint =>
-      'Typing temporarily used the clipboard. Confirm the other app finished or cancelled pasting before restoring.';
+      'Typing borrowed the clipboard. Restore it once the other app has finished pasting.';
 
   @override
   String get iosPhoneLinkClipboardRestore => 'Restore';
@@ -19113,7 +19043,7 @@ class L10nEn extends L10n {
 
   @override
   String get iosPhoneLinkErrorBusy =>
-      'Another setup step is still running. Return to “On-device connection”, tap Cancel, confirm the loopback VPN is connected, and check again.';
+      'Another setup step is running. Tap Cancel in On-device connection, then check again.';
 
   @override
   String get iosPhoneLinkErrorForeground => 'Do this with the app open and the phone unlocked.';
@@ -19122,37 +19052,35 @@ class L10nEn extends L10n {
   String get iosPhoneLinkErrorPairingInvalid => 'This file isn\'t a usable remote pairing record.';
 
   @override
-  String get iosPhoneLinkErrorStorage => 'Save failed: “Kept on this phone” requires a device passcode.';
+  String get iosPhoneLinkErrorStorage => 'Couldn’t save. Set a phone passcode first to remember it.';
 
   @override
   String get iosPhoneLinkErrorPairingRequired => 'Import a pairing record first.';
 
   @override
   String get iosPhoneLinkErrorTunnel =>
-      'Can\'t reach on-device services. Turn on Developer Mode and check that the VPN routes 10.7.0.1 back to this iPhone. If you switched between Wi-Fi and cellular, reconnect the VPN and check again.';
+      'Can’t reach on-device services. Check that Developer Mode is on and the VPN routes 10.7.0.1 back to this iPhone. Reconnect the VPN if you changed networks.';
 
   @override
   String get iosSpeechCallEndNoRecognizer =>
-      'No speech recognizer available: sign in to DeepSeek, add an API key, or set up another cloud recognizer.\n\nLocal voice model downloads aren\'t available on iOS yet.';
+      'No speech recognition available. Sign in to DeepSeek, add an API key, or set up another cloud service.';
 
   @override
   String get iosSpeechCallEndNoRecognizerSignedIn =>
-      'This connection can\'t use your signed-in account for call audio (e.g., via DSH Remote).\n\nAdd a DeepSeek API key or another cloud recognizer (local voice models aren\'t available on iOS yet).';
+      'This connection can’t use your account for speech. Add a DeepSeek API key or set up another cloud service.';
 
   @override
   String get iosPhoneLinkErrorPairingRejected =>
       'The phone didn\'t accept this pairing record. Make a new one and import it.';
 
   @override
-  String get iosPhoneLinkErrorDdiNeeded =>
-      'Mount a developer disk image first. Checking the connection does not download or mount one.';
+  String get iosPhoneLinkErrorDdiNeeded => 'Mount the developer disk image, then check again.';
 
   @override
   String get iosPhoneLinkErrorDdiDownload => 'The download didn\'t work. Check the network and try again.';
 
   @override
-  String get iosPhoneLinkErrorDdiIntegrity =>
-      'Image verification failed. Download the image cache again to check and reuse valid files.';
+  String get iosPhoneLinkErrorDdiIntegrity => 'The image failed verification. Download it again.';
 
   @override
   String get iosPhoneLinkErrorDdiUnsupported => 'There\'s no image for this phone\'s model or iOS version.';
@@ -19177,7 +19105,7 @@ class L10nEn extends L10n {
 
   @override
   String get iosPhoneLinkFaultedHint =>
-      'New connections are paused so two sessions never control the phone at once.\n\nThis clears once the previous session closes; if it stays stuck, force-quit and reopen the app.';
+      'The previous connection is still closing, so new ones are paused. If this doesn’t clear, force-quit and reopen the app.';
 
   @override
   String iosPhoneLinkErrorOther(String code) {
@@ -19189,7 +19117,7 @@ class L10nEn extends L10n {
 
   @override
   String get iosPetPipHint =>
-      'Optional pet window to help keep the app alive in the background. Phone control uses system continued tasks and doesn\'t require PiP or a pet.';
+      'A floating pet window helps keep the app running in the background. Phone control doesn’t need it.';
 
   @override
   String get iosPetPipRequired => 'Optional, off by default';
@@ -19258,19 +19186,18 @@ class L10nEn extends L10n {
 
   @override
   String get iosPhoneLinkPickerHelpBody =>
-      'In Files, copy the pairing file to the DSH Go folder under On My iPhone or On My iPad. Name the copy pairingFile.plist. Return here and tap Move. The copy is deleted after a successful move.';
+      '1. In Files, copy the pairing file to the DSH Go folder under On My iPhone or On My iPad\n2. Rename the copy pairingFile.plist\n3. Come back and tap Move\n\nThe copy is deleted once it has been moved.';
 
   @override
-  String get iosPhoneLinkVpnSetup =>
-      'Connect a VPN that routes 10.7.0.1 back to this iPhone. Turning on the developer connection does not create a VPN profile.';
+  String get iosPhoneLinkVpnSetup => 'You need your own VPN that routes 10.7.0.1 back to this iPhone';
 
   @override
   String get iosPhoneLinkPeerReached =>
-      'The check reached the local service. Pairing is still unconfirmed. Keep the phone unlocked and check the pairing record.';
+      'Reached the phone’s service, but pairing isn’t confirmed. Keep it unlocked and check the pairing file.';
 
   @override
   String get iosPhoneLinkPairingReached =>
-      'Pairing was verified, but the developer connection is not ready. Keep the phone unlocked, confirm Developer Mode is on and check again.';
+      'Pairing works, but the developer connection isn’t ready. Keep the phone unlocked and check Developer Mode.';
 
   @override
   String get iosPhoneLinkPromptUnavailable =>
@@ -19285,6 +19212,9 @@ class L10nEn extends L10n {
 
   @override
   String get iosPhoneLinkCopyNotFound => 'No pairingFile.plist found. Check the name and location of the copy.';
+
+  @override
+  String get iosLinuxUninstallTitle => 'Uninstall the Linux environment?';
 
   @override
   String get launchScreenTitle => 'Launch screen';
@@ -19457,12 +19387,11 @@ class L10nEn extends L10n {
   String get linuxStatus => 'Status';
 
   @override
-  String get linuxFirstHint =>
-      'First start downloads a ~3.5 MB base system (1–2 min). After that, it starts in seconds.';
+  String get linuxFirstHint => 'The first start downloads about 3.5 MB and takes a minute or two';
 
   @override
   String get linuxMemoryNote =>
-      'Uses ~100 MB+ extra memory while on. Turning it off frees that memory, and you\'ll need to reopen the app to turn it back on.';
+      'Uses 100 MB or more of memory. After turning it off, reopen the app to turn it on again.';
 
   @override
   String get linuxStateOn => 'On';
@@ -19501,8 +19430,7 @@ class L10nEn extends L10n {
   String get linuxRequestFailed => 'Couldn’t reach the engine. Try again in a moment.';
 
   @override
-  String get linuxAssetsUnavailable =>
-      'This app package lacks usable Linux components. Use a build that includes them. Restarting the app or reinstalling Linux won’t add them.';
+  String get linuxAssetsUnavailable => 'This build doesn’t include Linux. Install one that does.';
 
   @override
   String get linuxRestartRequired => 'Linux has stopped. Reopen the app to turn it on again.';
@@ -19525,24 +19453,22 @@ class L10nEn extends L10n {
   String get linuxReinstallHint => 'Deletes everything inside Linux; turning it on again installs it fresh';
 
   @override
-  String get linuxReinstallAfterRestart =>
-      'Linux has already run in this session. Quit and reopen the app to reinstall';
+  String get linuxReinstallAfterRestart => 'Quit and reopen the app to reinstall';
 
   @override
   String get linuxReinstallTitle => 'Reinstall Linux?';
 
   @override
   String get linuxReinstallBody =>
-      'Clears everything inside Linux: installed software, Python packages, Linux-only files, and signed-in accounts (like gh). Chat workspace files stay safe.\n\nThe switch stays off; turning it on again downloads a fresh copy.';
+      'Permanently deletes all software, files and sign-ins inside Linux. Chat workspaces aren’t affected.';
 
   @override
   String linuxRetainedRefused(String code) {
-    return 'Existing Linux data is no longer compatible (often after an app update) and won’t be overwritten automatically. Tap “Reinstall Linux” to clear it, then turn Linux on again. ($code)';
+    return 'The old Linux data doesn’t work with this app version. Tap “Reinstall Linux” to clear it, then turn it on again. ($code)';
   }
 
   @override
-  String get linuxReinstallRestart =>
-      'Linux has already run in this session, so its files may still be in use. Quit and reopen the app, then tap “Reinstall Linux”.';
+  String get linuxReinstallRestart => 'Linux files may still be in use. Quit and reopen the app, then reinstall.';
 
   @override
   String linuxReinstallFailed(String code) {
@@ -19553,8 +19479,7 @@ class L10nEn extends L10n {
   String get linuxProxyTitle => 'Network proxy';
 
   @override
-  String get linuxProxyFooter =>
-      'Applies only to commands inside Linux. Gitee, Huawei Cloud and other mirrors in China always connect directly.';
+  String get linuxProxyFooter => 'Applies to commands inside Linux. Mirrors in China connect directly.';
 
   @override
   String get linuxProxyMode => 'Mode';
@@ -19595,14 +19520,13 @@ class L10nEn extends L10n {
 
   @override
   String get linuxCloseUnconfirmed =>
-      'Linux could not confirm a clean shutdown. Your data is still on disk. Turn off the switch to stop automatic recovery attempts. Reinstalling erases all data inside Linux.';
+      'Linux didn’t shut down cleanly last time; your data is still there. Turn the switch off to stop automatic recovery. Reinstalling erases everything.';
 
   @override
   String get notifyHideDetails => 'Hide chat details';
 
   @override
-  String get notifyHideDetailsHint =>
-      'Chat notifications, live activities and desktop pet alerts show status only. Open the chat to see details and approve requests.';
+  String get notifyHideDetailsHint => 'Notifications and the pet show status only. Open the chat for details';
 
   @override
   String get searchKwNotifyHideDetails => 'privacy lock screen notification preview hide summary approval';
@@ -19703,15 +19627,13 @@ class L10nEn extends L10n {
   String get liveSettingsSwitch => 'Show live activity';
 
   @override
-  String get liveSettingsSubtitle =>
-      'Show progress in the status bar, lock screen, or island while DSH works, waits on you, or controls the phone';
+  String get liveSettingsSubtitle => 'Task progress in the status bar, lock screen or island';
 
   @override
   String get liveChipStatus => 'Show status in the chip';
 
   @override
-  String get liveChipStatusHint =>
-      'While a chat is running, use a short status in the status bar chip instead of a timer. The system decides how it appears.';
+  String get liveChipStatusHint => 'Shows status in the chip instead of a timer';
 
   @override
   String get searchKwLiveChipStatus => 'status bar,chip,timer,island,live activity';
@@ -19721,7 +19643,7 @@ class L10nEn extends L10n {
 
   @override
   String get liveSettingsFooter =>
-      'Requires Android 16 Live Updates or HyperOS Focus notifications. Support can vary by firmware even on the same model. The system decides where and how live activities appear.';
+      'Needs Android 16 Live Updates or HyperOS Focus notifications. The system decides where it appears.';
 
   @override
   String get liveUnsupported => 'Not supported on this system';
@@ -19794,11 +19716,11 @@ class L10nEn extends L10n {
   String get liveStale => 'Not updating · open the app';
 
   @override
-  String get liveIosSubtitle => 'Show your pet, progress, and timer on the Dynamic Island and lock screen';
+  String get liveIosSubtitle => 'Task progress in the Dynamic Island and lock screen';
 
   @override
   String get liveIosFooter =>
-      'Requires iOS 16.2+ (Dynamic Island or lock screen; titles stay hidden on lock screen). iOS 17+ lets you stop a turn from the card; suspended apps show “Not updating”.';
+      'Needs iOS 16.2 or later; from iOS 17 you can stop a turn from the card. Titles are hidden on the lock screen, and progress pauses while the app is suspended.';
 
   @override
   String get liveIosUnsupported => 'Needs iOS 16.2 or later';
@@ -19967,17 +19889,17 @@ class L10nEn extends L10n {
   String get localEnvTavernDetail => 'Bring DeepSeek chats over here too · nothing to install';
 
   @override
-  String get marketDisclaimerTitle => 'Plugin marketplace risks and disclaimer';
+  String get marketDisclaimerTitle => 'Plugins come from third parties';
 
   @override
   String get marketDisclaimerBody =>
-      'Third-party plugins are submitted and maintained by their developers. Being listed or passing automated checks is not an official DSH Go endorsement or a guarantee of security, privacy, or compatibility. External links, promotions, and paid services within plugins are not official DSH Go services.\n\nPlugins may connect to the internet, load remote content, or read, change, and transmit data within the permissions they run with. Before installing or updating, check the developer, source, permissions, and privacy information. Do not share passwords, API keys, or other sensitive information with untrusted plugins, or sign in or pay through unfamiliar links.\n\nThird-party developers are responsible for their plugins and services as required by law. This disclaimer does not limit your legal rights or exclude any liability DSH Go has under applicable law. If something looks wrong, disable the plugin and report its name, version, and what happened through the project’s feedback channels. Do not include keys or unredacted logs.';
+      'Plugins are made by third-party developers and can run code on this device once installed. Install only ones you trust. If something goes wrong, contact the author.';
 
   @override
   String get marketDisclaimerLeave => 'Not now';
 
   @override
-  String get marketDisclaimerAccept => 'I’ve read this. Continue';
+  String get marketDisclaimerAccept => 'Continue';
 
   @override
   String get marketBookmarks => 'Saved plugins';
@@ -20025,35 +19947,31 @@ class L10nEn extends L10n {
   String get marketFlagInstallScripts => 'Runs install scripts';
 
   @override
-  String get marketFlagInstallScriptsBody =>
-      'Runs the package\'s own scripts while installing (preinstall, install or postinstall)';
+  String get marketFlagInstallScriptsBody => 'Runs the package’s own scripts while installing';
 
   @override
   String get marketFlagNativeCode => 'Native code';
 
   @override
-  String get marketFlagNativeCodeBody =>
-      'Contains compiled native code (.node, binding.gyp or binaries) that can\'t be read as source';
+  String get marketFlagNativeCodeBody => 'Contains compiled programs whose source can’t be read';
 
   @override
   String get marketFlagShell => 'Possible system command execution';
 
   @override
-  String get marketFlagShellBody =>
-      'The scan found code that may run system commands. False positives are possible. Review the source before installing.';
+  String get marketFlagShellBody => 'Its code appears to run system commands';
 
   @override
   String get marketFlagNetwork => 'Network access';
 
   @override
-  String get marketFlagNetworkBody => 'Its code makes network requests (fetch, http, WebSocket)';
+  String get marketFlagNetworkBody => 'Its code makes network requests';
 
   @override
   String get marketFlagFilesystem => 'Contains file-writing code';
 
   @override
-  String get marketFlagFilesystemBody =>
-      'The scan found file-writing calls. It cannot tell whether the files are inside the workspace.';
+  String get marketFlagFilesystemBody => 'Writes files, possibly outside the workspace';
 
   @override
   String get marketFlagObfuscated => 'Hard to review';
@@ -20065,7 +19983,7 @@ class L10nEn extends L10n {
   String get marketFlagNotAdapted => 'No native UI detected';
 
   @override
-  String get marketFlagNotAdaptedBody => 'The scan found no native UI. The plugin may still provide tools.';
+  String get marketFlagNotAdaptedBody => 'No native UI found; it may only provide tools';
 
   @override
   String get marketFlagOtherBody => 'Another trait the automatic checks reported';
@@ -20077,7 +19995,7 @@ class L10nEn extends L10n {
   String get marketChecksClean => 'No risky traits found';
 
   @override
-  String get marketChecksNote => 'Traits the automatic checks found; they don\'t mean the plugin is malicious';
+  String get marketChecksNote => 'Found automatically; may include false positives';
 
   @override
   String marketCheckedOn(String date) {
@@ -20091,7 +20009,7 @@ class L10nEn extends L10n {
 
   @override
   String marketRiskConfirmTitle(String name) {
-    return '$name has risky traits';
+    return 'Install “$name” anyway?';
   }
 
   @override
@@ -20116,7 +20034,7 @@ class L10nEn extends L10n {
 
   @override
   String marketBlockedMessage(String version) {
-    return 'The installed $version was withdrawn from the plugin market. Uninstalling it is recommended.';
+    return 'The installed $version was withdrawn from the market. Consider uninstalling it.';
   }
 
   @override
@@ -20133,7 +20051,7 @@ class L10nEn extends L10n {
 
   @override
   String marketMismatchMessage(String version) {
-    return '$version on npm isn\'t the package the plugin market checked. Nothing was installed.';
+    return '$version on npm isn’t the package the market checked. Installation stopped.';
   }
 
   @override
@@ -20152,7 +20070,7 @@ class L10nEn extends L10n {
 
   @override
   String get marketVerificationUnavailableBody =>
-      'npm did not return integrity information. Installation has not started. Check your connection and try again.';
+      'Couldn’t verify the version on npm, so nothing was installed. Check your connection and retry.';
 
   @override
   String marketCombinedCount(int count) {
@@ -20185,12 +20103,10 @@ class L10nEn extends L10n {
   String get marketSwitchSource => 'Switch source';
 
   @override
-  String get marketSourceNotePro =>
-      'Third-party community directory maintained by Bruce Van (MIT). Not an official DSH Go service; listing is not a security review.';
+  String get marketSourceNotePro => 'Third-party directory by Bruce Van (MIT), not security-reviewed';
 
   @override
-  String get marketSourceNoteDshfind =>
-      'Third-party community directory from dshfind. Not an official DSH Go service; listing is not a security review.';
+  String get marketSourceNoteDshfind => 'Third-party directory from dshfind, not security-reviewed';
 
   @override
   String get marketOfficialEmpty => 'No plugins in the official market yet';
@@ -20217,7 +20133,7 @@ class L10nEn extends L10n {
   String get marketGitBadge => 'Git';
 
   @override
-  String get marketGitInstallNote => 'This plugin installs from a Git repository and requires access to GitHub.';
+  String get marketGitInstallNote => 'Installs from a Git repository; needs access to GitHub';
 
   @override
   String get marketSortLabel => 'Sort';
@@ -20307,7 +20223,7 @@ class L10nEn extends L10n {
   String get mcpEnableFailed => 'Couldn’t switch on the Connectors plugin';
 
   @override
-  String get mcpUnsupported => 'This host’s DSH can’t manage MCP servers here';
+  String get mcpUnsupported => 'This host’s DSH can’t manage MCP servers';
 
   @override
   String get mcpChangedElsewhere => 'This server was just changed elsewhere. Close it and open it again';
@@ -20414,7 +20330,7 @@ class L10nEn extends L10n {
   String get mcpOAuthHelp => 'Once it’s saved and on, sign in right on this page';
 
   @override
-  String get mcpInheritedNote => 'A plugin adds this server: it can be edited or switched off, not deleted';
+  String get mcpInheritedNote => 'Added by a plugin: you can edit or turn it off, not delete it';
 
   @override
   String get mcpDelete => 'Delete server';
@@ -20425,13 +20341,13 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get mcpDeleteBody => 'Its stored secrets and OAuth grant go with it';
+  String get mcpDeleteBody => 'Its keys and OAuth authorization are deleted too.';
 
   @override
   String get mcpProblemNameInvalid => 'Use letters, digits, - and _ only, up to 32 characters';
 
   @override
-  String get mcpProblemNameTaken => 'A server with this name already exists (case, - and _ don’t count)';
+  String get mcpProblemNameTaken => 'Name already used (case, - and _ don’t count)';
 
   @override
   String get mcpProblemUrlInvalid => 'The URL must start with http:// or https://';
@@ -20449,18 +20365,16 @@ class L10nEn extends L10n {
   String get mcpProblemRowSecretMissing => 'A row marked secret needs a value';
 
   @override
-  String get mcpProblemAuthorizationHeader => 'With a token or OAuth, leave out the Authorization header';
+  String get mcpProblemAuthorizationHeader => 'Using a token or OAuth: remove the Authorization header';
 
   @override
-  String get mcpProblemNameOAuth =>
-      'With OAuth, the name uses lowercase letters, digits and - and starts with a letter';
+  String get mcpProblemNameOAuth => 'With OAuth, start with a letter; use lowercase letters, digits and -';
 
   @override
   String get mcpImportTitle => 'Import MCP servers';
 
   @override
-  String get mcpImportNote =>
-      'Only the name and the URL or command come along; set headers, tokens, OAuth and environment variables on the server afterwards';
+  String get mcpImportNote => 'Imports the name and the URL or command. Set up keys and sign-in afterwards.';
 
   @override
   String mcpImportMissing(String path) {
@@ -20518,7 +20432,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get mcpBlockedAppEntry => 'The Codex app provides it, and it runs only in Codex';
+  String get mcpBlockedAppEntry => 'Runs only in the Codex app';
 
   @override
   String get mcpBlockedTemplate => 'It holds a \${…} expression DSH can’t keep';
@@ -20533,7 +20447,7 @@ class L10nEn extends L10n {
 
   @override
   String mcpBlockedEnvironment(String detail) {
-    return 'It runs in the Codex environment $detail, not on this host';
+    return 'Runs only in the Codex environment $detail';
   }
 
   @override
@@ -20568,27 +20482,25 @@ class L10nEn extends L10n {
   String get connectorTencentDocs => 'Tencent Docs';
 
   @override
-  String get connectorFeishuHint => 'Use Feishu documents, messages and other authorized features in conversations';
+  String get connectorFeishuHint => 'Docs, messages and other authorized content';
 
   @override
-  String get connectorWecomHint => 'Use WeCom docs, calendar, meetings, to-dos and messages in conversations';
+  String get connectorWecomHint => 'Docs, calendar, meetings, to-dos and messages';
 
   @override
-  String get connectorDingtalkHint =>
-      'Use DingTalk calendar, to-dos, docs, AI tables, group chats and contacts in conversations';
+  String get connectorDingtalkHint => 'Calendar, to-dos, docs, AI tables and group chats';
 
   @override
-  String get connectorTencentMeetingHint =>
-      'Use Tencent Meeting meetings, recordings, minutes and reports in conversations';
+  String get connectorTencentMeetingHint => 'Meetings, recordings, minutes and reports';
 
   @override
-  String get connectorNotionHint => 'Use Notion pages, databases and other authorized content in conversations';
+  String get connectorNotionHint => 'Pages, databases and other authorized content';
 
   @override
-  String get connectorTencentDocsHint => 'Use the Tencent Docs content you can access in conversations';
+  String get connectorTencentDocsHint => 'Documents you can access';
 
   @override
-  String get connectorLinearHint => 'Use Linear issues, projects and comments in conversations';
+  String get connectorLinearHint => 'Issues, projects and comments';
 
   @override
   String connectorStillRemoving(String title) {
@@ -20602,11 +20514,11 @@ class L10nEn extends L10n {
   String get mcpHostAddHint => 'Set how tools load, timeouts and reconnecting';
 
   @override
-  String get mcpHostHint => 'An MCP server written in the host\'s settings. Changes apply at once.';
+  String get mcpHostHint => 'Kept in the host’s settings. Changes apply at once.';
 
   @override
   String get mcpHostPlainValues =>
-      'Headers and environment variables are stored as is in the host settings, not in the credential store. For tokens, use Add MCP server.';
+      'Headers and environment variables are stored as plain text in the host’s settings. For tokens, use “Add MCP server”.';
 
   @override
   String get mcpHeaderLines => 'One per line, Name: value';
@@ -20630,8 +20542,7 @@ class L10nEn extends L10n {
   String get mcpToolLoadingOnDemand => 'When needed';
 
   @override
-  String get mcpToolLoadingHint =>
-      'For servers with many tools, load them when needed: the model sees a catalog first and fetches a tool when it uses it.';
+  String get mcpToolLoadingHint => 'With many tools, “When needed” uses less';
 
   @override
   String get mcpTimeouts => 'Timeouts (seconds)';
@@ -20667,8 +20578,7 @@ class L10nEn extends L10n {
   String get mcpUseOAuth => 'Sign in with OAuth';
 
   @override
-  String get mcpHostOAuthHelp =>
-      'Only the OAuth options are set here. To sign in from the app, add the server with Add MCP server';
+  String get mcpHostOAuthHelp => 'OAuth options only. To sign in, use “Add MCP server”';
 
   @override
   String get mcpOAuthRequestTimeout => 'Request timeout (seconds)';
@@ -20680,11 +20590,10 @@ class L10nEn extends L10n {
   String get mcpOpenAuthorization => 'Open the authorization page';
 
   @override
-  String get mcpHostInherited =>
-      'This server comes from the host\'s defaults: it can be changed or switched off, not deleted';
+  String get mcpHostInherited => 'Comes with the host: you can edit or turn it off, not delete it';
 
   @override
-  String get mcpHostDeleteBody => 'It is removed from the host settings. A saved OAuth authorization stays';
+  String get mcpHostDeleteBody => 'Removed from the host’s settings. Saved OAuth authorization stays.';
 
   @override
   String get mcpWholeNumber => 'Attempts must be a whole number above 0';
@@ -20703,10 +20612,10 @@ class L10nEn extends L10n {
 
   @override
   String get mcpAdvancedUnavailable =>
-      'These can\'t be changed now: the server isn\'t running, or this host doesn\'t support it yet.';
+      'Can’t change these now: the server isn’t running or the host doesn’t support it.';
 
   @override
-  String get mcpAdvancedReadOnly => 'On this host these can only be viewed, not changed from the app.';
+  String get mcpAdvancedReadOnly => 'View only on this host.';
 
   @override
   String get mcpReconnectOrder => 'The first wait can\'t be longer than the longest wait';
@@ -20715,25 +20624,25 @@ class L10nEn extends L10n {
   String get mcpPlaywrightTemplate => 'Fill in the Playwright MCP command';
 
   @override
-  String get mcpPlaywrightHint =>
-      'Requires Playwright MCP and a browser on the host. Runs headless and forgets sign-ins when the browser closes.';
+  String get mcpPlaywrightHint => 'Needs Playwright MCP and a browser on the host';
 
   @override
   String get mcpJsonImport => 'Import from JSON';
 
   @override
-  String get mcpJsonHint =>
-      'Paste mcpServers or a single server configuration. Check commands and secrets before saving.';
+  String get mcpJsonHint => 'Paste mcpServers or one server’s configuration';
 
   @override
-  String get mcpJsonInvalid => 'Check the configuration. Use command for stdio or url for HTTP.';
+  String get mcpJsonUnsupported => 'Configuration not supported';
+
+  @override
+  String get mcpJsonInvalid => 'Format not recognized: a local server needs command, an HTTP server needs url';
 
   @override
   String get mcpPlaywrightProfile => 'Browser profile directory (optional)';
 
   @override
-  String get mcpPlaywrightProfileHint =>
-      'Leave blank to forget sign-ins on close. To keep them, use a dedicated directory on the host. Avoid your personal browser profile.';
+  String get mcpPlaywrightProfileHint => 'Leave empty to sign in each time. Don’t use your personal profile';
 
   @override
   String get mcpPlaywrightOutput => 'Output directory on the host (optional)';
@@ -21198,12 +21107,11 @@ class L10nEn extends L10n {
   String get mediaConfigKeyUnknown => 'Status unavailable';
 
   @override
-  String get mediaConfigKeyNote =>
-      'Key status comes from the host. Saving doesn\'t verify your credentials or model access.';
+  String get mediaConfigKeyNote => 'Key status comes from the host. Generate something to confirm it works.';
 
   @override
   String mediaConfigConsumers(String services) {
-    return 'Used by: $services. Changing or removing this key affects them all, and other host integrations may use it too.';
+    return 'Shared by $services, and maybe other integrations on the host. Changing or removing it affects them all.';
   }
 
   @override
@@ -21211,7 +21119,7 @@ class L10nEn extends L10n {
 
   @override
   String get mediaConfigCheckNote =>
-      'Checks your local config only—no network calls or charges.\n\nDoesn\'t verify keys, connectivity, balance, model access, or region; the host has the final say.';
+      'Checks local settings only: no network, no charges. Generate something to test the key and model.';
 
   @override
   String get mediaConfigCheckReady => 'No local configuration issues found';
@@ -21220,33 +21128,28 @@ class L10nEn extends L10n {
   String get mediaConfigCheckMissingKey => 'The host has not reported a saved key.';
 
   @override
-  String get mediaConfigCheckModels =>
-      'No models selected, or some are missing from the catalog or use another protocol.';
+  String get mediaConfigCheckModels => 'No model selected, or a selected one isn’t available.';
 
   @override
   String get mediaConfigCheckDisabled => 'This service is switched off.';
 
   @override
-  String get mediaConfigUrlInvalid =>
-      'Enter an HTTPS API root with a host—no credentials, query params, fragments, or spaces.';
+  String get mediaConfigUrlInvalid => 'Enter an API root starting with https://, without parameters or keys';
 
   @override
-  String get mediaConfigUrlEndpoint =>
-      'This looks like a full endpoint. Enter just the API root—the host appends the rest.';
+  String get mediaConfigUrlEndpoint => 'That’s a full endpoint. Enter just the API root.';
 
   @override
-  String get mediaConfigUrlRoot => 'This protocol only needs the origin (https://host), with no API path.';
+  String get mediaConfigUrlRoot => 'Enter just the domain, like https://host';
 
   @override
-  String get mediaConfigUrlHint =>
-      'Enter the API root, not a generation endpoint. Keep the prefix for OpenAI-compatible APIs (e.g. /v1).';
+  String get mediaConfigUrlHint => 'Enter the API root. For OpenAI-compatible services keep the prefix, such as /v1.';
 
   @override
   String get mediaConfigPreview => 'Create request preview';
 
   @override
-  String get mediaConfigPreviewNote =>
-      'Shows the create/generate request only (edits and status checks may use other paths). Doesn\'t confirm connectivity or host acceptance.';
+  String get mediaConfigPreviewNote => 'Generation requests go here';
 
   @override
   String get mediaConfigPreviewUnavailable => 'Request path unavailable in this host catalogue.';
@@ -21256,7 +21159,7 @@ class L10nEn extends L10n {
 
   @override
   String mediaConfigTargetBody(String before, String after) {
-    return 'Target will change from $before to $after, and future requests may send your key there.\n\nOnly continue if you trust it; the host still validates this change.';
+    return 'Your key and requests will go to $after instead of $before. Continue only if you trust it.';
   }
 
   @override
@@ -21834,7 +21737,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneResetAlsoDeletes =>
-      'Everything else in /root is deleted too—workspace files, AGENTS.md, and plugin data (such as memories).';
+      'Anything else in /root that you don’t keep is cleared too, such as AGENTS.md and memory.';
 
   @override
   String get phoneEngineKeepUiSkills => 'Keep interface settings and skills';
@@ -21880,7 +21783,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneEngineRuntimeCorrupt =>
-      'The bundled runtime failed SHA-256 verification. Download the app again from the official release page and install it over the existing version. Do not uninstall or reset the environment.';
+      'The app package failed verification. Download it again from the official release page and install over this one to keep your data. Don’t uninstall.';
 
   @override
   String get phoneEngineExited => 'The engine quit unexpectedly';
@@ -21910,43 +21813,7 @@ class L10nEn extends L10n {
   String get phoneBackgroundAllow => 'Allow access';
 
   @override
-  String get phoneToolScreen => 'Read screen';
-
-  @override
-  String get phoneToolCollect => 'Scroll and collect';
-
-  @override
-  String get phoneToolTap => 'Tap';
-
-  @override
-  String get phoneToolType => 'Type';
-
-  @override
-  String get phoneToolScroll => 'Swipe';
-
-  @override
-  String get phoneToolKey => 'Press key';
-
-  @override
-  String get phoneToolTapCoordinates => 'Tap coordinates';
-
-  @override
-  String get phoneToolHandoff => 'Hand back to you';
-
-  @override
-  String get phoneToolOpenApp => 'Open app';
-
-  @override
   String get phoneToolListApps => 'View apps';
-
-  @override
-  String get phoneToolIntent => 'System action';
-
-  @override
-  String get phoneToolNotify => 'Send notification';
-
-  @override
-  String get phoneToolClipboard => 'Clipboard';
 
   @override
   String get phoneToolAction => 'Action';
@@ -21991,7 +21858,7 @@ class L10nEn extends L10n {
   String get phoneActionLogEmpty => 'No actions yet';
 
   @override
-  String get phoneActionLogEmptyHint => 'Recent phone actions appear here until the app process ends.';
+  String get phoneActionLogEmptyHint => 'DSH’s recent phone actions show up here';
 
   @override
   String get phoneAppRuleDeny => 'Hands off';
@@ -22006,8 +21873,7 @@ class L10nEn extends L10n {
   String get phoneAppRuleDenyHint => 'No reading or tapping. Default for banking and payment apps.';
 
   @override
-  String get phoneAppRuleConfirmHint =>
-      'Can request a screen read. What is readable depends on the page. Asks before tapping or typing.';
+  String get phoneAppRuleConfirmHint => 'Can read the screen; asks before tapping or typing';
 
   @override
   String get phoneAppRuleNormalHint => 'Asks only before sensitive actions, like sending';
@@ -22064,7 +21930,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneAlwaysAllowWarning =>
-      'Once on, DSH sends content to these apps without asking—and sent items can’t be undone.';
+      'DSH will send content straight to the apps you choose. Sent content can’t be recalled.';
 
   @override
   String get phoneAlwaysAllowConfirm => 'Turn on';
@@ -22184,11 +22050,7 @@ class L10nEn extends L10n {
   String get phoneDndShizukuViaSui => 'On this phone the Shizuku interface comes from Sui. Use Sui instead.';
 
   @override
-  String get phoneDndSuiMissing =>
-      'Sui not detected. Install the Sui module in Magisk or KernelSU, reboot, and come back.';
-
-  @override
-  String get phoneDndSuiRunning => 'Sui interface available';
+  String get phoneDndSuiMissing => 'Sui not found. Install it in Magisk or KernelSU, then restart your phone.';
 
   @override
   String get phoneDndSuiStopped =>
@@ -22206,7 +22068,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneDndRootConnected =>
-      'Root connected. If it drops, select it here again—or enable “Keep root channel” under More settings for automatic re-requests.';
+      'Root is connected. If it drops, choose it here again, or turn on “Keep root channel” in More settings.';
 
   @override
   String get phoneDndRootConnectedKept => 'Root connected. If it drops, DSH Go requests it again automatically.';
@@ -22221,8 +22083,7 @@ class L10nEn extends L10n {
   String get phoneDndOpenShizukuSite => 'Open Shizuku website';
 
   @override
-  String get phoneDndStartShizuku =>
-      'Open Shizuku on Wi-Fi and follow “Start via Wireless debugging”. This page refreshes when you return.';
+  String get phoneDndStartShizuku => 'Open Shizuku and, on Wi‑Fi, choose “Start via Wireless debugging”.';
 
   @override
   String get phoneDndGrantShizukuHint => 'Shizuku is running. Allow DSH Go to use it next.';
@@ -22234,20 +22095,8 @@ class L10nEn extends L10n {
   String get phoneDndShizukuAllSet => 'Shizuku is running and authorized. Connect the background screen next.';
 
   @override
-  String get phoneDndShizukuInstalled => 'Shizuku installed';
-
-  @override
-  String get phoneDndShizukuRunning => 'Shizuku running';
-
-  @override
-  String get phoneDndShizukuGranted => 'DSH Go allowed';
-
-  @override
   String get phoneDndShizukuCompatibility =>
       'This Android version has compatibility issues with the official Shizuku release.';
-
-  @override
-  String get phoneDndWirelessDebuggingOn => 'Wireless debugging on';
 
   @override
   String get phoneDndPaired => 'Paired';
@@ -22272,7 +22121,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneAdbMissingCodeHint =>
-      'If your system does not offer a pairing code, this method is unavailable. The connection port on the Wireless debugging screen cannot replace the code.';
+      'You need the six-digit code the system shows. The port on the Wireless debugging page isn’t the code.';
 
   @override
   String get phoneDndEnterPairingCodeStep => 'Enter the code in DSH’s notification, then tap “Connect” once paired.';
@@ -22327,8 +22176,7 @@ class L10nEn extends L10n {
   String get phoneConfirmTaskHint => 'Choose “Allow this turn” to skip further prompts for ordinary actions this turn.';
 
   @override
-  String get phoneConfirmAlwaysHint =>
-      'Skips ordinary prompts. Each coordinate gesture still needs approval on unreadable screens.';
+  String get phoneConfirmAlwaysHint => 'No more asking, except for coordinate gestures on unreadable pages';
 
   @override
   String get phoneConfirmTitle => 'Confirmation';
@@ -22338,7 +22186,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneConfirmAlwaysBody =>
-      'Apps can open, taps can run, and content can be sent or deleted without asking. On unreadable screens, each coordinate gesture still needs approval. Android Shell requires separate permission.';
+      'Opening apps, tapping, sending and deleting all happen without asking. Coordinate gestures on unreadable pages still ask.';
 
   @override
   String get phoneConfirmSaveFailed => 'Couldn’t change. Try again later.';
@@ -22433,11 +22281,8 @@ class L10nEn extends L10n {
   String get phoneControlAccessibilityService => 'Accessibility service';
 
   @override
-  String get phoneControlAccessibilityReady => 'Ready to read the screen and tap';
-
-  @override
   String get phoneControlAccessibilityReconnect =>
-      'The service is enabled but disconnected. If it stays disconnected, turn it off and back on in system settings.';
+      'The service isn’t connected. Turn it off and on again in system settings.';
 
   @override
   String get phoneControlAccessibilityHint => 'Needed to read the screen and tap';
@@ -22453,7 +22298,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneControlRestrictedAfterAttempt =>
-      'If the switch turns itself off, check system security alerts. If it is greyed out, check Restricted settings.';
+      'If the switch turned itself off, check security alerts; if it’s greyed out, check “Restricted settings”';
 
   @override
   String get phoneControlRestrictedHint => 'Sideloaded apps need “Allow restricted settings” first';
@@ -22462,13 +22307,7 @@ class L10nEn extends L10n {
   String get phoneControlNotifications => 'Notifications';
 
   @override
-  String get phoneControlNotificationsPairingHint => 'Used for approvals, stopping and pairing codes';
-
-  @override
   String get phoneControlNotificationsHint => 'Needed for approvals and the “Stop” button';
-
-  @override
-  String get phoneControlAllowed => 'Allowed';
 
   @override
   String get phoneControlTry => 'Try it';
@@ -22540,8 +22379,7 @@ class L10nEn extends L10n {
   String get phoneDisclosureWhenTitle => 'When it reads';
 
   @override
-  String get phoneDisclosureWhenBody =>
-      'Only when you run a task or tap “Read current screen”—never in the background.';
+  String get phoneDisclosureWhenBody => 'Only when you start a task or tap “Read current screen”.';
 
   @override
   String get phoneDisclosureWhoTitle => 'Who receives it';
@@ -22555,14 +22393,14 @@ class L10nEn extends L10n {
 
   @override
   String get phoneDisclosureNeverBody =>
-      'Never enters passwords/codes or changes system settings (hands back to you instead), and stays out of banking and payment apps.';
+      'Passwords, codes, system settings, and banking or payment apps stay with you.';
 
   @override
   String get phoneDisclosureStopTitle => 'Stop anytime';
 
   @override
   String get phoneDisclosureStopBody =>
-      'Use the floating bar anytime to pause, stop, or steer. Keep your phone unlocked and screen on.';
+      'Pause, stop or step in from the floating bar. Keep the phone unlocked with the screen on.';
 
   @override
   String get phoneDisclosureTitle => 'Before turning on Phone control';
@@ -22606,7 +22444,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneRestrictedTryAccessibility =>
-      'First tap DSH in “Accessibility”, then tap “OK” on the “Restricted setting” alert so the option below appears.';
+      'Tap the DSH switch in Accessibility once, then OK on “Restricted setting”. The option below appears after that.';
 
   @override
   String get phoneRestrictedOpenInfoStep => 'Return here and tap “Open app info”.';
@@ -22620,18 +22458,18 @@ class L10nEn extends L10n {
 
   @override
   String get phoneRestrictedTryOverlay =>
-      'First tap DSH Go in floating window settings, then tap “OK” on the “Restricted setting” alert so the option below appears.';
+      'Tap the DSH Go switch in Display over other apps once, then OK on “Restricted setting”. The option below appears after that.';
 
   @override
   String get phoneRestrictedBackOverlay => 'Return to floating window settings and turn on DSH Go.';
 
   @override
   String get phoneRestrictedHuaweiOverlay =>
-      'HarmonyOS 4 and earlier usually skip this—just enable DSH Go in floating window settings.';
+      'HarmonyOS 4 and earlier usually skip this. Just turn on DSH Go in Display over other apps.';
 
   @override
   String get phoneRestrictedHuaweiAccessibility =>
-      'HarmonyOS 4 and earlier usually skip this—just enable DSH in “Accessibility”.';
+      'HarmonyOS 4 and earlier usually skip this. Just turn on DSH in Accessibility.';
 
   @override
   String get phoneRestrictedVivoNote =>
@@ -22642,7 +22480,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneRestrictedOppoNote =>
-      'If ColorOS hides this option, reinstall the DSH APK over the existing app via the built-in Files app (no uninstall needed; data stays), then enable Accessibility.';
+      'Can’t find it? Open the DSH package in the built-in file manager and install over the app. Your data stays.';
 
   @override
   String get phoneRestrictedHuaweiNote =>
@@ -22670,7 +22508,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneRestrictedFootnote =>
-      'Labels vary by phone—search Settings for “Restricted”, or restart your phone if it still won’t enable.';
+      'Names vary by phone: search Settings for “restricted”. Still stuck? Restart your phone.';
 
   @override
   String get phoneRestrictedAppInfo => 'App info';
@@ -22748,8 +22586,7 @@ class L10nEn extends L10n {
   String get phoneFailureLaunchHint => 'Check the logs, or connect to a remote host to continue';
 
   @override
-  String get phoneFailureTawcHint =>
-      'PRoot couldn’t start the local engine. Try launching with tawcroot—your existing runtime and data stay intact.';
+  String get phoneFailureTawcHint => 'PRoot couldn’t start the engine. Try tawcroot instead; your data is safe.';
 
   @override
   String get phoneFailureRetryWithTawcroot => 'Start with tawcroot';
@@ -22759,7 +22596,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneFailureReinstallEngineBody =>
-      'This replaces DSH, Node.js, pnpm and the startup scripts with the bundled copies, overwriting edits to those files. The engine will then start in the current mode. Your Linux home (/root), workspaces, personal settings and plugins are kept.';
+      'DSH, Node.js, pnpm and the launch scripts go back to the bundled versions, and your changes to them are lost. Workspaces, settings and plugins stay.';
 
   @override
   String get phoneFailureNoSpaceHint => 'Free up some space and try again';
@@ -22798,11 +22635,8 @@ class L10nEn extends L10n {
   String get phoneSafeMoveAsideTitle => 'Move these files aside first?';
 
   @override
-  String get phoneSafeMoveAsideIntro => 'They affect all configurations, including Safe mode:';
-
-  @override
   String get phoneSafeMoveAsideNote =>
-      'Files are only renamed (with .off-timestamp), never deleted—you can rename them back later.';
+      'They affect safe mode too. Moving aside only renames them (.off-time); you can rename them back.';
 
   @override
   String get phoneSafeStartDirectly => 'Start directly';
@@ -22829,12 +22663,11 @@ class L10nEn extends L10n {
   String get phoneSafeRestoreFailed => 'Couldn’t restore';
 
   @override
-  String get phoneSafeStopIncomplete =>
-      'Couldn’t confirm the engine stopped, so settings weren’t changed. Check the logs and retry.';
+  String get phoneSafeStopIncomplete => 'The engine didn’t stop, so nothing changed. Check the log and try again.';
 
   @override
   String get phoneSafeRestartIncomplete =>
-      'Configuration updated, but the engine hasn’t stopped yet. Wait for it to stop, then start it again.';
+      'The change is saved, but the engine is still stopping. Start it once it has stopped.';
 
   @override
   String get phoneSafeRestoreIntro => 'DSH will restore the last working configuration:';
@@ -22843,8 +22676,7 @@ class L10nEn extends L10n {
   String get phoneSafeRestoreSettings => '• Restore settings to that version (save current settings as a backup)';
 
   @override
-  String get phoneSafeRestoreNote =>
-      'No plugins are uninstalled and no internet is needed. Re-enable disabled plugins anytime.';
+  String get phoneSafeRestoreNote => 'Plugins aren’t uninstalled and no network is needed.';
 
   @override
   String get phoneSafeDisableThirdPartyTitle => 'Disable third-party plugins and restart normally?';
@@ -22857,11 +22689,10 @@ class L10nEn extends L10n {
 
   @override
   String get phoneSafeDisableThirdPartyIntro =>
-      'These third-party plugins will be disabled before restarting in normal mode:';
+      'These third-party plugins will be turned off, then the engine restarts normally:';
 
   @override
-  String get phoneSafeDisableThirdPartyNote =>
-      'No plugins are uninstalled and your chats and settings stay intact. Re-enable them anytime in Plugin Manager.';
+  String get phoneSafeDisableThirdPartyNote => 'Plugins aren’t uninstalled; chats and settings stay.';
 
   @override
   String get phoneSafeDisableThirdPartyStarting => 'Third-party plugins disabled. Starting normally…';
@@ -22880,7 +22711,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneSafeLeaveBody =>
-      'Starts with your original config and plugins. Web settings changed in Safe mode won’t be kept.';
+      'Starts with your own config and plugins. Web settings changed in safe mode are lost.';
 
   @override
   String get phoneSafeLeave => 'Return to normal mode';
@@ -23156,11 +22987,11 @@ class L10nEn extends L10n {
 
   @override
   String get phoneAppRulesLoosenBody =>
-      'Banking and payment apps may detect automation and restrict or freeze accounts. By default, DSH never enters passwords or pays.';
+      'Banking and payment apps may treat automation as a risk and lock or freeze your account.';
 
   @override
   String get phoneAppRulesSkipStepsBody =>
-      'Apps like WeChat monitor for automation and may force-log out accounts.\n\nUnder “As usual”, only sensitive actions like sending messages still ask first.';
+      'Apps like WeChat may sign you out for automation. With “As usual”, only sensitive actions such as sending still ask.';
 
   @override
   String get phoneResetDeletesChatsWorkspaces => 'chats and workspaces';
@@ -23219,7 +23050,7 @@ class L10nEn extends L10n {
   String get phoneAutoCollapse => 'Collapse when idle';
 
   @override
-  String get phoneAutoCollapseHint => 'Shrinks to a floating dot when idle; when off, collapses only when tapped';
+  String get phoneAutoCollapseHint => 'Shrinks to a ball when idle';
 
   @override
   String get phoneEdgeGlow => 'Screen edge glow';
@@ -23237,15 +23068,13 @@ class L10nEn extends L10n {
   String get phoneSystemIsland => 'Show in the system island';
 
   @override
-  String get phoneSystemIslandHint =>
-      'Use the system island or status bar chip with Android 16 Live Updates or HyperOS Focus. The system decides where it appears, including on vivo OriginOS.';
+  String get phoneSystemIslandHint => 'Shows progress in the system island or status bar chip';
 
   @override
   String get phoneCheckLiveSettings => 'Check live activity settings';
 
   @override
-  String get phoneSystemIslandOff =>
-      'Enable “Live activity” in notification settings first; falls back to the floating bar until then';
+  String get phoneSystemIslandOff => 'Turn on Live activity in notification settings first';
 
   @override
   String get phoneSystemIslandUnsupported => 'This phone has no system island to use; the floating bar shows';
@@ -23257,30 +23086,27 @@ class L10nEn extends L10n {
   String get phoneStartupTimeout => 'Local engine startup timeout';
 
   @override
-  String get phoneStartupTimeoutHint =>
-      'How long to wait for connection details on the next start. Increase this for a slow engine. The default is 3 minutes.';
+  String get phoneStartupTimeoutHint => 'Raise it on slower phones. Default: 3 minutes';
 
   @override
   String get phoneDirectEngine => 'Direct local engine launch';
 
   @override
   String get phoneDirectHint =>
-      'Experimental and off by default; applies on next start.\n\nSome phones (e.g. Android 16) block direct launch and fall back to compatible launch automatically. Your data stays safe.';
+      'Experimental; applies on next start. Phones that block it fall back to compatible launch.';
 
   @override
   String get phoneDirectFailedHint =>
-      'Direct launch failed, so compatible launch is in use. Stop the engine and re-enable to try again.';
+      'Direct launch failed, so compatible launch was used. Stop the engine to turn it on again.';
 
   @override
-  String get phoneDirectCompatibleHint =>
-      'Used compatible launch this time (see reason above). Your setting is kept for the next start.';
+  String get phoneDirectCompatibleHint => 'Used compatible launch this time; will retry next start';
 
   @override
   String get phoneDirectStopFirst => 'Stop the local engine before changing its launch method.';
 
   @override
-  String get phoneDirectSafeHint =>
-      'Safe mode uses compatible launch. This choice applies when you return to normal mode.';
+  String get phoneDirectSafeHint => 'Safe mode uses compatible launch; applies in normal mode';
 
   @override
   String get phoneDirectNeedsRuntime => 'This option needs a runtime with direct launch support.';
@@ -23293,11 +23119,11 @@ class L10nEn extends L10n {
 
   @override
   String get phoneTawcHint =>
-      'On by default; applies on next start (mutually exclusive with Direct launch). Starts ~3× faster and speeds up package installs and apt, falling back to compatible launch if it fails.\n\nThe first start after turning it off converts its hard links back to regular files, so it may take a bit longer.';
+      'About 3× faster starts and quicker installs; falls back to compatible launch if it fails. Applies on next start, instead of Direct launch.';
 
   @override
   String get phoneTawcFailedHint =>
-      'tawcroot failed to start, so compatible launch is in use. Stop the engine and re-enable to try again.';
+      'tawcroot failed, so compatible launch was used. Stop the engine to turn it on again.';
 
   @override
   String get phoneTawcUnavailable => 'tawcroot isn’t included in this build, or Android is below 10';
@@ -23364,13 +23190,13 @@ class L10nEn extends L10n {
 
   @override
   String get phoneDndConnectPortHint =>
-      'Enter the port after the colon under “IP address & port” on the Wireless debugging home screen—not the pairing dialog’s port.';
+      'Enter the number after the colon in “IP address & Port” on the Wireless debugging page.';
 
   @override
   String get phonePreviewTitle => 'Live background preview';
 
   @override
-  String get phonePreviewDescription => 'Captures frames only while visible, stays on-device, and is view-only.';
+  String get phonePreviewDescription => 'Stays on this phone; view only';
 
   @override
   String get phonePreviewOpen => 'View background screen';
@@ -23396,8 +23222,7 @@ class L10nEn extends L10n {
   String get phoneViewportTitle => 'Background viewport';
 
   @override
-  String get phoneViewportDescription =>
-      'Applies to the next new background screen (including after handoff); the current one stays unchanged. Does not force apps to rotate.';
+  String get phoneViewportDescription => 'Applies to the next background screen.';
 
   @override
   String get phoneViewportPortrait => 'Portrait';
@@ -23409,7 +23234,7 @@ class L10nEn extends L10n {
   String get phoneResumeTask => 'Allow phone control again';
 
   @override
-  String get phoneResumeTaskHint => 'Allows future phone actions in this chat without replaying finished ones.';
+  String get phoneResumeTaskHint => 'Lets it use the phone again; finished actions aren’t repeated';
 
   @override
   String get phoneResumeTaskFailed => 'Could not resume. The previous action may still be finishing.';
@@ -23423,7 +23248,7 @@ class L10nEn extends L10n {
   String get phoneTaskDrainingHint => 'Waiting for the previous action and background screen cleanup to finish.';
 
   @override
-  String get phoneTaskCleanupFailedHint => 'Release is unconfirmed. Tasks that need the same resource must wait.';
+  String get phoneTaskCleanupFailedHint => 'This task still holds the screen; others have to wait';
 
   @override
   String phoneFinishingTask(int task) {
@@ -23434,7 +23259,7 @@ class L10nEn extends L10n {
   String get phoneCleanupRetry => 'Retry cleanup';
 
   @override
-  String get phoneCleanupRetryFailed => 'Previous background screen cleanup still unconfirmed—screen stays reserved.';
+  String get phoneCleanupRetryFailed => 'The background screen isn’t released yet';
 
   @override
   String get phoneSelfCheckTitle => 'Check phone control';
@@ -23444,7 +23269,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneOperatorModelHint =>
-      'Pick a fast model to decide each phone step (lowest thinking) while your chat model sets the goal.\n\nIf your chat model is already fast, leaving this off is quicker.';
+      'Pick a fast model to carry out each step while your main model sets the goal. Turn it off if the main model is already fast.';
 
   @override
   String get phoneOperatorModelOff => 'Off';
@@ -23463,31 +23288,25 @@ class L10nEn extends L10n {
   String get phoneLocalOcrPrivacyDetails => 'Privacy details';
 
   @override
-  String get phoneSelfCheckPartial => 'Partial check — only observed items have results';
+  String get phoneTraceSelfCheckScope => 'Reads the screen three times and records the timing. No model is used.';
 
   @override
-  String get phoneTraceSelfCheckScope =>
-      'Reads the current screen locally 3 times and verifies each saved timing record by reading it back (no model called). Independent of the background self-check above.';
+  String get phoneTraceSelfCheckTiming => 'T is the total time, Σ the three reads added up, R the rest.';
 
   @override
-  String get phoneTraceSelfCheckTiming =>
-      'T spans from batch start to actual read completion (excluding save/readback); Σ is the sum of the 3 read intervals; R = T − Σ.\n\nThe sum check passes only when intervals are complete, ordered, and R ≥ 0. Measured 0 ms stays zero; non-zero is checked separately.';
-
-  @override
-  String get phoneSelfCheckScope =>
-      'Uses the active channel and a temporary display. App launch, text input, screenshots, OCR, and MAIN disturbance aren’t tested. Passing cleanup alone doesn’t prove display creation.';
+  String get phoneSelfCheckScope => 'Can the background screen receive touches?';
 
   @override
   String get phoneSelfCheckStart => 'Start check';
 
   @override
-  String get phoneSelfCheckCancel => 'Request cancellation';
+  String get phoneSelfCheckCancel => 'Cancel';
 
   @override
   String get phoneSelfCheckRefresh => 'Refresh status';
 
   @override
-  String get phoneSelfCheckSave => 'Save sanitized report';
+  String get phoneSelfCheckSave => 'Save report';
 
   @override
   String get phoneSelfCheckSaving => 'Saving…';
@@ -23499,17 +23318,16 @@ class L10nEn extends L10n {
   String get phoneSelfCheckSaveFailed => 'Could not save the report.';
 
   @override
-  String get phoneSelfCheckReportHint =>
-      'Exported only when you save. Contains fixed results only—no screenshots, recognized text, logs, account data, or run IDs.';
+  String get phoneSelfCheckReportHint => 'Reports hold results only: no screenshots, text or account details';
 
   @override
   String phoneSelfCheckRunState(String state) {
     String _temp0 = intl.Intl.selectLogic(state, {
-      'idle': 'Not started',
-      'running': 'Running partial check',
-      'cleaning': 'Cleaning up (cancel won’t undo sent input)',
-      'done': 'Check ended; see Technical details',
-      'cancelled': 'Cancelled; observed actions stay recorded',
+      'idle': 'Not checked yet',
+      'running': 'Checking…',
+      'cleaning': 'Finishing up…',
+      'done': 'Check complete',
+      'cancelled': 'Cancelled',
       'other': 'Status unavailable',
     });
     return '$_temp0';
@@ -23518,14 +23336,14 @@ class L10nEn extends L10n {
   @override
   String phoneSelfCheckStepState(String state) {
     String _temp0 = intl.Intl.selectLogic(state, {
-      'not_run': 'Not run / no observation',
+      'not_run': 'Not checked',
       'running': 'Running',
-      'pass': 'Observed pass',
+      'pass': 'OK',
       'fail': 'Failed',
       'skipped': 'Skipped',
-      'unknown': 'Unconfirmed',
+      'unknown': 'Not sure',
       'cancelled': 'Cancelled',
-      'other': 'Unconfirmed',
+      'other': 'Not sure',
     });
     return '$_temp0';
   }
@@ -23533,23 +23351,23 @@ class L10nEn extends L10n {
   @override
   String phoneSelfCheckStage(String stage) {
     String _temp0 = intl.Intl.selectLogic(stage, {
-      'device': 'Device preconditions',
-      'channel': 'Selected channel',
-      'display': 'Temporary background display',
-      'input_probe': 'Touch receiver',
-      'launch': 'App launch',
-      'tree': 'Accessibility tree',
-      'tap': 'App button tap',
-      'scroll': 'App scrolling',
-      'back': 'App back action',
-      'text_ascii': 'Fixed ASCII input',
-      'text_zh': 'Fixed Chinese input',
-      'capture': 'Local pattern capture',
-      'continuity': 'Limited controlled refresh',
-      'main': 'Limited MAIN observations',
-      'ocr': 'Local OCR',
-      'cleanup': 'Strict cleanup',
-      'other': 'Unknown item',
+      'device': 'Phone status',
+      'channel': 'Channel',
+      'display': 'New background screen',
+      'input_probe': 'Touch received',
+      'launch': 'Open app',
+      'tree': 'Read controls',
+      'tap': 'Tap button',
+      'scroll': 'Scroll',
+      'back': 'Go back',
+      'text_ascii': 'Type English',
+      'text_zh': 'Type Chinese',
+      'capture': 'Screenshot',
+      'continuity': 'Screen refresh',
+      'main': 'Main screen untouched',
+      'ocr': 'Text recognition',
+      'cleanup': 'Cleanup',
+      'other': 'Other',
     });
     return '$_temp0';
   }
@@ -23557,56 +23375,55 @@ class L10nEn extends L10n {
   @override
   String phoneSelfCheckReason(String reason) {
     String _temp0 = intl.Intl.selectLogic(reason, {
-      'busy': 'Phone or channel is busy.',
-      'unsupported': 'Device or privileged peer doesn’t support this check.',
-      'cancelled': 'Request was cancelled or expired.',
+      'busy': 'The phone or channel is busy. Try again shortly.',
+      'unsupported': 'This device doesn’t support the check.',
+      'cancelled': 'The check was cancelled.',
       'disabled': 'Phone control is off.',
-      'locked': 'Device is locked.',
-      'identity': 'Original run or channel identity changed.',
-      'invalid': 'Request or result couldn’t be verified.',
-      'display': 'Temporary display wasn’t confirmed.',
-      'input_window': 'The touch test window was not ready or had closed. Touch delivery could not be verified.',
-      'input': 'Input delivery wasn’t confirmed; sent input isn’t retried.',
-      'cleanup': 'Resource cleanup unconfirmed. Reconnect the channel and check again.',
-      'denied': 'The system denied this action.',
-      'timeout': 'Timed out; sent work may still complete.',
-      'foreground': 'Start the check with this page in the foreground. Return to the page and try again.',
-      'receiver': 'The check could not start because screen-off events are unavailable. Reopen the app and try again.',
-      'channel': 'The check could not use the selected channel. Check the connection in Non-disruptive mode.',
-      'unavailable': 'Local state or selected channel is unavailable.',
-      'target_unavailable': 'Couldn’t verify the fixed target. Finish cleanup before restarting.',
-      'target_changed': 'Original target changed. Continue cleanup only.',
-      'target_cleanup': 'Target cleanup unconfirmed. Reconnect the channel and check again.',
-      'target_main': 'Target appeared on MAIN; remaining steps stopped. Complete cleanup.',
-      'target_readback': 'Fixed target count or text readback mismatched. Don’t retry—complete cleanup.',
-      'tree_cleanup': 'Tree cleanup unconfirmed. Reconnect the channel and check again.',
-      'target_launch': 'Target launch denied or unconfirmed. Check the device and complete cleanup.',
-      'frame_unavailable': 'No usable local pattern frame captured. Complete cleanup before restarting.',
-      'frame_mismatch': 'Captured frame didn’t match this target and stage. Complete cleanup.',
-      'continuity': 'Limited controlled refresh unconfirmed (not a frame-rate result).',
-      'main_changed': 'MAIN samples changed (may include user actions). Complete cleanup; cause isn’t established.',
-      'main_unchanged': 'No change at these finite samples; disturbance between samples remains unknown.',
-      'main_incomplete': 'MAIN samples are incomplete; cannot prove zero disturbance.',
-      'not_installed': 'OCR isn’t included in this check and wasn’t tested.',
-      'other': 'Received an unrecognized result.',
+      'locked': 'Unlock the phone first.',
+      'identity': 'The connection changed midway. Check again.',
+      'invalid': 'No valid result. Try again.',
+      'display': 'Couldn’t create a background screen.',
+      'input_window': 'The test window wasn’t ready. Try again.',
+      'input': 'The test touch wasn’t received.',
+      'cleanup': 'The background screen wasn’t cleaned up. Reconnect the channel.',
+      'denied': 'The system refused this action.',
+      'timeout': 'The check timed out. Try again.',
+      'foreground': 'Stay on this page, then start the check.',
+      'receiver': 'The check couldn’t start. Reopen the app.',
+      'channel': 'Couldn’t reach the selected channel. Check the connection in Non-disruptive mode.',
+      'unavailable': 'The phone or channel isn’t available right now.',
+      'target_unavailable': 'The test page didn’t open. Try again.',
+      'target_changed': 'The test page changed midway. Check again.',
+      'target_cleanup': 'The test page wasn’t closed. Reconnect the channel.',
+      'target_main': 'The test page opened on the main screen, so the check stopped.',
+      'target_readback': 'The tap or typing result didn’t match.',
+      'tree_cleanup': 'Screen reading didn’t end properly. Reconnect the channel.',
+      'target_launch': 'The test page couldn’t be opened.',
+      'frame_unavailable': 'No picture from the background screen. Try again.',
+      'frame_mismatch': 'The picture didn’t match the test page.',
+      'continuity': 'The screen didn’t refresh properly.',
+      'main_changed': 'The main screen changed during the check, possibly because you used it.',
+      'main_unchanged': 'The main screen didn’t change during the check.',
+      'main_incomplete': 'Couldn’t watch the whole main screen.',
+      'not_installed': 'This check doesn’t cover text recognition.',
+      'other': 'Something went wrong. Try again.',
     });
     return '$_temp0';
   }
 
   @override
-  String get phoneSelfCheckTargetScope =>
-      'Uses a temporary display and fixed local target to check launch, accessibility tree, and one button tap (text, scrolling, screenshots, and OCR aren’t tested).\n\nMAIN records observed failures only—never a pass. Cleanup alone doesn’t prove display creation.';
+  String get phoneSelfCheckTargetScope => 'Opens a test page to check reading and tapping';
 
   @override
-  String get phoneSelfCheckProfileChoice => 'Choose the next check (does not change the report below)';
+  String get phoneSelfCheckProfileChoice => 'What to check';
 
   @override
   String phoneSelfCheckProfile(String profile) {
     String _temp0 = intl.Intl.selectLogic(profile, {
-      'probe_b': 'Input receiver check (B)',
-      'target_c1': 'Fixed target check (C1)',
-      'target_c2': 'Fixed input and frames (C2)',
-      'other': 'Unknown profile',
+      'probe_b': 'Touch',
+      'target_c1': 'Reading and tapping',
+      'target_c2': 'Typing and screen',
+      'other': 'Unknown',
     });
     return '$_temp0';
   }
@@ -23614,17 +23431,16 @@ class L10nEn extends L10n {
   @override
   String phoneSelfCheckReportProfile(String profile) {
     String _temp0 = intl.Intl.selectLogic(profile, {
-      'probe_b': 'Report profile: input receiver (B)',
-      'target_c1': 'Report profile: fixed target (C1)',
-      'target_c2': 'Report profile: fixed input and frames (C2)',
-      'other': 'Report profile: unconfirmed',
+      'probe_b': 'Results · Touch',
+      'target_c1': 'Results · Reading and tapping',
+      'target_c2': 'Results · Typing and screen',
+      'other': 'Results',
     });
     return '$_temp0';
   }
 
   @override
-  String get phoneSelfCheckTargetC2Scope =>
-      'Uses a fixed local target to check launch, accessibility tree, one tap, ASCII/Chinese ACTION_SET_TEXT replace-and-readback, local pattern capture, and limited controlled refresh (not FPS or smoothness).\n\nFinite MAIN samples can’t prove zero disturbance between samples. OCR, touch probe, scrolling, and back aren’t tested; cleanup alone doesn’t prove display creation.';
+  String get phoneSelfCheckTargetC2Scope => 'Adds typing, screenshots and screen refresh';
 
   @override
   String phoneTaskWaiting(int taskId) {
@@ -23659,12 +23475,11 @@ class L10nEn extends L10n {
   String get phoneInterruptionLoading => 'Reading interrupted task records…';
 
   @override
-  String get phoneInterruptionStorageError =>
-      'Couldn’t save or read task records. Retry—this doesn’t mean background resources were freed.';
+  String get phoneInterruptionStorageError => 'Couldn’t read or save the task record. Try again';
 
   @override
   String get phoneInterruptionCorrupt =>
-      'Previous actions may already have run. Rebuilding only fixes this damaged record and replays nothing.';
+      'The task record is damaged, and the last action may have gone through. Rebuilding won’t repeat it.';
 
   @override
   String get phoneInterruptionRebuild => 'Rebuild record';
@@ -23680,11 +23495,10 @@ class L10nEn extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count tasks hadn’t finished when the app closed (the latest is shown above), so their actions may already have happened. Check the apps they were using.',
-      one: 'This task hadn’t finished when the app closed, so its action may already have happened. Check the app it was using.',
+      other: '$count tasks were cut off when the app closed. Check the results in those apps.',
+      one: 'This task was cut off when the app closed. Check the result in that app.',
     );
-    return '$_temp0\nPhone control still works. Clearing this record doesn’t redo anything.';
+    return '$_temp0';
   }
 
   @override
@@ -23703,19 +23517,18 @@ class L10nEn extends L10n {
   String get phoneAutoDismissTitle => 'Close pop-ups automatically';
 
   @override
-  String get phoneAutoDismissSummary =>
-      'Auto-taps buttons like “Skip”, “Not now”, or “Got it” while waiting for pages—no model call needed.';
+  String get phoneAutoDismissSummary => 'Taps away “Skip”, “Later” and similar pop-ups';
 
   @override
-  String get phoneLocalOcrUnknown => 'This setting could not be read. Refresh and try again.';
+  String get phoneLocalOcrUnknown => 'Couldn’t read this setting. Refresh and try again';
 
   @override
   String get phoneLocalOcrDisclosure =>
-      'Runs on-device—screenshots and text never go to Google. Google’s SDK collects usage stats like device model, app version, and latency.';
+      'Text is recognized on this phone; screenshots and text aren’t sent to Google. Google’s SDK collects stats such as device model, app version and timing.';
 
   @override
   String get phoneLocalOcrDetails =>
-      'On by default. When off, OCR won’t load or initialize the SDK or start new runs (in-flight work may still finish). Remote QR pairing initializes the shared SDK independently without turning OCR on.\n\nScreenshots and recognized text may go to your configured model. Turning this off doesn’t uninstall the SDK or guarantee clearing or halting previously collected SDK stats.';
+      'Screenshots and recognized text may go to the model you configured. Turning this off stops recognition, but stats collected earlier may still be sent.';
 
   @override
   String get phoneBackgroundParallelTitle => 'Background task limit';
@@ -23726,8 +23539,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get phoneBackgroundParallelDescription =>
-      'Lowering the limit keeps running tasks; new ones still wait for app and main-screen availability.';
+  String get phoneBackgroundParallelDescription => 'Affects new tasks only';
 
   @override
   String phoneBackgroundParallelChoice(int limit) {
@@ -23735,32 +23547,22 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get phoneBackgroundParallelOff => 'The background channel is off. Saving this preference does not turn it on.';
+  String get phoneBackgroundParallelOff => 'Takes effect once the channel is connected';
 
   @override
   String get phoneBackgroundParallelUnsupported => 'Background operation is unavailable on this device.';
 
   @override
-  String get phoneBackgroundParallelConnection => 'A connection is required before a new background task can start.';
+  String get phoneBackgroundParallelConnection => 'Connect to start new background tasks';
 
   @override
-  String get phoneBackgroundParallelBusy =>
-      'The background channel is being prepared or maintained. New tasks cannot start yet.';
+  String get phoneBackgroundParallelBusy => 'The channel is getting ready. Try again shortly';
 
   @override
   String get phoneGateRetest => 'Check this channel again';
 
   @override
-  String get phoneBackgroundParallelSerial =>
-      'This connection supports one background slot. Your preference remains saved.';
-
-  @override
-  String get phoneSkillBundlePublishedUnverified =>
-      'The files were published, but full verification has not succeeded. Do not save again.';
-
-  @override
-  String get phoneSkillBundleUnknown =>
-      'The save result is not confirmed. Files may already have been written. Do not save again.';
+  String get phoneBackgroundParallelSerial => 'This connection runs one background task at a time';
 
   @override
   String phoneSkillBundleRevision(String revision) {
@@ -23775,8 +23577,7 @@ class L10nEn extends L10n {
       'Local session or connection changed. Re-select from your current local chat.';
 
   @override
-  String get phoneSkillReplayUnavailable =>
-      'This route can’t run in controlled mode on this phone, but still works as a regular skill template.';
+  String get phoneSkillReplayUnavailable => 'This route can’t be replayed right now, but it still works as a skill.';
 
   @override
   String get phoneSkillReplayConfirm => 'I have reviewed this route and the app selected for this use.';
@@ -23793,35 +23594,32 @@ class L10nEn extends L10n {
   String get phoneSkillReplayQueue => 'Send route (queue)';
 
   @override
-  String get phoneSkillReplayQueued => 'Route message accepted or queued—not yet a sign of successful execution.';
+  String get phoneSkillReplayQueued => 'Sent, waiting to run';
 
   @override
-  String get phoneSkillReplaySendUncertain => 'Route delivery unconfirmed; not auto-replayed. Check the original chat.';
+  String get phoneSkillReplaySendUncertain => 'Not sure the message was sent. Check the original chat.';
 
   @override
   String get phoneIosServiceTitle => 'iOS automation service';
 
   @override
-  String get phoneIosServiceHint =>
-      'Starts on demand after approval and stops when done, clearing the system “Automation Running” banner.';
+  String get phoneIosServiceHint => 'Starts when needed, stops after the task';
 
   @override
-  String get phoneIosSetupHint => 'Keep the loopback VPN connected. On first use, allow control for 30 minutes.';
+  String get phoneIosSetupHint => 'Keep the loopback VPN connected. First use asks for up to 30 minutes of control.';
 
   @override
-  String get phoneIosReturnHint =>
-      'Return to this conversation when the task finishes, then stop the phone-control service.';
+  String get phoneIosReturnHint => 'Returns to this chat when the task is done';
 
   @override
   String get phoneIosNeedsSetup => 'Runner not ready. Verify the local engine and developer setup.';
 
   @override
   String get phoneRuntimeUpgradeObservationFailed =>
-      'Could not verify that the old engine has stopped. The update is paused. Restart your phone and try again. If it still fails, export diagnostics. Do not reset the environment or uninstall the app.';
+      'The old engine may still be running, so the update is paused. Restart your phone and try again. Don’t reset or uninstall.';
 
   @override
-  String get phoneEngineUpdateHint =>
-      'Local DSH updates with the app. Check the release notes for changes to the bundled engine.';
+  String get phoneEngineUpdateHint => 'Updates with the app. Tap for release notes';
 
   @override
   String get phoneEngineBundledVersion => 'Bundled version';
@@ -23830,11 +23628,10 @@ class L10nEn extends L10n {
   String get phoneScreenshotLabelsTitle => 'Show element numbers on screenshots';
 
   @override
-  String get phoneScreenshotLabelsSummary =>
-      'Turn off to hide boxes and numbers on main screen images. The text list keeps its numbers and privacy masking stays on.';
+  String get phoneScreenshotLabelsSummary => 'Boxes and numbers elements on screenshots';
 
   @override
-  String get phoneSelfCheckNoReport => 'No results yet. Tap Start check before saving a report.';
+  String get phoneSelfCheckNoReport => 'You can save a report once the check is done';
 
   @override
   String get phoneDirectSyscallFilter =>
@@ -23845,7 +23642,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneScreenNoControlsHint =>
-      'No accessibility controls were found. Text recognition can still find words. If several ordinary screens are affected, check whether another accessibility service, such as a stylus service, is interfering.';
+      'No controls found here. If it happens on many pages, another accessibility service may be interfering.';
 
   @override
   String get phoneChatAccessibilityNeeded =>
@@ -23855,8 +23652,7 @@ class L10nEn extends L10n {
   String get phoneParkedDisplay => 'Background screen kept after the task';
 
   @override
-  String get phoneParkedDisplayCloseHint =>
-      'Closing releases this background screen. Unsaved changes may be lost. The app won’t be force-stopped.';
+  String get phoneParkedDisplayCloseHint => 'Unsaved content may be lost. The app itself keeps running.';
 
   @override
   String get phoneRestrictedXiaomiTry =>
@@ -23903,60 +23699,99 @@ class L10nEn extends L10n {
   String get phoneControlCheckNotifications => 'Check phone control confirmation notifications';
 
   @override
-  String get phoneSelfCheckProbeSendFailed =>
-      'The test tap failed to send. An app may open on the background display even when taps fail.';
+  String get phoneSelfCheckProbeSendFailed => 'The background screen opens, but tapping in it doesn’t work.';
 
   @override
   String get phoneSelfCheckProbeNoReceipt =>
-      'The test tap was sent, but no receipt arrived. Check the result of the action before tapping again.';
+      'The touch was sent but got no response. Check what actually happened before tapping again.';
 
   @override
   String get phonePreviewHd => 'HD preview';
 
   @override
-  String get phonePreviewHdDescription =>
-      'Show up to 540 × 1200 in the app. This may use more battery. Large frames switch to lower quality.';
+  String get phonePreviewHdDescription => 'Sharper, but uses more battery';
 
   @override
   String get phoneOperatorReviewProvider =>
-      'The selected custom model is unavailable. Check the provider on this phone. If the URL, protocol, or headers changed, re-enter and save your API key here.';
+      'The selected model isn’t available. Check its channel; if you changed the address, enter the API key again and save.';
 
   @override
   String get phoneAdbPortInputHint => 'Paste IP:port to use just the port';
 
   @override
-  String get phoneDndRouting => 'Ask to use the background display, or tasks may use the main screen.';
+  String get phoneDndRouting => 'Ask for the background screen in your task, or it may use the main one';
 
   @override
   String get phoneTaskStoppedAccessibility => 'Accessibility was interrupted. Check that the service is connected.';
 
   @override
-  String get phoneSelfCheckProbeStartFailed =>
-      'Could not confirm that the test window opened on the temporary background display. No test touch was sent.';
+  String get phoneSelfCheckProbeStartFailed => 'The test window didn’t open on the background screen.';
 
   @override
-  String get phoneSelfCheckProbeScope =>
-      'This check only covers the background display. Test taps on the main screen separately.';
+  String get phoneSelfCheckProbeScope => 'The main screen may still work. Try it separately.';
 
   @override
   String get phoneViewportDevice => 'Match main screen';
 
   @override
-  String get phoneViewportDeviceHint =>
-      'Uses the main screen size and density at creation. Large screens scale down. For an older service, update and reconnect or choose Portrait.';
+  String get phoneViewportDeviceHint => 'Matches the main screen; large screens scale down';
 
   @override
   String get phoneViewportDeviceLandscape => 'Landscape with main screen proportions';
 
   @override
-  String get phoneRemoteAutoStartHint =>
-      'Restoring a remote host skips the local engine by default. Turn this on to start it too.';
+  String get phoneRemoteAutoStartHint => 'Also start the local engine when using a remote host';
 
   @override
   String get phoneActionCursor => 'Action cursor';
 
   @override
   String get phoneActionCursorHint => 'Show where AI taps, holds and swipes on the main screen';
+
+  @override
+  String get phoneFailureReinstallEngineAsk => 'Reinstall the engine?';
+
+  @override
+  String get phoneFailureReinstallEngineStart => 'Reinstall and start';
+
+  @override
+  String get phoneParkedDisplayCloseTitle => 'Close this background screen?';
+
+  @override
+  String get phoneAlwaysAllowAsk => 'Send without asking?';
+
+  @override
+  String get phoneToolScreen => 'Read screen';
+
+  @override
+  String get phoneToolCollect => 'Scroll and collect';
+
+  @override
+  String get phoneToolTap => 'Tap';
+
+  @override
+  String get phoneToolType => 'Type';
+
+  @override
+  String get phoneToolScroll => 'Swipe';
+
+  @override
+  String get phoneToolKey => 'Press key';
+
+  @override
+  String get phoneToolTapCoordinates => 'Tap coordinates';
+
+  @override
+  String get phoneToolHandoff => 'Hand back to you';
+
+  @override
+  String get phoneToolIntent => 'System action';
+
+  @override
+  String get phoneToolNotify => 'Send notification';
+
+  @override
+  String get phoneToolClipboard => 'Clipboard';
 
   @override
   String get phoneTaskResultReady => 'Task complete · View result';
@@ -23968,19 +23803,12 @@ class L10nEn extends L10n {
   String get phoneBackgroundGuideTitle => 'Confirmations and return';
 
   @override
-  String get phoneBackgroundGuideSubtitle => 'See confirmations and task results in time';
-
-  @override
   String get phoneBackgroundGuideBody =>
-      'When your approval is needed, a DSH Go card pops up; otherwise it sends a notification or switches back to the app.\n\nAllow phone-control notifications and pop-up alerts in system settings.';
+      'DSH Go shows a card or notification when it needs you. Allow notifications and pop-ups for phone control.';
 
   @override
   String get phoneBackgroundOemHint =>
-      'In DSH Go\'s system permissions, allow “Display pop-up windows in the background” (if available; names vary by phone) so the app can return automatically.';
-
-  @override
-  String get phoneBackgroundReturnHint =>
-      'If the app doesn\'t return when done, tap “Task complete · View result”. If notifications or background pop-ups are blocked, switch back to DSH Go manually.';
+      'Also allow “Display pop-up windows while running in background” so it can return to DSH Go when done.';
 
   @override
   String get phoneBackgroundGotIt => 'Got it';
@@ -24002,11 +23830,11 @@ class L10nEn extends L10n {
   String get phonePrivilegedRoot => 'Root';
 
   @override
-  String get phonePrivilegedSuiDescription => 'Uses the Sui module interface; asks for permission only when you tap.';
+  String get phonePrivilegedSuiDescription => 'Connects through the Sui module once you allow it.';
 
   @override
   String get phonePrivilegedRootDescription =>
-      'Works with Magisk, KernelSU, or APatch. Runs its first root command only after you pick it.';
+      'Works with Magisk, KernelSU and APatch. Asks for access when you choose it.';
 
   @override
   String get phonePrivilegedRootPrepare => 'Authorize root';
@@ -24024,14 +23852,11 @@ class L10nEn extends L10n {
   String get phonePrivilegedGrantSuiPermission => 'Authorize Sui, then grant';
 
   @override
-  String get phonePrivilegedSuggested => 'Suggested';
-
-  @override
   String get phonePrivilegedRootRiskTitle => 'Give DSH Go root access?';
 
   @override
   String get phonePrivilegedRootRiskBody =>
-      'Magisk, KernelSU, or APatch will prompt you. Once allowed, DSH Go runs its background service as root.\n\nIt auto-renews after a disconnect or restart only if “Keep root channel” is on.';
+      'DSH Go will run a background service as root, which can change the whole system. Your root manager will ask you too.';
 
   @override
   String phoneKeepTitle(String mode) {
@@ -24046,16 +23871,14 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get phoneKeepRootDescription =>
-      'After a drop, an app restart or a reboot, DSH Go asks your root manager again by itself. The manager still decides.';
+  String get phoneKeepRootDescription => 'Asks your root manager again after a drop or restart';
 
   @override
-  String get phoneKeepSharedDescription =>
-      'After a drop, an app restart or a reboot, DSH Go reconnects with the permission it already has. It never asks for permission.';
+  String get phoneKeepSharedDescription => 'Reconnects with existing access after a drop or restart';
 
   @override
   String get phoneKeepAdbDescription =>
-      'After a drop, an app restart or a reboot, DSH Go reconnects over Wi‑Fi with the existing pairing. With the permission from “Restore accessibility automatically”, it also tries once to turn on wireless debugging.';
+      'Reconnects over Wi‑Fi after a drop or restart, and turns on wireless debugging if allowed';
 
   @override
   String get phoneKeepRestoring => 'Reconnecting';
@@ -24076,7 +23899,7 @@ class L10nEn extends L10n {
   String get phoneKeepNotPaired => 'Not paired. Pair wireless debugging first.';
 
   @override
-  String get phoneKeepFailed => 'Couldn’t reconnect. Tries again when you open the app or start a task.';
+  String get phoneKeepFailed => 'Couldn’t connect. Will retry when the app next opens';
 
   @override
   String get phoneSkillsTitle => 'Phone skills';
@@ -24086,12 +23909,6 @@ class L10nEn extends L10n {
 
   @override
   String get phoneSkillImportHint => 'Choose a UTF-8 .md file';
-
-  @override
-  String get phoneSkillImportPreview => 'Import preview';
-
-  @override
-  String get phoneSkillImportPreviewHint => 'This is what will be saved. Importing does not run a phone task.';
 
   @override
   String get phoneSkillImportConfirm => 'Import skill';
@@ -24109,21 +23926,19 @@ class L10nEn extends L10n {
   String get phoneSkillImportFileTooLarge => 'The file is too large. The limit is 96 KiB.';
 
   @override
-  String get phoneSkillImportTextTooLong => 'The skill text is too long. The limit is 32,768 UTF-16 code units.';
+  String get phoneSkillImportTextTooLong => 'The skill is too long. The limit is 32,768 characters.';
 
   @override
   String get phoneSkillImportReadFailed => 'Could not read the file. Choose a file again.';
 
   @override
-  String get phoneSkillImportInvalid => 'This is not a valid phone skill. Check the skill metadata and body format.';
+  String get phoneSkillImportInvalid => 'This isn’t a valid phone skill file. Check its format.';
 
   @override
-  String get phoneSkillImportDuplicate =>
-      'A skill with this name already exists and was not overwritten. Change the skill name in the file and import again.';
+  String get phoneSkillImportDuplicate => 'A skill with this name already exists. Rename it and import again.';
 
   @override
-  String get phoneSkillImportCheckList =>
-      'There was a problem saving. Check the list first to see if the skill was imported.';
+  String get phoneSkillImportCheckList => 'It may not have been saved. Check the list first.';
 
   @override
   String get phoneSkillsSummaryNone => 'Things DSH gets done become skills here';
@@ -24149,7 +23964,7 @@ class L10nEn extends L10n {
   String get phoneSkillsLearn => 'Learn from what DSH does';
 
   @override
-  String get phoneSkillsLearnHint => 'DSH can draft reusable steps. It uses a skill only after you accept it.';
+  String get phoneSkillsLearnHint => 'Drafts reusable steps. Used only after you accept them';
 
   @override
   String get phoneSkillsLearnOffHint => 'While off, no new drafts; accepted skills still work';
@@ -24166,20 +23981,19 @@ class L10nEn extends L10n {
   String get phoneSkillsTabDraftsNone => 'To review';
 
   @override
-  String get phoneSkillsEmpty => 'No skills yet. Check To review for suggestions after a phone task.';
+  String get phoneSkillsEmpty => 'After phone control finishes a task, drafts appear in the other tab';
 
   @override
   String get phoneSkillsRecentSkip => 'Last skipped draft on this device';
 
   @override
-  String get phoneSkillsSkipGoal => 'The task goal was missing. Try stating it directly.';
+  String get phoneSkillsSkipGoal => 'The goal wasn’t clear. Next time, say exactly what you want done.';
 
   @override
   String get phoneSkillsSkipOutcome => 'The task did not finish normally or had no final reply.';
 
   @override
-  String get phoneSkillsSkipActions =>
-      'There was too little usable action history. Some recent actions cannot be learned.';
+  String get phoneSkillsSkipActions => 'There were too few steps to learn from.';
 
   @override
   String get phoneSkillsSkipModel => 'The model did not return a usable skill draft.';
@@ -24194,14 +24008,13 @@ class L10nEn extends L10n {
   String get phoneSkillsSkipOff => 'Phone control or learning was off at the time.';
 
   @override
-  String get phoneSkillsSkipFailed => 'Drafting or saving failed. Check the engine log in Diagnostics.';
+  String get phoneSkillsSkipFailed => 'The draft couldn’t be saved. See the log in Diagnostics.';
 
   @override
   String get phoneSkillsDraftsEmpty => 'Nothing to review';
 
   @override
-  String get phoneSkillsFootnote =>
-      'A skill is a how-to note for DSH: next time it does the same kind of thing, it reads the note first. The more it\'s used, the better DSH gets.';
+  String get phoneSkillsFootnote => 'DSH reads the matching skill before doing a similar task.';
 
   @override
   String phoneSkillStateActive(int uses) {
@@ -24264,7 +24077,7 @@ class L10nEn extends L10n {
   String get phoneSkillLegacyTitle => 'Saved earlier';
 
   @override
-  String get phoneSkillLegacyHint => 'Templates from the old version. DSH doesn\'t use them; you can delete them';
+  String get phoneSkillLegacyHint => 'Old templates DSH no longer uses. Safe to delete';
 
   @override
   String get phoneSkillDelete => 'Delete skill';
@@ -24315,7 +24128,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneSkillEditHint =>
-      'Write specific names, numbers and text as <placeholder>; DSH fills them in from each request.';
+      'Write names, numbers and other changing details as <parameter>. DSH fills them in each time.';
 
   @override
   String get phoneSkillRecent => 'Recent runs';
@@ -24336,11 +24149,10 @@ class L10nEn extends L10n {
   String get phoneSkillRecentSeparator => ', ';
 
   @override
-  String get phoneSkillErrorChanged =>
-      'The skill changed meanwhile, so this edit didn\'t overwrite it. Go back and look again.';
+  String get phoneSkillErrorChanged => 'This skill just changed, so your edit wasn’t saved. Go back to see the latest.';
 
   @override
-  String get phoneSkillErrorInvalid => 'A section is empty or malformed; fill in every section and save again.';
+  String get phoneSkillErrorInvalid => 'Every section needs content. Check and save again.';
 
   @override
   String get phoneSkillErrorSensitive => 'It contains a password or code; remove it and save again.';
@@ -24394,7 +24206,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneSkillScriptNote =>
-      'This script was learned from a task you completed. A replay runs the steps in order on the phone and hands over to the model at the first step that doesn\'t match.';
+      'Learned from a task that worked. The phone runs the steps in order and hands over to the model if something doesn’t match.';
 
   @override
   String get phoneSkillScriptRelearn =>
@@ -24588,7 +24400,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneSkillScriptRemoveBody =>
-      'The script is removed and the skill stays; the model will do it step by step. To bring it back, use Restore previous version on the skill page.';
+      'The skill stays and the model does each step. “Restore previous version” brings the script back.';
 
   @override
   String get phoneSkillScriptRemoveConfirm => 'Stop replaying';
@@ -24607,6 +24419,9 @@ class L10nEn extends L10n {
 
   @override
   String get phoneSkillScriptGone => 'This skill no longer has a replay script.';
+
+  @override
+  String get phoneSkillsEmptyTitle => 'No skills yet';
 
   @override
   String get phoneModeTitle => 'How DSH confirms';
@@ -24631,11 +24446,10 @@ class L10nEn extends L10n {
 
   @override
   String get phoneModeAutoNote =>
-      'System settings and permission pages, passwords and verification codes, and DSH Go itself stay with you. Banking and payment apps are off limits by default; you can change that in Settings.';
+      'System settings, passwords, codes and DSH Go itself stay with you. Banking and payment apps are off limits by default.';
 
   @override
-  String get phoneModeAutoUnlockNote =>
-      'To let AI handle system settings, passwords and the like, turn it on in Settings › Phone control › Lift limits.';
+  String get phoneModeAutoUnlockNote => 'To let AI handle these, go to Settings › Phone control › Lift limits.';
 
   @override
   String get phoneModeConfirmAuto => 'Go fully automatic';
@@ -24683,7 +24497,7 @@ class L10nEn extends L10n {
   String get phoneUnlockBusy => 'Can’t turn on while a task is running';
 
   @override
-  String get phoneUnlockFootnote => 'Once on, the consequences are yours. Turn on only when needed, and off when done.';
+  String get phoneUnlockFootnote => 'Turn these on only when needed, then off again.';
 
   @override
   String get phoneUnlockBanks => 'Banking and payment apps';
@@ -24734,7 +24548,7 @@ class L10nEn extends L10n {
 
   @override
   String get phoneUnlockSystemRisk1 =>
-      'Malicious instructions in a web page, message or file could lead AI to turn off protections, grant permissions to other apps or install apps';
+      'Malicious text in a page, message or file could trick AI into turning off protection, granting access or installing apps';
 
   @override
   String get phoneUnlockSystemRisk2 => 'Network, account or security settings changed by mistake are yours to restore';
@@ -25097,14 +24911,13 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get pluginsReloadExplanation =>
-      'This restarts the local engine and reloads plugins. Running tasks will be interrupted.';
+  String get pluginsReloadExplanation => 'The engine restarts. Running tasks will stop.';
 
   @override
   String get pluginsReloadProceed => 'Restart and reload';
 
   @override
-  String get pluginsReloadRequested => 'Engine restart requested';
+  String get pluginsReloadRequested => 'Restarting the engine';
 
   @override
   String get pluginsReloadChanged => 'The host or plugin state changed. Try again.';
@@ -25264,14 +25077,17 @@ class L10nEn extends L10n {
 
   @override
   String pluginsImportLocalConfirm(String name, String version) {
-    return 'Package: $name · Version: $version\n\nCode runs in this phone’s local engine. Only install packages you trust.';
+    return 'Install $name $version?';
   }
 
   @override
-  String get pluginsImportLocalInvalid => 'Choose a .tgz DSH plugin built with npm pack.';
+  String get pluginsImportLocalWarning => 'Its code runs on this device. Only install packages you trust.';
 
   @override
-  String get pluginsImportLocalTooLarge => 'Package too large: max 32 MB compressed, 128 MB unpacked.';
+  String get pluginsImportLocalInvalid => 'Choose a .tgz file made with npm pack';
+
+  @override
+  String get pluginsImportLocalTooLarge => 'Package too large: up to 32 MB compressed, 128 MB unpacked';
 
   @override
   String get pluginsImportLocalReadFailed => 'Couldn’t read or save the package. Pick the file again.';
@@ -25298,8 +25114,7 @@ class L10nEn extends L10n {
   String get pluginsAfterRestart => 'Takes effect after restart';
 
   @override
-  String get pluginsPhoneSkillNotCarried =>
-      'Files imported. Phone skills don’t carry over; this phone has to learn it again';
+  String get pluginsPhoneSkillNotCarried => 'Imported. Phone skills must be learned again on this phone';
 
   @override
   String get pluginsSettingsChanged => 'Settings just changed';
@@ -25352,8 +25167,7 @@ class L10nEn extends L10n {
   String get pluginsDshOfficial => 'DSH official';
 
   @override
-  String get pluginsOfficialToggleOnly =>
-      'Official components can only be toggled, and apply to all chats on this host';
+  String get pluginsOfficialToggleOnly => 'Switches apply to every chat on this host';
 
   @override
   String get pluginsOfficial => 'Official';
@@ -25451,11 +25265,11 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get pluginsRestartRequired => 'Engine restart needed';
+  String get pluginsRestartRequired => 'Restart the engine now?';
 
   @override
   String pluginsRestartExplanation(String name) {
-    return 'Restart the engine to apply “$name”. Any active reply will stop.';
+    return '“$name” takes effect after a restart. Any active reply will stop.';
   }
 
   @override
@@ -25465,11 +25279,8 @@ class L10nEn extends L10n {
   String get pluginsAllowBuildScripts => 'Allow build scripts?';
 
   @override
-  String get pluginsBuildScriptPackages => 'These packages run scripts during installation:';
-
-  @override
   String pluginsBuildScriptWarning(String host) {
-    return 'Scripts run with DSH’s permissions on $host and can read/write files or access the network.\n\nAllow only if you trust this plugin.';
+    return 'These packages run scripts on $host that can read and write files and use the network. Allow only if you trust the plugin.';
   }
 
   @override
@@ -25490,7 +25301,7 @@ class L10nEn extends L10n {
 
   @override
   String pluginsUninstallExplanation(String host) {
-    return 'Removes the plugin from $host. Its data and settings stay.';
+    return 'Removed from $host. Its data and settings stay.';
   }
 
   @override
@@ -25633,7 +25444,7 @@ class L10nEn extends L10n {
 
   @override
   String pluginsRequiresDshVersion(String requiredVersion, String currentVersion) {
-    return 'Requires DSH $requiredVersion, currently $currentVersion, not loaded';
+    return 'Not loaded: needs DSH $requiredVersion, now $currentVersion';
   }
 
   @override
@@ -25671,11 +25482,11 @@ class L10nEn extends L10n {
 
   @override
   String get pluginsRemoteNativeHint =>
-      'DSH Remote does not show native plugin buttons or subagent status in chat. View them in the desktop app on the host.';
+      'Plugin buttons and subagent status don’t show in remote chats. See them in the host’s desktop app.';
 
   @override
   String pluginsRelayToggleOnly(String host) {
-    return '$host · Relay only supports turning plugins on or off. Install on that computer.';
+    return '$host · Switch plugins here; install them on that computer';
   }
 
   @override
@@ -25916,7 +25727,7 @@ class L10nEn extends L10n {
 
   @override
   String get pluginsNotificationSettingsFailed =>
-      'Couldn’t open system settings. Enable notifications in Settings › Apps › DSH Go › Notifications.';
+      'Couldn’t open settings. Go to Settings › Apps › DSH Go › Notifications.';
 
   @override
   String get pluginsSystemNotificationsOff => 'System notifications are off';
@@ -25982,7 +25793,7 @@ class L10nEn extends L10n {
   String get pluginsAlerts => 'Alerts';
 
   @override
-  String get pluginsRemoteAlertsRequirement => 'Remote host alerts need the app running and connected';
+  String get pluginsRemoteAlertsRequirement => 'Needs the app running and online';
 
   @override
   String get pluginsTurnComplete => 'Turn complete';
@@ -26260,12 +26071,12 @@ class L10nEn extends L10n {
 
   @override
   String pluginsUpdateCurrentWarning(String to) {
-    return 'Uninstalls the current version before installing $to.\n\nIf it fails, the plugin will be removed and must be reinstalled.';
+    return 'Removes the current version, then installs $to. If that fails, you’ll need to reinstall it.';
   }
 
   @override
   String pluginsUpdateVersionWarning(String from, String to) {
-    return 'Uninstalls $from before installing $to.\n\nIf it fails, the plugin will be removed and must be reinstalled.';
+    return 'Removes $from, then installs $to. If that fails, you’ll need to reinstall it.';
   }
 
   @override
@@ -26302,24 +26113,24 @@ class L10nEn extends L10n {
 
   @override
   String pluginsRelayCommandInstruction(String host) {
-    return 'Over DSH Remote relay, plugins can only be toggled. Run this in a terminal on $host:';
+    return 'Run this in a terminal on $host:';
   }
 
   @override
   String get pluginsPermissionLocalThirdParty =>
-      'Runs with DSH’s permissions outside the workspace sandbox: can read/write files, run commands, and access API keys and granted phone storage.\nThird-party plugin — not reviewed by DSH.';
+      'Runs outside the sandbox: it can read and write files, run commands and read API keys and granted phone storage.\nThird-party plugin, not reviewed by DSH.';
 
   @override
   String get pluginsPermissionLocalTrusted =>
-      'Runs with DSH’s permissions outside the workspace sandbox: can read/write files, run commands, and access API keys and granted phone storage.\nOnly install plugins you trust.';
+      'Runs outside the sandbox: it can read and write files, run commands and read API keys and granted phone storage.\nOnly install plugins you trust.';
 
   @override
   String get pluginsPermissionRemoteThirdParty =>
-      'Runs with DSH’s permissions outside the workspace sandbox: can read/write files, run commands, and access API keys.\nThird-party plugin — not reviewed by DSH.';
+      'Runs outside the sandbox: it can read and write files, run commands and read API keys.\nThird-party plugin, not reviewed by DSH.';
 
   @override
   String get pluginsPermissionRemoteTrusted =>
-      'Runs with DSH’s permissions outside the workspace sandbox: can read/write files, run commands, and access API keys.\nOnly install plugins you trust.';
+      'Runs outside the sandbox: it can read and write files, run commands and read API keys.\nOnly install plugins you trust.';
 
   @override
   String pluginsSelectedQrCount(int count) {
@@ -26386,7 +26197,7 @@ class L10nEn extends L10n {
   String get pluginsLoadUnreported => 'Not reported';
 
   @override
-  String get pluginsLoadNoRuntimeDetail => 'The host did not return the runtime error details. Check its engine logs.';
+  String get pluginsLoadNoRuntimeDetail => 'No error details. Check the engine logs.';
 
   @override
   String get pluginsLoadRemoteLogs => 'Check the engine logs on this host.';
@@ -26439,11 +26250,10 @@ class L10nEn extends L10n {
   String get connectorsTitle => 'Connectors & MCP';
 
   @override
-  String get connectorsEntrySubtitle => 'Connector accounts and the Host\'s MCP servers';
+  String get connectorsEntrySubtitle => 'Official connectors and MCP servers';
 
   @override
-  String get connectorsHint =>
-      'Official connectors such as Feishu and DingTalk, and the MCP servers the host runs. Open a connector to sign in to its account.';
+  String get connectorsHint => 'Official connectors and MCP servers. Open one to sign in.';
 
   @override
   String get connectorsAccounts => 'Accounts';
@@ -26455,8 +26265,7 @@ class L10nEn extends L10n {
   String get connectorsEmpty => 'No connectors or MCP servers yet';
 
   @override
-  String get connectorsEmptyHint =>
-      'Switch on an official connector such as Feishu, DingTalk or Notion in plugins, or add an MCP server in the host’s config';
+  String get connectorsEmptyHint => 'Switch on an official connector such as Feishu, DingTalk or Notion in Plugins';
 
   @override
   String get connectorsFailed => 'That didn’t work. Try again';
@@ -26524,7 +26333,7 @@ class L10nEn extends L10n {
 
   @override
   String get pluginsRemoteRestartHelp =>
-      'This app does not manage this DSH server and will not restart it automatically. Save your work and check that nobody is using it.\n\nFor the desktop app, quit it completely and reopen it. If you started DSH in a terminal, press Ctrl+C there, wait for it to exit and run the original command again (for example, dsh web) with the same options. For a system service, restart it in the service manager.\n\nReconnect when the host is ready.';
+      'Save your work, check nobody is using it, then restart DSH on the host:\n\nDesktop app: quit completely and reopen\nTerminal: press Ctrl+C, then run the same command again (e.g. dsh web)\nSystem service: restart it in the service manager';
 
   @override
   String get pluginsRestartPending => 'Restart pending';
@@ -29796,8 +29605,7 @@ class L10nEn extends L10n {
   String get rootTerminalRevokedTitle => 'Root access was revoked';
 
   @override
-  String get rootTerminalRevokedBody =>
-      'The Root plugin was turned off or removed, or the engine entered safe mode, so every Root process has ended. Turn the Root plugin back on to open it again.';
+  String get rootTerminalRevokedBody => 'All Root processes have ended. Turn the Root plugin back on to open it again.';
 
   @override
   String get rootTerminalDenied => 'The root manager denied access';
@@ -29844,8 +29652,7 @@ class L10nEn extends L10n {
   String get rootSettingsBridge => 'Let plugins make Root requests';
 
   @override
-  String get rootSettingsBridgeHint =>
-      'When off, plugins can\'t send any Root request. When on, each request is still confirmed as set above.';
+  String get rootSettingsBridgeHint => 'When off, plugins can’t make Root requests';
 
   @override
   String get rootSettingsOpenTerminal => 'Open Root terminal';
@@ -29866,7 +29673,7 @@ class L10nEn extends L10n {
 
   @override
   String get rootAuthorizeRiskBody =>
-      'Your root manager will ask next. Once granted, enabled Root plugins can read and write system files and run commands as UID 0, still confirmed the way you set.';
+      'Root plugins you’ve turned on will be able to change system files and run any command, asking the way you set.';
 
   @override
   String get rootAuthorizeRiskAction => 'Allow Root';
@@ -29875,8 +29682,7 @@ class L10nEn extends L10n {
   String get rootPolicyRiskTitle => 'Loosen confirmation for Root requests?';
 
   @override
-  String get rootPolicyRiskBody =>
-      'Some Root actions from plugins will no longer ask you one by one. A mistake could break the system or leak data. You can switch back to asking every time whenever you like.';
+  String get rootPolicyRiskBody => 'Some Root actions will stop asking. They could break the system or leak data.';
 
   @override
   String get rootPolicyRiskAction => 'Loosen confirmation';
@@ -29886,7 +29692,7 @@ class L10nEn extends L10n {
 
   @override
   String get rootTerminalRiskBody =>
-      'This is this phone\'s UID 0 terminal, outside any sandbox. Every command acts on the system directly and could stop the phone from booting.';
+      'Every command acts directly on the system. A mistake could stop your phone from starting.';
 
   @override
   String get rootTerminalRiskAction => 'Open Root terminal';
@@ -29905,8 +29711,7 @@ class L10nEn extends L10n {
   String get selfUpdateRootRiskTitle => 'Install the update silently with Root?';
 
   @override
-  String get selfUpdateRootRiskBody =>
-      'This signature-checked update will be installed directly as UID 0, without the system\'s install prompt. Your root manager may ask first.';
+  String get selfUpdateRootRiskBody => 'The update installs directly, without the system prompt.';
 
   @override
   String get selfUpdateRootRiskAction => 'Install with Root';
@@ -29915,8 +29720,7 @@ class L10nEn extends L10n {
   String get androidShellRootBackend => 'Root';
 
   @override
-  String get androidShellErrorRootPluginRequired =>
-      'The Root plugin was turned off or removed. Turn it back on, or switch back to Shizuku / ADB.';
+  String get androidShellErrorRootPluginRequired => 'The Root plugin is off. Turn it on, or use Shizuku / ADB.';
 
   @override
   String get androidShellErrorRootCancelled => 'Root access was cancelled';
@@ -29926,8 +29730,7 @@ class L10nEn extends L10n {
       'The Root channel didn\'t start; check that the root manager granted access';
 
   @override
-  String get androidShellRootHint =>
-      'The Root channel runs commands as UID 0. It requires an enabled local Root plugin. Screen control exemptions do not apply.';
+  String get androidShellRootHint => 'Commands run as Root. The Root plugin must be on.';
 
   @override
   String get androidShellConnectRoot => 'Connect the Root channel';
@@ -29939,36 +29742,31 @@ class L10nEn extends L10n {
   String get selfUpdateRoot => 'Root';
 
   @override
-  String get selfUpdateSecurityNoteRoot =>
-      'Every route is bound by signing and the system\'s security policy, and none promises to skip scans. The Root route comes from an enabled Root plugin; a failure never switches routes on its own.';
-
-  @override
-  String get selfUpdateRootHint =>
-      'Installs only verified updates of this app, as UID 0. Your root manager may ask for access.';
+  String get selfUpdateRootHint => 'Installs with Root, no system prompt';
 
   @override
   String get phoneRuntimeUpgradeBase =>
-      'Update paused because compatibility with the existing Linux environment could not be confirmed.\n\nMake a full backup, then contact the maintainer to check the environment and migration options. Avoid resetting or uninstalling the app.';
+      'Your Linux environment may not work with the new engine, so the update is paused. Back up, then contact the maintainer. Don’t reset or uninstall.';
 
   @override
   String get phoneRuntimeUpgradeManifest =>
-      'Couldn’t verify the runtime update manifest. Update paused and your environment is intact. Check the APK and contact the maintainer—don’t reset.';
+      'The update failed verification and is paused; your environment is intact. Download the official package again. Don’t reset.';
 
   @override
   String get phoneRuntimeArchiveExtract =>
-      'The bundled runtime could not be unpacked. Download a fresh installer from the official releases page and install it over this version. Keep the app and its environment in place.';
+      'Couldn’t unpack the runtime. Download the app again from the official page and install over it. No need to uninstall or reset.';
 
   @override
   String get phoneRuntimeUpgradeInterrupted =>
-      'Runtime upgrade was interrupted; your data and recovery files are safe. Try installing again—if it still fails, export diagnostics for the maintainer without resetting or deleting recovery folders.';
+      'The upgrade was interrupted; your data is safe. Try installing again. If that fails, export diagnostics and contact the maintainer. Don’t reset.';
 
   @override
   String get phoneRuntimeUpgradeSymlink =>
-      'Update paused because a system path uses a custom symlink. Your environment is intact—back it up and contact the maintainer.';
+      'A system folder was replaced with a symlink, so the update is paused; your environment is intact. Back up, then contact the maintainer.';
 
   @override
   String get phoneRuntimeUpgradeRunning =>
-      'Engine or leftover processes are still stopping, so the update hasn’t started. Stop the local engine, wait for cleanup, and retry—no need to reset.';
+      'The old engine is still running, so the update hasn’t started. Stop it and try again.';
 
   @override
   String get schemaDocumentationTitle => 'Field descriptions';
@@ -32425,7 +32223,7 @@ class L10nEn extends L10n {
 
   @override
   String get skydiveHintForbidden =>
-      'The server denied the connection (403). This may be related to your app version, account permissions, or region.';
+      'The server refused the connection (403). Check your account access, region and app version.';
 
   @override
   String get skydiveHintAuth => 'Your session expired. Sign in again in a browser.';
@@ -32466,11 +32264,11 @@ class L10nEn extends L10n {
 
   @override
   String get skydiveInvalidGateway =>
-      'Check the HTTPS URL, separate API key and model ID. Omit credentials and query parameters from the URL. Use lowercase letters, digits, hyphens or underscores in the ID.';
+      'Check the address, API key and model ID. The address must start with https:// and have no account or parameters. IDs use lowercase letters, digits, - and _.';
 
   @override
   String get skydiveGatewayConsent =>
-      'This service receives your selected screen, tasks and microphone audio when enabled. It can request phone actions. Phone tasks that prefer Skydive also use it. Only enable services you trust.';
+      'It receives the chosen screen, your tasks and microphone audio, and can control the phone. Tasks that prefer Skydive go to it too. Use only services you trust.';
 
   @override
   String get skydiveGatewayTrust => 'Trust and enable';
@@ -32485,10 +32283,16 @@ class L10nEn extends L10n {
   String get skydiveGatewayError => 'Cannot read realtime service settings. Set up the service again.';
 
   @override
-  String get skydiveGatewayProtocol => 'Expected a Skydive WebRTC session. Check the URL and H.264 support.';
+  String get skydiveGatewayProtocol => 'This address isn’t a Skydive-compatible service. Check it.';
 
   @override
   String get skydiveGatewayAuth => 'The service rejected the API key. Check the key and permissions.';
+
+  @override
+  String get skydiveEntryHint => 'ChatGPT watches the screen live and acts';
+
+  @override
+  String get skydiveExperimental => 'Beta';
 
   @override
   String get slimTitle => 'Simple mode';
@@ -34992,8 +34796,7 @@ class L10nEn extends L10n {
   String get systemActionsOnScreenTitle => 'Only works with DSH Go on screen';
 
   @override
-  String get systemActionsOnScreenBody =>
-      'The system blocks background apps from running these. After opening another app, the AI pauses until you return to DSH Go.';
+  String get systemActionsOnScreenBody => 'After opening another app, AI waits until you return to DSH Go.';
 
   @override
   String get systemActionsCanTitle => 'What it can do';
@@ -35047,7 +34850,7 @@ class L10nEn extends L10n {
   String get systemActionsCannotOther => 'Read the clipboard, find apps by name, SMS';
 
   @override
-  String get systemActionsCannotOtherHint => 'No reliable system API; the AI will report it as unsupported';
+  String get systemActionsCannotOtherHint => 'The system offers no way in; AI will tell you';
 
   @override
   String get systemActionsConfirmTitle => 'Confirmation';
@@ -35056,12 +34859,10 @@ class L10nEn extends L10n {
   String get systemActionsConfirmValue => 'Follows permissions';
 
   @override
-  String get systemActionsConfirmHint =>
-      'Follows chat permissions: asks each time by default, skipped under Full access';
+  String get systemActionsConfirmHint => 'Asks every time, except in Full access chats';
 
   @override
-  String get systemActionsPermissionNote =>
-      'System actions use these permissions too: skipped under Full access, otherwise asks each time.';
+  String get systemActionsPermissionNote => 'Each action asks first, except in Full access chats.';
 
   @override
   String get systemActionsLogHint => 'Records what ran and how it ended, not the content';
@@ -35093,14 +34894,14 @@ class L10nEn extends L10n {
 
   @override
   String get systemActionsDisclosureWhatBody =>
-      'Opens apps, links, and calendar, dialer, share, or navigation pages; sends notifications, writes the clipboard, and hands steps back to you.\n\nIf system reminders are enabled in this version, it can also set alarms and timers.';
+      'Opens apps, links, and calendar, dialer, share and navigation pages; sends notifications and writes the clipboard. Some versions can set alarms and timers.';
 
   @override
   String get systemActionsDisclosureWhenTitle => 'When';
 
   @override
   String get systemActionsDisclosureWhenBody =>
-      'Only when needed in chat while DSH Go is on screen. Asks each time by default, except in Full access chats.';
+      'When a chat needs it and DSH Go is on screen. Asks every time, except in Full access chats.';
 
   @override
   String get systemActionsDisclosureWhoTitle => 'Who gets what';
@@ -35113,7 +34914,7 @@ class L10nEn extends L10n {
 
   @override
   String get systemActionsDisclosureNeverBody =>
-      'Never reads your screen or clipboard, or taps other apps. You always confirm the final step for calls, shares, and calendar events.';
+      'Never reads your screen or clipboard, or taps in other apps. You confirm calls, shares and events.';
 
   @override
   String get systemActionsDisclosureStopTitle => 'How to stop';
@@ -35126,31 +34927,28 @@ class L10nEn extends L10n {
 
   @override
   String get systemActionsHandoffNote =>
-      'Return to DSH Go and tap “Continue” when done. This only confirms you’re ready—the AI can’t see what happened in other apps.';
+      'When you’re done, return and tap “Continue”. AI can’t see what you did in other apps.';
 
   @override
   String get systemActionsHandoffFailed => 'That didn’t go through. Tap again if the prompt is still visible.';
 
   @override
-  String get systemActionsResultOpened => 'Page opened; couldn’t verify whether the action was completed there.';
+  String get systemActionsResultOpened => 'Opened. The rest is up to you';
 
   @override
-  String get systemActionsResultContinued =>
-      'You tapped “Continue”—this only records your confirmation, not completion in another app.';
+  String get systemActionsResultContinued => 'You tapped “Continue”';
 
   @override
-  String get systemActionsResultNotified => 'The notification was sent. Whether you saw it isn\'t known.';
+  String get systemActionsResultNotified => 'Notification sent';
 
   @override
-  String get systemActionsResultReminder =>
-      'Handed to system reminders—the system will trigger it without starting the engine.';
+  String get systemActionsResultReminder => 'Set in the system; it will remind you on time';
 
   @override
   String get systemActionsResultClipboard => 'The text is on the clipboard.';
 
   @override
-  String get systemActionsResultUnknownDetail =>
-      'The system call may have run with an unknown result. It won’t auto-retry—please check the actual state.';
+  String get systemActionsResultUnknownDetail => 'It may have run. Check for yourself; it won’t retry.';
 
   @override
   String get systemActionsResultUnsupported => 'HarmonyOS doesn\'t support this action. Nothing ran.';
@@ -35160,7 +34958,7 @@ class L10nEn extends L10n {
 
   @override
   String get systemActionsResultUnavailable =>
-      'System actions are off or unreachable, so nothing ran. Check Settings → System actions.';
+      'System actions are off or unavailable, so nothing ran. See Settings → System actions.';
 
   @override
   String get systemActionsResultStopped => 'Stopped.';
@@ -42754,7 +42552,7 @@ class L10nEn extends L10n {
 
   @override
   String get workshopInstalledWithdrawn =>
-      'The version you installed has been withdrawn. It still works; update if a newer version is listed, otherwise consider removing it.';
+      'This version was withdrawn but still works. Update if you can; otherwise consider removing it.';
 
   @override
   String get workshopPhasePreparing => 'Getting ready…';
@@ -42810,7 +42608,7 @@ class L10nEn extends L10n {
   String get workshopThemePreviewApplyApp => 'Try across the app';
 
   @override
-  String get workshopThemePreviewApplyHint => 'In-memory preview only — exiting restores your current theme.';
+  String get workshopThemePreviewApplyHint => 'Just a preview. Closing it restores your theme.';
 
   @override
   String get workshopThemePreviewStop => 'Exit preview';
@@ -42836,7 +42634,7 @@ class L10nEn extends L10n {
 
   @override
   String workshopReplaceMessage(String title) {
-    return 'A same-named item from outside this Workshop entry is already on this phone.\n\nContinuing replaces it with “$title” and can’t be undone.';
+    return 'An item with the same name will be replaced by “$title”. This can’t be undone.';
   }
 
   @override
@@ -42855,8 +42653,7 @@ class L10nEn extends L10n {
   String get workshopErrorServer => 'Workshop service error. Try again later.';
 
   @override
-  String get workshopErrorCapacity =>
-      'The Workshop server is at capacity. A maintainer needs to free up space before you try again.';
+  String get workshopErrorCapacity => 'The Workshop server is full. Try again later.';
 
   @override
   String get workshopErrorRateLimited => 'Too many requests. Try again in a while.';
@@ -42865,8 +42662,7 @@ class L10nEn extends L10n {
   String get workshopErrorBadCatalog => 'The workshop catalog has an invalid format and could not be updated.';
 
   @override
-  String get workshopErrorCatalogRollback =>
-      'The new catalog is older or missing withdrawal records. The cached catalog was kept.';
+  String get workshopErrorCatalogRollback => 'The new catalog is older than yours, so yours was kept.';
 
   @override
   String get workshopErrorBadData => 'Unexpected data from the Workshop (ignored). Try again later.';
@@ -42905,12 +42701,11 @@ class L10nEn extends L10n {
   String get workshopErrorDowngrade => 'A newer version is already installed — won’t downgrade.';
 
   @override
-  String get workshopErrorRuntimeMissing =>
-      'Invite a character in the Companion Room first before installing other companions.';
+  String get workshopErrorRuntimeMissing => 'Invite a character in the Companion Room first.';
 
   @override
   String get workshopErrorReadersBusy =>
-      'She’s in use. Exit the Companion Room or close the floating window, then try again.';
+      'She’s in use. Leave the Companion Room or close the floating window, then retry.';
 
   @override
   String get workshopErrorInstallRecord => 'Local install record mismatch — nothing changed.';
@@ -42961,7 +42756,7 @@ class L10nEn extends L10n {
 
   @override
   String get workshopDisclosureLead =>
-      'To submit, manage uploads, or report items, the Workshop verifies your account by sending your GitHub sign-in credential to the service below to check with GitHub.';
+      'The Workshop needs to know who you are. Your GitHub sign-in credential is sent to the service below, which checks it with GitHub.';
 
   @override
   String get workshopDisclosureWorker => 'Workshop that receives the credential';
@@ -42970,12 +42765,11 @@ class L10nEn extends L10n {
   String get workshopDisclosureAccount => 'Account service that confirms who you are';
 
   @override
-  String get workshopDisclosureUse =>
-      'Sent only when submitting, managing uploads, or reporting. Used solely to verify your identity with GitHub — never stored.';
+  String get workshopDisclosureUse => 'Sent when you submit, manage uploads or report. The Workshop doesn’t store it.';
 
   @override
   String get workshopDisclosureKept =>
-      'Credentials stay on this phone along with your approval of both addresses. You’ll be asked again if either changes.';
+      'The credential stays on this device. You’ll be asked again if an address changes.';
 
   @override
   String get workshopDisclosureStale => 'The addresses just changed. Please confirm the ones shown now.';
@@ -42987,22 +42781,19 @@ class L10nEn extends L10n {
   String get workshopDisclosureDecline => 'Not now';
 
   @override
-  String get workshopDisclosureUnsaved =>
-      'Your consent counts for now, but it couldn\'t be saved on this phone. You may be asked again.';
+  String get workshopDisclosureUnsaved => 'Your consent counts now but couldn’t be saved. You’ll be asked again.';
 
   @override
   String get workshopSignInTitle => 'Sign in with GitHub';
 
   @override
-  String get workshopSignInLead =>
-      'The Workshop identifies authors via GitHub. This only reads your public profile (username and ID) and never touches your repos.';
+  String get workshopSignInLead => 'The Workshop uses GitHub to identify authors. It only reads your public profile.';
 
   @override
   String get workshopSignInPreparing => 'Getting a code from GitHub…';
 
   @override
-  String get workshopSignInSteps =>
-      'Enter this code on GitHub\'s verification page and authorize, then come back here.';
+  String get workshopSignInSteps => 'Enter this code on GitHub and authorize, then come back';
 
   @override
   String get workshopSignInOpen => 'Copy and open GitHub';
@@ -43220,7 +43011,7 @@ class L10nEn extends L10n {
 
   @override
   String get workshopMineConsentMessage =>
-      'The workshop checks who you are with your GitHub sign-in. Agree to that to see your submissions.';
+      'Your GitHub credential is sent to the Workshop to verify you. Agree to see your uploads.';
 
   @override
   String get workshopMineConsentAction => 'See details';
@@ -43265,17 +43056,17 @@ class L10nEn extends L10n {
   String get workshopMineRefreshOne => 'Refresh this one';
 
   @override
-  String get workshopMineAboutPending => 'Sent and waiting for review. It shows up in Discover once approved.';
+  String get workshopMineAboutPending => 'Waiting for review. Once approved it appears in Browse.';
 
   @override
-  String get workshopMineAboutApproved => 'Approved. Whether it is public right now is what Discover shows.';
+  String get workshopMineAboutApproved => 'Approved. Check Browse to see if it’s live.';
 
   @override
   String get workshopMineAboutRejected => 'Not approved.';
 
   @override
   String get workshopMineAboutWithdrawn =>
-      'Withdrawal is permanent. The Workshop server keeps this record for auditing. This record can’t be deleted. You can hide withdrawn submissions in All.';
+      'Withdrawn for good. The Workshop keeps this record; you can hide it in All.';
 
   @override
   String get workshopMineHideWithdrawn => 'Hide withdrawn submissions on this device';
@@ -43319,7 +43110,7 @@ class L10nEn extends L10n {
 
   @override
   String workshopMineWithdrawConfirmMessage(String title) {
-    return 'This can\'t be undone. If \"$title\" is already public, nobody will be able to download this version, and the same version number can\'t be published again.';
+    return '“$title” is taken down: nobody can download this version, and its version number can’t be reused. This can’t be undone.';
   }
 
   @override
@@ -43332,8 +43123,7 @@ class L10nEn extends L10n {
   String get workshopMineWithdrawDone => 'Submission withdrawn';
 
   @override
-  String get workshopMineWithdrawUnknown =>
-      'Not sure whether it was withdrawn. Check the result first; don\'t withdraw again yet.';
+  String get workshopMineWithdrawUnknown => 'Not sure it was withdrawn. Check the result first.';
 
   @override
   String get workshopMineWithdrawQuery => 'Check result';
@@ -43370,8 +43160,7 @@ class L10nEn extends L10n {
   String get workshopReportReasonHint => 'What\'s wrong with it, e.g. infringement or unsuitable content';
 
   @override
-  String get workshopReportNote =>
-      'A reviewer will look at this report. Reporting doesn\'t take the item down by itself.';
+  String get workshopReportNote => 'A reviewer will look at it. The item isn’t taken down automatically.';
 
   @override
   String get workshopReportSubmit => 'Send report';
@@ -43390,14 +43179,14 @@ class L10nEn extends L10n {
 
   @override
   String get workshopReportConsentMessage =>
-      'The workshop checks who you are with your GitHub sign-in. Agree to that to report.';
+      'Your GitHub credential is sent to the Workshop to verify you. Agree to report.';
 
   @override
   String get workshopReportUnknownTitle => 'Not sure it arrived';
 
   @override
   String get workshopReportUnknownMessage =>
-      'The last report may or may not have been received, and there is no way to check. Sending again could create a duplicate.';
+      'Your last report may have arrived, but there’s no way to check. Sending again could duplicate it.';
 
   @override
   String workshopReportUnknownOther(String id, String version) {
@@ -43432,8 +43221,7 @@ class L10nEn extends L10n {
   String get workshopPublishCheckFailedTitle => 'Couldn\'t read the record of your last submission';
 
   @override
-  String get workshopPublishCheckLocked =>
-      'To avoid duplicates, read the previous record before starting a new upload.';
+  String get workshopPublishCheckLocked => 'Read the last record first to avoid a duplicate.';
 
   @override
   String get workshopPublishWaitingPrevious => 'The previous step is still finishing.';
@@ -43448,8 +43236,7 @@ class L10nEn extends L10n {
   String get workshopPublishSourcesEmptyTitle => 'Nothing on this phone to submit';
 
   @override
-  String get workshopPublishSourcesEmptyMessage =>
-      'Submit a local theme, pixel pet, or companion, or pick a ZIP directly.';
+  String get workshopPublishSourcesEmptyMessage => 'Make a theme, pet or companion first, or pick a ZIP';
 
   @override
   String get workshopPublishFromFile => 'Choose a file';
@@ -43516,7 +43303,7 @@ class L10nEn extends L10n {
   String get workshopPublishSourceLink => 'Source link';
 
   @override
-  String get workshopPublishSourceHelper => 'Optional; your GitHub page is used if empty. Starts with https://';
+  String get workshopPublishSourceHelper => 'Optional, starts with https://. Empty uses your GitHub page.';
 
   @override
   String get workshopPublishSectionAbout => 'About (optional)';
@@ -43642,22 +43429,20 @@ class L10nEn extends L10n {
 
   @override
   String get workshopPublishPendingMessage =>
-      'This device has no confirmation that the Workshop received your submission. Continuing checks the original submission and resumes it if needed.';
+      'Not sure the Workshop received it. Continuing checks that submission and resumes it if needed.';
 
   @override
   String get workshopPublishLocalStart => 'Started on this device';
 
   @override
   String get workshopPublishCapacityUnknown =>
-      'The Workshop server is at capacity. Keep this record until a maintainer frees up space, then check the result here to resume the same submission without duplicating it.';
+      'The Workshop server is full. Keep this record and check the result here later to avoid a duplicate.';
 
   @override
-  String get workshopPublishPendingLocked =>
-      'Details are locked for now and can’t be edited or replaced. Continue once the issue is resolved.';
+  String get workshopPublishPendingLocked => 'Locked for now. Continue once the problem is solved.';
 
   @override
-  String get workshopPublishPendingUnsent =>
-      'Not sent yet. Continue once resolved, or go back to edit details or pick another item.';
+  String get workshopPublishPendingUnsent => 'Not sent yet. Continue later, or go back to edit or pick again.';
 
   @override
   String get workshopPublishEditUnsent => 'Go back and edit';
@@ -43667,7 +43452,7 @@ class L10nEn extends L10n {
 
   @override
   String get workshopPublishUnknownMessage =>
-      'No response from the Workshop, so the status is unknown.\n\n“Check result” queries this same submission: if received, it won’t duplicate; if not, it resumes.';
+      'The Workshop didn’t respond. “Check result” looks up this submission and resumes it if needed, without duplicating.';
 
   @override
   String get workshopPublishContinue => 'Continue';
@@ -43715,8 +43500,7 @@ class L10nEn extends L10n {
   String get workshopPublishCoverPick => 'Choose a cover';
 
   @override
-  String get workshopPublishCoverHelper =>
-      'Supports JPEG, PNG, WebP and more, resized before upload. Without one, the first letter of the name is shown.';
+  String get workshopPublishCoverHelper => 'Without one, the name’s first letter is used';
 
   @override
   String get workshopPublishCoverGenerating => 'Generating a cover. You can also choose your own.';
@@ -43749,19 +43533,16 @@ class L10nEn extends L10n {
   String get workshopPublishReviewPreviewNone => 'No preview';
 
   @override
-  String get workshopPublishErrorPreviewPet =>
-      'This pet\'s frame is larger than 512 px, so it can\'t have a preview. Turn the preview off to submit as usual.';
+  String get workshopPublishErrorPreviewPet => 'This pet’s frame is over 512 px. Turn the preview off to submit.';
 
   @override
-  String get workshopPublishErrorPreviewConflict =>
-      'This companion pack already has a preview.png. Remove the cover to submit as usual.';
+  String get workshopPublishErrorPreviewConflict => 'The pack already has a preview.png. Remove the cover to submit.';
 
   @override
   String get workshopPublishErrorPreviewMissing => 'Preview image not found. Pick it again or submit without one.';
 
   @override
-  String get workshopPublishErrorPreviewUnsupported =>
-      'This Workshop isn\'t taking previews right now. Submit without one as usual.';
+  String get workshopPublishErrorPreviewUnsupported => 'The Workshop isn’t taking previews. Remove it to submit.';
 
   @override
   String get workshopPublishLetGo => 'Let go of this record';
@@ -43771,21 +43552,20 @@ class L10nEn extends L10n {
 
   @override
   String workshopPublishLetGoAccount(String worker) {
-    return 'Removes only this phone’s pending record for this GitHub account on $worker.';
+    return 'Deletes this device’s pending record for this account on $worker.';
   }
 
   @override
   String workshopPublishLetGoAll(String worker) {
-    return 'Local submission records can’t be read. Letting go clears pending records for all accounts on this phone, not just this GitHub account on $worker.';
+    return 'This device’s records can’t be read. Pending records for every account are cleared, not just the one on $worker.';
   }
 
   @override
   String get workshopPublishLetGoFacts =>
-      'The Workshop isn’t notified to cancel: if received, it stays in My uploads; if not, you’ll need to resubmit (which would create a duplicate if it did arrive).';
+      'The Workshop isn’t told to cancel. If it arrived, it stays in My uploads and resubmitting makes a duplicate; if not, submit again.';
 
   @override
-  String get workshopPublishLetGoFactsKnown =>
-      'The Workshop isn’t notified to cancel — the result stays unchanged and it remains in My uploads.';
+  String get workshopPublishLetGoFactsKnown => 'Nothing changes at the Workshop; it stays in My uploads.';
 
   @override
   String get workshopPublishLetGoConfirm => 'Let go';
@@ -43809,22 +43589,21 @@ class L10nEn extends L10n {
   String get workspaceRecoveryDisable => 'Use the original index again';
 
   @override
-  String get workspaceRecoveryHint =>
-      'Local only: switch to a separate recovery index if the main workspace index breaks.';
+  String get workspaceRecoveryHint => 'Use a spare index when the chat list won’t open';
 
   @override
-  String get workspaceRecoveryActive => 'Using the recovery index (both original and recovery indexes are kept).';
+  String get workspaceRecoveryActive => 'Using the recovery index. The original is kept';
 
   @override
   String get workspaceRecoveryWorking => 'Working…';
 
   @override
   String get workspaceRecoveryEnableBody =>
-      'Restarts the local engine on a separate recovery index. Your original index, chats, plugins, and credentials stay untouched.\n\nFirst run rebuilds the list from existing folders: old names, order, and archives aren’t carried over, and empty or missing folders may not appear. Local groups and pins are kept.\n\nNote: this works around the fault without repairing the original index.';
+      'The engine restarts and rebuilds the list from existing folders. Chats and the original index stay. Workspace names, order and archives don’t carry over, and empty workspaces may not show.';
 
   @override
   String get workspaceRecoveryDisableBody =>
-      'Restarts the local engine on the original index; the earlier fault may return.\n\nThe recovery index and chats created during recovery are kept, but the two indexes don’t sync. New chats may not appear in the original index; you can switch back anytime.';
+      'The engine restarts and the original fault may return. The recovery index and new chats stay, but those chats may not appear in the original list.';
 
   @override
   String get workspaceRecoveryEnableStart => 'Enable and restart';
@@ -43833,18 +43612,22 @@ class L10nEn extends L10n {
   String get workspaceRecoveryDisableStart => 'Use original and restart';
 
   @override
-  String get workspaceRecoveryUnavailable =>
-      'Index recovery isn’t supported in this version. Check the local engine or update the app.';
+  String get workspaceRecoveryUnavailable => 'This version doesn’t support index recovery. Update the app.';
 
   @override
   String get workspaceRecoveryRestartIncomplete =>
-      'Mode switched, but the engine hasn’t finished stopping yet. Wait for it to stop, then start it again.';
+      'Switched, but the old engine is still stopping. Start it once it has stopped.';
 
   @override
   String get workspaceRecoverySaveFailed =>
-      'Couldn’t save index mode; engine wasn’t restarted. Check engine status and logs.';
+      'Couldn’t switch; the engine wasn’t restarted. Check the log and try again.';
 
   @override
-  String get workspaceRecoveryFailed =>
-      'Operation didn’t finish. Check engine status and logs; this page reflects the active mode.';
+  String get workspaceRecoveryFailed => 'That didn’t finish. Check the engine log and try again.';
+
+  @override
+  String get workspaceRecoveryEnableAsk => 'Switch to the recovery index?';
+
+  @override
+  String get workspaceRecoveryDisableAsk => 'Switch back to the original index?';
 }
