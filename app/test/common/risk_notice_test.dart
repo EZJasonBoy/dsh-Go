@@ -158,12 +158,13 @@ void main() {
       expect(store.ids, isEmpty);
     });
 
-    testWidgets('the scrim does not close it', (tester) async {
+    testWidgets('the scrim says no', (tester) async {
       final bench = await _pump(tester, () => RiskNotices.fullAccess);
       await bench.open();
       await tester.tapAt(const Offset(195, 40));
       await tester.pumpAndSettle();
-      expect(_sheet, findsOneWidget);
+      expect(_sheet, findsNothing);
+      expect(bench.results, [false]);
     });
   });
 

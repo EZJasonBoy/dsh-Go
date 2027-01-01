@@ -21,24 +21,50 @@ Future<T?> showAppDialog<T>({
           onRouteChanged: onRouteChanged,
           child: Builder(builder: builder),
         );
-  return showDialog<T>(
-    context: context,
-    barrierDismissible: barrierDismissible,
-    routeSettings: settings,
-    animationStyle: AppMotion.reduced(context)
-        ? AnimationStyle.noAnimation
-        : AnimationStyle(
-            duration: LiquidPop.duration,
-            reverseDuration: LiquidPop.exit,
-            // The route's own fade stays out of it: [LiquidPop] fades the dialog.
-            curve: const Threshold(0),
-            reverseCurve: const Threshold(0),
-          ),
-    builder: (context) => LiquidPop(
-      animation: ModalRoute.of(context)!.animation!,
-      child: Builder(builder: content),
+  final navigator = Navigator.of(context, rootNavigator: true), theme = Theme.of(context);
+  return navigator.push(
+    _AppDialogRoute<T>(
+      context: context,
+      still: AppMotion.reduced(context),
+      barrierDismissible: barrierDismissible,
+      barrierColor: DialogTheme.of(context).barrierColor ?? theme.dialogTheme.barrierColor ?? Colors.black54,
+      settings: settings,
+      themes: InheritedTheme.capture(from: context, to: navigator.context),
+      builder: (context) => LiquidPop(
+        animation: ModalRoute.of(context)!.animation!,
+        child: Builder(builder: content),
+      ),
     ),
   );
+}
+
+/// [DialogRoute] leaves as slowly as it came, whatever its style says; this one goes in
+/// [LiquidPop.exit], so the page under it can be touched again at once.
+class _AppDialogRoute<T> extends DialogRoute<T> {
+  _AppDialogRoute({
+    required super.context,
+    required super.builder,
+    required this.still,
+    required super.themes,
+    required super.barrierColor,
+    required super.barrierDismissible,
+    required super.settings,
+  }) : super(
+         traversalEdgeBehavior: TraversalEdgeBehavior.closedLoop,
+         animationStyle: still
+             ? AnimationStyle.noAnimation
+             : AnimationStyle(
+                 duration: LiquidPop.duration,
+                 // The route's own fade stays out of it: [LiquidPop] fades the dialog.
+                 curve: const Threshold(0),
+                 reverseCurve: const Threshold(0),
+               ),
+       );
+
+  final bool still;
+
+  @override
+  Duration get reverseTransitionDuration => still ? Duration.zero : LiquidPop.exit;
 }
 
 /// Observe the actual dialog route without replacing showDialog's platform

@@ -120,6 +120,17 @@ void main() {
     expect(find.byType(LiquidPop), findsNothing);
   });
 
+  testWidgets('a dialog is gone within its exit time, and the page can be touched', (tester) async {
+    final page = await _page(tester);
+    _confirm(page);
+    await tester.pumpAndSettle();
+    Navigator.of(page, rootNavigator: true).pop();
+    await tester.pump();
+    await tester.pump(LiquidPop.exit);
+    await tester.pump();
+    expect(find.byType(LiquidPop), findsNothing);
+  });
+
   testWidgets('a notice tapped away fades instead of vanishing', (tester) async {
     _notice(await _page(tester));
     await tester.pumpAndSettle();
