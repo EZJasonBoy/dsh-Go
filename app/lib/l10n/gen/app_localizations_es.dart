@@ -2513,7 +2513,7 @@ class L10nEs extends L10n {
 
   @override
   String get agentRemoveNpmConfirm =>
-      'Se borrarán los paquetes npm globales que instaló DSH Go; otras apps también perderán esos comandos. Se conservan las sesiones y los chats.';
+      'Se borrarán los paquetes npm globales que instaló DSH Go; otras apps y dispositivos también perderán esos comandos. Se conservan las sesiones y los chats.';
 
   @override
   String get channelOfficial => 'Acceso oficial';

@@ -2405,7 +2405,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get agentRemoveNpmConfirm => 'DSH Go가 설치한 전역 npm 패키지가 삭제되고 다른 앱에서도 이 명령을 쓸 수 없어요. 로그인 정보와 지난 대화는 유지돼요.';
+  String get agentRemoveNpmConfirm => 'DSH Go가 설치한 전역 npm 패키지가 삭제되고 다른 앱과 기기에서도 이 명령을 쓸 수 없어요. 로그인 정보와 지난 대화는 유지돼요.';
 
   @override
   String get channelOfficial => '공식 로그인';

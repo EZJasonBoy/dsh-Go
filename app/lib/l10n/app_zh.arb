@@ -1458,7 +1458,7 @@
       }
     }
   },
-  "agentRemoveNpmConfirm": "DSH Go 装的全局 npm 包会删除，其他应用也用不了这些命令。登录信息和历史对话会保留。",
+  "agentRemoveNpmConfirm": "DSH Go 装的全局 npm 包会删除，其他应用和设备也用不了这些命令。登录信息和历史对话会保留。",
   "channelOfficial": "官方登录",
   "channelOfficialTitle": "官方登录（OAuth）",
   "channelOfficialHint": "用 Agent 自家的账号或订阅",

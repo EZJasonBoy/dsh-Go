@@ -734,7 +734,7 @@
   "agentStartupUnavailable": "現在は未検出です",
   "agentOpenCwdMissing": "ホストの作業フォルダーを開けません。復元してから再試行してください",
   "agentRemoveNpm": "{name} の npm コンポーネントをアンインストール",
-  "agentRemoveNpmConfirm": "DSH Go が入れたグローバル npm パッケージを削除します。他のアプリでもコマンドを使えなくなります。ログイン情報と会話履歴は残ります。",
+  "agentRemoveNpmConfirm": "DSH Go が入れたグローバル npm パッケージを削除します。他のアプリや端末でもコマンドを使えなくなります。ログイン情報と会話履歴は残ります。",
   "channelOfficial": "公式ログイン",
   "channelOfficialTitle": "公式ログイン（OAuth）",
   "channelOfficialHint": "エージェント自身のアカウントまたはサブスクリプションを使用",

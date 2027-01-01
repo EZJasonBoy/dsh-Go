@@ -2405,7 +2405,7 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get agentRemoveNpmConfirm => 'DSH Go が入れたグローバル npm パッケージを削除します。他のアプリでもコマンドを使えなくなります。ログイン情報と会話履歴は残ります。';
+  String get agentRemoveNpmConfirm => 'DSH Go が入れたグローバル npm パッケージを削除します。他のアプリや端末でもコマンドを使えなくなります。ログイン情報と会話履歴は残ります。';
 
   @override
   String get channelOfficial => '公式ログイン';

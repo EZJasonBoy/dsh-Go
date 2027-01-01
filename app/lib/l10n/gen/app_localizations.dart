@@ -4510,7 +4510,7 @@ abstract class L10n {
   /// No description provided for @agentRemoveNpmConfirm.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 装的全局 npm 包会删除，其他应用也用不了这些命令。登录信息和历史对话会保留。'**
+  /// **'DSH Go 装的全局 npm 包会删除，其他应用和设备也用不了这些命令。登录信息和历史对话会保留。'**
   String get agentRemoveNpmConfirm;
 
   /// No description provided for @channelOfficial.

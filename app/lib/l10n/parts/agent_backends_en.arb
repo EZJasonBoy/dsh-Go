@@ -280,5 +280,5 @@
       }
     }
   },
-  "agentRemoveNpmConfirm": "Deletes the global npm packages DSH Go installed; other apps lose these commands too. Sign-ins and past chats stay."
+  "agentRemoveNpmConfirm": "Deletes the global npm packages DSH Go installed; other apps and devices lose these commands too. Sign-ins and past chats stay."
 }

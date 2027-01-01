@@ -734,7 +734,7 @@
   "agentStartupUnavailable": "Not currently detected",
   "agentOpenCwdMissing": "The working folder on the host can’t be opened. Restore it and retry",
   "agentRemoveNpm": "Uninstall {name} npm components",
-  "agentRemoveNpmConfirm": "Deletes the global npm packages DSH Go installed; other apps lose these commands too. Sign-ins and past chats stay.",
+  "agentRemoveNpmConfirm": "Deletes the global npm packages DSH Go installed; other apps and devices lose these commands too. Sign-ins and past chats stay.",
   "channelOfficial": "Official sign-in",
   "channelOfficialTitle": "Official sign-in (OAuth)",
   "channelOfficialHint": "The agent's own account or subscription",

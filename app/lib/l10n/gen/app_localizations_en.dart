@@ -2487,7 +2487,7 @@ class L10nEn extends L10n {
 
   @override
   String get agentRemoveNpmConfirm =>
-      'Deletes the global npm packages DSH Go installed; other apps lose these commands too. Sign-ins and past chats stay.';
+      'Deletes the global npm packages DSH Go installed; other apps and devices lose these commands too. Sign-ins and past chats stay.';
 
   @override
   String get channelOfficial => 'Official sign-in';

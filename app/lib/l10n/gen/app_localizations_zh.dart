@@ -2404,7 +2404,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get agentRemoveNpmConfirm => 'DSH Go 装的全局 npm 包会删除，其他应用也用不了这些命令。登录信息和历史对话会保留。';
+  String get agentRemoveNpmConfirm => 'DSH Go 装的全局 npm 包会删除，其他应用和设备也用不了这些命令。登录信息和历史对话会保留。';
 
   @override
   String get channelOfficial => '官方登录';
