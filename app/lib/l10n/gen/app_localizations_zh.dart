@@ -12642,10 +12642,7 @@ class L10nZh extends L10n {
   String get desktopWindowTrayCheckUpdate => '检查更新';
 
   @override
-  String get diagnosticsMemoryTitle => '应用主进程内存';
-
-  @override
-  String get diagnosticsMemoryHint => '不含独立引擎和子进程。PSS 按比例分摊共享页，RSS 全额计入，两者不能相加。';
+  String get diagnosticsMemoryTitle => '应用内存';
 
   @override
   String get diagnosticsMemoryJava => 'Java 堆';
@@ -12663,143 +12660,130 @@ class L10nZh extends L10n {
   String get automaticDiagnosticsRecover => '恢复本地记录';
 
   @override
-  String get automaticDiagnosticsRecoverHint => '仅恢复本机已有的分析记录，跳过旧故障，不会重新发起请求。';
+  String get automaticDiagnosticsRecoverHint => '保留已有报告，跳过旧故障';
 
   @override
   String get automaticDiagnosticsTitle => '自动故障分析';
 
   @override
-  String get automaticDiagnosticsHint => '默认关闭。仅本机前台且引擎就绪时发送，同类故障 24 小时内合并。关闭只停新请求，已发出的无法撤回。';
+  String get automaticDiagnosticsHint => '出错时发给当前模型，可能产生费用';
 
   @override
   String get automaticDiagnosticsConsentTitle => '开启自动故障分析？';
 
   @override
-  String get automaticDiagnosticsConsent =>
-      '出错时，App 会把脱敏的版本、设备、运行状态、错误类别、语音阶段和退出原因发给当前模型分析（可能产生费用），不含聊天、录音、凭据和原始日志。\n\n报告存为独立只读对话，不打断当前聊天，也不自动修复或外发 GitHub。关闭或切主机即停新分析，已发出的无法撤回。';
+  String get automaticDiagnosticsConsent => '出错时，把脱敏的版本、设备、运行状态和错误原因发给当前模型分析，可能产生费用。不含聊天、录音、凭据和原始日志。\n\n已发出的内容无法撤回。';
 
   @override
-  String get automaticDiagnosticsEnable => '同意并开启';
+  String get automaticDiagnosticsEnable => '开启';
 
   @override
-  String get automaticDiagnosticsOff => '已关闭';
+  String get automaticDiagnosticsWaiting => '等待本机引擎';
 
   @override
-  String get automaticDiagnosticsWaiting => '等待本机引擎就绪（需在前台）';
+  String get automaticDiagnosticsReady => '等待新故障';
 
   @override
-  String get automaticDiagnosticsReady => '已开启 · 等待新故障';
+  String get automaticDiagnosticsCollecting => '正在整理';
 
   @override
-  String get automaticDiagnosticsCollecting => '正在整理故障信息';
-
-  @override
-  String get automaticDiagnosticsAnalyzing => '正在独立对话中分析（最多 2 分钟）';
+  String get automaticDiagnosticsAnalyzing => '正在分析，最多 2 分钟';
 
   @override
   String get automaticDiagnosticsComplete => '分析完成';
 
   @override
-  String get automaticDiagnosticsCancelled => '分析已中断，不会自动重试';
+  String get automaticDiagnosticsCancelled => '分析已中断';
 
   @override
-  String get automaticDiagnosticsFailed => '分析失败，本次不会自动重试';
+  String get automaticDiagnosticsFailed => '这次没能分析';
 
   @override
-  String get automaticDiagnosticsStoreFailed => '诊断设置保存失败，自动分析已暂停';
+  String get automaticDiagnosticsStoreFailed => '没能保存记录，自动分析已暂停';
 
   @override
-  String get automaticDiagnosticsCancelFailed => '没停住，请点进报告对话手动停止';
+  String get automaticDiagnosticsCancelFailed => '没停住，打开报告手动停止';
 
   @override
-  String get automaticDiagnosticsViewReport => '查看最新分析对话';
-
-  @override
-  String get automaticDiagnosticsReportHint => '点此查看，不打断当前聊天（报告可能还在生成）。';
+  String get automaticDiagnosticsViewReport => '查看最新报告';
 
   @override
   String get automaticDiagnosticsReportTitle => '自动故障分析报告';
 
   @override
-  String get systemImeTitle => '系统输入法诊断';
+  String get systemImeTitle => '输入法诊断';
 
   @override
-  String get systemImeOhosTitle => '本应用键盘几何';
+  String get systemImeOhosTitle => '键盘诊断';
 
   @override
-  String get systemImeOhosCollect => '导出最近的键盘几何';
+  String get systemImeOhosCollect => '读取键盘记录';
 
   @override
-  String get systemImeOhosPrivacy => '复现问题后再点。只取近 120 秒主窗口键盘弹出、高度和避让记录（最多 64 条），不含打字内容或系统输入法日志。';
+  String get systemImeOhosPrivacy => '先复现问题。取近 2 分钟，不含打的字';
 
   @override
-  String get systemImeOhosUnavailable => '主窗口暂不可用，切回聊天页再试';
+  String get systemImeOhosUnavailable => '回到聊天页再试';
 
   @override
-  String get systemImeCollect => '采集本次日志';
+  String get systemImeCollect => '读取输入法日志';
 
   @override
-  String get systemImePrivacy => '复现后再采集，每次均需系统确认。仅读近 120 秒固定事件（最多 64 条），不含打字内容或原始日志，也不自动要权限。';
+  String get systemImePrivacy => '先复现问题。取近 2 分钟，不含打的字';
 
   @override
-  String get systemImeEvidenceLimits => '注：请求开关键盘不等于真的弹出了；结果为空或采集失败也不代表系统没问题。';
+  String get systemImeNotCollected => '还没读取';
 
   @override
-  String get systemImeNotCollected => '尚未采集';
+  String get systemImeCollecting => '读取中…';
 
   @override
-  String get systemImeCollecting => '等待确认或采集完成…';
+  String get systemImeRetained => '已读取';
 
   @override
-  String get systemImeRetained => '已保留本次证据';
+  String get systemImeNoEvents => '没有相关记录，部分系统不提供';
 
   @override
-  String get systemImeNoEvents => '未找到匹配事件';
+  String get systemImeUnavailable => '没有可用的特权通道';
 
   @override
-  String get systemImeUnavailable => '还没选可用的特权通道';
+  String get systemImeUnsupported => '这台手机不支持';
 
   @override
-  String get systemImeUnsupported => '当前版本或通道不支持采集';
+  String get systemImeDenied => '你没有同意';
 
   @override
-  String get systemImeDenied => '本次采集未获同意';
+  String get systemImeCancelled => '已取消';
 
   @override
-  String get systemImeCancelled => '本次采集已取消';
+  String get systemImeBusy => '通道忙，稍后再试';
 
   @override
-  String get systemImeBusy => '通道忙，请稍后重试';
+  String get systemImeTimeout => '超时了，再试一次';
 
   @override
-  String get systemImeTimeout => '采集超时，请重试';
+  String get systemImeLimitExceeded => '日志太多，没有保留';
 
   @override
-  String get systemImeLimitExceeded => '超出采集上限，未保留事件';
+  String get systemImeFailed => '没能读取，再试一次';
 
   @override
-  String get systemImeFailed => '采集失败或响应无效';
+  String get systemImeEventCount => '记录数';
 
   @override
-  String get systemImeEventCount => '保留事件数';
+  String get systemImeCapturedAt => '读取时间';
 
   @override
-  String get systemImeCapturedAt => '采集时间';
+  String get systemImePermissions => '设置手机操控权限';
 
   @override
-  String get systemImePermissions => '手机操控权限设置（可选）';
+  String get systemImeClear => '清除记录';
 
   @override
-  String get systemImePermissionsHint => '按需配置特权通道即可，不用专门为诊断开；原有授权也不代表同意本次采集。';
+  String get systemImeMemory => '重启后自动清除，只在导出诊断或让 AI 看诊断时附上。';
 
   @override
-  String get systemImeClear => '清除证据并取消采集';
-
-  @override
-  String get systemImeMemory => '证据只放内存、重启即清，新采集会覆盖旧的。仅在手动「让 AI 看诊断」或导出 ZIP 时附带；清除不影响已导出的文件。';
-
-  @override
-  String get diagnosticsStorageTitle => '应用存储占用';
+  String get diagnosticsStorageTitle => '应用存储';
 
   @override
   String get diagnosticsStorageApp => '应用大小';
@@ -12814,16 +12798,16 @@ class L10nZh extends L10n {
   String get diagnosticsStorageOpenDeleted => '已删文件仍占用';
 
   @override
-  String get diagnosticsStorageOpenDeletedHint => '这里估算的是应用仍打开的已删除文件所占空间。最后一个进程关闭文件后，系统才能释放这部分空间。';
+  String get diagnosticsStorageOpenDeletedHint => '已删文件会在相关进程退出后释放。';
 
   @override
-  String get diagnosticsStorageHint => '系统统计的应用数据已包含缓存。可在应用信息里管理缓存。清除应用数据会删除本机内容，请先备份。';
+  String get diagnosticsStorageHint => '清除应用数据会删掉本机的对话和设置，先备份。';
 
   @override
   String get diagnosticsIssueDraft => '起草 GitHub 反馈';
 
   @override
-  String get diagnosticsIssueDraftHint => '在本机编辑和复制，不会自动提交。分享前请检查个人信息。';
+  String get diagnosticsIssueDraftHint => '在本机编辑，不会自动提交';
 
   @override
   String get diagnosticsIssueDraftTemplate => '# 标题\n\n## 遇到的问题或希望添加的功能\n\n## 复现步骤或使用场景\n\n## 预期结果\n\n## 环境';
@@ -12832,13 +12816,10 @@ class L10nZh extends L10n {
   String get diagnosticsIssueCopyAndOpen => '复制并打开 GitHub';
 
   @override
-  String get diagnosticsRuntimeHint => 'RSS 包括共享页，各进程的数值可能重叠。仅统计本次可读取的本机引擎和相关进程。';
+  String get diagnosticsEngineRss => '本机引擎';
 
   @override
-  String get diagnosticsEngineRss => '本机引擎 RSS';
-
-  @override
-  String get diagnosticsHelpersRss => '其他运行时进程 RSS';
+  String get diagnosticsHelpersRss => '其他运行时进程';
 
   @override
   String get diagnosticsReleaseEngine => '停止本机引擎，释放内存';
@@ -29302,10 +29283,10 @@ class L10nZh extends L10n {
   String get searchKwHideReplyRegenerate => '隐藏重新回答,重新生成,重试,回复按钮,更多菜单';
 
   @override
-  String get selfUpdateTransport => '安装路线';
+  String get selfUpdateTransport => '安装方式';
 
   @override
-  String get selfUpdateSystem => '正常安装（默认）';
+  String get selfUpdateSystem => '默认';
 
   @override
   String get selfUpdateShizuku => 'Shizuku';
@@ -29314,71 +29295,63 @@ class L10nZh extends L10n {
   String get selfUpdateAdb => '本机 ADB';
 
   @override
-  String get selfUpdateSecurityNote => '所有方式都受签名和系统安全策略限制，不保证跳过扫描。不支持 root，失败也不会自动换路线。';
+  String get selfUpdateNativeConfirm => '安装前会再弹窗确认。';
 
   @override
-  String get selfUpdateNativeConfirm => '仅安装校验通过的本应用更新，仍需系统弹窗确认。授权 Shizuku 不等于直接安装，也无需开手机操控。';
+  String get selfUpdateAuthorize => '授权 Shizuku';
 
   @override
-  String get selfUpdateAuthorize => '申请更新用 Shizuku 授权';
-
-  @override
-  String get selfUpdateRefresh => '刷新通道状态';
-
-  @override
-  String selfUpdateShizukuStatus(String status) {
-    return 'Shizuku：$status';
-  }
+  String get selfUpdateRefresh => '刷新状态';
 
   @override
   String get selfUpdateReady => '已授权';
 
   @override
-  String get selfUpdatePermissionRequired => '请先安装、启动并授权 Shizuku';
+  String get selfUpdatePermissionRequired => '未就绪，先启动并授权';
 
   @override
-  String get selfUpdateUnsupportedIdentity => '仅支持 shell (UID 2000)，不支持 root 或其他身份';
+  String get selfUpdateUnsupportedIdentity => '仅支持 shell 身份（UID 2000）';
 
   @override
-  String get selfUpdateAdbHint => '复用本机无线调试配对，点安装才连接，无需开手机操控或 AI Shell。配对码和端口不保存、不记日志。';
+  String get selfUpdateAdbHint => '点安装时才连接，配对码和端口不保存。';
 
   @override
-  String get selfUpdatePairing => '打开 Android Shell 配对引导';
+  String get selfUpdatePairing => '无线调试配对';
 
   @override
-  String get selfUpdateAdbPaired => '本机 ADB 已配对';
+  String get selfUpdateAdbPaired => '已配对';
 
   @override
-  String get selfUpdateAdbNotPaired => '本机 ADB 尚未配对';
+  String get selfUpdateAdbNotPaired => '未配对';
 
   @override
-  String get selfUpdatePendingTitle => '正在核实安装结果';
+  String get selfUpdatePendingTitle => '正在安装';
 
   @override
-  String get selfUpdatePendingMessage => '系统可能还在安装，不会自动重试或换路线。看一眼系统提示，再点下方核实状态。';
+  String get selfUpdatePendingMessage => '先处理系统弹出的提示，再查看安装结果。';
 
   @override
-  String get selfUpdateUnknownTitle => '安装结果未知';
+  String get selfUpdateUnknownTitle => '还不知道装好没有';
 
   @override
-  String get selfUpdateUnknownMessage => '超时或断开不代表安装失败，不会自动重试或换路线。先核实一下实际安装状态。';
+  String get selfUpdateUnknownMessage => '和系统的连接断了，查看一下安装结果。';
 
   @override
-  String get selfUpdateReadResult => '读取实际安装状态';
+  String get selfUpdateReadResult => '查看安装结果';
 
   @override
-  String get selfUpdateVerifiedTitle => '已核实当前安装版本';
+  String get selfUpdateVerifiedTitle => '已更新';
 
   @override
   String selfUpdateVerifiedVersion(String version, int code) {
-    return '当前已是 $version（构建 $code），原生层核验通过。';
+    return '当前版本 $version（$code）';
   }
 
   @override
-  String get selfUpdateFailedTitle => '安装未完成';
+  String get selfUpdateFailedTitle => '没能安装';
 
   @override
-  String get selfUpdateFailedMessage => '本次安装失败。先看系统提示和错误码，再手动选一条安装路线重试。';
+  String get selfUpdateFailedMessage => '重试一次，或换一种安装方式。';
 
   @override
   String selfUpdateErrorCode(String code) {
@@ -29386,10 +29359,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get selfUpdateEndWaiting => '结束本次等待';
-
-  @override
-  String get selfUpdateEndWaitingNote => '确认系统已经不在安装再点结束。这只是清掉等待记录，不会取消系统安装或自动重试，重装仍需系统确认。';
+  String get selfUpdateEndWaiting => '不再等待';
 
   @override
   String get backupRecordFailed => '本地没存下恢复记录。请记好上面的对话 ID，先去目标主机核对，别重复导入。';
@@ -37774,7 +37744,7 @@ class L10nZh extends L10n {
   String get updateSourceAutomatic => '自动';
 
   @override
-  String get updateSourceOfficial => '仅官方源';
+  String get updateSourceOfficial => '官方源';
 
   @override
   String get updateSourceCustom => '自定义 GitHub 代理';
@@ -37783,10 +37753,10 @@ class L10nZh extends L10n {
   String get updateSourceAddress => '代理地址';
 
   @override
-  String get updateSourceInvalid => '请输入 HTTPS 地址，去掉账号、参数、片段和目标链接。';
+  String get updateSourceInvalid => '请输入 HTTPS 代理地址，不带参数';
 
   @override
-  String get updateSourceHint => '所选代理优先下载更新文件，失败后改用官方源。更新清单以官方结果为准。';
+  String get updateSourceHint => '下载失败时会改用官方源。';
 
   @override
   String get searchKwUpdateSource => 'GitHub 代理,下载源,镜像,更新下载源';
@@ -37861,7 +37831,7 @@ class L10nZh extends L10n {
   String get updateChecksumMissing => '缺少校验信息';
 
   @override
-  String get updateChecksumMissingMessage => '为了安全不在 App 内安装，可以去发布页手动下载。';
+  String get updateChecksumMissingMessage => '为了安全没有安装，去发布页下载。';
 
   @override
   String get updateStorageWriteFailed => '写不进安装包';
@@ -37881,7 +37851,7 @@ class L10nZh extends L10n {
   String get updateSettingsOpenFailed => '没能打开系统设置';
 
   @override
-  String get updateSettingsOpenFailedMessage => '到「设置 → 应用 → DSH Go」里允许「安装未知应用」，再回来安装。';
+  String get updateSettingsOpenFailedMessage => '在「设置 → 应用 → DSH Go」里允许「安装未知应用」。';
 
   @override
   String get updateInstallCancelled => '已取消安装';
@@ -37890,31 +37860,31 @@ class L10nZh extends L10n {
   String get updateInstallCancelledMessage => '安装包还在，随时可以再装。';
 
   @override
-  String get updateInstallUnconfirmed => '尚未确认安装结果';
+  String get updateInstallUnconfirmed => '还不知道装好没有';
 
   @override
-  String get updateInstallUnconfirmedMessage => '安装包已保留。可先检查系统提示，再重试或用系统安装器打开。';
+  String get updateInstallUnconfirmedMessage => '先处理系统提示，再重试。安装包还在。';
 
   @override
   String get updateSignatureUnavailable => '无法确认安装包签名';
 
   @override
-  String get updateSignatureUnavailableMessage => '系统未提供完整的签名信息，本次安装已停止。请在发布页核对安装包来源，保留当前应用和本机数据。';
+  String get updateSignatureUnavailableMessage => '为了安全已停止安装，去发布页重新下载。当前应用不受影响。';
 
   @override
-  String get updatePackageUnreadableMessage => '文件的 SHA-256 与发布信息一致，但 Android 无法读取安装包信息。请核对发布来源，反馈时附上设备型号、系统版本和下方错误码。';
+  String get updatePackageUnreadableMessage => '文件完整，但系统读不出安装包。反馈时附上机型、系统版本和错误码。';
 
   @override
-  String get updateSignatureMismatch => '签名不一致，不能直接覆盖';
+  String get updateSignatureMismatch => '签名不同，不能直接更新';
 
   @override
-  String get updateSignatureMismatchMessage => '当前已装版本签名不同（多为测试包），需先卸载旧版再装新版。\n\n注意：卸载会清空所有对话、Linux 环境和设置。';
+  String get updateSignatureMismatchMessage => '要先卸载当前版本再安装。卸载会清空所有对话、Linux 环境和设置。';
 
   @override
-  String get updateWrongPackage => '包名不匹配，不能覆盖安装';
+  String get updateWrongPackage => '不是同一个应用';
 
   @override
-  String get updateWrongPackageMessage => '请核对当前版本的来源，选择与已安装应用包名一致的更新包。';
+  String get updateWrongPackageMessage => '包名和已安装的 DSH Go 不同，去发布页重新选择。';
 
   @override
   String get updateDowngradeBlocked => '不能降级安装';
@@ -37926,19 +37896,19 @@ class L10nZh extends L10n {
   String get updateIncompatible => '和这台手机不兼容';
 
   @override
-  String get updateIncompatibleMessage => '安装包要求的系统版本或处理器架构和手机不符。';
+  String get updateIncompatibleMessage => '系统版本或处理器不符合要求。';
 
   @override
-  String get updatePackageCorrupt => '系统无法识别此安装包';
+  String get updatePackageCorrupt => '安装包打不开';
 
   @override
-  String get updatePackageCorruptMessage => '请核对安装包的来源和设备兼容性，再重新下载。';
+  String get updatePackageCorruptMessage => '重新下载再试。';
 
   @override
-  String get updateInstallBlocked => '安装被拦截了';
+  String get updateInstallBlocked => '系统拦截了安装';
 
   @override
-  String get updateInstallBlockedMessage => '系统已拦截安装。请查看系统给出的原因，并在发布页核对版本和来源。若有风险警告，请停止安装。受管理的设备请联系管理员。';
+  String get updateInstallBlockedMessage => '如果系统提示有风险，别继续，去发布页核对来源。受管理的设备请联系管理员。';
 
   @override
   String get updateInstallIncomplete => '安装没有完成';
@@ -37948,7 +37918,7 @@ class L10nZh extends L10n {
 
   @override
   String updateBrowserOpenFailed(String host, String path) {
-    return '没能打开浏览器，请手动访问 $host$path';
+    return '没能打开浏览器，访问 $host$path';
   }
 
   @override
@@ -37971,7 +37941,7 @@ class L10nZh extends L10n {
   String get updateNoReleaseNotes => '这个版本没有写更新说明。';
 
   @override
-  String get updateInstallKeepsData => '安装时 DSH Go 会退出，对话和设置都会保留';
+  String get updateInstallKeepsData => '安装时会退出，对话和设置都会保留';
 
   @override
   String get updateNoCompatiblePackage => '没有适合本机的安装包';
@@ -38009,7 +37979,7 @@ class L10nZh extends L10n {
   String get updateAllowInstall => '允许 DSH Go 安装应用';
 
   @override
-  String get updateAllowInstallMessage => '在系统设置里打开「安装未知应用」，回来后自动继续。';
+  String get updateAllowInstallMessage => '打开「安装未知应用」，回来后自动继续。';
 
   @override
   String get updateOpenReleasePage => '打开发布页';
@@ -38033,7 +38003,7 @@ class L10nZh extends L10n {
   String get updateExportApkTitle => '导出安装包？';
 
   @override
-  String get updateExportApkMessage => '将已校验的安装包复制到「下载/DSH-Go」。导出不会安装应用，也不会更改签名。\n\n如果自行更改签名，之后将无法直接用官方签名的更新包覆盖安装。';
+  String get updateExportApkMessage => '存到「下载/DSH-Go」。自己改签名的话，以后就不能直接装官方更新了。';
 
   @override
   String updateExportApkDone(String path) {
@@ -38063,11 +38033,11 @@ class L10nZh extends L10n {
 
   @override
   String updateNoAbiPackage(String abi) {
-    return '这个版本还没有 $abi 安装包，可以去发布页看看。';
+    return '还没有 $abi 安装包，去发布页看看。';
   }
 
   @override
-  String get updateNoPackage => '这个版本还没有安装包，可以去发布页看看。';
+  String get updateNoPackage => '还没有安装包，去发布页看看。';
 
   @override
   String updateDownloadingPercent(int percent) {
@@ -38078,7 +38048,7 @@ class L10nZh extends L10n {
   String get updateDesktopInstallRestart => '安装并重启';
 
   @override
-  String get updateDesktopInstallingNote => '正在启动安装程序，应用将自动关闭并在更新完成后重新打开。';
+  String get updateDesktopInstallingNote => '应用会关闭，更新好后自动打开。';
 
   @override
   String get updateDesktopOpenInstaller => '手动打开安装程序';
@@ -38087,7 +38057,7 @@ class L10nZh extends L10n {
   String get updateCopyDownloadLink => '复制安装包链接';
 
   @override
-  String get updateCopyApkDetails => '复制安装包核对信息';
+  String get updateCopyApkDetails => '复制核对信息';
 
   @override
   String get usageStatsTitle => '发送匿名使用统计';

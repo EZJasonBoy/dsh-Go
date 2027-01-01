@@ -13450,11 +13450,7 @@ class L10nEs extends L10n {
   String get desktopWindowTrayCheckUpdate => 'Buscar actualizaciones';
 
   @override
-  String get diagnosticsMemoryTitle => 'Memoria del proceso principal';
-
-  @override
-  String get diagnosticsMemoryHint =>
-      'Excluye el motor independiente y los procesos secundarios. PSS cuenta una fracción de las páginas compartidas y RSS las cuenta completas. No sumes los dos valores.';
+  String get diagnosticsMemoryTitle => 'Memoria de la app';
 
   @override
   String get diagnosticsMemoryJava => 'Heap de Java';
@@ -13472,149 +13468,129 @@ class L10nEs extends L10n {
   String get automaticDiagnosticsRecover => 'Recuperar registros locales';
 
   @override
-  String get automaticDiagnosticsRecoverHint =>
-      'Solo recupera los registros de análisis locales; omite fallos pasados y no reenvía solicitudes anteriores.';
+  String get automaticDiagnosticsRecoverHint => 'Conserva los informes y omite fallos pasados';
 
   @override
   String get automaticDiagnosticsTitle => 'Análisis automático de fallos';
 
   @override
-  String get automaticDiagnosticsHint =>
-      'Desactivado por defecto. Solo se envía en local y en primer plano cuando el motor está listo; los fallos iguales se agrupan durante 24 h. Desactivarlo detiene nuevas solicitudes; lo ya enviado no se puede retirar.';
+  String get automaticDiagnosticsHint => 'Envía los fallos al modelo actual; puede tener costo';
 
   @override
   String get automaticDiagnosticsConsentTitle => '¿Activar el análisis automático de fallos?';
 
   @override
   String get automaticDiagnosticsConsent =>
-      'Cuando ocurre un fallo, la app envía versión, dispositivo, estado de ejecución, categoría de error, etapa de voz y motivo de salida (sin datos sensibles) a tu proveedor de modelo actual (puede generar costos). Nunca incluye chats, grabaciones, credenciales ni registros sin procesar.\n\nLos informes se abren en un chat independiente de solo lectura sin interrumpirte, sin corregir automáticamente ni publicar en GitHub. Desactivarlo o cambiar de host detiene nuevos análisis; lo ya enviado no se puede retirar.';
+      'Cuando algo falla, la versión, el dispositivo, el estado y la causa del error se envían sin datos sensibles a tu modelo actual. Puede tener costo. No incluye chats, grabaciones, credenciales ni registros sin procesar.\n\nLo enviado no se puede retirar.';
 
   @override
-  String get automaticDiagnosticsEnable => 'Aceptar y activar';
+  String get automaticDiagnosticsEnable => 'Activar';
 
   @override
-  String get automaticDiagnosticsOff => 'Desactivado';
+  String get automaticDiagnosticsWaiting => 'Esperando al motor local';
 
   @override
-  String get automaticDiagnosticsWaiting => 'Esperando al motor local en primer plano';
+  String get automaticDiagnosticsReady => 'A la espera de fallos';
 
   @override
-  String get automaticDiagnosticsReady => 'Activado · Esperando nuevos fallos';
+  String get automaticDiagnosticsCollecting => 'Reuniendo datos';
 
   @override
-  String get automaticDiagnosticsCollecting => 'Recopilando detalles del fallo';
-
-  @override
-  String get automaticDiagnosticsAnalyzing => 'Analizando en un chat independiente (hasta 2 min)';
+  String get automaticDiagnosticsAnalyzing => 'Analizando, hasta 2 min';
 
   @override
   String get automaticDiagnosticsComplete => 'Análisis completado';
 
   @override
-  String get automaticDiagnosticsCancelled => 'Análisis detenido; no se reintentará automáticamente';
+  String get automaticDiagnosticsCancelled => 'Análisis interrumpido';
 
   @override
-  String get automaticDiagnosticsFailed => 'Análisis fallido; no se reintentará automáticamente';
+  String get automaticDiagnosticsFailed => 'No se pudo analizar esta vez';
 
   @override
-  String get automaticDiagnosticsStoreFailed =>
-      'No se pudo guardar la configuración de diagnóstico; análisis automático en pausa';
+  String get automaticDiagnosticsStoreFailed => 'No se guardaron los registros; análisis en pausa';
 
   @override
-  String get automaticDiagnosticsCancelFailed =>
-      'No se pudo detener; abre el chat del informe para detenerlo manualmente';
+  String get automaticDiagnosticsCancelFailed => 'No se detuvo. Abre el informe para pararlo';
 
   @override
-  String get automaticDiagnosticsViewReport => 'Ver el último informe de análisis';
-
-  @override
-  String get automaticDiagnosticsReportHint => 'Toca para verlo sin interrumpir tu chat (puede seguir generándose).';
+  String get automaticDiagnosticsViewReport => 'Ver el último informe';
 
   @override
   String get automaticDiagnosticsReportTitle => 'Informe de análisis automático de fallos';
 
   @override
-  String get systemImeTitle => 'Diagnóstico de teclado del sistema';
+  String get systemImeTitle => 'Diagnóstico del teclado';
 
   @override
-  String get systemImeOhosTitle => 'Geometría del teclado de la app';
+  String get systemImeOhosTitle => 'Diagnóstico del teclado';
 
   @override
-  String get systemImeOhosCollect => 'Exportar geometría reciente del teclado';
+  String get systemImeOhosCollect => 'Leer registros del teclado';
 
   @override
-  String get systemImeOhosPrivacy =>
-      'Reproduce primero el problema. Solo captura los últimos 120 s de visibilidad, altura y márgenes del teclado en la ventana principal (hasta 64 registros), sin texto escrito ni registros del IME del sistema.';
+  String get systemImeOhosPrivacy => 'Reproduce antes el fallo. Últimos 2 minutos, sin texto';
 
   @override
-  String get systemImeOhosUnavailable => 'Ventana principal no disponible; vuelve a un chat y reintenta';
+  String get systemImeOhosUnavailable => 'Vuelve a un chat y reintenta';
 
   @override
-  String get systemImeCollect => 'Capturar eventos recientes';
+  String get systemImeCollect => 'Leer el registro del teclado';
 
   @override
-  String get systemImePrivacy =>
-      'Reproduce el fallo primero; cada captura requiere confirmación del sistema. Solo lee eventos fijos de los últimos 120 s (hasta 64), sin texto escrito, registros sin procesar ni solicitud automática de permisos.';
+  String get systemImePrivacy => 'Reproduce antes el fallo. Últimos 2 minutos, sin texto';
 
   @override
-  String get systemImeEvidenceLimits =>
-      'Nota: solicitar mostrar u ocultar el teclado no garantiza que aparezca, y una captura vacía o fallida no demuestra que no haya fallo.';
+  String get systemImeNotCollected => 'Sin leer';
 
   @override
-  String get systemImeNotCollected => 'Sin capturar';
+  String get systemImeCollecting => 'Leyendo…';
 
   @override
-  String get systemImeCollecting => 'Esperando confirmación o captura…';
+  String get systemImeRetained => 'Leído';
 
   @override
-  String get systemImeRetained => 'Evidencia guardada';
+  String get systemImeNoEvents => 'Sin registros; algunos sistemas no los guardan';
 
   @override
-  String get systemImeNoEvents => 'No se encontraron eventos coincidentes';
+  String get systemImeUnavailable => 'No hay canal con privilegios';
 
   @override
-  String get systemImeUnavailable => 'No hay ningún canal con privilegios seleccionado';
+  String get systemImeUnsupported => 'No compatible con este teléfono';
 
   @override
-  String get systemImeUnsupported => 'Esta versión o canal no admite captura';
+  String get systemImeDenied => 'No lo permitiste';
 
   @override
-  String get systemImeDenied => 'No se aprobó esta captura';
+  String get systemImeCancelled => 'Cancelado';
 
   @override
-  String get systemImeCancelled => 'Captura cancelada';
+  String get systemImeBusy => 'Canal ocupado, prueba luego';
 
   @override
-  String get systemImeBusy => 'Canal ocupado; inténtalo más tarde';
+  String get systemImeTimeout => 'Tiempo agotado, reintenta';
 
   @override
-  String get systemImeTimeout => 'Tiempo de espera agotado; reintenta';
+  String get systemImeLimitExceeded => 'Demasiados registros, no se guardó nada';
 
   @override
-  String get systemImeLimitExceeded => 'Límite de captura excedido; no se guardaron eventos';
+  String get systemImeFailed => 'No se pudo leer, reintenta';
 
   @override
-  String get systemImeFailed => 'Captura fallida o respuesta no válida';
+  String get systemImeEventCount => 'Registros';
 
   @override
-  String get systemImeEventCount => 'Eventos guardados';
+  String get systemImeCapturedAt => 'Leído a las';
 
   @override
-  String get systemImeCapturedAt => 'Capturado el';
+  String get systemImePermissions => 'Configurar control del teléfono';
 
   @override
-  String get systemImePermissions => 'Permisos de Control del teléfono (opcional)';
-
-  @override
-  String get systemImePermissionsHint =>
-      'Opcional: no necesitas activar un canal con privilegios solo para diagnóstico, y los permisos previos no aprueban esta captura automáticamente.';
-
-  @override
-  String get systemImeClear => 'Borrar evidencia y cancelar captura';
+  String get systemImeClear => 'Borrar registros';
 
   @override
   String get systemImeMemory =>
-      'Se guarda solo en memoria (se borra al reiniciar y cada nueva captura sobrescribe la anterior). Solo se incluye si pides manualmente a la IA analizar diagnósticos o exportas un ZIP; borrarla no afecta archivos ya exportados.';
+      'Se borra al reiniciar. Solo se adjunta al exportar el diagnóstico o compartirlo con la IA.';
 
   @override
   String get diagnosticsStorageTitle => 'Almacenamiento de la app';
@@ -13633,18 +13609,16 @@ class L10nEs extends L10n {
 
   @override
   String get diagnosticsStorageOpenDeletedHint =>
-      'Se estima el espacio que ocupan los archivos borrados que la aplicación aún mantiene abiertos. Android podrá liberarlo cuando el último proceso cierre cada archivo.';
+      'Los archivos borrados se liberan al cerrarse los procesos que los usan.';
 
   @override
-  String get diagnosticsStorageHint =>
-      'Android incluye la caché en los datos de la app. Gestiona la caché en Información de la app. Al borrar los datos se elimina el contenido local. Haz una copia de seguridad antes.';
+  String get diagnosticsStorageHint => 'Borrar los datos elimina los chats y ajustes locales. Haz antes una copia.';
 
   @override
   String get diagnosticsIssueDraft => 'Redactar una incidencia en GitHub';
 
   @override
-  String get diagnosticsIssueDraftHint =>
-      'Edita y copia en el dispositivo. No se envía nada automáticamente. Revisa tus datos personales antes de compartir.';
+  String get diagnosticsIssueDraftHint => 'Edita aquí; no se envía solo';
 
   @override
   String get diagnosticsIssueDraftTemplate =>
@@ -13654,14 +13628,10 @@ class L10nEs extends L10n {
   String get diagnosticsIssueCopyAndOpen => 'Copiar y abrir GitHub';
 
   @override
-  String get diagnosticsRuntimeHint =>
-      'RSS incluye páginas compartidas que pueden repetirse entre procesos. Solo se muestran los procesos visibles del motor local.';
+  String get diagnosticsEngineRss => 'Motor local';
 
   @override
-  String get diagnosticsEngineRss => 'RSS del motor local';
-
-  @override
-  String get diagnosticsHelpersRss => 'RSS de otros procesos del entorno';
+  String get diagnosticsHelpersRss => 'Otros procesos del entorno';
 
   @override
   String get diagnosticsReleaseEngine => 'Detener el motor local para liberar memoria';
@@ -31193,10 +31163,10 @@ class L10nEs extends L10n {
       'ocultar regenerar,reintentar,generar de nuevo,botones de respuesta,menú más';
 
   @override
-  String get selfUpdateTransport => 'Vía de instalación';
+  String get selfUpdateTransport => 'Método de instalación';
 
   @override
-  String get selfUpdateSystem => 'Instalación normal (predeterminada)';
+  String get selfUpdateSystem => 'Predeterminado';
 
   @override
   String get selfUpdateShizuku => 'Shizuku';
@@ -31205,77 +31175,63 @@ class L10nEs extends L10n {
   String get selfUpdateAdb => 'ADB local';
 
   @override
-  String get selfUpdateSecurityNote =>
-      'Todas las vías siguen las reglas de firma y seguridad del sistema; es posible que siga ejecutándose el análisis de seguridad. No admite Root y una vía fallida nunca cambia automáticamente.';
+  String get selfUpdateNativeConfirm => 'Se pedirá confirmación antes de instalar.';
 
   @override
-  String get selfUpdateNativeConfirm =>
-      'Solo instala actualizaciones verificadas de esta app y sigue pidiendo confirmación del sistema. Autorizar Shizuku no aprueba la instalación y no requiere activar Control del teléfono.';
+  String get selfUpdateAuthorize => 'Autorizar Shizuku';
 
   @override
-  String get selfUpdateAuthorize => 'Solicitar permiso de Shizuku para actualizar';
-
-  @override
-  String get selfUpdateRefresh => 'Actualizar estado de la vía';
-
-  @override
-  String selfUpdateShizukuStatus(String status) {
-    return 'Shizuku: $status';
-  }
+  String get selfUpdateRefresh => 'Actualizar estado';
 
   @override
   String get selfUpdateReady => 'Autorizado';
 
   @override
-  String get selfUpdatePermissionRequired => 'Primero instala, inicia y autoriza Shizuku';
+  String get selfUpdatePermissionRequired => 'No está listo. Inícialo y autorízalo';
 
   @override
-  String get selfUpdateUnsupportedIdentity => 'Solo admite shell (UID 2000); no se admite Root ni otras identidades';
+  String get selfUpdateUnsupportedIdentity => 'Requiere identidad shell (UID 2000)';
 
   @override
-  String get selfUpdateAdbHint =>
-      'Reutiliza el emparejamiento de depuración inalámbrica local y solo conecta al pulsar Instalar, sin activar Control del teléfono ni AI Shell. Los códigos y puertos no se guardan ni registran.';
+  String get selfUpdateAdbHint => 'Solo conecta al instalar. No se guardan códigos ni puertos.';
 
   @override
-  String get selfUpdatePairing => 'Abrir guía de emparejamiento de Android Shell';
+  String get selfUpdatePairing => 'Emparejar depuración inalámbrica';
 
   @override
-  String get selfUpdateAdbPaired => 'ADB local emparejado';
+  String get selfUpdateAdbPaired => 'Emparejado';
 
   @override
-  String get selfUpdateAdbNotPaired => 'ADB local sin emparejar';
+  String get selfUpdateAdbNotPaired => 'Sin emparejar';
 
   @override
-  String get selfUpdatePendingTitle => 'Verificando resultado de la instalación';
+  String get selfUpdatePendingTitle => 'Instalando';
 
   @override
-  String get selfUpdatePendingMessage =>
-      'Es posible que el sistema aún esté instalando; no se reintentará ni cambiará de vía automáticamente. Revisa los avisos del sistema y pulsa abajo para comprobar el estado.';
+  String get selfUpdatePendingMessage => 'Responde al aviso del sistema y luego comprueba el resultado.';
 
   @override
-  String get selfUpdateUnknownTitle => 'Resultado de instalación desconocido';
+  String get selfUpdateUnknownTitle => 'Resultado de la instalación desconocido';
 
   @override
-  String get selfUpdateUnknownMessage =>
-      'Un tiempo de espera agotado o una desconexión no implican fallo; no se reintentará ni cambiará de vía automáticamente. Comprueba primero el estado real.';
+  String get selfUpdateUnknownMessage => 'Se perdió la conexión con el sistema. Comprueba el resultado.';
 
   @override
-  String get selfUpdateReadResult => 'Leer estado real de instalación';
+  String get selfUpdateReadResult => 'Comprobar resultado';
 
   @override
-  String get selfUpdateVerifiedTitle => 'Versión instalada verificada';
+  String get selfUpdateVerifiedTitle => 'Actualizado';
 
   @override
   String selfUpdateVerifiedVersion(String version, int code) {
-    return 'Verificado en $version (compilación $code).';
+    return 'Versión actual: $version ($code)';
   }
 
   @override
-  String get selfUpdateFailedTitle => 'La instalación no se completó';
+  String get selfUpdateFailedTitle => 'No se pudo instalar';
 
   @override
-  String get selfUpdateFailedMessage =>
-      'La instalación falló. Revisa el aviso del sistema y el código de error, y elige manualmente una vía para reintentar.';
+  String get selfUpdateFailedMessage => 'Reintenta o elige otro método de instalación.';
 
   @override
   String selfUpdateErrorCode(String code) {
@@ -31283,11 +31239,7 @@ class L10nEs extends L10n {
   }
 
   @override
-  String get selfUpdateEndWaiting => 'Finalizar esta espera';
-
-  @override
-  String get selfUpdateEndWaitingNote =>
-      'Finaliza la espera solo cuando el sistema ya haya terminado. Esto limpia el estado de espera sin cancelar la instalación del sistema ni reintentar automáticamente; reinstalar seguirá pidiendo confirmación.';
+  String get selfUpdateEndWaiting => 'Dejar de esperar';
 
   @override
   String get backupRecordFailed =>
@@ -40330,7 +40282,7 @@ class L10nEs extends L10n {
   String get updateSourceAutomatic => 'Automático';
 
   @override
-  String get updateSourceOfficial => 'Solo fuentes oficiales';
+  String get updateSourceOfficial => 'Fuente oficial';
 
   @override
   String get updateSourceCustom => 'Proxy de GitHub personalizado';
@@ -40339,12 +40291,10 @@ class L10nEs extends L10n {
   String get updateSourceAddress => 'Dirección del proxy';
 
   @override
-  String get updateSourceInvalid =>
-      'Escribe una dirección HTTPS sin credenciales, parámetros, fragmentos ni URL de destino.';
+  String get updateSourceInvalid => 'Escribe una dirección de proxy HTTPS sin parámetros';
 
   @override
-  String get updateSourceHint =>
-      'Se intenta descargar primero desde el proxy elegido y después desde las fuentes oficiales. La información oficial de la versión tiene prioridad.';
+  String get updateSourceHint => 'Si falla la descarga, se usa la fuente oficial.';
 
   @override
   String get searchKwUpdateSource => 'proxy de GitHub,origen de descarga,espejo,actualizaciones';
@@ -40420,8 +40370,7 @@ class L10nEs extends L10n {
   String get updateChecksumMissing => 'Falta la información de verificación';
 
   @override
-  String get updateChecksumMissingMessage =>
-      'Por seguridad no se instala desde la app; descárgalo manualmente en la página de lanzamientos.';
+  String get updateChecksumMissingMessage => 'No se instaló por seguridad. Descárgalo en la página de versiones.';
 
   @override
   String get updateStorageWriteFailed => 'No se pudo guardar el paquete';
@@ -40443,7 +40392,7 @@ class L10nEs extends L10n {
 
   @override
   String get updateSettingsOpenFailedMessage =>
-      'Permite \"Instalar apps desconocidas\" en Ajustes → Aplicaciones → DSH Go y vuelve para instalar.';
+      'Permite «Instalar apps desconocidas» en Ajustes → Aplicaciones → DSH Go.';
 
   @override
   String get updateInstallCancelled => 'Instalación cancelada';
@@ -40452,36 +40401,35 @@ class L10nEs extends L10n {
   String get updateInstallCancelledMessage => 'El paquete sigue guardado; puedes instalarlo cuando quieras.';
 
   @override
-  String get updateInstallUnconfirmed => 'Resultado de instalación sin confirmar';
+  String get updateInstallUnconfirmed => 'Resultado de la instalación desconocido';
 
   @override
-  String get updateInstallUnconfirmedMessage =>
-      'El paquete se conservó. Revisa los avisos del sistema y reintenta o ábrelo con el instalador del sistema.';
+  String get updateInstallUnconfirmedMessage => 'Responde al aviso del sistema y reintenta. El paquete sigue aquí.';
 
   @override
   String get updateSignatureUnavailable => 'No se pudo verificar la firma';
 
   @override
   String get updateSignatureUnavailableMessage =>
-      'Android no facilitó todos los datos de la firma y la instalación se detuvo. Comprueba el origen en la página de versiones. Conserva la aplicación actual y sus datos locales.';
+      'Se detuvo por seguridad. Descárgalo de nuevo en la página de versiones; la app actual no se ve afectada.';
 
   @override
   String get updatePackageUnreadableMessage =>
-      'El archivo coincide con el SHA-256 publicado, pero Android no pudo leer la información del paquete. Comprueba el origen de la versión. Al informar del problema, incluye el modelo del dispositivo, la versión de Android y el código de error de abajo.';
+      'El archivo está íntegro, pero Android no puede leerlo. Al informar, incluye modelo, versión de Android y código de error.';
 
   @override
-  String get updateSignatureMismatch => 'Las firmas no coinciden';
+  String get updateSignatureMismatch => 'Firma distinta, no se puede actualizar';
 
   @override
   String get updateSignatureMismatchMessage =>
-      'La versión instalada tiene otra firma (probablemente una compilación de prueba); desinstálala antes de instalar la nueva.\n\nNota: al desinstalar se borran chats, el entorno Linux y los ajustes.';
+      'Desinstala antes la versión actual. Se borrarán todos los chats, el entorno Linux y los ajustes.';
 
   @override
-  String get updateWrongPackage => 'El nombre del paquete no coincide';
+  String get updateWrongPackage => 'No es la misma app';
 
   @override
   String get updateWrongPackageMessage =>
-      'Comprueba el origen de la app instalada y elige una actualización con el mismo nombre de paquete.';
+      'El nombre de paquete no coincide con tu DSH Go. Elige otro en la página de versiones.';
 
   @override
   String get updateDowngradeBlocked => 'No se puede instalar una versión anterior';
@@ -40494,22 +40442,20 @@ class L10nEs extends L10n {
   String get updateIncompatible => 'Incompatible con este teléfono';
 
   @override
-  String get updateIncompatibleMessage =>
-      'La versión del sistema o la arquitectura del procesador del paquete no coincide con tu teléfono.';
+  String get updateIncompatibleMessage => 'La versión del sistema o el procesador no son compatibles.';
 
   @override
-  String get updatePackageCorrupt => 'El sistema no reconoce el paquete';
+  String get updatePackageCorrupt => 'No se puede abrir el paquete';
 
   @override
-  String get updatePackageCorruptMessage =>
-      'Comprueba el origen del paquete y la compatibilidad con tu dispositivo antes de volver a descargarlo.';
+  String get updatePackageCorruptMessage => 'Descárgalo de nuevo e inténtalo otra vez.';
 
   @override
-  String get updateInstallBlocked => 'Instalación bloqueada';
+  String get updateInstallBlocked => 'El sistema bloqueó la instalación';
 
   @override
   String get updateInstallBlockedMessage =>
-      'El sistema bloqueó la instalación. Comprueba el motivo indicado por el sistema y verifica la versión y el origen en la página de la versión. Si aparece una alerta de seguridad, detén la instalación. En dispositivos gestionados, consulta al administrador.';
+      'Si el sistema avisa de un riesgo, detente y comprueba el origen en la página de versiones. En un dispositivo gestionado, consulta al administrador.';
 
   @override
   String get updateInstallIncomplete => 'Instalación incompleta';
@@ -40519,7 +40465,7 @@ class L10nEs extends L10n {
 
   @override
   String updateBrowserOpenFailed(String host, String path) {
-    return 'No se pudo abrir el navegador. Visita $host$path manualmente.';
+    return 'No se pudo abrir el navegador. Visita $host$path';
   }
 
   @override
@@ -40542,7 +40488,7 @@ class L10nEs extends L10n {
   String get updateNoReleaseNotes => 'No hay notas de versión para este lanzamiento.';
 
   @override
-  String get updateInstallKeepsData => 'DSH Go se cerrará al instalar; tus chats y ajustes se conservan.';
+  String get updateInstallKeepsData => 'La app se cerrará. Tus chats y ajustes se conservan.';
 
   @override
   String get updateNoCompatiblePackage => 'No hay paquete compatible para este teléfono';
@@ -40580,8 +40526,7 @@ class L10nEs extends L10n {
   String get updateAllowInstall => 'Permitir que DSH Go instale apps';
 
   @override
-  String get updateAllowInstallMessage =>
-      'Activa \"Instalar apps desconocidas\" en los ajustes del sistema; la instalación continuará al volver.';
+  String get updateAllowInstallMessage => 'Activa «Instalar apps desconocidas»; continuará al volver.';
 
   @override
   String get updateOpenReleasePage => 'Abrir página de lanzamientos';
@@ -40606,7 +40551,7 @@ class L10nEs extends L10n {
 
   @override
   String get updateExportApkMessage =>
-      'Copia el paquete verificado en Descargas/DSH-Go sin instalarlo ni modificarlo.\n\nSi cambias su firma, no podrás instalar las actualizaciones oficiales sobre esa compilación.';
+      'Se guarda en Descargas/DSH-Go. Si cambias la firma, no podrás instalar encima las actualizaciones oficiales.';
 
   @override
   String updateExportApkDone(String path) {
@@ -40636,11 +40581,11 @@ class L10nEs extends L10n {
 
   @override
   String updateNoAbiPackage(String abi) {
-    return 'Todavía no hay un paquete $abi para esta versión. Revisa la página de lanzamientos.';
+    return 'Aún no hay paquete $abi. Consulta la página de versiones.';
   }
 
   @override
-  String get updateNoPackage => 'Todavía no hay paquete para esta versión. Revisa la página de lanzamientos.';
+  String get updateNoPackage => 'Aún no hay paquete. Consulta la página de versiones.';
 
   @override
   String updateDownloadingPercent(int percent) {
@@ -40651,8 +40596,7 @@ class L10nEs extends L10n {
   String get updateDesktopInstallRestart => 'Instalar y reiniciar';
 
   @override
-  String get updateDesktopInstallingNote =>
-      'Iniciando el instalador. La aplicación se cerrará y volverá a abrirse al terminar.';
+  String get updateDesktopInstallingNote => 'La app se cerrará y se abrirá al terminar.';
 
   @override
   String get updateDesktopOpenInstaller => 'Abrir instalador manualmente';
@@ -40661,7 +40605,7 @@ class L10nEs extends L10n {
   String get updateCopyDownloadLink => 'Copiar enlace del instalador';
 
   @override
-  String get updateCopyApkDetails => 'Copiar datos del APK';
+  String get updateCopyApkDetails => 'Copiar datos del paquete';
 
   @override
   String get usageStatsTitle => 'Enviar estadísticas anónimas de uso';

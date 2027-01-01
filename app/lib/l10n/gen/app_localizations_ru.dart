@@ -13788,11 +13788,7 @@ class L10nRu extends L10n {
   String get desktopWindowTrayCheckUpdate => 'Проверить обновления';
 
   @override
-  String get diagnosticsMemoryTitle => 'Память основного процесса приложения';
-
-  @override
-  String get diagnosticsMemoryHint =>
-      'Отдельный движок и дочерние процессы не учитываются. PSS учитывает долю общих страниц, а RSS — весь их объём. Не складывайте эти значения.';
+  String get diagnosticsMemoryTitle => 'Память приложения';
 
   @override
   String get diagnosticsMemoryJava => 'Куча Java';
@@ -13810,151 +13806,132 @@ class L10nRu extends L10n {
   String get automaticDiagnosticsRecover => 'Восстановить локальные записи';
 
   @override
-  String get automaticDiagnosticsRecoverHint =>
-      'Восстанавливает только локальные записи анализа — старые сбои пропускаются и повторно не отправляются.';
+  String get automaticDiagnosticsRecoverHint => 'Отчёты останутся, старые сбои пропускаются';
 
   @override
   String get automaticDiagnosticsTitle => 'Автоанализ сбоев';
 
   @override
-  String get automaticDiagnosticsHint =>
-      'По умолчанию выключен. Отправляет данные только локально на переднем плане при готовности движка; одинаковые сбои объединяются за 24 ч. Выключение останавливает новые запросы, но отправленные данные отозвать нельзя.';
+  String get automaticDiagnosticsHint => 'Отправляет сбои текущей модели; возможна плата';
 
   @override
   String get automaticDiagnosticsConsentTitle => 'Включить автоанализ сбоев?';
 
   @override
   String get automaticDiagnosticsConsent =>
-      'При сбое приложение отправит обезличенные сведения о версии, устройстве, состоянии среды, категории ошибки, этапе голоса и причине выхода вашему локальному провайдеру модели (может взиматься плата). Чаты, записи, учётные данные и сырые логи никогда не включаются.\n\nОтчёт сохраняется в отдельный чат только для чтения, не прерывая текущий разговор, без автоисправлений и отправки на GitHub. Выключение или смена хоста останавливает новые запуски; уже отправленные данные отозвать нельзя.';
+      'При сбое обезличенные сведения о версии, устройстве, состоянии среды и причине ошибки отправляются текущей модели на анализ. Возможна плата. Чаты, записи, учётные данные и сырые логи не отправляются.\n\nОтправленное нельзя отозвать.';
 
   @override
-  String get automaticDiagnosticsEnable => 'Согласиться и включить';
+  String get automaticDiagnosticsEnable => 'Включить';
 
   @override
-  String get automaticDiagnosticsOff => 'Выключено';
+  String get automaticDiagnosticsWaiting => 'Ожидание локального движка';
 
   @override
-  String get automaticDiagnosticsWaiting => 'Ожидание локального движка на переднем плане';
+  String get automaticDiagnosticsReady => 'Ожидание сбоев';
 
   @override
-  String get automaticDiagnosticsReady => 'Включено · ожидание нового сбоя';
+  String get automaticDiagnosticsCollecting => 'Сбор сведений';
 
   @override
-  String get automaticDiagnosticsCollecting => 'Сбор сведений о сбое';
-
-  @override
-  String get automaticDiagnosticsAnalyzing => 'Анализ в отдельном чате (до 2 мин)';
+  String get automaticDiagnosticsAnalyzing => 'Анализ, до 2 мин';
 
   @override
   String get automaticDiagnosticsComplete => 'Анализ завершён';
 
   @override
-  String get automaticDiagnosticsCancelled => 'Анализ прерван; автоповтора не будет';
+  String get automaticDiagnosticsCancelled => 'Анализ прерван';
 
   @override
-  String get automaticDiagnosticsFailed => 'Ошибка анализа; автоповтора не будет';
+  String get automaticDiagnosticsFailed => 'Не удалось выполнить анализ';
 
   @override
-  String get automaticDiagnosticsStoreFailed => 'Не удалось сохранить настройки диагностики; автоанализ приостановлен';
+  String get automaticDiagnosticsStoreFailed => 'Не удалось сохранить записи, анализ приостановлен';
 
   @override
-  String get automaticDiagnosticsCancelFailed => 'Не удалось остановить — откройте чат отчёта и остановите вручную';
+  String get automaticDiagnosticsCancelFailed => 'Не остановлено. Откройте отчёт и остановите';
 
   @override
-  String get automaticDiagnosticsViewReport => 'Открыть последний чат анализа';
-
-  @override
-  String get automaticDiagnosticsReportHint =>
-      'Нажмите для просмотра без прерывания текущего чата (отчёт может ещё формироваться).';
+  String get automaticDiagnosticsViewReport => 'Открыть последний отчёт';
 
   @override
   String get automaticDiagnosticsReportTitle => 'Отчёт автоанализа сбоя';
 
   @override
-  String get systemImeTitle => 'Диагностика системной клавиатуры';
+  String get systemImeTitle => 'Диагностика клавиатуры';
 
   @override
-  String get systemImeOhosTitle => 'Геометрия клавиатуры приложения';
+  String get systemImeOhosTitle => 'Диагностика клавиатуры';
 
   @override
-  String get systemImeOhosCollect => 'Экспортировать недавнюю геометрию клавиатуры';
+  String get systemImeOhosCollect => 'Прочитать записи клавиатуры';
 
   @override
-  String get systemImeOhosPrivacy =>
-      'Сначала воспроизведите проблему. Сохраняются только события видимости, высоты и отступов клавиатуры в главном окне за последние 120 с (до 64 записей) — без введённого текста и логов системной клавиатуры.';
+  String get systemImeOhosPrivacy => 'Сначала повторите проблему. Последние 2 минуты, без текста';
 
   @override
-  String get systemImeOhosUnavailable => 'Главное окно недоступно — вернитесь на экран чата и повторите';
+  String get systemImeOhosUnavailable => 'Вернитесь в чат и повторите';
 
   @override
-  String get systemImeCollect => 'Собрать недавние события';
+  String get systemImeCollect => 'Прочитать журнал клавиатуры';
 
   @override
-  String get systemImePrivacy =>
-      'Сначала воспроизведите проблему; каждый сбор требует системного подтверждения. Считываются только фиксированные события за последние 120 с (до 64) — без введённого текста, сырых логов и автозапроса разрешений.';
+  String get systemImePrivacy => 'Сначала повторите проблему. Последние 2 минуты, без текста';
 
   @override
-  String get systemImeEvidenceLimits =>
-      'Примечание: запрос показа/скрытия клавиатуры не гарантирует её фактическое появление, а пустой или неудачный сбор не доказывает отсутствие проблемы.';
+  String get systemImeNotCollected => 'Ещё не прочитано';
 
   @override
-  String get systemImeNotCollected => 'Не собрано';
+  String get systemImeCollecting => 'Чтение…';
 
   @override
-  String get systemImeCollecting => 'Ожидание подтверждения или сбора…';
+  String get systemImeRetained => 'Готово';
 
   @override
-  String get systemImeRetained => 'Данные сохранены';
+  String get systemImeNoEvents => 'Записей нет; не все системы их ведут';
 
   @override
-  String get systemImeNoEvents => 'Подходящие события не найдены';
+  String get systemImeUnavailable => 'Нет доступного привилегированного канала';
 
   @override
-  String get systemImeUnavailable => 'Не выбран активный привилегированный канал';
+  String get systemImeUnsupported => 'Не поддерживается';
 
   @override
-  String get systemImeUnsupported => 'Эта версия или канал не поддерживает сбор';
+  String get systemImeDenied => 'Вы отказались';
 
   @override
-  String get systemImeDenied => 'Эта попытка сбора не одобрена';
+  String get systemImeCancelled => 'Отменено';
 
   @override
-  String get systemImeCancelled => 'Эта попытка сбора отменена';
+  String get systemImeBusy => 'Канал занят, повторите позже';
 
   @override
-  String get systemImeBusy => 'Канал занят; повторите позже';
+  String get systemImeTimeout => 'Время вышло, повторите';
 
   @override
-  String get systemImeTimeout => 'Время сбора истекло; повторите попытку';
+  String get systemImeLimitExceeded => 'Слишком много записей, ничего не сохранено';
 
   @override
-  String get systemImeLimitExceeded => 'Превышен лимит сбора; события не сохранены';
+  String get systemImeFailed => 'Не удалось прочитать, повторите';
 
   @override
-  String get systemImeFailed => 'Сбой сбора или некорректный ответ';
+  String get systemImeEventCount => 'Записей';
 
   @override
-  String get systemImeEventCount => 'Сохранённых событий';
+  String get systemImeCapturedAt => 'Время чтения';
 
   @override
-  String get systemImeCapturedAt => 'Время сбора';
+  String get systemImePermissions => 'Настроить управление телефоном';
 
   @override
-  String get systemImePermissions => 'Разрешения управления телефоном (необязательно)';
-
-  @override
-  String get systemImePermissionsHint =>
-      'Необязательно — не нужно включать привилегированный канал ради диагностики, а прежние разрешения не одобряют этот сбор автоматически.';
-
-  @override
-  String get systemImeClear => 'Очистить данные и отменить сбор';
+  String get systemImeClear => 'Удалить записи';
 
   @override
   String get systemImeMemory =>
-      'Хранится только в памяти (очищается при перезапуске; новый сбор перезаписывает прежний). Прикладывается только при ручной команде «Показать диагностику ИИ» или экспорте ZIP; очистка не удаляет уже экспортированные файлы.';
+      'Удаляется при перезапуске. Прикладывается только при экспорте диагностики или передаче ИИ.';
 
   @override
-  String get diagnosticsStorageTitle => 'Память приложения';
+  String get diagnosticsStorageTitle => 'Хранилище приложения';
 
   @override
   String get diagnosticsStorageApp => 'Размер приложения';
@@ -13970,18 +13947,16 @@ class L10nRu extends L10n {
 
   @override
   String get diagnosticsStorageOpenDeletedHint =>
-      'Оценка места, занятого удалёнными файлами, которые приложение ещё держит открытыми. Android сможет освободить место, когда последний процесс закроет файл.';
+      'Удалённые файлы освободят место, когда завершатся использующие их процессы.';
 
   @override
-  String get diagnosticsStorageHint =>
-      'Android включает кэш в данные приложения. Кэшем можно управлять в сведениях о приложении. Перед очисткой данных сохраните резервную копию, так как локальное содержимое будет удалено.';
+  String get diagnosticsStorageHint => 'Очистка данных удалит локальные чаты и настройки. Сначала сделайте копию.';
 
   @override
   String get diagnosticsIssueDraft => 'Черновик обращения на GitHub';
 
   @override
-  String get diagnosticsIssueDraftHint =>
-      'Редактируйте и копируйте на устройстве. Автоматической отправки нет. Перед публикацией проверьте личные данные.';
+  String get diagnosticsIssueDraftHint => 'Правка на устройстве, без автоотправки';
 
   @override
   String get diagnosticsIssueDraftTemplate =>
@@ -13991,14 +13966,10 @@ class L10nRu extends L10n {
   String get diagnosticsIssueCopyAndOpen => 'Скопировать и открыть GitHub';
 
   @override
-  String get diagnosticsRuntimeHint =>
-      'RSS включает общие страницы, которые могут учитываться в нескольких процессах. Показаны только доступные процессы локального движка.';
+  String get diagnosticsEngineRss => 'Локальный движок';
 
   @override
-  String get diagnosticsEngineRss => 'RSS локального движка';
-
-  @override
-  String get diagnosticsHelpersRss => 'RSS других процессов среды';
+  String get diagnosticsHelpersRss => 'Другие процессы среды';
 
   @override
   String get diagnosticsReleaseEngine => 'Остановить локальный движок и освободить память';
@@ -31973,7 +31944,7 @@ class L10nRu extends L10n {
   String get selfUpdateTransport => 'Способ установки';
 
   @override
-  String get selfUpdateSystem => 'Обычная установка (по умолчанию)';
+  String get selfUpdateSystem => 'По умолчанию';
 
   @override
   String get selfUpdateShizuku => 'Shizuku';
@@ -31982,78 +31953,63 @@ class L10nRu extends L10n {
   String get selfUpdateAdb => 'Локальный ADB';
 
   @override
-  String get selfUpdateSecurityNote =>
-      'Все способы подчиняются проверке подписи APK и правилам безопасности системы; системное сканирование может сохраняться. Root не поддерживается, а при ошибке способ не переключается автоматически.';
+  String get selfUpdateNativeConfirm => 'Перед установкой появится запрос.';
 
   @override
-  String get selfUpdateNativeConfirm =>
-      'Устанавливаются только проверенные обновления этого приложения, и системное подтверждение всё равно требуется. Авторизация Shizuku не запускает установку сама по себе, а «Управление телефоном» можно не включать.';
+  String get selfUpdateAuthorize => 'Разрешить доступ Shizuku';
 
   @override
-  String get selfUpdateAuthorize => 'Запросить авторизацию Shizuku для обновлений';
-
-  @override
-  String get selfUpdateRefresh => 'Обновить статус канала';
-
-  @override
-  String selfUpdateShizukuStatus(String status) {
-    return 'Shizuku: $status';
-  }
+  String get selfUpdateRefresh => 'Обновить статус';
 
   @override
   String get selfUpdateReady => 'Авторизовано';
 
   @override
-  String get selfUpdatePermissionRequired => 'Сначала установите, запустите и авторизуйте Shizuku';
+  String get selfUpdatePermissionRequired => 'Не готов: запустите и разрешите доступ';
 
   @override
-  String get selfUpdateUnsupportedIdentity =>
-      'Поддерживается только shell (UID 2000); Root и другие права не поддерживаются';
+  String get selfUpdateUnsupportedIdentity => 'Нужны права shell (UID 2000)';
 
   @override
-  String get selfUpdateAdbHint =>
-      'Использует сопряжение беспроводной отладки этого телефона и подключается только при нажатии «Установить» — включать «Управление телефоном» или AI Shell не нужно. Коды сопряжения и порты не сохраняются и не пишутся в логи.';
+  String get selfUpdateAdbHint => 'Подключение только при установке. Коды и порты не сохраняются.';
 
   @override
-  String get selfUpdatePairing => 'Открыть руководство по сопряжению Android Shell';
+  String get selfUpdatePairing => 'Сопряжение по беспроводной отладке';
 
   @override
-  String get selfUpdateAdbPaired => 'Локальный ADB сопряжён';
+  String get selfUpdateAdbPaired => 'Сопряжено';
 
   @override
-  String get selfUpdateAdbNotPaired => 'Локальный ADB не сопряжён';
+  String get selfUpdateAdbNotPaired => 'Не сопряжено';
 
   @override
-  String get selfUpdatePendingTitle => 'Проверка результата установки';
+  String get selfUpdatePendingTitle => 'Идёт установка';
 
   @override
-  String get selfUpdatePendingMessage =>
-      'Установка, возможно, ещё идёт (без автоповтора и смены способа). Проверьте системные запросы, затем обновите статус ниже.';
+  String get selfUpdatePendingMessage => 'Ответьте на системный запрос, затем проверьте результат.';
 
   @override
   String get selfUpdateUnknownTitle => 'Результат установки неизвестен';
 
   @override
-  String get selfUpdateUnknownMessage =>
-      'Тайм-аут или разрыв соединения не означают ошибку (без автоповтора и смены способа). Сначала проверьте фактическое состояние установки.';
+  String get selfUpdateUnknownMessage => 'Связь с системой прервалась. Проверьте результат.';
 
   @override
-  String get selfUpdateReadResult => 'Проверить фактическую установку';
+  String get selfUpdateReadResult => 'Проверить результат';
 
   @override
-  String get selfUpdateVerifiedTitle => 'Установленная версия подтверждена';
+  String get selfUpdateVerifiedTitle => 'Обновлено';
 
   @override
   String selfUpdateVerifiedVersion(String version, int code) {
-    return 'Подтверждена версия $version (сборка $code).';
+    return 'Текущая версия $version ($code)';
   }
 
   @override
-  String get selfUpdateFailedTitle => 'Установка не завершена';
+  String get selfUpdateFailedTitle => 'Не удалось установить';
 
   @override
-  String get selfUpdateFailedMessage =>
-      'Ошибка установки. Проверьте системное сообщение и код ошибки, затем выберите способ установки и повторите.';
+  String get selfUpdateFailedMessage => 'Повторите или выберите другой способ установки.';
 
   @override
   String selfUpdateErrorCode(String code) {
@@ -32061,11 +32017,7 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get selfUpdateEndWaiting => 'Завершить ожидание';
-
-  @override
-  String get selfUpdateEndWaitingNote =>
-      'Нажимайте только после завершения работы системного установщика. Это сбросит статус ожидания, но не отменит установку и не запустит повтор; для новой установки потребуется подтверждение.';
+  String get selfUpdateEndWaiting => 'Не ждать';
 
   @override
   String get backupRecordFailed =>
@@ -41167,7 +41119,7 @@ class L10nRu extends L10n {
   String get updateSourceAutomatic => 'Автоматически';
 
   @override
-  String get updateSourceOfficial => 'Только официальные источники';
+  String get updateSourceOfficial => 'Официальный источник';
 
   @override
   String get updateSourceCustom => 'Свой прокси GitHub';
@@ -41176,11 +41128,10 @@ class L10nRu extends L10n {
   String get updateSourceAddress => 'Адрес прокси';
 
   @override
-  String get updateSourceInvalid => 'Введите HTTPS-адрес без учётных данных, параметров, фрагмента и целевого URL.';
+  String get updateSourceInvalid => 'Введите HTTPS-адрес прокси без параметров';
 
   @override
-  String get updateSourceHint =>
-      'Сначала файлы загружаются через выбранный прокси, при ошибке — из официальных источников. Приоритет у официальных сведений о версии.';
+  String get updateSourceHint => 'При ошибке загрузка пойдёт из официального источника.';
 
   @override
   String get searchKwUpdateSource => 'прокси GitHub,источник загрузки,зеркало,обновления';
@@ -41256,8 +41207,7 @@ class L10nRu extends L10n {
   String get updateChecksumMissing => 'Нет данных для проверки';
 
   @override
-  String get updateChecksumMissingMessage =>
-      'В целях безопасности установка внутри приложения недоступна — скачайте пакет со страницы релизов.';
+  String get updateChecksumMissingMessage => 'Ради безопасности установка остановлена. Скачайте со страницы релизов.';
 
   @override
   String get updateStorageWriteFailed => 'Не удалось сохранить пакет';
@@ -41278,7 +41228,7 @@ class L10nRu extends L10n {
 
   @override
   String get updateSettingsOpenFailedMessage =>
-      'Разрешите «Установку неизвестных приложений» в «Настройки → Приложения → DSH Go», затем вернитесь к установке.';
+      'Разрешите «Установку неизвестных приложений» в «Настройки → Приложения → DSH Go».';
 
   @override
   String get updateInstallCancelled => 'Установка отменена';
@@ -41287,36 +41237,35 @@ class L10nRu extends L10n {
   String get updateInstallCancelledMessage => 'Пакет сохранён — установить его можно в любой момент.';
 
   @override
-  String get updateInstallUnconfirmed => 'Результат установки не подтверждён';
+  String get updateInstallUnconfirmed => 'Результат установки неизвестен';
 
   @override
-  String get updateInstallUnconfirmedMessage =>
-      'Пакет сохранён. Проверьте системные запросы, затем повторите или откройте его системным установщиком.';
+  String get updateInstallUnconfirmedMessage => 'Ответьте на системный запрос и повторите. Пакет сохранён.';
 
   @override
   String get updateSignatureUnavailable => 'Не удалось проверить подпись';
 
   @override
   String get updateSignatureUnavailableMessage =>
-      'Android не предоставил все сведения о подписи. Установка остановлена. Проверьте источник на странице выпусков и сохраните текущее приложение с локальными данными.';
+      'Установка остановлена ради безопасности. Скачайте пакет со страницы релизов; текущее приложение не затронуто.';
 
   @override
   String get updatePackageUnreadableMessage =>
-      'SHA-256 файла совпадает с опубликованным значением, но Android не удалось прочитать сведения о пакете. Проверьте источник выпуска. В отчёте об ошибке укажите модель устройства, версию Android и код ошибки ниже.';
+      'Файл цел, но Android не может его прочитать. В отчёте укажите модель, версию Android и код ошибки.';
 
   @override
-  String get updateSignatureMismatch => 'Подписи приложений не совпадают';
+  String get updateSignatureMismatch => 'Другая подпись, обновить нельзя';
 
   @override
   String get updateSignatureMismatchMessage =>
-      'Установленная версия имеет другую подпись (вероятно, тестовая сборка), поэтому перед установкой её нужно удалить.\n\nВнимание: удаление сотрёт все чаты, среду Linux и настройки.';
+      'Сначала удалите текущую версию. Это сотрёт все чаты, среду Linux и настройки.';
 
   @override
-  String get updateWrongPackage => 'Имена пакетов не совпадают';
+  String get updateWrongPackage => 'Это другое приложение';
 
   @override
   String get updateWrongPackageMessage =>
-      'Проверьте источник установленного приложения и выберите обновление с тем же именем пакета.';
+      'Имя пакета отличается от установленного DSH Go. Выберите другой на странице релизов.';
 
   @override
   String get updateDowngradeBlocked => 'Нельзя установить более старую версию';
@@ -41328,22 +41277,20 @@ class L10nRu extends L10n {
   String get updateIncompatible => 'Несовместимо с этим телефоном';
 
   @override
-  String get updateIncompatibleMessage =>
-      'Требуемая версия Android или архитектура процессора не подходит для этого устройства.';
+  String get updateIncompatibleMessage => 'Не подходит версия системы или процессор.';
 
   @override
-  String get updatePackageCorrupt => 'Система не распознала пакет';
+  String get updatePackageCorrupt => 'Не удаётся открыть пакет';
 
   @override
-  String get updatePackageCorruptMessage =>
-      'Проверьте источник пакета и совместимость с устройством, затем скачайте его снова.';
+  String get updatePackageCorruptMessage => 'Скачайте его заново.';
 
   @override
-  String get updateInstallBlocked => 'Установка заблокирована';
+  String get updateInstallBlocked => 'Система заблокировала установку';
 
   @override
   String get updateInstallBlockedMessage =>
-      'Система заблокировала установку. Проверьте причину в системном уведомлении, а версию и источник — на странице релиза. При предупреждении об угрозе прекратите установку. Если устройство управляется организацией, обратитесь к администратору.';
+      'Если система предупреждает об угрозе, остановитесь и проверьте источник на странице релизов. На управляемом устройстве обратитесь к администратору.';
 
   @override
   String get updateInstallIncomplete => 'Установка не завершена';
@@ -41353,7 +41300,7 @@ class L10nRu extends L10n {
 
   @override
   String updateBrowserOpenFailed(String host, String path) {
-    return 'Не удалось открыть браузер. Перейдите вручную по адресу $host$path';
+    return 'Не удалось открыть браузер. Адрес: $host$path';
   }
 
   @override
@@ -41376,7 +41323,7 @@ class L10nRu extends L10n {
   String get updateNoReleaseNotes => 'Для этой версии нет описания изменений.';
 
   @override
-  String get updateInstallKeepsData => 'При установке DSH Go закроется; чаты и настройки сохранятся.';
+  String get updateInstallKeepsData => 'Приложение закроется. Чаты и настройки сохранятся.';
 
   @override
   String get updateNoCompatiblePackage => 'Нет подходящего пакета для этого устройства';
@@ -41415,7 +41362,7 @@ class L10nRu extends L10n {
 
   @override
   String get updateAllowInstallMessage =>
-      'Включите «Установку неизвестных приложений» в системных настройках — после возврата установка продолжится автоматически.';
+      'Включите «Установку неизвестных приложений» и вернитесь: установка продолжится.';
 
   @override
   String get updateOpenReleasePage => 'Страница релизов';
@@ -41440,7 +41387,7 @@ class L10nRu extends L10n {
 
   @override
   String get updateExportApkMessage =>
-      'Проверенный пакет будет скопирован в «Загрузки/DSH-Go» без установки и изменения файла.\n\nЕсли вы измените подпись, официальные обновления нельзя будет установить поверх этой сборки.';
+      'Сохранится в «Загрузки/DSH-Go». Если сменить подпись, официальные обновления поверх не установятся.';
 
   @override
   String updateExportApkDone(String path) {
@@ -41470,11 +41417,11 @@ class L10nRu extends L10n {
 
   @override
   String updateNoAbiPackage(String abi) {
-    return 'Для этого релиза пока нет пакета $abi. Проверьте страницу релизов.';
+    return 'Пакета $abi пока нет. Проверьте страницу релизов.';
   }
 
   @override
-  String get updateNoPackage => 'Для этого релиза пока нет установочного пакета. Проверьте страницу релизов.';
+  String get updateNoPackage => 'Пакета пока нет. Проверьте страницу релизов.';
 
   @override
   String updateDownloadingPercent(int percent) {
@@ -41485,8 +41432,7 @@ class L10nRu extends L10n {
   String get updateDesktopInstallRestart => 'Установить и перезапустить';
 
   @override
-  String get updateDesktopInstallingNote =>
-      'Запускается установщик. Приложение закроется и откроется снова после обновления.';
+  String get updateDesktopInstallingNote => 'Приложение закроется и откроется после обновления.';
 
   @override
   String get updateDesktopOpenInstaller => 'Открыть установщик вручную';
@@ -41495,7 +41441,7 @@ class L10nRu extends L10n {
   String get updateCopyDownloadLink => 'Скопировать ссылку на установщик';
 
   @override
-  String get updateCopyApkDetails => 'Скопировать сведения об APK';
+  String get updateCopyApkDetails => 'Скопировать сведения о пакете';
 
   @override
   String get usageStatsTitle => 'Отправлять анонимную статистику';

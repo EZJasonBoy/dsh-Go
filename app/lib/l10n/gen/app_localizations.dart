@@ -23390,14 +23390,8 @@ abstract class L10n {
   /// No description provided for @diagnosticsMemoryTitle.
   ///
   /// In zh, this message translates to:
-  /// **'应用主进程内存'**
+  /// **'应用内存'**
   String get diagnosticsMemoryTitle;
-
-  /// No description provided for @diagnosticsMemoryHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'不含独立引擎和子进程。PSS 按比例分摊共享页，RSS 全额计入，两者不能相加。'**
-  String get diagnosticsMemoryHint;
 
   /// No description provided for @diagnosticsMemoryJava.
   ///
@@ -23432,7 +23426,7 @@ abstract class L10n {
   /// No description provided for @automaticDiagnosticsRecoverHint.
   ///
   /// In zh, this message translates to:
-  /// **'仅恢复本机已有的分析记录，跳过旧故障，不会重新发起请求。'**
+  /// **'保留已有报告，跳过旧故障'**
   String get automaticDiagnosticsRecoverHint;
 
   /// No description provided for @automaticDiagnosticsTitle.
@@ -23444,7 +23438,7 @@ abstract class L10n {
   /// No description provided for @automaticDiagnosticsHint.
   ///
   /// In zh, this message translates to:
-  /// **'默认关闭。仅本机前台且引擎就绪时发送，同类故障 24 小时内合并。关闭只停新请求，已发出的无法撤回。'**
+  /// **'出错时发给当前模型，可能产生费用'**
   String get automaticDiagnosticsHint;
 
   /// No description provided for @automaticDiagnosticsConsentTitle.
@@ -23456,43 +23450,37 @@ abstract class L10n {
   /// No description provided for @automaticDiagnosticsConsent.
   ///
   /// In zh, this message translates to:
-  /// **'出错时，App 会把脱敏的版本、设备、运行状态、错误类别、语音阶段和退出原因发给当前模型分析（可能产生费用），不含聊天、录音、凭据和原始日志。\n\n报告存为独立只读对话，不打断当前聊天，也不自动修复或外发 GitHub。关闭或切主机即停新分析，已发出的无法撤回。'**
+  /// **'出错时，把脱敏的版本、设备、运行状态和错误原因发给当前模型分析，可能产生费用。不含聊天、录音、凭据和原始日志。\n\n已发出的内容无法撤回。'**
   String get automaticDiagnosticsConsent;
 
   /// No description provided for @automaticDiagnosticsEnable.
   ///
   /// In zh, this message translates to:
-  /// **'同意并开启'**
+  /// **'开启'**
   String get automaticDiagnosticsEnable;
-
-  /// No description provided for @automaticDiagnosticsOff.
-  ///
-  /// In zh, this message translates to:
-  /// **'已关闭'**
-  String get automaticDiagnosticsOff;
 
   /// No description provided for @automaticDiagnosticsWaiting.
   ///
   /// In zh, this message translates to:
-  /// **'等待本机引擎就绪（需在前台）'**
+  /// **'等待本机引擎'**
   String get automaticDiagnosticsWaiting;
 
   /// No description provided for @automaticDiagnosticsReady.
   ///
   /// In zh, this message translates to:
-  /// **'已开启 · 等待新故障'**
+  /// **'等待新故障'**
   String get automaticDiagnosticsReady;
 
   /// No description provided for @automaticDiagnosticsCollecting.
   ///
   /// In zh, this message translates to:
-  /// **'正在整理故障信息'**
+  /// **'正在整理'**
   String get automaticDiagnosticsCollecting;
 
   /// No description provided for @automaticDiagnosticsAnalyzing.
   ///
   /// In zh, this message translates to:
-  /// **'正在独立对话中分析（最多 2 分钟）'**
+  /// **'正在分析，最多 2 分钟'**
   String get automaticDiagnosticsAnalyzing;
 
   /// No description provided for @automaticDiagnosticsComplete.
@@ -23504,38 +23492,32 @@ abstract class L10n {
   /// No description provided for @automaticDiagnosticsCancelled.
   ///
   /// In zh, this message translates to:
-  /// **'分析已中断，不会自动重试'**
+  /// **'分析已中断'**
   String get automaticDiagnosticsCancelled;
 
   /// No description provided for @automaticDiagnosticsFailed.
   ///
   /// In zh, this message translates to:
-  /// **'分析失败，本次不会自动重试'**
+  /// **'这次没能分析'**
   String get automaticDiagnosticsFailed;
 
   /// No description provided for @automaticDiagnosticsStoreFailed.
   ///
   /// In zh, this message translates to:
-  /// **'诊断设置保存失败，自动分析已暂停'**
+  /// **'没能保存记录，自动分析已暂停'**
   String get automaticDiagnosticsStoreFailed;
 
   /// No description provided for @automaticDiagnosticsCancelFailed.
   ///
   /// In zh, this message translates to:
-  /// **'没停住，请点进报告对话手动停止'**
+  /// **'没停住，打开报告手动停止'**
   String get automaticDiagnosticsCancelFailed;
 
   /// No description provided for @automaticDiagnosticsViewReport.
   ///
   /// In zh, this message translates to:
-  /// **'查看最新分析对话'**
+  /// **'查看最新报告'**
   String get automaticDiagnosticsViewReport;
-
-  /// No description provided for @automaticDiagnosticsReportHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'点此查看，不打断当前聊天（报告可能还在生成）。'**
-  String get automaticDiagnosticsReportHint;
 
   /// No description provided for @automaticDiagnosticsReportTitle.
   ///
@@ -23546,163 +23528,151 @@ abstract class L10n {
   /// No description provided for @systemImeTitle.
   ///
   /// In zh, this message translates to:
-  /// **'系统输入法诊断'**
+  /// **'输入法诊断'**
   String get systemImeTitle;
 
   /// No description provided for @systemImeOhosTitle.
   ///
   /// In zh, this message translates to:
-  /// **'本应用键盘几何'**
+  /// **'键盘诊断'**
   String get systemImeOhosTitle;
 
   /// No description provided for @systemImeOhosCollect.
   ///
   /// In zh, this message translates to:
-  /// **'导出最近的键盘几何'**
+  /// **'读取键盘记录'**
   String get systemImeOhosCollect;
 
   /// No description provided for @systemImeOhosPrivacy.
   ///
   /// In zh, this message translates to:
-  /// **'复现问题后再点。只取近 120 秒主窗口键盘弹出、高度和避让记录（最多 64 条），不含打字内容或系统输入法日志。'**
+  /// **'先复现问题。取近 2 分钟，不含打的字'**
   String get systemImeOhosPrivacy;
 
   /// No description provided for @systemImeOhosUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'主窗口暂不可用，切回聊天页再试'**
+  /// **'回到聊天页再试'**
   String get systemImeOhosUnavailable;
 
   /// No description provided for @systemImeCollect.
   ///
   /// In zh, this message translates to:
-  /// **'采集本次日志'**
+  /// **'读取输入法日志'**
   String get systemImeCollect;
 
   /// No description provided for @systemImePrivacy.
   ///
   /// In zh, this message translates to:
-  /// **'复现后再采集，每次均需系统确认。仅读近 120 秒固定事件（最多 64 条），不含打字内容或原始日志，也不自动要权限。'**
+  /// **'先复现问题。取近 2 分钟，不含打的字'**
   String get systemImePrivacy;
-
-  /// No description provided for @systemImeEvidenceLimits.
-  ///
-  /// In zh, this message translates to:
-  /// **'注：请求开关键盘不等于真的弹出了；结果为空或采集失败也不代表系统没问题。'**
-  String get systemImeEvidenceLimits;
 
   /// No description provided for @systemImeNotCollected.
   ///
   /// In zh, this message translates to:
-  /// **'尚未采集'**
+  /// **'还没读取'**
   String get systemImeNotCollected;
 
   /// No description provided for @systemImeCollecting.
   ///
   /// In zh, this message translates to:
-  /// **'等待确认或采集完成…'**
+  /// **'读取中…'**
   String get systemImeCollecting;
 
   /// No description provided for @systemImeRetained.
   ///
   /// In zh, this message translates to:
-  /// **'已保留本次证据'**
+  /// **'已读取'**
   String get systemImeRetained;
 
   /// No description provided for @systemImeNoEvents.
   ///
   /// In zh, this message translates to:
-  /// **'未找到匹配事件'**
+  /// **'没有相关记录，部分系统不提供'**
   String get systemImeNoEvents;
 
   /// No description provided for @systemImeUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'还没选可用的特权通道'**
+  /// **'没有可用的特权通道'**
   String get systemImeUnavailable;
 
   /// No description provided for @systemImeUnsupported.
   ///
   /// In zh, this message translates to:
-  /// **'当前版本或通道不支持采集'**
+  /// **'这台手机不支持'**
   String get systemImeUnsupported;
 
   /// No description provided for @systemImeDenied.
   ///
   /// In zh, this message translates to:
-  /// **'本次采集未获同意'**
+  /// **'你没有同意'**
   String get systemImeDenied;
 
   /// No description provided for @systemImeCancelled.
   ///
   /// In zh, this message translates to:
-  /// **'本次采集已取消'**
+  /// **'已取消'**
   String get systemImeCancelled;
 
   /// No description provided for @systemImeBusy.
   ///
   /// In zh, this message translates to:
-  /// **'通道忙，请稍后重试'**
+  /// **'通道忙，稍后再试'**
   String get systemImeBusy;
 
   /// No description provided for @systemImeTimeout.
   ///
   /// In zh, this message translates to:
-  /// **'采集超时，请重试'**
+  /// **'超时了，再试一次'**
   String get systemImeTimeout;
 
   /// No description provided for @systemImeLimitExceeded.
   ///
   /// In zh, this message translates to:
-  /// **'超出采集上限，未保留事件'**
+  /// **'日志太多，没有保留'**
   String get systemImeLimitExceeded;
 
   /// No description provided for @systemImeFailed.
   ///
   /// In zh, this message translates to:
-  /// **'采集失败或响应无效'**
+  /// **'没能读取，再试一次'**
   String get systemImeFailed;
 
   /// No description provided for @systemImeEventCount.
   ///
   /// In zh, this message translates to:
-  /// **'保留事件数'**
+  /// **'记录数'**
   String get systemImeEventCount;
 
   /// No description provided for @systemImeCapturedAt.
   ///
   /// In zh, this message translates to:
-  /// **'采集时间'**
+  /// **'读取时间'**
   String get systemImeCapturedAt;
 
   /// No description provided for @systemImePermissions.
   ///
   /// In zh, this message translates to:
-  /// **'手机操控权限设置（可选）'**
+  /// **'设置手机操控权限'**
   String get systemImePermissions;
-
-  /// No description provided for @systemImePermissionsHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'按需配置特权通道即可，不用专门为诊断开；原有授权也不代表同意本次采集。'**
-  String get systemImePermissionsHint;
 
   /// No description provided for @systemImeClear.
   ///
   /// In zh, this message translates to:
-  /// **'清除证据并取消采集'**
+  /// **'清除记录'**
   String get systemImeClear;
 
   /// No description provided for @systemImeMemory.
   ///
   /// In zh, this message translates to:
-  /// **'证据只放内存、重启即清，新采集会覆盖旧的。仅在手动「让 AI 看诊断」或导出 ZIP 时附带；清除不影响已导出的文件。'**
+  /// **'重启后自动清除，只在导出诊断或让 AI 看诊断时附上。'**
   String get systemImeMemory;
 
   /// No description provided for @diagnosticsStorageTitle.
   ///
   /// In zh, this message translates to:
-  /// **'应用存储占用'**
+  /// **'应用存储'**
   String get diagnosticsStorageTitle;
 
   /// No description provided for @diagnosticsStorageApp.
@@ -23732,13 +23702,13 @@ abstract class L10n {
   /// No description provided for @diagnosticsStorageOpenDeletedHint.
   ///
   /// In zh, this message translates to:
-  /// **'这里估算的是应用仍打开的已删除文件所占空间。最后一个进程关闭文件后，系统才能释放这部分空间。'**
+  /// **'已删文件会在相关进程退出后释放。'**
   String get diagnosticsStorageOpenDeletedHint;
 
   /// No description provided for @diagnosticsStorageHint.
   ///
   /// In zh, this message translates to:
-  /// **'系统统计的应用数据已包含缓存。可在应用信息里管理缓存。清除应用数据会删除本机内容，请先备份。'**
+  /// **'清除应用数据会删掉本机的对话和设置，先备份。'**
   String get diagnosticsStorageHint;
 
   /// No description provided for @diagnosticsIssueDraft.
@@ -23750,7 +23720,7 @@ abstract class L10n {
   /// No description provided for @diagnosticsIssueDraftHint.
   ///
   /// In zh, this message translates to:
-  /// **'在本机编辑和复制，不会自动提交。分享前请检查个人信息。'**
+  /// **'在本机编辑，不会自动提交'**
   String get diagnosticsIssueDraftHint;
 
   /// No description provided for @diagnosticsIssueDraftTemplate.
@@ -23765,22 +23735,16 @@ abstract class L10n {
   /// **'复制并打开 GitHub'**
   String get diagnosticsIssueCopyAndOpen;
 
-  /// No description provided for @diagnosticsRuntimeHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'RSS 包括共享页，各进程的数值可能重叠。仅统计本次可读取的本机引擎和相关进程。'**
-  String get diagnosticsRuntimeHint;
-
   /// No description provided for @diagnosticsEngineRss.
   ///
   /// In zh, this message translates to:
-  /// **'本机引擎 RSS'**
+  /// **'本机引擎'**
   String get diagnosticsEngineRss;
 
   /// No description provided for @diagnosticsHelpersRss.
   ///
   /// In zh, this message translates to:
-  /// **'其他运行时进程 RSS'**
+  /// **'其他运行时进程'**
   String get diagnosticsHelpersRss;
 
   /// No description provided for @diagnosticsReleaseEngine.
@@ -53882,13 +53846,13 @@ abstract class L10n {
   /// No description provided for @selfUpdateTransport.
   ///
   /// In zh, this message translates to:
-  /// **'安装路线'**
+  /// **'安装方式'**
   String get selfUpdateTransport;
 
   /// No description provided for @selfUpdateSystem.
   ///
   /// In zh, this message translates to:
-  /// **'正常安装（默认）'**
+  /// **'默认'**
   String get selfUpdateSystem;
 
   /// No description provided for @selfUpdateShizuku.
@@ -53903,35 +53867,23 @@ abstract class L10n {
   /// **'本机 ADB'**
   String get selfUpdateAdb;
 
-  /// No description provided for @selfUpdateSecurityNote.
-  ///
-  /// In zh, this message translates to:
-  /// **'所有方式都受签名和系统安全策略限制，不保证跳过扫描。不支持 root，失败也不会自动换路线。'**
-  String get selfUpdateSecurityNote;
-
   /// No description provided for @selfUpdateNativeConfirm.
   ///
   /// In zh, this message translates to:
-  /// **'仅安装校验通过的本应用更新，仍需系统弹窗确认。授权 Shizuku 不等于直接安装，也无需开手机操控。'**
+  /// **'安装前会再弹窗确认。'**
   String get selfUpdateNativeConfirm;
 
   /// No description provided for @selfUpdateAuthorize.
   ///
   /// In zh, this message translates to:
-  /// **'申请更新用 Shizuku 授权'**
+  /// **'授权 Shizuku'**
   String get selfUpdateAuthorize;
 
   /// No description provided for @selfUpdateRefresh.
   ///
   /// In zh, this message translates to:
-  /// **'刷新通道状态'**
+  /// **'刷新状态'**
   String get selfUpdateRefresh;
-
-  /// No description provided for @selfUpdateShizukuStatus.
-  ///
-  /// In zh, this message translates to:
-  /// **'Shizuku：{status}'**
-  String selfUpdateShizukuStatus(String status);
 
   /// No description provided for @selfUpdateReady.
   ///
@@ -53942,91 +53894,91 @@ abstract class L10n {
   /// No description provided for @selfUpdatePermissionRequired.
   ///
   /// In zh, this message translates to:
-  /// **'请先安装、启动并授权 Shizuku'**
+  /// **'未就绪，先启动并授权'**
   String get selfUpdatePermissionRequired;
 
   /// No description provided for @selfUpdateUnsupportedIdentity.
   ///
   /// In zh, this message translates to:
-  /// **'仅支持 shell (UID 2000)，不支持 root 或其他身份'**
+  /// **'仅支持 shell 身份（UID 2000）'**
   String get selfUpdateUnsupportedIdentity;
 
   /// No description provided for @selfUpdateAdbHint.
   ///
   /// In zh, this message translates to:
-  /// **'复用本机无线调试配对，点安装才连接，无需开手机操控或 AI Shell。配对码和端口不保存、不记日志。'**
+  /// **'点安装时才连接，配对码和端口不保存。'**
   String get selfUpdateAdbHint;
 
   /// No description provided for @selfUpdatePairing.
   ///
   /// In zh, this message translates to:
-  /// **'打开 Android Shell 配对引导'**
+  /// **'无线调试配对'**
   String get selfUpdatePairing;
 
   /// No description provided for @selfUpdateAdbPaired.
   ///
   /// In zh, this message translates to:
-  /// **'本机 ADB 已配对'**
+  /// **'已配对'**
   String get selfUpdateAdbPaired;
 
   /// No description provided for @selfUpdateAdbNotPaired.
   ///
   /// In zh, this message translates to:
-  /// **'本机 ADB 尚未配对'**
+  /// **'未配对'**
   String get selfUpdateAdbNotPaired;
 
   /// No description provided for @selfUpdatePendingTitle.
   ///
   /// In zh, this message translates to:
-  /// **'正在核实安装结果'**
+  /// **'正在安装'**
   String get selfUpdatePendingTitle;
 
   /// No description provided for @selfUpdatePendingMessage.
   ///
   /// In zh, this message translates to:
-  /// **'系统可能还在安装，不会自动重试或换路线。看一眼系统提示，再点下方核实状态。'**
+  /// **'先处理系统弹出的提示，再查看安装结果。'**
   String get selfUpdatePendingMessage;
 
   /// No description provided for @selfUpdateUnknownTitle.
   ///
   /// In zh, this message translates to:
-  /// **'安装结果未知'**
+  /// **'还不知道装好没有'**
   String get selfUpdateUnknownTitle;
 
   /// No description provided for @selfUpdateUnknownMessage.
   ///
   /// In zh, this message translates to:
-  /// **'超时或断开不代表安装失败，不会自动重试或换路线。先核实一下实际安装状态。'**
+  /// **'和系统的连接断了，查看一下安装结果。'**
   String get selfUpdateUnknownMessage;
 
   /// No description provided for @selfUpdateReadResult.
   ///
   /// In zh, this message translates to:
-  /// **'读取实际安装状态'**
+  /// **'查看安装结果'**
   String get selfUpdateReadResult;
 
   /// No description provided for @selfUpdateVerifiedTitle.
   ///
   /// In zh, this message translates to:
-  /// **'已核实当前安装版本'**
+  /// **'已更新'**
   String get selfUpdateVerifiedTitle;
 
   /// No description provided for @selfUpdateVerifiedVersion.
   ///
   /// In zh, this message translates to:
-  /// **'当前已是 {version}（构建 {code}），原生层核验通过。'**
+  /// **'当前版本 {version}（{code}）'**
   String selfUpdateVerifiedVersion(String version, int code);
 
   /// No description provided for @selfUpdateFailedTitle.
   ///
   /// In zh, this message translates to:
-  /// **'安装未完成'**
+  /// **'没能安装'**
   String get selfUpdateFailedTitle;
 
   /// No description provided for @selfUpdateFailedMessage.
   ///
   /// In zh, this message translates to:
-  /// **'本次安装失败。先看系统提示和错误码，再手动选一条安装路线重试。'**
+  /// **'重试一次，或换一种安装方式。'**
   String get selfUpdateFailedMessage;
 
   /// No description provided for @selfUpdateErrorCode.
@@ -54038,14 +53990,8 @@ abstract class L10n {
   /// No description provided for @selfUpdateEndWaiting.
   ///
   /// In zh, this message translates to:
-  /// **'结束本次等待'**
+  /// **'不再等待'**
   String get selfUpdateEndWaiting;
-
-  /// No description provided for @selfUpdateEndWaitingNote.
-  ///
-  /// In zh, this message translates to:
-  /// **'确认系统已经不在安装再点结束。这只是清掉等待记录，不会取消系统安装或自动重试，重装仍需系统确认。'**
-  String get selfUpdateEndWaitingNote;
 
   /// No description provided for @backupRecordFailed.
   ///
@@ -69356,7 +69302,7 @@ abstract class L10n {
   /// No description provided for @updateSourceOfficial.
   ///
   /// In zh, this message translates to:
-  /// **'仅官方源'**
+  /// **'官方源'**
   String get updateSourceOfficial;
 
   /// No description provided for @updateSourceCustom.
@@ -69374,13 +69320,13 @@ abstract class L10n {
   /// No description provided for @updateSourceInvalid.
   ///
   /// In zh, this message translates to:
-  /// **'请输入 HTTPS 地址，去掉账号、参数、片段和目标链接。'**
+  /// **'请输入 HTTPS 代理地址，不带参数'**
   String get updateSourceInvalid;
 
   /// No description provided for @updateSourceHint.
   ///
   /// In zh, this message translates to:
-  /// **'所选代理优先下载更新文件，失败后改用官方源。更新清单以官方结果为准。'**
+  /// **'下载失败时会改用官方源。'**
   String get updateSourceHint;
 
   /// No description provided for @searchKwUpdateSource.
@@ -69518,7 +69464,7 @@ abstract class L10n {
   /// No description provided for @updateChecksumMissingMessage.
   ///
   /// In zh, this message translates to:
-  /// **'为了安全不在 App 内安装，可以去发布页手动下载。'**
+  /// **'为了安全没有安装，去发布页下载。'**
   String get updateChecksumMissingMessage;
 
   /// No description provided for @updateStorageWriteFailed.
@@ -69554,7 +69500,7 @@ abstract class L10n {
   /// No description provided for @updateSettingsOpenFailedMessage.
   ///
   /// In zh, this message translates to:
-  /// **'到「设置 → 应用 → DSH Go」里允许「安装未知应用」，再回来安装。'**
+  /// **'在「设置 → 应用 → DSH Go」里允许「安装未知应用」。'**
   String get updateSettingsOpenFailedMessage;
 
   /// No description provided for @updateInstallCancelled.
@@ -69572,13 +69518,13 @@ abstract class L10n {
   /// No description provided for @updateInstallUnconfirmed.
   ///
   /// In zh, this message translates to:
-  /// **'尚未确认安装结果'**
+  /// **'还不知道装好没有'**
   String get updateInstallUnconfirmed;
 
   /// No description provided for @updateInstallUnconfirmedMessage.
   ///
   /// In zh, this message translates to:
-  /// **'安装包已保留。可先检查系统提示，再重试或用系统安装器打开。'**
+  /// **'先处理系统提示，再重试。安装包还在。'**
   String get updateInstallUnconfirmedMessage;
 
   /// No description provided for @updateSignatureUnavailable.
@@ -69590,37 +69536,37 @@ abstract class L10n {
   /// No description provided for @updateSignatureUnavailableMessage.
   ///
   /// In zh, this message translates to:
-  /// **'系统未提供完整的签名信息，本次安装已停止。请在发布页核对安装包来源，保留当前应用和本机数据。'**
+  /// **'为了安全已停止安装，去发布页重新下载。当前应用不受影响。'**
   String get updateSignatureUnavailableMessage;
 
   /// No description provided for @updatePackageUnreadableMessage.
   ///
   /// In zh, this message translates to:
-  /// **'文件的 SHA-256 与发布信息一致，但 Android 无法读取安装包信息。请核对发布来源，反馈时附上设备型号、系统版本和下方错误码。'**
+  /// **'文件完整，但系统读不出安装包。反馈时附上机型、系统版本和错误码。'**
   String get updatePackageUnreadableMessage;
 
   /// No description provided for @updateSignatureMismatch.
   ///
   /// In zh, this message translates to:
-  /// **'签名不一致，不能直接覆盖'**
+  /// **'签名不同，不能直接更新'**
   String get updateSignatureMismatch;
 
   /// No description provided for @updateSignatureMismatchMessage.
   ///
   /// In zh, this message translates to:
-  /// **'当前已装版本签名不同（多为测试包），需先卸载旧版再装新版。\n\n注意：卸载会清空所有对话、Linux 环境和设置。'**
+  /// **'要先卸载当前版本再安装。卸载会清空所有对话、Linux 环境和设置。'**
   String get updateSignatureMismatchMessage;
 
   /// No description provided for @updateWrongPackage.
   ///
   /// In zh, this message translates to:
-  /// **'包名不匹配，不能覆盖安装'**
+  /// **'不是同一个应用'**
   String get updateWrongPackage;
 
   /// No description provided for @updateWrongPackageMessage.
   ///
   /// In zh, this message translates to:
-  /// **'请核对当前版本的来源，选择与已安装应用包名一致的更新包。'**
+  /// **'包名和已安装的 DSH Go 不同，去发布页重新选择。'**
   String get updateWrongPackageMessage;
 
   /// No description provided for @updateDowngradeBlocked.
@@ -69644,31 +69590,31 @@ abstract class L10n {
   /// No description provided for @updateIncompatibleMessage.
   ///
   /// In zh, this message translates to:
-  /// **'安装包要求的系统版本或处理器架构和手机不符。'**
+  /// **'系统版本或处理器不符合要求。'**
   String get updateIncompatibleMessage;
 
   /// No description provided for @updatePackageCorrupt.
   ///
   /// In zh, this message translates to:
-  /// **'系统无法识别此安装包'**
+  /// **'安装包打不开'**
   String get updatePackageCorrupt;
 
   /// No description provided for @updatePackageCorruptMessage.
   ///
   /// In zh, this message translates to:
-  /// **'请核对安装包的来源和设备兼容性，再重新下载。'**
+  /// **'重新下载再试。'**
   String get updatePackageCorruptMessage;
 
   /// No description provided for @updateInstallBlocked.
   ///
   /// In zh, this message translates to:
-  /// **'安装被拦截了'**
+  /// **'系统拦截了安装'**
   String get updateInstallBlocked;
 
   /// No description provided for @updateInstallBlockedMessage.
   ///
   /// In zh, this message translates to:
-  /// **'系统已拦截安装。请查看系统给出的原因，并在发布页核对版本和来源。若有风险警告，请停止安装。受管理的设备请联系管理员。'**
+  /// **'如果系统提示有风险，别继续，去发布页核对来源。受管理的设备请联系管理员。'**
   String get updateInstallBlockedMessage;
 
   /// No description provided for @updateInstallIncomplete.
@@ -69686,7 +69632,7 @@ abstract class L10n {
   /// No description provided for @updateBrowserOpenFailed.
   ///
   /// In zh, this message translates to:
-  /// **'没能打开浏览器，请手动访问 {host}{path}'**
+  /// **'没能打开浏览器，访问 {host}{path}'**
   String updateBrowserOpenFailed(String host, String path);
 
   /// No description provided for @updateUpToDateVersion.
@@ -69722,7 +69668,7 @@ abstract class L10n {
   /// No description provided for @updateInstallKeepsData.
   ///
   /// In zh, this message translates to:
-  /// **'安装时 DSH Go 会退出，对话和设置都会保留'**
+  /// **'安装时会退出，对话和设置都会保留'**
   String get updateInstallKeepsData;
 
   /// No description provided for @updateNoCompatiblePackage.
@@ -69794,7 +69740,7 @@ abstract class L10n {
   /// No description provided for @updateAllowInstallMessage.
   ///
   /// In zh, this message translates to:
-  /// **'在系统设置里打开「安装未知应用」，回来后自动继续。'**
+  /// **'打开「安装未知应用」，回来后自动继续。'**
   String get updateAllowInstallMessage;
 
   /// No description provided for @updateOpenReleasePage.
@@ -69842,7 +69788,7 @@ abstract class L10n {
   /// No description provided for @updateExportApkMessage.
   ///
   /// In zh, this message translates to:
-  /// **'将已校验的安装包复制到「下载/DSH-Go」。导出不会安装应用，也不会更改签名。\n\n如果自行更改签名，之后将无法直接用官方签名的更新包覆盖安装。'**
+  /// **'存到「下载/DSH-Go」。自己改签名的话，以后就不能直接装官方更新了。'**
   String get updateExportApkMessage;
 
   /// No description provided for @updateExportApkDone.
@@ -69896,13 +69842,13 @@ abstract class L10n {
   /// No description provided for @updateNoAbiPackage.
   ///
   /// In zh, this message translates to:
-  /// **'这个版本还没有 {abi} 安装包，可以去发布页看看。'**
+  /// **'还没有 {abi} 安装包，去发布页看看。'**
   String updateNoAbiPackage(String abi);
 
   /// No description provided for @updateNoPackage.
   ///
   /// In zh, this message translates to:
-  /// **'这个版本还没有安装包，可以去发布页看看。'**
+  /// **'还没有安装包，去发布页看看。'**
   String get updateNoPackage;
 
   /// No description provided for @updateDownloadingPercent.
@@ -69920,7 +69866,7 @@ abstract class L10n {
   /// No description provided for @updateDesktopInstallingNote.
   ///
   /// In zh, this message translates to:
-  /// **'正在启动安装程序，应用将自动关闭并在更新完成后重新打开。'**
+  /// **'应用会关闭，更新好后自动打开。'**
   String get updateDesktopInstallingNote;
 
   /// No description provided for @updateDesktopOpenInstaller.
@@ -69938,7 +69884,7 @@ abstract class L10n {
   /// No description provided for @updateCopyApkDetails.
   ///
   /// In zh, this message translates to:
-  /// **'复制安装包核对信息'**
+  /// **'复制核对信息'**
   String get updateCopyApkDetails;
 
   /// No description provided for @usageStatsTitle.

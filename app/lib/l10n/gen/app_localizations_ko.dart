@@ -12714,10 +12714,7 @@ class L10nKo extends L10n {
   String get desktopWindowTrayCheckUpdate => '업데이트 확인';
 
   @override
-  String get diagnosticsMemoryTitle => '앱 메인 프로세스 메모리';
-
-  @override
-  String get diagnosticsMemoryHint => '별도 엔진과 하위 프로세스는 제외해요. PSS는 공유 페이지를 비율에 따라 나누고 RSS는 전체를 계산하므로 두 값을 더하지 마세요.';
+  String get diagnosticsMemoryTitle => '앱 메모리';
 
   @override
   String get diagnosticsMemoryJava => 'Java 힙';
@@ -12735,147 +12732,131 @@ class L10nKo extends L10n {
   String get automaticDiagnosticsRecover => '로컬 기록 복구';
 
   @override
-  String get automaticDiagnosticsRecoverHint => '이 기기에 이미 있는 분석 기록만 복구하며 이전 오류는 건너뛰고 요청을 다시 보내지 않아요.';
+  String get automaticDiagnosticsRecoverHint => '기존 보고서는 유지하고 지난 오류는 건너뛰기';
 
   @override
   String get automaticDiagnosticsTitle => '자동 장애 분석';
 
   @override
-  String get automaticDiagnosticsHint =>
-      '기본적으로 꺼져 있어요. 로컬 포그라운드에서 엔진이 준비된 경우에만 전송하며, 같은 유형의 오류는 24시간 동안 합쳐요. 끄면 새 요청만 멈추고 이미 전송된 내용은 회수할 수 없어요.';
+  String get automaticDiagnosticsHint => '오류를 현재 모델로 보내며 요금이 발생할 수 있어요';
 
   @override
   String get automaticDiagnosticsConsentTitle => '자동 장애 분석을 켤까요?';
 
   @override
   String get automaticDiagnosticsConsent =>
-      '오류가 생기면 앱이 민감 정보를 제거한 버전, 기기, 런타임 상태, 오류 유형, 음성 단계, 종료 원인을 현재 모델 제공업체로 보내 분석해요(모델 요금이 발생할 수 있음). 채팅, 녹음, 자격 증명, 원본 로그는 절대 포함되지 않아요.\n\n보고서는 별도의 읽기 전용 채팅으로 열리며 현재 대화를 방해하거나 자동 수정하거나 GitHub에 올리지 않아요. 끄거나 호스트를 전환하면 새 분석이 멈추지만 이미 전송된 데이터는 회수할 수 없어요.';
+      '오류가 생기면 민감 정보를 지운 버전, 기기, 실행 상태, 오류 원인을 현재 모델로 보내 분석해요. 요금이 발생할 수 있어요. 채팅, 녹음, 자격 증명, 원본 로그는 포함하지 않아요.\n\n보낸 내용은 되돌릴 수 없어요.';
 
   @override
-  String get automaticDiagnosticsEnable => '동의하고 켜기';
+  String get automaticDiagnosticsEnable => '켜기';
 
   @override
-  String get automaticDiagnosticsOff => '꺼짐';
+  String get automaticDiagnosticsWaiting => '로컬 엔진 대기 중';
 
   @override
-  String get automaticDiagnosticsWaiting => '로컬 엔진 준비 대기 중(포그라운드 필요)';
+  String get automaticDiagnosticsReady => '새 오류 대기 중';
 
   @override
-  String get automaticDiagnosticsReady => '켜짐 · 새 오류 대기 중';
+  String get automaticDiagnosticsCollecting => '정보 정리 중';
 
   @override
-  String get automaticDiagnosticsCollecting => '오류 정보 정리 중';
-
-  @override
-  String get automaticDiagnosticsAnalyzing => '별도 채팅에서 분석 중(최대 2분)';
+  String get automaticDiagnosticsAnalyzing => '분석 중, 최대 2분';
 
   @override
   String get automaticDiagnosticsComplete => '분석 완료';
 
   @override
-  String get automaticDiagnosticsCancelled => '분석이 중단되었어요(자동 재시도 없음)';
+  String get automaticDiagnosticsCancelled => '분석이 중단됨';
 
   @override
-  String get automaticDiagnosticsFailed => '분석에 실패했어요(자동 재시도 없음)';
+  String get automaticDiagnosticsFailed => '이번에는 분석하지 못했어요';
 
   @override
-  String get automaticDiagnosticsStoreFailed => '진단 설정을 저장하지 못해 자동 분석이 일시 중지되었어요';
+  String get automaticDiagnosticsStoreFailed => '기록을 저장하지 못해 자동 분석을 멈췄어요';
 
   @override
-  String get automaticDiagnosticsCancelFailed => '중지하지 못했어요. 보고서 채팅을 열어 직접 중지해 주세요';
+  String get automaticDiagnosticsCancelFailed => '멈추지 못했어요. 보고서를 열어 중지하세요';
 
   @override
-  String get automaticDiagnosticsViewReport => '최신 분석 채팅 보기';
-
-  @override
-  String get automaticDiagnosticsReportHint => '눌러서 확인하세요. 현재 채팅을 방해하지 않아요(보고서가 아직 생성 중일 수 있음).';
+  String get automaticDiagnosticsViewReport => '최신 보고서 보기';
 
   @override
   String get automaticDiagnosticsReportTitle => '자동 장애 분석 보고서';
 
   @override
-  String get systemImeTitle => '시스템 입력기(IME) 진단';
+  String get systemImeTitle => '키보드 진단';
 
   @override
-  String get systemImeOhosTitle => '이 앱의 키보드 레이아웃';
+  String get systemImeOhosTitle => '키보드 진단';
 
   @override
-  String get systemImeOhosCollect => '최근 키보드 레이아웃 내보내기';
+  String get systemImeOhosCollect => '키보드 기록 읽기';
 
   @override
-  String get systemImeOhosPrivacy =>
-      '문제를 재현한 뒤 눌러 주세요. 최근 120초 동안의 메인 창 키보드 표시 여부, 높이, 여백 기록만 최대 64건 수집하며 입력한 글자나 시스템 입력기 로그는 포함되지 않아요.';
+  String get systemImeOhosPrivacy => '먼저 문제를 재현하세요. 최근 2분, 입력 내용 제외';
 
   @override
-  String get systemImeOhosUnavailable => '메인 창을 사용할 수 없어요. 채팅 화면으로 돌아가 다시 시도해 주세요';
+  String get systemImeOhosUnavailable => '대화로 돌아가 다시 시도';
 
   @override
-  String get systemImeCollect => '이번 로그 수집';
+  String get systemImeCollect => '키보드 로그 읽기';
 
   @override
-  String get systemImePrivacy =>
-      '문제를 재현한 뒤 수집해 주세요. 매번 시스템 확인이 필요해요. 최근 120초의 고정 이벤트만 최대 64건 읽으며 입력한 내용이나 원본 로그는 포함하지 않고 권한도 자동으로 요청하지 않아요.';
+  String get systemImePrivacy => '먼저 문제를 재현하세요. 최근 2분, 입력 내용 제외';
 
   @override
-  String get systemImeEvidenceLimits => '참고: 키보드 열기/닫기 요청이 실제 표시를 보장하지 않으며, 결과가 비어 있거나 수집에 실패해도 시스템에 문제가 없다는 뜻은 아니에요.';
+  String get systemImeNotCollected => '아직 읽지 않음';
 
   @override
-  String get systemImeNotCollected => '아직 수집하지 않음';
+  String get systemImeCollecting => '읽는 중…';
 
   @override
-  String get systemImeCollecting => '확인 또는 수집 완료 대기 중…';
+  String get systemImeRetained => '읽기 완료';
 
   @override
-  String get systemImeRetained => '이번 증거 보관됨';
+  String get systemImeNoEvents => '기록 없음(일부 시스템은 미제공)';
 
   @override
-  String get systemImeNoEvents => '일치하는 이벤트를 찾지 못했어요';
+  String get systemImeUnavailable => '사용할 수 있는 권한 채널 없음';
 
   @override
-  String get systemImeUnavailable => '사용 가능한 권한 채널이 선택되지 않았어요';
+  String get systemImeUnsupported => '이 휴대폰은 지원하지 않음';
 
   @override
-  String get systemImeUnsupported => '현재 버전이나 채널에서는 수집을 지원하지 않아요';
+  String get systemImeDenied => '허용하지 않음';
 
   @override
-  String get systemImeDenied => '이번 수집이 승인되지 않았어요';
+  String get systemImeCancelled => '취소됨';
 
   @override
-  String get systemImeCancelled => '이번 수집을 취소했어요';
+  String get systemImeBusy => '채널 사용 중, 나중에 다시 시도';
 
   @override
-  String get systemImeBusy => '채널이 사용 중이에요. 잠시 후 다시 시도해 주세요';
+  String get systemImeTimeout => '시간 초과, 다시 시도';
 
   @override
-  String get systemImeTimeout => '수집 시간이 초과되었어요. 다시 시도해 주세요';
+  String get systemImeLimitExceeded => '로그가 너무 많아 저장하지 않음';
 
   @override
-  String get systemImeLimitExceeded => '수집 한도를 초과해 이벤트를 보관하지 않았어요';
+  String get systemImeFailed => '읽지 못했어요, 다시 시도';
 
   @override
-  String get systemImeFailed => '수집에 실패했거나 응답이 올바르지 않아요';
+  String get systemImeEventCount => '기록 수';
 
   @override
-  String get systemImeEventCount => '보관된 이벤트 수';
+  String get systemImeCapturedAt => '읽은 시각';
 
   @override
-  String get systemImeCapturedAt => '수집 시각';
+  String get systemImePermissions => '휴대폰 제어 권한 설정';
 
   @override
-  String get systemImePermissions => '휴대폰 제어 권한 설정 (선택)';
+  String get systemImeClear => '기록 지우기';
 
   @override
-  String get systemImePermissionsHint => '필요할 때만 권한 채널을 설정하면 되며 진단 때문에 따로 켤 필요는 없어요. 기존 권한이 있어도 이번 수집이 자동 승인되지는 않아요.';
+  String get systemImeMemory => '다시 시작하면 지워져요. 진단을 내보내거나 AI에게 보여줄 때만 첨부해요.';
 
   @override
-  String get systemImeClear => '증거 지우기 및 수집 취소';
-
-  @override
-  String get systemImeMemory =>
-      '증거는 메모리에만 보관되어 앱을 재시작하면 사라지며, 새로 수집하면 이전 기록을 덮어써요. 직접 \'AI에게 진단 요청\'하거나 ZIP을 내보낼 때만 포함되며, 지워도 이미 내보낸 파일은 유지돼요.';
-
-  @override
-  String get diagnosticsStorageTitle => '앱 저장공간';
+  String get diagnosticsStorageTitle => '앱 저장 공간';
 
   @override
   String get diagnosticsStorageApp => '앱 크기';
@@ -12890,17 +12871,16 @@ class L10nKo extends L10n {
   String get diagnosticsStorageOpenDeleted => '삭제 후 사용 중인 파일';
 
   @override
-  String get diagnosticsStorageOpenDeletedHint => '앱이 아직 열어 둔 삭제된 파일의 예상 사용량입니다. 마지막 프로세스가 파일을 닫으면 해당 공간을 확보할 수 있어요.';
+  String get diagnosticsStorageOpenDeletedHint => '삭제된 파일은 사용 중인 프로세스가 끝나면 비워져요.';
 
   @override
-  String get diagnosticsStorageHint =>
-      '시스템에서 집계한 앱 데이터에는 캐시가 포함됩니다. 앱 정보에서 캐시를 관리하세요. 앱 데이터를 삭제하면 기기에 저장된 내용도 지워지므로 먼저 백업하세요.';
+  String get diagnosticsStorageHint => '앱 데이터를 지우면 기기의 대화와 설정이 삭제돼요. 먼저 백업하세요.';
 
   @override
   String get diagnosticsIssueDraft => 'GitHub 이슈 초안 작성';
 
   @override
-  String get diagnosticsIssueDraftHint => '기기에서 편집하고 복사합니다. 자동으로 제출되지 않아요. 공유 전에 개인 정보를 확인하세요.';
+  String get diagnosticsIssueDraftHint => '기기에서 편집, 자동 제출 안 함';
 
   @override
   String get diagnosticsIssueDraftTemplate => '# 제목\n\n## 문제 또는 기능 요청\n\n## 재현 단계 또는 사용 사례\n\n## 예상 결과\n\n## 환경';
@@ -12909,13 +12889,10 @@ class L10nKo extends L10n {
   String get diagnosticsIssueCopyAndOpen => '복사 후 GitHub 열기';
 
   @override
-  String get diagnosticsRuntimeHint => 'RSS에는 여러 프로세스가 함께 쓰는 페이지가 중복될 수 있습니다. 확인 가능한 로컬 엔진 관련 프로세스만 표시합니다.';
+  String get diagnosticsEngineRss => '로컬 엔진';
 
   @override
-  String get diagnosticsEngineRss => '로컬 엔진 RSS';
-
-  @override
-  String get diagnosticsHelpersRss => '기타 런타임 프로세스 RSS';
+  String get diagnosticsHelpersRss => '기타 런타임 프로세스';
 
   @override
   String get diagnosticsReleaseEngine => '로컬 엔진을 중지하여 메모리 확보';
@@ -29491,10 +29468,10 @@ class L10nKo extends L10n {
   String get searchKwHideReplyRegenerate => '다시 생성 숨기기,다시 답변,재시도,답변 버튼,더보기 메뉴';
 
   @override
-  String get selfUpdateTransport => '설치 경로';
+  String get selfUpdateTransport => '설치 방식';
 
   @override
-  String get selfUpdateSystem => '일반 설치 (기본값)';
+  String get selfUpdateSystem => '기본';
 
   @override
   String get selfUpdateShizuku => 'Shizuku';
@@ -29503,75 +29480,63 @@ class L10nKo extends L10n {
   String get selfUpdateAdb => '로컬 ADB';
 
   @override
-  String get selfUpdateSecurityNote =>
-      '모든 방식은 APK 서명과 시스템 보안 정책을 따르며 보안 검사가 실행될 수 있어요. root는 지원하지 않으며 실패해도 경로를 자동으로 바꾸지 않아요.';
+  String get selfUpdateNativeConfirm => '설치 전에 한 번 더 확인해요.';
 
   @override
-  String get selfUpdateNativeConfirm =>
-      '검증된 이 앱의 업데이트만 설치하며 시스템 팝업 확인이 필요해요. Shizuku 권한 부여가 곧바로 설치 승인을 뜻하지 않으며 휴대폰 제어를 켤 필요도 없어요.';
+  String get selfUpdateAuthorize => 'Shizuku 권한 부여';
 
   @override
-  String get selfUpdateAuthorize => '업데이트용 Shizuku 권한 요청';
-
-  @override
-  String get selfUpdateRefresh => '채널 상태 새로고침';
-
-  @override
-  String selfUpdateShizukuStatus(String status) {
-    return 'Shizuku: $status';
-  }
+  String get selfUpdateRefresh => '상태 새로 고침';
 
   @override
   String get selfUpdateReady => '승인됨';
 
   @override
-  String get selfUpdatePermissionRequired => '먼저 Shizuku를 설치하고 실행한 뒤 권한을 허용해 주세요';
+  String get selfUpdatePermissionRequired => '준비 안 됨. 실행 후 권한 부여';
 
   @override
-  String get selfUpdateUnsupportedIdentity => 'shell(UID 2000)만 지원하며 root나 다른 권한은 지원하지 않아요';
+  String get selfUpdateUnsupportedIdentity => 'shell 권한(UID 2000) 필요';
 
   @override
-  String get selfUpdateAdbHint =>
-      '이 기기의 무선 디버깅 페어링을 재사용하며 설치를 누를 때만 연결해요. 휴대폰 제어나 AI Shell을 켤 필요는 없어요. 페어링 코드와 포트는 저장하거나 로그에 남기지 않아요.';
+  String get selfUpdateAdbHint => '설치할 때만 연결하고 코드와 포트는 저장하지 않아요.';
 
   @override
-  String get selfUpdatePairing => 'Android Shell 페어링 안내 열기';
+  String get selfUpdatePairing => '무선 디버깅 페어링';
 
   @override
-  String get selfUpdateAdbPaired => '로컬 ADB 페어링됨';
+  String get selfUpdateAdbPaired => '페어링됨';
 
   @override
-  String get selfUpdateAdbNotPaired => '로컬 ADB 페어링되지 않음';
+  String get selfUpdateAdbNotPaired => '페어링 안 됨';
 
   @override
-  String get selfUpdatePendingTitle => '설치 결과 확인 중';
+  String get selfUpdatePendingTitle => '설치 중';
 
   @override
-  String get selfUpdatePendingMessage =>
-      '시스템에서 아직 설치 중일 수 있으며 자동 재시도나 경로 전환은 하지 않아요. 시스템 알림을 확인한 뒤 아래에서 설치 상태를 확인해 주세요.';
+  String get selfUpdatePendingMessage => '시스템 알림을 처리한 뒤 결과를 확인하세요.';
 
   @override
   String get selfUpdateUnknownTitle => '설치 결과를 알 수 없음';
 
   @override
-  String get selfUpdateUnknownMessage => '시간 초과나 연결 해제가 곧 설치 실패를 뜻하지는 않아요(자동 재시도 및 경로 전환 없음). 먼저 실제 설치 상태를 확인해 주세요.';
+  String get selfUpdateUnknownMessage => '시스템과의 연결이 끊겼어요. 결과를 확인하세요.';
 
   @override
-  String get selfUpdateReadResult => '실제 설치 상태 확인';
+  String get selfUpdateReadResult => '결과 확인';
 
   @override
-  String get selfUpdateVerifiedTitle => '설치된 버전 확인 완료';
+  String get selfUpdateVerifiedTitle => '업데이트 완료';
 
   @override
   String selfUpdateVerifiedVersion(String version, int code) {
-    return '현재 버전은 $version (빌드 $code)이며 네이티브 검증을 통과했어요.';
+    return '현재 버전 $version($code)';
   }
 
   @override
-  String get selfUpdateFailedTitle => '설치가 완료되지 않았어요';
+  String get selfUpdateFailedTitle => '설치하지 못했어요';
 
   @override
-  String get selfUpdateFailedMessage => '이번 설치에 실패했어요. 시스템 안내와 오류 코드를 확인한 뒤 설치 경로를 직접 골라 다시 시도해 주세요.';
+  String get selfUpdateFailedMessage => '다시 시도하거나 다른 설치 방식을 고르세요.';
 
   @override
   String selfUpdateErrorCode(String code) {
@@ -29579,11 +29544,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get selfUpdateEndWaiting => '대기 종료';
-
-  @override
-  String get selfUpdateEndWaitingNote =>
-      '시스템 설치가 끝난 것을 확인한 뒤 종료해 주세요. 대기 상태만 지우며 시스템 설치를 취소하거나 자동 재시도하지 않아요. 다시 설치하려면 시스템 확인이 필요해요.';
+  String get selfUpdateEndWaiting => '그만 기다리기';
 
   @override
   String get backupRecordFailed => '복구 기록을 기기에 저장하지 못했어요. 위의 대화 ID를 메모해 두고 대상 호스트에서 확인한 뒤 중복 가져오기 하지 마세요.';
@@ -38006,7 +37967,7 @@ class L10nKo extends L10n {
   String get updateSourceAutomatic => '자동';
 
   @override
-  String get updateSourceOfficial => '공식 경로만 사용';
+  String get updateSourceOfficial => '공식 경로';
 
   @override
   String get updateSourceCustom => '사용자 지정 GitHub 프록시';
@@ -38015,10 +37976,10 @@ class L10nKo extends L10n {
   String get updateSourceAddress => '프록시 주소';
 
   @override
-  String get updateSourceInvalid => '인증 정보, 쿼리, 프래그먼트, 대상 URL이 없는 HTTPS 주소를 입력하세요.';
+  String get updateSourceInvalid => '매개변수 없는 HTTPS 프록시 주소를 입력하세요';
 
   @override
-  String get updateSourceHint => '선택한 프록시에서 먼저 다운로드하고 실패하면 공식 경로를 사용합니다. 업데이트 정보는 공식 출처를 우선합니다.';
+  String get updateSourceHint => '다운로드에 실패하면 공식 경로를 사용해요.';
 
   @override
   String get searchKwUpdateSource => 'GitHub 프록시,다운로드 경로,미러,업데이트 경로';
@@ -38093,7 +38054,7 @@ class L10nKo extends L10n {
   String get updateChecksumMissing => '검증 정보가 없어요';
 
   @override
-  String get updateChecksumMissingMessage => '안전을 위해 앱 내 설치를 건너뛰었어요. 릴리스 페이지에서 직접 내려받아 설치해 주세요.';
+  String get updateChecksumMissingMessage => '안전을 위해 설치하지 않았어요. 릴리스 페이지에서 받으세요.';
 
   @override
   String get updateStorageWriteFailed => '설치 파일을 저장하지 못했어요';
@@ -38113,7 +38074,7 @@ class L10nKo extends L10n {
   String get updateSettingsOpenFailed => '시스템 설정을 열지 못했어요';
 
   @override
-  String get updateSettingsOpenFailedMessage => '\'설정 → 앱 → DSH Go\'에서 \'출처를 알 수 없는 앱 설치\'를 허용한 뒤 돌아와 설치해 주세요.';
+  String get updateSettingsOpenFailedMessage => '‘설정 → 앱 → DSH Go’에서 ‘출처를 알 수 없는 앱 설치’를 허용하세요.';
 
   @override
   String get updateInstallCancelled => '설치를 취소했어요';
@@ -38122,34 +38083,31 @@ class L10nKo extends L10n {
   String get updateInstallCancelledMessage => '설치 파일은 그대로 남아 있어 언제든 다시 설치할 수 있어요.';
 
   @override
-  String get updateInstallUnconfirmed => '설치 결과를 아직 확인하지 못했어요';
+  String get updateInstallUnconfirmed => '설치 결과를 알 수 없음';
 
   @override
-  String get updateInstallUnconfirmedMessage => '설치 파일은 보관되어 있어요. 시스템 알림을 확인한 뒤 다시 시도하거나 시스템 설치 프로그램으로 열어 주세요.';
+  String get updateInstallUnconfirmedMessage => '시스템 알림을 처리한 뒤 다시 시도하세요. 설치 파일은 남아 있어요.';
 
   @override
   String get updateSignatureUnavailable => '앱 서명을 확인할 수 없어요';
 
   @override
-  String get updateSignatureUnavailableMessage =>
-      'Android에서 서명 정보를 모두 가져오지 못해 설치를 중단했어요. 릴리스 페이지에서 출처를 확인하세요. 현재 앱과 기기 내 데이터는 그대로 두세요.';
+  String get updateSignatureUnavailableMessage => '안전을 위해 중단했어요. 릴리스 페이지에서 다시 받으세요. 현재 앱에는 영향이 없어요.';
 
   @override
-  String get updatePackageUnreadableMessage =>
-      '파일의 SHA-256은 공개된 값과 일치하지만 Android에서 설치 패키지 정보를 읽지 못했어요. 배포 출처를 확인하고 문제를 신고할 때 기기 모델, Android 버전, 아래 오류 코드를 함께 보내 주세요.';
+  String get updatePackageUnreadableMessage => '파일은 정상이지만 Android에서 읽지 못해요. 신고할 때 기종, Android 버전, 오류 코드를 함께 보내 주세요.';
 
   @override
-  String get updateSignatureMismatch => '서명이 달라 덮어씌울 수 없어요';
+  String get updateSignatureMismatch => '서명이 달라 업데이트할 수 없음';
 
   @override
-  String get updateSignatureMismatchMessage =>
-      '현재 설치된 버전의 서명이 달라요(주로 테스트 빌드). 기존 앱을 제거한 뒤 새 버전을 설치해야 해요.\n\n참고: 앱을 제거하면 모든 채팅, Linux 환경, 설정이 삭제돼요.';
+  String get updateSignatureMismatchMessage => '먼저 현재 버전을 제거하세요. 모든 대화, Linux 환경, 설정이 삭제돼요.';
 
   @override
-  String get updateWrongPackage => '패키지 이름이 달라 업데이트할 수 없어요';
+  String get updateWrongPackage => '같은 앱이 아니에요';
 
   @override
-  String get updateWrongPackageMessage => '설치한 앱의 출처를 확인하고 패키지 이름이 같은 업데이트 파일을 선택해 주세요.';
+  String get updateWrongPackageMessage => '설치된 DSH Go와 패키지 이름이 달라요. 릴리스 페이지에서 다시 고르세요.';
 
   @override
   String get updateDowngradeBlocked => '이전 버전으로 다운그레이드할 수 없어요';
@@ -38161,20 +38119,19 @@ class L10nKo extends L10n {
   String get updateIncompatible => '이 기기와 호환되지 않아요';
 
   @override
-  String get updateIncompatibleMessage => '설치 파일이 요구하는 Android 버전이나 프로세서 아키텍처가 이 기기와 맞지 않아요.';
+  String get updateIncompatibleMessage => '시스템 버전이나 프로세서가 맞지 않아요.';
 
   @override
-  String get updatePackageCorrupt => '시스템이 설치 파일을 인식하지 못했어요';
+  String get updatePackageCorrupt => '설치 파일을 열 수 없어요';
 
   @override
-  String get updatePackageCorruptMessage => '파일 출처와 기기 호환성을 확인한 뒤 다시 다운로드해 주세요.';
+  String get updatePackageCorruptMessage => '다시 다운로드한 뒤 시도하세요.';
 
   @override
-  String get updateInstallBlocked => '설치가 차단되었어요';
+  String get updateInstallBlocked => '시스템이 설치를 차단했어요';
 
   @override
-  String get updateInstallBlockedMessage =>
-      '시스템에서 설치를 차단했습니다. 시스템에 표시된 이유를 확인하고 릴리스 페이지에서 버전과 출처를 확인하세요. 보안 경고가 표시되면 설치를 중단하세요. 관리 대상 기기라면 관리자에게 문의하세요.';
+  String get updateInstallBlockedMessage => '시스템이 위험을 경고하면 중단하고 릴리스 페이지에서 출처를 확인하세요. 관리 대상 기기는 관리자에게 문의하세요.';
 
   @override
   String get updateInstallIncomplete => '설치가 완료되지 않았어요';
@@ -38184,7 +38141,7 @@ class L10nKo extends L10n {
 
   @override
   String updateBrowserOpenFailed(String host, String path) {
-    return '브라우저를 열지 못했어요. 직접 $host$path 주소로 이동해 주세요';
+    return '브라우저를 열지 못했어요. $host$path 주소로 가세요';
   }
 
   @override
@@ -38207,7 +38164,7 @@ class L10nKo extends L10n {
   String get updateNoReleaseNotes => '이 버전의 업데이트 설명이 없어요.';
 
   @override
-  String get updateInstallKeepsData => '설치하는 동안 DSH Go가 종료되지만 채팅과 설정은 그대로 유지돼요';
+  String get updateInstallKeepsData => '설치할 때 종료되며 대화와 설정은 유지돼요';
 
   @override
   String get updateNoCompatiblePackage => '이 기기에 맞는 설치 파일이 없어요';
@@ -38245,7 +38202,7 @@ class L10nKo extends L10n {
   String get updateAllowInstall => 'DSH Go의 앱 설치 허용';
 
   @override
-  String get updateAllowInstallMessage => '시스템 설정에서 \'출처를 알 수 없는 앱 설치\'를 켜고 돌아오면 설치가 자동으로 이어져요.';
+  String get updateAllowInstallMessage => '‘출처를 알 수 없는 앱 설치’를 켜고 돌아오면 이어서 진행돼요.';
 
   @override
   String get updateOpenReleasePage => '릴리스 페이지 열기';
@@ -38269,8 +38226,7 @@ class L10nKo extends L10n {
   String get updateExportApkTitle => '설치 파일을 내보낼까요?';
 
   @override
-  String get updateExportApkMessage =>
-      '검증된 설치 파일을 \'다운로드/DSH-Go\'에 복사합니다. 파일을 설치하거나 변경하지 않습니다.\n\n서명을 변경하면 공식 서명으로 배포되는 업데이트를 이 버전 위에 설치할 수 없습니다.';
+  String get updateExportApkMessage => '‘다운로드/DSH-Go’에 저장해요. 서명을 바꾸면 공식 업데이트를 덮어 설치할 수 없어요.';
 
   @override
   String updateExportApkDone(String path) {
@@ -38300,11 +38256,11 @@ class L10nKo extends L10n {
 
   @override
   String updateNoAbiPackage(String abi) {
-    return '이 릴리스에는 아직 $abi 설치 파일이 없어요. 릴리스 페이지를 확인해 주세요.';
+    return '아직 $abi 설치 파일이 없어요. 릴리스 페이지를 확인하세요.';
   }
 
   @override
-  String get updateNoPackage => '이 릴리스에는 아직 설치 파일이 없어요. 릴리스 페이지를 확인해 주세요.';
+  String get updateNoPackage => '아직 설치 파일이 없어요. 릴리스 페이지를 확인하세요.';
 
   @override
   String updateDownloadingPercent(int percent) {
@@ -38315,7 +38271,7 @@ class L10nKo extends L10n {
   String get updateDesktopInstallRestart => '설치 후 재시작';
 
   @override
-  String get updateDesktopInstallingNote => '설치 프로그램을 시작하고 있습니다. 업데이트가 끝나면 앱이 자동으로 다시 열립니다.';
+  String get updateDesktopInstallingNote => '앱이 종료되고 업데이트 후 다시 열려요.';
 
   @override
   String get updateDesktopOpenInstaller => '설치 프로그램 직접 열기';
@@ -38324,7 +38280,7 @@ class L10nKo extends L10n {
   String get updateCopyDownloadLink => '설치 파일 링크 복사';
 
   @override
-  String get updateCopyApkDetails => 'APK 확인 정보 복사';
+  String get updateCopyApkDetails => '확인 정보 복사';
 
   @override
   String get usageStatsTitle => '익명 사용 통계 보내기';

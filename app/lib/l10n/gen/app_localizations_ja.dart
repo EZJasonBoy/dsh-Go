@@ -12689,10 +12689,7 @@ class L10nJa extends L10n {
   String get desktopWindowTrayCheckUpdate => 'アップデートを確認';
 
   @override
-  String get diagnosticsMemoryTitle => 'アプリのメインプロセスのメモリ';
-
-  @override
-  String get diagnosticsMemoryHint => '別プロセスのエンジンと子プロセスは含まれません。共有ページはPSSでは按分、RSSでは全量を計上するため、両者は合算できません。';
+  String get diagnosticsMemoryTitle => 'アプリのメモリ';
 
   @override
   String get diagnosticsMemoryJava => 'Java ヒープ';
@@ -12710,144 +12707,128 @@ class L10nJa extends L10n {
   String get automaticDiagnosticsRecover => 'ローカル記録を復元';
 
   @override
-  String get automaticDiagnosticsRecoverHint => 'この端末に保存済みの分析記録のみを復元します。過去の障害はスキップし、再送信は行いません。';
+  String get automaticDiagnosticsRecoverHint => '既存のレポートを残し、過去の障害は省略';
 
   @override
   String get automaticDiagnosticsTitle => '自動障害分析';
 
   @override
-  String get automaticDiagnosticsHint =>
-      'デフォルトはオフです。ローカルかつフォアグラウンドでエンジン準備完了時のみ送信し、同種の障害は24時間以内に統合されます。オフにすると新規送信を停止しますが、送信済みデータは取り消せません。';
+  String get automaticDiagnosticsHint => '障害を現在のモデルに送信（料金が発生する場合あり）';
 
   @override
   String get automaticDiagnosticsConsentTitle => '自動障害分析を有効にしますか？';
 
   @override
   String get automaticDiagnosticsConsent =>
-      'エラー発生時、マスク処理済みのバージョン・端末・実行状態・エラー種別・音声ステージ・終了理由を現在のモデルに送信して分析します（利用料金が発生する場合があります）。チャット内容、録音、認証情報、生ログは含まれません。\n\nレポートは独立した読み取り専用チャットに保存され、現在のチャットを妨げず、自動修復やGitHubへの送信も行いません。オフにするかホストを切り替えると新規分析は止まりますが、送信済みデータは取り消せません。';
+      '障害が起きると、匿名化したバージョン、端末、実行状態、エラーの原因を現在のモデルに送って分析します。料金が発生する場合があります。チャット、録音、認証情報、生ログは含みません。\n\n送信した内容は取り消せません。';
 
   @override
-  String get automaticDiagnosticsEnable => '同意して有効化';
+  String get automaticDiagnosticsEnable => 'オンにする';
 
   @override
-  String get automaticDiagnosticsOff => 'オフ';
+  String get automaticDiagnosticsWaiting => 'ローカルエンジンを待機中';
 
   @override
-  String get automaticDiagnosticsWaiting => 'ローカルエンジンの準備待ち（フォアグラウンドが必要）';
+  String get automaticDiagnosticsReady => '障害を待機中';
 
   @override
-  String get automaticDiagnosticsReady => 'オン · 新しい障害を待機中';
+  String get automaticDiagnosticsCollecting => '情報を整理中';
 
   @override
-  String get automaticDiagnosticsCollecting => '障害情報を整理中';
-
-  @override
-  String get automaticDiagnosticsAnalyzing => '別チャットで分析中（最大2分）';
+  String get automaticDiagnosticsAnalyzing => '分析中（最大 2 分）';
 
   @override
   String get automaticDiagnosticsComplete => '分析完了';
 
   @override
-  String get automaticDiagnosticsCancelled => '分析を中断しました（自動再試行なし）';
+  String get automaticDiagnosticsCancelled => '分析を中断しました';
 
   @override
-  String get automaticDiagnosticsFailed => '分析に失敗しました（自動再試行なし）';
+  String get automaticDiagnosticsFailed => '今回は分析できませんでした';
 
   @override
-  String get automaticDiagnosticsStoreFailed => '診断設定の保存に失敗したため、自動分析を一時停止しました';
+  String get automaticDiagnosticsStoreFailed => '記録を保存できず、自動分析を停止しました';
 
   @override
-  String get automaticDiagnosticsCancelFailed => '停止できませんでした。レポートチャットを開いて手動で停止してください';
+  String get automaticDiagnosticsCancelFailed => '停止できませんでした。レポートから停止してください';
 
   @override
-  String get automaticDiagnosticsViewReport => '最新の分析チャットを見る';
-
-  @override
-  String get automaticDiagnosticsReportHint => 'タップして表示します。現在のチャットは中断されません（生成中の場合があります）。';
+  String get automaticDiagnosticsViewReport => '最新のレポートを見る';
 
   @override
   String get automaticDiagnosticsReportTitle => '自動障害分析レポート';
 
   @override
-  String get systemImeTitle => 'システムIME診断';
+  String get systemImeTitle => 'キーボード診断';
 
   @override
-  String get systemImeOhosTitle => '本アプリのキーボード領域情報';
+  String get systemImeOhosTitle => 'キーボード診断';
 
   @override
-  String get systemImeOhosCollect => '直近のキーボード領域情報をエクスポート';
+  String get systemImeOhosCollect => 'キーボードの記録を読み取る';
 
   @override
-  String get systemImeOhosPrivacy =>
-      '問題を再現してからタップしてください。直近120秒間のメインウィンドウにおけるキーボード表示・高さ・インセット記録（最大64件）のみを取得し、入力文字やシステムIMEログは含みません。';
+  String get systemImeOhosPrivacy => '先に問題を再現。直近 2 分間、入力内容は含みません';
 
   @override
-  String get systemImeOhosUnavailable => 'メインウィンドウを利用できません。チャット画面に戻ってから再試行してください';
+  String get systemImeOhosUnavailable => 'チャットに戻って再試行';
 
   @override
-  String get systemImeCollect => '直近のイベントを収集';
+  String get systemImeCollect => 'キーボードのログを読み取る';
 
   @override
-  String get systemImePrivacy =>
-      '再現後に収集してください。毎回システム側の確認が必要です。直近120秒間の固定イベント（最大64件）のみを読み取り、入力内容や生ログは含まず、自動で権限要求も行いません。';
+  String get systemImePrivacy => '先に問題を再現。直近 2 分間、入力内容は含みません';
 
   @override
-  String get systemImeEvidenceLimits => '注：キーボードの表示・非表示要求は実際に表示されたことを保証せず、結果が空または収集失敗であってもシステムに問題がないとは限りません。';
+  String get systemImeNotCollected => '未取得';
 
   @override
-  String get systemImeNotCollected => '未収集';
+  String get systemImeCollecting => '読み取り中…';
 
   @override
-  String get systemImeCollecting => '確認または収集の完了を待機中…';
+  String get systemImeRetained => '取得済み';
 
   @override
-  String get systemImeRetained => '今回の証跡を保持しました';
+  String get systemImeNoEvents => '記録なし（非対応のシステムもあります）';
 
   @override
-  String get systemImeNoEvents => '一致するイベントが見つかりませんでした';
+  String get systemImeUnavailable => '使える特権チャネルがありません';
 
   @override
-  String get systemImeUnavailable => '利用可能な特権チャンネルが選択されていません';
+  String get systemImeUnsupported => 'この端末は非対応です';
 
   @override
-  String get systemImeUnsupported => '現在のバージョンまたはチャンネルは収集に対応していません';
+  String get systemImeDenied => '許可されませんでした';
 
   @override
-  String get systemImeDenied => '今回の収集は許可されませんでした';
+  String get systemImeCancelled => 'キャンセルしました';
 
   @override
-  String get systemImeCancelled => '今回の収集はキャンセルされました';
+  String get systemImeBusy => '使用中です。後で再試行';
 
   @override
-  String get systemImeBusy => 'チャンネルが使用中です。しばらくしてから再試行してください';
+  String get systemImeTimeout => 'タイムアウト。再試行してください';
 
   @override
-  String get systemImeTimeout => '収集がタイムアウトしました。再試行してください';
+  String get systemImeLimitExceeded => 'ログが多すぎて保存しませんでした';
 
   @override
-  String get systemImeLimitExceeded => '収集上限を超えたため、イベントは保持されませんでした';
+  String get systemImeFailed => '読み取れませんでした。再試行してください';
 
   @override
-  String get systemImeFailed => '収集に失敗したか、応答が無効です';
+  String get systemImeEventCount => '記録数';
 
   @override
-  String get systemImeEventCount => '保持イベント数';
+  String get systemImeCapturedAt => '取得時刻';
 
   @override
-  String get systemImeCapturedAt => '収集日時';
+  String get systemImePermissions => 'スマホ操作の権限を設定';
 
   @override
-  String get systemImePermissions => 'スマホ操作の権限設定（任意）';
+  String get systemImeClear => '記録を消去';
 
   @override
-  String get systemImePermissionsHint => '特権チャンネルは必要に応じて設定すれば十分です。診断のためだけに有効化する必要はなく、既存の権限が今回の収集への同意になることもありません。';
-
-  @override
-  String get systemImeClear => '証跡を消去して収集をキャンセル';
-
-  @override
-  String get systemImeMemory =>
-      '証跡はメモリ上にのみ保持され、再起動で消去されます（新規収集で上書き）。手動で「AIに診断を見せる」またはZIPエクスポート時のみ添付され、消去しても出力済みファイルには影響しません。';
+  String get systemImeMemory => '再起動で消去されます。診断の書き出しか AI への共有時だけ添付します。';
 
   @override
   String get diagnosticsStorageTitle => 'アプリのストレージ';
@@ -12865,17 +12846,16 @@ class L10nJa extends L10n {
   String get diagnosticsStorageOpenDeleted => '削除後も使用中';
 
   @override
-  String get diagnosticsStorageOpenDeletedHint => 'アプリが開いたままの削除済みファイルの推定使用量です。最後のプロセスがファイルを閉じると、領域を解放できます。';
+  String get diagnosticsStorageOpenDeletedHint => '削除済みファイルは、使用中のプロセスが終了すると解放されます。';
 
   @override
-  String get diagnosticsStorageHint =>
-      'システムのアプリデータにはキャッシュが含まれます。キャッシュはアプリ情報で管理できます。アプリデータを消去すると端末上の内容が削除されるので、事前にバックアップしてください。';
+  String get diagnosticsStorageHint => 'アプリデータを消去すると端末内のチャットと設定が消えます。先にバックアップしてください。';
 
   @override
   String get diagnosticsIssueDraft => 'GitHub の Issue を下書き';
 
   @override
-  String get diagnosticsIssueDraftHint => '端末で編集・コピーします。自動送信はされません。共有前に個人情報をご確認ください。';
+  String get diagnosticsIssueDraftHint => '端末で編集、自動送信なし';
 
   @override
   String get diagnosticsIssueDraftTemplate => '# タイトル\n\n## 問題または機能の要望\n\n## 再現手順または利用場面\n\n## 期待する結果\n\n## 環境';
@@ -12884,13 +12864,10 @@ class L10nJa extends L10n {
   String get diagnosticsIssueCopyAndOpen => 'コピーして GitHub を開く';
 
   @override
-  String get diagnosticsRuntimeHint => 'RSS は共有ページを含み、プロセス間で重複する場合があります。確認できたローカルエンジン関連のプロセスのみを表示します。';
+  String get diagnosticsEngineRss => 'ローカルエンジン';
 
   @override
-  String get diagnosticsEngineRss => 'ローカルエンジン RSS';
-
-  @override
-  String get diagnosticsHelpersRss => '他のランタイムプロセスの RSS';
+  String get diagnosticsHelpersRss => 'その他のランタイムプロセス';
 
   @override
   String get diagnosticsReleaseEngine => 'ローカルエンジンを停止してメモリを解放';
@@ -29438,10 +29415,10 @@ class L10nJa extends L10n {
   String get searchKwHideReplyRegenerate => '再生成を隠す,再回答,やり直す,返信ボタン,その他のメニュー';
 
   @override
-  String get selfUpdateTransport => 'インストール経路';
+  String get selfUpdateTransport => 'インストール方法';
 
   @override
-  String get selfUpdateSystem => '通常インストール（デフォルト）';
+  String get selfUpdateSystem => '既定';
 
   @override
   String get selfUpdateShizuku => 'Shizuku';
@@ -29450,74 +29427,63 @@ class L10nJa extends L10n {
   String get selfUpdateAdb => 'ローカルADB';
 
   @override
-  String get selfUpdateSecurityNote =>
-      'いずれの方法もAPK署名およびシステムのセキュリティポリシーに従い、スキャンのスキップは保証されません。rootには非対応で、失敗しても自動で別経路に切り替わりません。';
+  String get selfUpdateNativeConfirm => 'インストール前に確認が表示されます。';
 
   @override
-  String get selfUpdateNativeConfirm =>
-      '検証済みの本アプリ更新のみをインストールし、システムの確認ダイアログが引き続き必要です。Shizukuの承認は自動インストールを意味せず、スマホ操作をオンにする必要もありません。';
+  String get selfUpdateAuthorize => 'Shizuku を許可';
 
   @override
-  String get selfUpdateAuthorize => '更新用のShizuku権限をリクエスト';
-
-  @override
-  String get selfUpdateRefresh => '経路の状態を更新';
-
-  @override
-  String selfUpdateShizukuStatus(String status) {
-    return 'Shizuku：$status';
-  }
+  String get selfUpdateRefresh => '状態を更新';
 
   @override
   String get selfUpdateReady => '承認済み';
 
   @override
-  String get selfUpdatePermissionRequired => '先にShizukuをインストール・起動・承認してください';
+  String get selfUpdatePermissionRequired => '未準備。起動して許可してください';
 
   @override
-  String get selfUpdateUnsupportedIdentity => 'shell（UID 2000）のみ対応しています。rootや他の権限には非対応です';
+  String get selfUpdateUnsupportedIdentity => 'shell 権限（UID 2000）が必要です';
 
   @override
-  String get selfUpdateAdbHint =>
-      '端末のワイヤレスデバッグのペアリングを再利用し、インストールを押した時だけ接続します。スマホ操作やAI Shellを有効にする必要はありません。ペアリングコードやポート番号は保存もログ記録もしません。';
+  String get selfUpdateAdbHint => 'インストール時だけ接続し、コードとポートは保存しません。';
 
   @override
-  String get selfUpdatePairing => 'Android Shellペアリングガイドを開く';
+  String get selfUpdatePairing => 'ワイヤレスデバッグのペアリング';
 
   @override
-  String get selfUpdateAdbPaired => 'ローカルADBペアリング済み';
+  String get selfUpdateAdbPaired => 'ペアリング済み';
 
   @override
-  String get selfUpdateAdbNotPaired => 'ローカルADB未ペアリング';
+  String get selfUpdateAdbNotPaired => '未ペアリング';
 
   @override
-  String get selfUpdatePendingTitle => 'インストール結果を確認中';
+  String get selfUpdatePendingTitle => 'インストール中';
 
   @override
-  String get selfUpdatePendingMessage => 'システム側でまだインストール中の可能性があります（自動再試行や経路切替は行いません）。システムの通知を確認してから下のボタンで状態を確認してください。';
+  String get selfUpdatePendingMessage => 'システムの表示に応答してから、結果を確認してください。';
 
   @override
   String get selfUpdateUnknownTitle => 'インストール結果が不明です';
 
   @override
-  String get selfUpdateUnknownMessage => 'タイムアウトや切断は失敗を意味しません（自動再試行や経路切替は行いません）。まず実際のインストール状態を確認してください。';
+  String get selfUpdateUnknownMessage => 'システムとの接続が切れました。結果を確認してください。';
 
   @override
-  String get selfUpdateReadResult => '実際のインストール状態を確認';
+  String get selfUpdateReadResult => '結果を確認';
 
   @override
-  String get selfUpdateVerifiedTitle => '現在のインストールバージョンを確認しました';
+  String get selfUpdateVerifiedTitle => '更新しました';
 
   @override
   String selfUpdateVerifiedVersion(String version, int code) {
-    return '現在 $version（ビルド $code）で、ネイティブ検証を通過しています。';
+    return '現在のバージョン $version（$code）';
   }
 
   @override
-  String get selfUpdateFailedTitle => 'インストールが完了しませんでした';
+  String get selfUpdateFailedTitle => 'インストールできませんでした';
 
   @override
-  String get selfUpdateFailedMessage => '今回のインストールは失敗しました。システムの案内とエラーコードを確認し、手動で経路を選んで再試行してください。';
+  String get selfUpdateFailedMessage => '再試行するか、別の方法を選んでください。';
 
   @override
   String selfUpdateErrorCode(String code) {
@@ -29526,10 +29492,6 @@ class L10nJa extends L10n {
 
   @override
   String get selfUpdateEndWaiting => '待機を終了';
-
-  @override
-  String get selfUpdateEndWaitingNote =>
-      'システム側でインストールが終了したことを確認してから押してください。アプリ側の待機状態を解除するだけで、システムのインストールを中断したり自動再試行したりはしません。再インストール時は引き続き確認が必要です。';
 
   @override
   String get backupRecordFailed => '復元記録をローカルに保存できませんでした。上のチャットIDを控えたうえで、重複インポートを避けるため先に対象ホストを確認してください。';
@@ -37939,7 +37901,7 @@ class L10nJa extends L10n {
   String get updateSourceAutomatic => '自動';
 
   @override
-  String get updateSourceOfficial => '公式のみ';
+  String get updateSourceOfficial => '公式';
 
   @override
   String get updateSourceCustom => 'カスタム GitHub プロキシ';
@@ -37948,10 +37910,10 @@ class L10nJa extends L10n {
   String get updateSourceAddress => 'プロキシのアドレス';
 
   @override
-  String get updateSourceInvalid => '認証情報、クエリ、フラグメント、転送先 URL を含まない HTTPS アドレスを入力してください。';
+  String get updateSourceInvalid => 'パラメータなしの HTTPS プロキシを入力してください';
 
   @override
-  String get updateSourceHint => 'ダウンロードは選択したプロキシ、公式の順に試します。更新情報は公式を優先します。';
+  String get updateSourceHint => '失敗したときは公式からダウンロードします。';
 
   @override
   String get searchKwUpdateSource => 'GitHub プロキシ,ダウンロード元,ミラー,更新元';
@@ -38026,7 +37988,7 @@ class L10nJa extends L10n {
   String get updateChecksumMissing => '検証情報がありません';
 
   @override
-  String get updateChecksumMissingMessage => '安全のためアプリ内ではインストールしません。リリースページから手動でダウンロードしてください。';
+  String get updateChecksumMissingMessage => '安全のためインストールしません。リリースページから入手してください。';
 
   @override
   String get updateStorageWriteFailed => 'パッケージを保存できませんでした';
@@ -38046,7 +38008,7 @@ class L10nJa extends L10n {
   String get updateSettingsOpenFailed => 'システム設定を開けませんでした';
 
   @override
-  String get updateSettingsOpenFailedMessage => '「設定 → アプリ → DSH Go」で「不明なアプリのインストール」を許可してから戻ってください。';
+  String get updateSettingsOpenFailedMessage => '「設定 → アプリ → DSH Go」で「不明なアプリのインストール」を許可してください。';
 
   @override
   String get updateInstallCancelled => 'インストールをキャンセルしました';
@@ -38055,34 +38017,31 @@ class L10nJa extends L10n {
   String get updateInstallCancelledMessage => 'パッケージは保存されているため、いつでも再インストールできます。';
 
   @override
-  String get updateInstallUnconfirmed => 'インストール結果が未確認です';
+  String get updateInstallUnconfirmed => 'インストール結果が不明です';
 
   @override
-  String get updateInstallUnconfirmedMessage => 'パッケージは保持されています。システムの通知を確認してから再試行するか、システムインストーラーで開いてください。';
+  String get updateInstallUnconfirmedMessage => 'システムの表示に応答してから再試行してください。パッケージは残っています。';
 
   @override
   String get updateSignatureUnavailable => '署名を確認できませんでした';
 
   @override
-  String get updateSignatureUnavailableMessage =>
-      'Android から十分な署名情報を取得できなかったため、インストールを停止しました。リリースページで配布元を確認してください。現在のアプリと端末内のデータは残してください。';
+  String get updateSignatureUnavailableMessage => '安全のため停止しました。リリースページから再度入手してください。現在のアプリには影響ありません。';
 
   @override
-  String get updatePackageUnreadableMessage =>
-      'ファイルの SHA-256 は公開値と一致しましたが、Android がパッケージ情報を読み取れませんでした。配布元を確認してください。報告時は機種、Android のバージョン、下記のエラーコードを添えてください。';
+  String get updatePackageUnreadableMessage => 'ファイルは正常ですが、Android が読み取れません。報告時は機種、Android のバージョン、エラーコードを添えてください。';
 
   @override
-  String get updateSignatureMismatch => '署名が一致しないため上書きできません';
+  String get updateSignatureMismatch => '署名が異なるため更新できません';
 
   @override
-  String get updateSignatureMismatchMessage =>
-      '現在インストールされている版は署名が異なります（テストビルドなど）。先に旧版をアンインストールしてから新版をインストールしてください。\n\n注意：アンインストールすると、すべてのチャット、Linux環境、設定が消去されます。';
+  String get updateSignatureMismatchMessage => '先に現在の版をアンインストールしてください。すべてのチャット、Linux 環境、設定が消去されます。';
 
   @override
-  String get updateWrongPackage => 'パッケージ名が一致しないため更新できません';
+  String get updateWrongPackage => '別のアプリです';
 
   @override
-  String get updateWrongPackageMessage => 'インストール済みアプリの入手元を確認し、同じパッケージ名の更新ファイルを選んでください。';
+  String get updateWrongPackageMessage => 'パッケージ名がインストール済みの DSH Go と異なります。リリースページで選び直してください。';
 
   @override
   String get updateDowngradeBlocked => 'ダウングレードできません';
@@ -38094,20 +38053,19 @@ class L10nJa extends L10n {
   String get updateIncompatible => 'この端末には非対応です';
 
   @override
-  String get updateIncompatibleMessage => 'パッケージが要求するOSバージョンまたはCPUアーキテクチャがこの端末と一致しません。';
+  String get updateIncompatibleMessage => 'OS のバージョンまたは CPU が対応していません。';
 
   @override
-  String get updatePackageCorrupt => 'システムがパッケージを認識できません';
+  String get updatePackageCorrupt => 'パッケージを開けません';
 
   @override
-  String get updatePackageCorruptMessage => '入手元と端末への対応を確認してから、もう一度ダウンロードしてください。';
+  String get updatePackageCorruptMessage => 'もう一度ダウンロードしてください。';
 
   @override
-  String get updateInstallBlocked => 'インストールがブロックされました';
+  String get updateInstallBlocked => 'システムがブロックしました';
 
   @override
-  String get updateInstallBlockedMessage =>
-      'システムがインストールをブロックしました。システムに表示された理由を確認し、リリースページでバージョンと配布元を確認してください。セキュリティ警告が出た場合はインストールを中止してください。管理対象の端末では管理者にお問い合わせください。';
+  String get updateInstallBlockedMessage => '危険の警告が出たら中止し、リリースページで配布元を確認してください。管理対象の端末は管理者にお問い合わせください。';
 
   @override
   String get updateInstallIncomplete => 'インストールが完了しませんでした';
@@ -38117,7 +38075,7 @@ class L10nJa extends L10n {
 
   @override
   String updateBrowserOpenFailed(String host, String path) {
-    return 'ブラウザを開けませんでした。手動で $host$path にアクセスしてください';
+    return 'ブラウザを開けませんでした。$host$path にアクセスしてください';
   }
 
   @override
@@ -38140,7 +38098,7 @@ class L10nJa extends L10n {
   String get updateNoReleaseNotes => 'このバージョンのリリースノートはありません。';
 
   @override
-  String get updateInstallKeepsData => 'インストール時にDSH Goは一度終了しますが、チャットと設定はそのまま残ります';
+  String get updateInstallKeepsData => 'インストール時に終了します。チャットと設定は残ります';
 
   @override
   String get updateNoCompatiblePackage => 'この端末に対応するパッケージがありません';
@@ -38178,7 +38136,7 @@ class L10nJa extends L10n {
   String get updateAllowInstall => 'DSH Goによるアプリのインストールを許可';
 
   @override
-  String get updateAllowInstallMessage => 'システム設定で「不明なアプリのインストール」をオンにすると、戻った後に自動で続行します。';
+  String get updateAllowInstallMessage => '「不明なアプリのインストール」をオンにすると、戻った後に続行します。';
 
   @override
   String get updateOpenReleasePage => 'リリースページを開く';
@@ -38202,8 +38160,7 @@ class L10nJa extends L10n {
   String get updateExportApkTitle => 'パッケージを保存しますか？';
 
   @override
-  String get updateExportApkMessage =>
-      '検証済みのパッケージを「ダウンロード/DSH-Go」にコピーします。インストールやファイルの変更は行いません。\n\n署名を変更すると、公式署名の更新パッケージで上書きインストールできなくなります。';
+  String get updateExportApkMessage => '「ダウンロード/DSH-Go」に保存します。署名を変えると、公式の更新を上書きインストールできなくなります。';
 
   @override
   String updateExportApkDone(String path) {
@@ -38233,11 +38190,11 @@ class L10nJa extends L10n {
 
   @override
   String updateNoAbiPackage(String abi) {
-    return 'このバージョンにはまだ $abi 用パッケージがありません。リリースページをご確認ください。';
+    return '$abi 用パッケージはまだありません。リリースページをご確認ください。';
   }
 
   @override
-  String get updateNoPackage => 'このバージョンにはまだパッケージがありません。リリースページをご確認ください。';
+  String get updateNoPackage => 'パッケージはまだありません。リリースページをご確認ください。';
 
   @override
   String updateDownloadingPercent(int percent) {
@@ -38248,7 +38205,7 @@ class L10nJa extends L10n {
   String get updateDesktopInstallRestart => 'インストールして再起動';
 
   @override
-  String get updateDesktopInstallingNote => 'インストーラーを起動しています。更新完了後にアプリは自動で再起動します。';
+  String get updateDesktopInstallingNote => 'アプリは終了し、更新後に自動で開きます。';
 
   @override
   String get updateDesktopOpenInstaller => 'インストーラーを手動で開く';
@@ -38257,7 +38214,7 @@ class L10nJa extends L10n {
   String get updateCopyDownloadLink => 'インストーラーのリンクをコピー';
 
   @override
-  String get updateCopyApkDetails => 'APK の確認情報をコピー';
+  String get updateCopyApkDetails => '確認情報をコピー';
 
   @override
   String get usageStatsTitle => '匿名の利用統計を送信';
