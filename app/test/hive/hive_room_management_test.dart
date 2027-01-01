@@ -517,7 +517,7 @@ void main() {
     await tester.tap(deleteBtn);
     await tester.pumpAndSettle();
     expect(find.textContaining('无法恢复'), findsOneWidget);
-    expect(find.textContaining('Agent 自己的对话和工作区文件会保留'), findsOneWidget);
+    expect(find.textContaining('独立对话与工作区文件都会保留'), findsOneWidget);
 
     await tester.tap(find.widgetWithText(FilledButton, '删除'));
     await tester.pumpAndSettle();

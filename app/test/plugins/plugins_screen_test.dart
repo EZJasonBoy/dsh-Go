@@ -310,7 +310,7 @@ void main() {
       }
       await tester.tap(find.widgetWithText(SnackBarAction, '立即重启'));
       await tester.pumpAndSettle();
-      expect(find.textContaining('重新连接后会保留当前对话'), findsOneWidget);
+      expect(find.textContaining('正在进行的对话和传输会中断'), findsOneWidget);
       expect(server.remote.pid, 1001);
       final gate = scenario == 'replace' ? Completer<void>() : null;
       server.remote.pendingStop = gate;

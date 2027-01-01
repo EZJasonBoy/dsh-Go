@@ -77,7 +77,7 @@ void main() {
     await tester.tap(row);
     await tester.pumpAndSettle();
     expect(find.byType(A11yRestoreSheet), findsOneWidget);
-    expect(find.textContaining('无障碍服务被系统关掉时'), findsOneWidget);
+    expect(find.textContaining('补回自己的无障碍服务'), findsOneWidget);
     expect(n.callsOf('grantSecureSettings'), isEmpty);
     await tester.tap(find.byKey(const Key('a11y-restore-grant')));
     await tester.pumpAndSettle();

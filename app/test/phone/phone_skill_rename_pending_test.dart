@@ -324,7 +324,7 @@ void main() {
     await pumpPhone(tester, const PhoneSkillScriptPage(name: _name), native: native);
     await tester.tap(find.text('〔query〕'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('关闭'));
+    await tester.tapAt(const Offset(200, 20));
     await tester.pumpAndSettle();
     expect(native.renames, isEmpty);
 

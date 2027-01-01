@@ -252,7 +252,7 @@ void main() {
       Future<void> edit(String name, {bool save = true}) async {
         await tester.tap(find.byTooltip('本机头像与昵称'));
         await tester.pumpAndSettle();
-        expect(find.textContaining('不会同步到 DeepSeek'), findsOneWidget);
+        expect(find.textContaining('只在这台设备上显示'), findsOneWidget);
         await tester.enterText(find.byType(TextField), name);
         await tester.pump();
         if (save) {

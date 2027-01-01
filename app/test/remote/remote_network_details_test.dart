@@ -376,7 +376,7 @@ void main() {
       expect(sheet, findsOneWidget);
       expect(find.descendant(of: sheet, matching: find.text('Workstation')), findsOneWidget);
       expect(find.descendant(of: sheet, matching: find.text('DSH Remote')), findsOneWidget);
-      expect(find.descendant(of: sheet, matching: find.textContaining('主机插件的原生按钮')), findsOneWidget);
+      expect(find.descendant(of: sheet, matching: find.textContaining('聊天里看不到插件按钮')), findsOneWidget);
       expect(find.text(path.label), findsWidgets);
       expect(find.text('未测量'), findsNWidgets(2));
       expect(link.inspections, 0, reason: 'opening details does not continuously probe the connection');

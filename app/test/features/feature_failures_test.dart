@@ -187,12 +187,12 @@ void main() {
     await _pump(tester, const Scaffold(body: DshFeatureOffline()), _desktop(link, presence, FakePluginCarrier()));
     await tester.tap(find.text('启动 DSH'));
     await pumpFrames(tester, 5);
-    expect(find.textContaining('dsh --version'), findsOneWidget);
+    expect(find.textContaining('找不到 dsh 命令'), findsOneWidget);
     expect(find.textContaining('private detail'), findsNothing);
     link.failure = const DshHttpException(409, 'private detail');
     await tester.tap(find.text('启动 DSH'));
     await pumpFrames(tester, 5);
-    expect(find.textContaining('dsh --version'), findsNothing);
+    expect(find.textContaining('找不到 dsh 命令'), findsNothing);
     expect(find.textContaining('private detail'), findsNothing);
     expect(link.requests, [false, false]);
   });
