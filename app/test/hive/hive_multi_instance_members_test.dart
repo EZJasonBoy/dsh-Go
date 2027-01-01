@@ -929,7 +929,7 @@ void main() {
       expect(find.byKey(const ValueKey('member-config-model-remote-fast')), findsNothing);
       final added = find.byKey(const ValueKey('member-config-model-remote-new'));
       expect(added, findsOneWidget);
-      for (final note in ['当前会话没有返回可选模型', '未能刷新模型，已保留原列表']) {
+      for (final note in ['当前对话没有返回可选模型', '未能刷新模型，已保留原列表']) {
         await tester.ensureVisible(refresh);
         await tester.tap(refresh);
         await pumpFrames(tester);
