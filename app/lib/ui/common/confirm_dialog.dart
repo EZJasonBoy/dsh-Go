@@ -77,59 +77,66 @@ class ConfirmDialog extends StatelessWidget {
       ),
     ];
     return Dialog(
+      backgroundColor: Colors.transparent,
+      shape: const RoundedRectangleBorder(),
       constraints: const BoxConstraints(minWidth: 280, maxWidth: maxWidth),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(_inset, 24, _inset, _inset),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Flexible(
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Semantics(
-                      namesRoute: true,
-                      header: true,
-                      child: Text(
-                        title,
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+      child: SlidingGlass(
+        motion: ModalRoute.of(context)!.animation!,
+        tier: GlassTier.sheet,
+        borderRadius: AppShape.radiusXl,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(_inset, 24, _inset, _inset),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Semantics(
+                        namesRoute: true,
+                        header: true,
+                        child: Text(
+                          title,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                        ),
                       ),
-                    ),
-                    if (body case final body?) ...[
-                      const SizedBox(height: 8),
-                      Text(
-                        body,
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-                      ),
+                      if (body case final body?) ...[
+                        const SizedBox(height: 8),
+                        Text(
+                          body,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+                        ),
+                      ],
+                      if (content case final content?) ...[const SizedBox(height: 16), content],
                     ],
-                    if (content case final content?) ...[const SizedBox(height: 16), content],
-                  ],
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(height: _inset),
-            LayoutBuilder(
-              builder: (context, box) {
-                // Side by side and equally wide; one above the other, the action first, where a label needs more.
-                final room = (box.maxWidth - _gap) / 2 - padding.horizontal;
-                final widest = math.max(_width(context, no), _width(context, action));
-                return widest <= room
-                    ? Row(
-                        spacing: _gap,
-                        children: [for (final key in keys) Expanded(child: key)],
-                      )
-                    : Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        spacing: 8,
-                        children: keys.reversed.toList(),
-                      );
-              },
-            ),
-          ],
+              const SizedBox(height: _inset),
+              LayoutBuilder(
+                builder: (context, box) {
+                  // Side by side and equally wide; one above the other, the action first, where a label needs more.
+                  final room = (box.maxWidth - _gap) / 2 - padding.horizontal;
+                  final widest = math.max(_width(context, no), _width(context, action));
+                  return widest <= room
+                      ? Row(
+                          spacing: _gap,
+                          children: [for (final key in keys) Expanded(child: key)],
+                        )
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          spacing: 8,
+                          children: keys.reversed.toList(),
+                        );
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );

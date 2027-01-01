@@ -128,17 +128,21 @@ void main() {
       });
     }
 
-    testWidgets('button policy has no handle and rejects drag/barrier, glass=$glass', (tester) async {
+    testWidgets('button policy has no handle, rejects a drag and closes by × or a tap beside, glass=$glass', (
+      tester,
+    ) async {
       await _open(tester, glass: glass, dismissal: SheetDismissal.button);
       expect(find.byType(SheetDragHandle), findsNothing);
       expect(find.byTooltip('关闭'), findsOneWidget);
-      await tester.tapAt(const Offset(195, 100));
-      await tester.pumpAndSettle();
-      expect(find.byType(SheetTitleBar), findsOneWidget);
       await tester.fling(find.byType(SheetTitleBar), const Offset(0, 240), 1500);
       await tester.pumpAndSettle();
       expect(find.byType(SheetTitleBar), findsOneWidget);
       await tester.tap(find.byTooltip('关闭'));
+      await tester.pumpAndSettle();
+      expect(find.byType(SheetTitleBar), findsNothing);
+      await tester.tap(find.text('打开'));
+      await tester.pumpAndSettle();
+      await tester.tapAt(const Offset(195, 100));
       await tester.pumpAndSettle();
       expect(find.byType(SheetTitleBar), findsNothing);
     });

@@ -53,7 +53,7 @@ class _InAppSheet extends InheritedWidget {
 ///
 /// [dismissal] selects one affordance: drag handle, or an explicit title key.
 /// Fixed-height sheets default to button; content-sized sheets default to drag.
-/// Button-only sheets cannot be dismissed by a drag or barrier tap.
+/// A tap beside either closes it; a button-only sheet can't be dragged away.
 /// A draggable sheet holding unsaved input ([SheetDragHolds], e.g. a dirty
 /// `DiscardGuard`) asks before a drag closes it, like the handle and back do.
 ///
@@ -101,7 +101,7 @@ Future<T?> showAppSheet<T>(
       capturedThemes: InheritedTheme.capture(from: context, to: navigator.context),
       barrierLabel: localizations.scrimLabel,
       barrierColor: Theme.of(context).bottomSheetTheme.modalBarrierColor ?? Colors.black38,
-      dismissible: draggable,
+      handle: draggable,
       tall: heightFactor,
       glass: glass,
       builder: (context) => scoped(Builder(builder: builder)),
@@ -122,7 +122,7 @@ Future<T?> showAppSheet<T>(
     // One shared handle supplies the same dismiss action on both surfaces.
     showDragHandle: false,
     enableDrag: draggable,
-    isDismissible: draggable,
+    isDismissible: true,
     backgroundColor: glass ? Colors.transparent : null,
     elevation: 0,
     // 曲线也会被采纳(包括下拉松手后的剩余行程)。
@@ -198,7 +198,7 @@ class _DeskSheetRoute<T> extends PopupRoute<T> {
   _DeskSheetRoute({
     required this.builder,
     required this.capturedThemes,
-    required this.dismissible,
+    required this.handle,
     required this.glass,
     required this.barrierColor,
     this.tall,
@@ -208,7 +208,9 @@ class _DeskSheetRoute<T> extends PopupRoute<T> {
 
   final WidgetBuilder builder;
   final CapturedThemes capturedThemes;
-  final bool dismissible;
+
+  /// The phone's sheet has a drag handle here: its height is kept as air above the title.
+  final bool handle;
   final bool glass;
 
   /// The fraction of the window a sheet of a fixed height asked for; null sizes to the content.
@@ -226,7 +228,7 @@ class _DeskSheetRoute<T> extends PopupRoute<T> {
   final Color barrierColor;
 
   @override
-  bool get barrierDismissible => dismissible;
+  bool get barrierDismissible => true;
 
   @override
   Duration get transitionDuration => AppMotion.standard;
@@ -270,7 +272,7 @@ class _DeskSheetRoute<T> extends PopupRoute<T> {
     final radius = BorderRadius.circular(AppShape.xl);
     final content = Padding(
       // Where the drag handle stood: the same air above the title.
-      padding: EdgeInsets.only(top: dismissible ? 10 : 0),
+      padding: EdgeInsets.only(top: handle ? 10 : 0),
       child: Builder(builder: builder),
     );
     final surface = glass
