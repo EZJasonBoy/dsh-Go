@@ -126,7 +126,7 @@ void main() {
     await tester.pumpAndSettle();
     Navigator.of(page, rootNavigator: true).pop();
     await tester.pump();
-    await tester.pump(LiquidPop.exit);
+    await tester.pump(LiquidPop.exit + _frame);
     await tester.pump();
     expect(find.byType(LiquidPop), findsNothing);
   });

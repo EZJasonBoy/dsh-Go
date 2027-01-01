@@ -323,7 +323,6 @@ class SettingsScreen extends ConsumerWidget {
                 icon: AppIcons.tool,
                 tint: SettingsHues.appearance,
                 spot: Spots.liveProcessCount,
-                subtitle: l10n.hubSettingsLiveProcessCountHint,
                 value: Text('${settings.liveProcessCount}'),
                 onTap: () => unawaited(_editLiveProcessCount(context, notifier, settings.liveProcessCount)),
               ),

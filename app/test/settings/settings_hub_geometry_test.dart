@@ -82,7 +82,7 @@ void main() {
 
   testWidgets('#789 reasoning visibility has its own toggle independent of folding', (tester) async {
     await showHub(tester, hiddenByHost: true);
-    expect(find.textContaining('ui.json'), findsOneWidget);
+    expect(find.textContaining('主机已隐藏思考气泡'), findsOneWidget);
     final title = find.text('隐藏行内思考');
     final tile = find.ancestor(of: title, matching: find.byType(SettingsSwitchTile));
     expect(tester.widget<SettingsSwitchTile>(tile).value, isFalse);
