@@ -52,7 +52,7 @@
   "shellUsageTermsTitle": "Open-source license and use",
   "shellUsageTermsBody": "An unofficial open-source app built on DeepSeek Harness (AGPL-3.0). Models, remote hosts and plugins have their own terms.",
   "shellUsageDisclaimerTitle": "Risks and disclaimer",
-  "shellUsageDisclaimerBody": "AI makes mistakes. Review key actions and grant only the permissions needed. Provided as is, without limiting your statutory rights.",
+  "shellUsageDisclaimerBody": "AI can make mistakes. Review key actions before running commands, editing files, or controlling your phone, and grant only needed permissions. Provided as is where permitted by law, without limiting your statutory rights.",
   "shellUsagePrivacyTitle": "Privacy notice",
   "shellUsagePrivacyBody": "Cloud models, remote hosts and third-party plugins may process your data. With features like screen reading on, that content may also go to your model.",
   "shellUsagePrivacyStats": "Anonymous stats are on by default, without chats, files or accounts. Turn them off in Settings › Privacy & Sharing.",

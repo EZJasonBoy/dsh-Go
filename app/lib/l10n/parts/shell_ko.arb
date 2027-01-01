@@ -52,7 +52,7 @@
   "shellUsageTermsTitle": "오픈소스 라이선스 및 이용",
   "shellUsageTermsBody": "DeepSeek Harness 기반의 비공식 오픈소스 앱(AGPL-3.0)이에요. 모델, 원격 호스트, 플러그인에는 각각의 약관이 적용돼요.",
   "shellUsageDisclaimerTitle": "위험 안내 및 면책 조항",
-  "shellUsageDisclaimerBody": "AI는 실수할 수 있어요. 중요한 작업은 확인하고 필요한 권한만 허용하세요. 있는 그대로 제공되며 법적 권리를 제한하지 않아요.",
+  "shellUsageDisclaimerBody": "AI도 실수할 수 있어요. 명령 실행, 파일 수정, 휴대폰 제어 전에는 주요 작업을 직접 확인하고 필요한 권한만 허용해 주세요. 관련 법률이 허용하는 범위 내에서 소프트웨어는 있는 그대로 제공되며 법적 권리를 제한하지 않아요.",
   "shellUsagePrivacyTitle": "개인정보 안내",
   "shellUsagePrivacyBody": "클라우드 모델, 원격 호스트, 서드파티 플러그인이 데이터를 처리할 수 있어요. 화면 읽기 등을 켜면 해당 내용도 모델로 전송될 수 있어요.",
   "shellUsagePrivacyStats": "익명 통계는 기본으로 켜져 있고 대화, 파일, 계정은 포함하지 않아요. '설정 › 개인정보 및 공유'에서 끌 수 있어요.",

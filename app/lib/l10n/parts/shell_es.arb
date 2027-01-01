@@ -52,7 +52,7 @@
   "shellUsageTermsTitle": "Licencia libre y uso",
   "shellUsageTermsBody": "App no oficial de código abierto basada en DeepSeek Harness (AGPL-3.0). Los modelos, hosts remotos y plugins tienen sus propios términos.",
   "shellUsageDisclaimerTitle": "Riesgos y exención de responsabilidad",
-  "shellUsageDisclaimerBody": "La IA se equivoca. Revisa las acciones clave y concede solo los permisos necesarios. Se ofrece tal cual, sin limitar tus derechos legales.",
+  "shellUsageDisclaimerBody": "La IA puede equivocarse. Revisa las acciones clave antes de ejecutar comandos, editar archivos o controlar tu teléfono y concede solo los permisos necesarios. El software se ofrece tal cual, en la medida permitida por la ley, sin limitar tus derechos legales.",
   "shellUsagePrivacyTitle": "Aviso de privacidad",
   "shellUsagePrivacyBody": "Los modelos en la nube, hosts remotos y plugins de terceros pueden procesar tus datos. Con funciones como la lectura de pantalla, ese contenido también puede enviarse al modelo.",
   "shellUsagePrivacyStats": "Las estadísticas anónimas están activadas, sin chats, archivos ni cuentas. Desactívalas en Ajustes › Privacidad y compartir.",
