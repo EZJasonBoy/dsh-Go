@@ -1839,10 +1839,10 @@ class L10nZh extends L10n {
   String get agentApiKeyGeminiHint => '在 Google AI Studio 创建的 Key';
 
   @override
-  String get agentApiKeyGeminiHelper => '在 Google AI Studio 创建；只保存在主机上，保存后不会再显示';
+  String get agentApiKeyGeminiHelper => '在 Google AI Studio 创建，只保存在主机上';
 
   @override
-  String get agentApiKeyNewChatsOnly => '换了以后，新开的对话才会用；已经开着的对话不变。';
+  String get agentApiKeyNewChatsOnly => '新开的对话生效，已打开的不变';
 
   @override
   String agentApiKeySwitched(String name) {
@@ -1860,7 +1860,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get agentApiKeyRemoveBody => '主机上保存的 Key 会一起删掉，已经开着的对话不受影响。';
+  String get agentApiKeyRemoveBody => '主机上保存的 Key 会一起删除。';
 
   @override
   String get agentApiKeyProvider => '服务';
@@ -1878,7 +1878,7 @@ class L10nZh extends L10n {
   String get agentApiKeyCustomCodexHint => '兼容 OpenAI Responses 接口的地址';
 
   @override
-  String get agentApiKeyUrlInvalid => '地址要以 https:// 开头，不能带账号、查询参数或 Key';
+  String get agentApiKeyUrlInvalid => '地址要以 https:// 开头，不能带 Key 或参数';
 
   @override
   String get agentApiKeyMissing => '填一下 API Key';
@@ -3334,7 +3334,7 @@ class L10nZh extends L10n {
   String get agentCustomTitle => '自定义 Agent';
 
   @override
-  String get agentCustomIntro => '任何支持 ACP 的命令行 agent 都能加进来，在这台主机上运行。';
+  String get agentCustomIntro => '添加支持 ACP 的命令行 Agent，在这台主机上运行。';
 
   @override
   String get agentCustomEmpty => '还没有自定义 Agent';
@@ -3358,7 +3358,7 @@ class L10nZh extends L10n {
   String get agentCustomHostMcp => '使用主机 MCP 服务';
 
   @override
-  String get agentCustomHostMcpHint => '主机可为这个 Agent 提供协作等工具。如果命令只支持 ACP，请关闭此项。';
+  String get agentCustomHostMcpHint => '提供协作等工具，只支持 ACP 的命令请关闭';
 
   @override
   String get agentCustomHostMcpOff => '已关闭主机 MCP 服务';
@@ -3387,7 +3387,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get agentCustomRemoveBody => '只是从这台主机的 Agent 列表里拿掉，不会卸载程序。';
+  String get agentCustomRemoveBody => '只从列表移除，程序还在主机上。';
 
   @override
   String agentCustomRemoveFailed(String detail) {
@@ -4455,37 +4455,37 @@ class L10nZh extends L10n {
   String get androidBackgroundProtectionTitle => '增强保活';
 
   @override
-  String get androidBackgroundProtectionAudioHint => '本机任务退到后台时播放静音音频保活，略增耗电。';
+  String get androidBackgroundProtectionAudioHint => '后台播放静音音频，略增耗电';
 
   @override
-  String get androidBackgroundProtectionLocationHint => '借粗略定位保活，略增耗电，不存也不发坐标。关闭只停定位，不撤回系统权限。';
+  String get androidBackgroundProtectionLocationHint => '借粗略定位保活，略增耗电。坐标不保存、不发送';
 
   @override
-  String get androidBackgroundProtectionNeedsLocation => '还没给位置权限。点此去系统设置 ›「权限」里打开。';
+  String get androidBackgroundProtectionNeedsLocation => '还没有位置权限，点此去打开';
 
   @override
-  String get androidBackgroundProtectionNeedsAlways => '后台定位还没生效。点此去系统设置 ›「权限」将位置改为「始终允许」。';
+  String get androidBackgroundProtectionNeedsAlways => '要把位置权限改为「始终允许」，点此去设置';
 
   @override
-  String get backgroundProtectionDescription => '默认关闭。仅在本机跑任务且切到后台时生效，但系统仍可能强行暂停。';
+  String get backgroundProtectionDescription => '本机任务切到后台时保活，系统仍可能暂停。';
 
   @override
   String get backgroundProtectionAudio => '静音音频保护';
 
   @override
-  String get backgroundProtectionAudioHint => '任务期间后台播静音保活，会增加耗电；不影响录音、通话和朗读。';
+  String get backgroundProtectionAudioHint => '后台播放静音音频，会增加耗电';
 
   @override
   String get backgroundProtectionLocation => '后台定位保护';
 
   @override
-  String get backgroundProtectionLocationHint => '需「始终允许」位置权限，会增加耗电并涉及位置隐私，但绝不保存坐标。';
+  String get backgroundProtectionLocationHint => '需要「始终允许」位置权限，会增加耗电。坐标不保存';
 
   @override
   String get backgroundProtectionTask => '连续任务保护';
 
   @override
-  String get backgroundProtectionTaskHint => '仅在本机任务期间申请系统长时任务，能否生效视版本和系统许可而定。';
+  String get backgroundProtectionTaskHint => '向系统申请长时任务，能否生效由系统决定';
 
   @override
   String get backgroundProtectionStatus => '当前状态';
@@ -4494,7 +4494,7 @@ class L10nZh extends L10n {
   String get backgroundProtectionOff => '未开启增强保护';
 
   @override
-  String get backgroundProtectionReady => '已开启，待命中（有本机任务切后台时自动启动）。';
+  String get backgroundProtectionReady => '已开启，有任务切到后台时启动';
 
   @override
   String get backgroundProtectionAudioActive => '静音音频保护正在运行';
@@ -4509,19 +4509,19 @@ class L10nZh extends L10n {
   String get backgroundProtectionTaskActive => '系统连续任务保护正在运行';
 
   @override
-  String get backgroundProtectionLocationRestricted => '系统限制了定位权限，无法开启。长任务建议留前台或用远程主机。';
+  String get backgroundProtectionLocationRestricted => '系统限制了定位，开不了。长任务请留在前台，或用远程主机。';
 
   @override
-  String get backgroundProtectionNeedsAlways => '定位保护还没生效。点此去系统设置将位置改为「始终允许」。';
+  String get backgroundProtectionNeedsAlways => '要把位置权限改为「始终允许」，点此去设置';
 
   @override
   String get backgroundProtectionLocationServicesOff => '系统定位开关没开，点此去检查。';
 
   @override
-  String get backgroundProtectionTaskUnavailable => '当前版本不支持系统连续任务。长任务建议留前台或用远程主机。';
+  String get backgroundProtectionTaskUnavailable => '这个系统版本不支持。长任务请留在前台，或用远程主机。';
 
   @override
-  String get backgroundProtectionUnavailable => '保活暂不可用，回 App 再试；长任务建议留前台或用远程主机。';
+  String get backgroundProtectionUnavailable => '暂时用不了，重新打开 App 再试。';
 
   @override
   String get backgroundProtectionCleanup => '上次后台保护正在收尾，稍等片刻。';
@@ -4533,10 +4533,10 @@ class L10nZh extends L10n {
   String get remoteBackgroundProtectionTitle => '远程连接保活';
 
   @override
-  String get remoteBackgroundAudioHint => '切后台时播静音保活，略增耗电；系统仍可能暂停连接。';
+  String get remoteBackgroundAudioHint => '后台播放静音音频保持连接，略增耗电';
 
   @override
-  String get remoteBackgroundLocationHint => '仅用粗略定位保活，需后台授权，略增耗电；不存也不发坐标。';
+  String get remoteBackgroundLocationHint => '用粗略定位保持连接，略增耗电。坐标不保存、不发送';
 
   @override
   String get remoteBackgroundLocationPermission => '请先给后台位置权限再开启。';
@@ -6262,9 +6262,6 @@ class L10nZh extends L10n {
   String get catalogSchedulesSummary => '定时与周期任务';
 
   @override
-  String get catalogAgentModelsSection => 'Agent 与模型';
-
-  @override
   String get catalogPermission => '权限';
 
   @override
@@ -6274,49 +6271,16 @@ class L10nZh extends L10n {
   String get catalogAgentPresets => 'Agent 预设';
 
   @override
-  String get catalogAgentPresetsSummary => '新对话的工作方式';
-
-  @override
   String get catalogModels => '模型';
 
   @override
   String get catalogModelsSummary => '订阅与自定义渠道';
 
   @override
-  String get catalogSubagentSettings => '子代理设置';
-
-  @override
-  String get catalogSubagentSettingsSummary => '层数、并行与模型';
-
-  @override
-  String get catalogAgentLoop => 'Agent 循环';
-
-  @override
-  String get catalogAgentLoopSummary => '工具并行上限';
-
-  @override
-  String get catalogShellSettings => '命令执行';
-
-  @override
-  String get catalogShellSettingsSummary => '超时与输出上限';
-
-  @override
-  String get catalogWebSearch => '联网搜索';
-
-  @override
-  String get catalogWebSearchSummary => '搜索服务与预算';
-
-  @override
   String get catalogPlugins => '插件';
 
   @override
   String get catalogPluginsSummary => '已安装与插件市场';
-
-  @override
-  String get catalogPluginInventory => '插件清单';
-
-  @override
-  String get catalogPluginInventorySummary => '已加载的全部插件';
 
   @override
   String get catalogCordisSummary => '插件创建的动态面板';
@@ -6364,37 +6328,16 @@ class L10nZh extends L10n {
   String get catalogShareProfileSummary => '插件、设置与技能';
 
   @override
-  String get catalogHostsSettingsSection => '主机与设置';
-
-  @override
   String get catalogSearch => '搜索对话';
 
   @override
   String get catalogSearchSummary => '按标题和正文查找';
 
   @override
-  String get catalogNotifications => '通知';
-
-  @override
-  String get catalogNotificationsSummary => '完成与待确认提醒';
-
-  @override
   String get catalogWorkspaces => '工作区';
 
   @override
   String get catalogWorkspacesSummary => '添加与切换目录';
-
-  @override
-  String get catalogGeneral => '通用设置';
-
-  @override
-  String get catalogGeneralSummary => '显示、发送与日志上传';
-
-  @override
-  String get catalogAccount => '账号与余额';
-
-  @override
-  String get catalogAccountSummary => '登录、余额与充值';
 
   @override
   String get catalogRemoteSummary => '连接电脑或服务器';
@@ -6404,18 +6347,6 @@ class L10nZh extends L10n {
 
   @override
   String get catalogPhoneControlSummary => '看屏幕、帮你点按';
-
-  @override
-  String get catalogEngine => '本机引擎';
-
-  @override
-  String get catalogEngineSummary => '本机引擎状态与日志';
-
-  @override
-  String get catalogDiagnostics => '诊断';
-
-  @override
-  String get catalogDiagnosticsSummary => '导出诊断包';
 
   @override
   String get catalogWebSummary => 'DSH 官方界面';
@@ -12543,13 +12474,13 @@ class L10nZh extends L10n {
   String get desktopNextIntro => '在 DSH NEXT 设置中开启浏览器访问，复制本机登录链接，点下方粘贴按钮填入地址和令牌。无需开启局域网访问。';
 
   @override
-  String get macAutoStartHint => '登录时自动启动，不弹出窗口，保持本机主机随时在线';
+  String get macAutoStartHint => '登录时在后台启动';
 
   @override
   String get macCloseToMenuBar => '关闭窗口后继续运行';
 
   @override
-  String get macCloseToMenuBarHint => '主机留在后台，点程序坞或菜单栏图标重新打开；关闭此项后，关窗会直接退出';
+  String get macCloseToMenuBarHint => '关窗后留在菜单栏，关闭此项则直接退出';
 
   @override
   String get macMenuAbout => '关于 DSH Go';
@@ -15526,13 +15457,13 @@ class L10nZh extends L10n {
   String get feelHaptics => '触感反馈';
 
   @override
-  String get feelHapticsHint => '点按和切换时轻震；完成、等你确认、提问、出错各有自己的节奏';
+  String get feelHapticsHint => '点按、切换和回复完成时轻震';
 
   @override
   String get feelTouchStrength => '点击触感强度';
 
   @override
-  String get feelTouchStrengthHint => '再次点按已选档位可试震。实际强度取决于设备。';
+  String get feelTouchStrengthHint => '再点一次当前档位可试震';
 
   @override
   String get feelTouchLight => '轻';
@@ -15556,19 +15487,19 @@ class L10nZh extends L10n {
   String get feelStreamHaptics => '回复输出时轻震';
 
   @override
-  String get feelStreamHapticsHint => '回复出来时跟着轻震：文字很轻，新段落稍重，代码更脆，工具开始和返回各一下';
+  String get feelStreamHapticsHint => '回复出来时跟着轻震';
 
   @override
-  String get feelStreamHapticsCoarse => '此设备上的连续轻震可能变成持续振动，默认关闭。可手动开启试用。';
+  String get feelStreamHapticsCoarse => '这台设备可能会一直震，默认关闭';
 
   @override
   String get feelSounds => '界面音效';
 
   @override
-  String get feelSoundsHint => '发送、回复完成或停下、等你确认、提问、出错、拨开关、长按、语音开关和切换模式时的提示音；跟随媒体音量，在 App 里按音量键就能调，手机静音或振动时不响';
+  String get feelSoundsHint => '发送、完成、提问和出错时的提示音。跟随媒体音量，静音时不响。';
 
   @override
-  String get feelSoundsHintIos => '发送、回复完成或停下、等你确认、提问、出错、拨开关、长按、语音开关和切换模式时的提示音；跟随铃声音量，静音模式下不响';
+  String get feelSoundsHintIos => '发送、完成、提问和出错时的提示音。跟随铃声音量，静音时不响。';
 
   @override
   String get feelLaunchSound => '启动音';
@@ -15598,7 +15529,7 @@ class L10nZh extends L10n {
   String get fileUploadToHost => '传文件到电脑';
 
   @override
-  String get fileUploadToHostHint => '原文件不压缩，放进这个对话在电脑上的工作区根目录';
+  String get fileUploadToHostHint => '原文件放进对话的工作区';
 
   @override
   String fileUploadProgress(int done, int total, String name) {
@@ -17059,7 +16990,7 @@ class L10nZh extends L10n {
   String get hostDetailsConnectionType => '连接方式';
 
   @override
-  String get hostDetailsSshNetworkHint => '通过 SSH 隧道连接。此连接不提供 LAN / P2P 路径检测或延迟测量。';
+  String get hostDetailsSshNetworkHint => 'SSH 隧道连接，不测延迟';
 
   @override
   String get hubSessionDetails => '对话详情';
@@ -17113,7 +17044,7 @@ class L10nZh extends L10n {
   String get hubSessionChanges => '对话改动';
 
   @override
-  String get hubSessionChangesNote => '只统计已加载的记录里，用写入和编辑工具做的改动';
+  String get hubSessionChangesNote => '已加载记录里，写入和编辑工具的改动';
 
   @override
   String get hubSessionNoGoal => '还没有目标或待办';
@@ -17191,7 +17122,7 @@ class L10nZh extends L10n {
   String get hubSettingsStorageAllow => '允许读写';
 
   @override
-  String get hubSettingsStorageDenied => '没有拿到存储权限。到系统设置里给 DSH Go 开启「所有文件访问」后再试';
+  String get hubSettingsStorageDenied => '没有存储权限。到系统设置里打开「所有文件访问」';
 
   @override
   String get hubSettingsRestartRequired => '重启引擎后生效';
@@ -17206,7 +17137,7 @@ class L10nZh extends L10n {
   String get hubComposerShortcut => '输入框右侧按钮';
 
   @override
-  String get hubComposerShortcutHint => '为这台主机选择上下文用量、ui.json 快捷动作或插件按钮。';
+  String get hubComposerShortcutHint => '上下文用量、快捷动作或插件按钮';
 
   @override
   String get hubComposerShortcutNone => '不显示';
@@ -17221,13 +17152,10 @@ class L10nZh extends L10n {
   String get hubRecentPluginCapsules => '最近用过的插件胶囊靠前';
 
   @override
-  String get hubRecentPluginCapsulesHint => '长按可拖动排序。开启后，点过的插件按钮会移到最前，顺序按主机保存。';
+  String get hubRecentPluginCapsulesHint => '点过的排最前，也可长按拖动';
 
   @override
   String get hubSettingsChat => '对话';
-
-  @override
-  String get hubSettingsAutoCommands => '自动执行命令';
 
   @override
   String get hubSettingsPhoneFiles => '访问手机文件';
@@ -17243,9 +17171,6 @@ class L10nZh extends L10n {
 
   @override
   String get hubSettingsPhoneControl => '手机操控';
-
-  @override
-  String get hubSettingsPhoneControlHint => '看屏幕、帮你点按';
 
   @override
   String get hubSettingsPreferences => '个人偏好';
@@ -17272,22 +17197,13 @@ class L10nZh extends L10n {
   String get hubSettingsExpandProcessDetails => '自动展开思考和工具详情';
 
   @override
-  String get hubSettingsExpandProcessDetailsHint => '原生对话中显示思考全文与工具文本，可手动收起。';
+  String get hubSettingsExpandProcessDetailsHint => '默认展开思考和工具全文';
 
   @override
   String get hubSettingsCollapseSteps => '完成后收起过程';
 
   @override
-  String get hubSettingsCollapseStepsHint => '思考与工具调用收成一行';
-
-  @override
-  String get hubSettingsWebPhoneLayout => '网页版手机布局';
-
-  @override
   String get hubSettingsWebPhoneLayoutHint => '为手机屏幕重排网页版';
-
-  @override
-  String get hubSettingsEngineExtensions => '引擎与扩展';
 
   @override
   String get hubSettingsEngine => '本机引擎';
@@ -17296,16 +17212,10 @@ class L10nZh extends L10n {
   String get hubSettingsProviders => '模型';
 
   @override
-  String get hubSettingsEngineSettings => '引擎参数';
-
-  @override
   String get hubSettingsShareConfig => '分享配置';
 
   @override
   String get hubSettingsAllFeatures => '全部功能';
-
-  @override
-  String get hubSettingsAbout => '关于';
 
   @override
   String get hubSettingsCommunity => '社区';
@@ -17558,19 +17468,19 @@ class L10nZh extends L10n {
   String get hubRecentsPreview => '在最近任务中隐藏预览';
 
   @override
-  String get hubRecentsPreviewHint => '切换应用时隐藏本应用的缩略图，仍可在应用内正常截图。';
+  String get hubRecentsPreviewHint => '切换应用时不显示本应用画面';
 
   @override
   String get hubBackupTitle => '备份与恢复应用设置';
 
   @override
-  String get hubBackupInfo => '导出主题模式、对话字号、助手头像大小、回复样式和输入显示偏好。文件不含聊天记录、密钥或密码。';
+  String get hubBackupInfo => '包含主题、字号和对话偏好，不含聊天记录和密钥';
 
   @override
   String get hubBackupSsh => '导出时附带 SSH 主机地址';
 
   @override
-  String get hubBackupSshHint => '主机名、地址和用户名将以明文保存。不会导出信任记录或启动命令。';
+  String get hubBackupSshHint => '地址和用户名以明文保存';
 
   @override
   String get hubBackupSave => '导出文件';
@@ -17582,13 +17492,16 @@ class L10nZh extends L10n {
   String get hubBackupRestore => '恢复设置';
 
   @override
-  String get hubBackupConfirm => '将用备份中的主题模式、字号、头像大小和对话偏好替换当前设置。';
+  String get hubBackupRestoreTitle => '用备份替换当前设置？';
 
   @override
-  String get hubBackupHosts => '下列地址只会添加一次，不会覆盖已有主机。连接新主机时需要重新验证。';
+  String get hubBackupConfirm => '主题、字号和对话偏好会被替换。';
 
   @override
-  String get hubBackupInvalid => '请选择有效的 DSH Go 应用设置备份文件。';
+  String get hubBackupHosts => '还会添加这些主机，已有的不变：';
+
+  @override
+  String get hubBackupInvalid => '这不是 DSH Go 的设置备份，换一个文件';
 
   @override
   String get hubBackupFailed => '未能完整恢复设置，请重试。';
@@ -17642,7 +17555,7 @@ class L10nZh extends L10n {
   String get hubAboutProjectLicense => '项目许可与素材';
 
   @override
-  String get hubAboutProjectLicenseHint => '主体代码采用 AGPL-3.0，SDK 和示例采用 MIT。品牌与素材另有说明。';
+  String get hubAboutProjectLicenseHint => '主体代码 AGPL-3.0，SDK 和示例 MIT';
 
   @override
   String get hubAboutAuthor => 'DSH Go 原作者';
@@ -17683,9 +17596,6 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get hubValueNoHosts => '未添加';
-
-  @override
   String hubValuePlugins(int count) {
     return '$count 个';
   }
@@ -17700,7 +17610,7 @@ class L10nZh extends L10n {
   String get hubAssistantStyle => '助手回复样式';
 
   @override
-  String get hubAssistantStyleHint => '仅调整默认主题的助手正文。主题包沿用自己的样式。';
+  String get hubAssistantStyleHint => '用于默认主题';
 
   @override
   String get hubAssistantPlain => '无框';
@@ -17724,19 +17634,19 @@ class L10nZh extends L10n {
   String get hubStartNewChat => '启动时打开新对话';
 
   @override
-  String get hubStartNewChatHint => '仅影响原生 DSH 对话。已有对话和草稿会保留。';
+  String get hubStartNewChatHint => '每次打开都从新对话开始';
 
   @override
   String get hubQueueDuringTurn => '生成中默认排队发送';
 
   @override
-  String get hubQueueDuringTurnHint => '在 DSH 对话中，等本轮结束再发。关闭时默认插话。长按发送键可临时切换。';
+  String get hubQueueDuringTurnHint => '等本轮结束再发，长按发送键可临时切换';
 
   @override
   String get hubHardwareEnterSends => '外接键盘按 Enter 发送';
 
   @override
-  String get hubHardwareEnterSendsHint => '开启后，Shift+Enter 换行。屏幕键盘仍换行；Ctrl/⌘+Enter 始终可发送。';
+  String get hubHardwareEnterSendsHint => '实体键盘用，Shift+Enter 换行';
 
   @override
   String get hubQuickPanel => '左滑快捷入口';
@@ -17745,7 +17655,7 @@ class L10nZh extends L10n {
   String get hubQuickPanelSwipe => '左滑打开';
 
   @override
-  String get hubQuickPanelSwipeHint => '在对话里从右向左滑。代码块、表格这些能横向滚动的内容不受影响。';
+  String get hubQuickPanelSwipeHint => '在对话里从右向左滑打开';
 
   @override
   String get hubQuickPanelItems => '显示的入口';
@@ -17763,7 +17673,7 @@ class L10nZh extends L10n {
   String get hubDrawerSmallGroupIcons => '小号分组图标';
 
   @override
-  String get hubDrawerSmallGroupIconsHint => '缩小置顶、文件夹和项目旁的图标，保留原有字号和点击区域。';
+  String get hubDrawerSmallGroupIconsHint => '缩小置顶、文件夹和项目旁的图标';
 
   @override
   String easterEggKnockHint(int remaining) {
@@ -17782,7 +17692,7 @@ class L10nZh extends L10n {
   String get easterEggTicketTitle => '你敲开了烟囱底下的暗门';
 
   @override
-  String get easterEggTicketBody => '谢谢你一路点到这里。DSH Go 是一条在手机里自己游起来的小飞鱼，愿它陪你把奇思妙想都变成现实。';
+  String get easterEggTicketBody => '谢谢你一路点到这里。愿这条小飞鱼陪你把奇思妙想变成现实。';
 
   @override
   String get easterEggTicketFirstEcho => '相逢日';
@@ -17842,7 +17752,7 @@ class L10nZh extends L10n {
   String get easterEggBadgeVoyagerDesc => '造访过 chimneys.ai 海岸，或连接过远方主机';
 
   @override
-  String get easterEggBadgeVoyagerHint => '线索：点开上方 chimneys.ai 逛逛，或连接一台远程主机';
+  String get easterEggBadgeVoyagerHint => '线索：逛逛 chimneys.ai，或连接一台远程主机';
 
   @override
   String get easterEggBadgeWorkshopTitle => '工坊创作者';
@@ -17851,7 +17761,7 @@ class L10nZh extends L10n {
   String get easterEggBadgeWorkshopDesc => '你的创意工坊作品已上架，分享给更多船长了';
 
   @override
-  String get easterEggBadgeWorkshopHint => '线索：在「创意工坊」投稿并通过审核，点亮创作者印记';
+  String get easterEggBadgeWorkshopHint => '线索：在创意工坊发布一件作品';
 
   @override
   String get stargazerBadgeTitle => '星海同行者';
@@ -17862,94 +17772,32 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get stargazerBadgeHint => '线索：在关于页点亮并核验一颗 GitHub Star，铸造专属鎏金铭牌';
-
-  @override
-  String get stargazerInviteEyebrow => 'STARGAZER · 纪念星章';
-
-  @override
-  String get stargazerInviteTitle => '星海同行者 · 像素铭牌';
-
-  @override
-  String get stargazerInviteBody => '点亮 GitHub Star，嵌入金星并镌刻背面钢印';
-
-  @override
-  String get stargazerInviteAction => '视检 / 点亮';
-
-  @override
-  String get stargazerPlaqueEyebrow => 'STARGAZER TAG';
-
-  @override
-  String get stargazerPlaqueTitle => '轻触进入 3D 视检';
-
-  @override
-  String get stargazerTiltHint => '拖拽可 360° 旋转视检 · 轻点按钮翻转正反面';
-
-  @override
-  String get stargazerSheetTitle => '铭牌视检';
-
-  @override
-  String get stargazerInspectFront => '正面浮雕';
-
-  @override
-  String get stargazerInspectBack => '背面钢印';
-
-  @override
-  String get stargazerInspectZoom => '放大微距';
-
-  @override
-  String get stargazerSheetLead => '每一颗 Star 都是让这条小飞鱼游向更远海域的灯塔。通过 GitHub 零权限只读核验后，这枚珐琅鎏金星章将永久镌刻你的名字。';
+  String get stargazerBadgeHint => '线索：到关于页点亮一颗 GitHub Star';
 
   @override
   String get stargazerSignInTitle => '连接 GitHub 核验 Star';
 
   @override
-  String get stargazerSignInLead => '仅读取公开资料与公开点星状态（零代码与写权限）。';
-
-  @override
-  String stargazerVerifySignedIn(String login) {
-    return '一键核验 @$login 并铸造星章';
-  }
-
-  @override
-  String get stargazerConnectAndVerify => '连接 GitHub 核验点亮';
-
-  @override
-  String get stargazerOpenRepo => '去 GitHub 仓库点颗 Star';
+  String get stargazerSignInLead => '只读取公开资料和 Star 状态';
 
   @override
   String stargazerChecking(String login) {
-    return '正在向星海航标核验 @$login 的点星记录…';
+    return '正在核验 @$login 的 Star…';
   }
 
   @override
   String stargazerNotYetStarred(String login) {
-    return '已连接 @$login，不过还没在仓库看到你的星星。点下方去仓库点一下 Star，回来点「再验一次」即可立即铸造！';
+    return '@$login 还没点 Star。点完回来再验一次。';
   }
 
   @override
   String get stargazerVerifyAgain => '点好啦，再验一次';
 
   @override
-  String get stargazerNetworkError => '暂时没连上 GitHub 接口，请稍后再试一次。';
+  String get stargazerNetworkError => '没连上 GitHub，稍后再试';
 
   @override
-  String get stargazerUnconfigured => '当前构建未配置 GitHub 设备流客户端，请在发行版中核验。';
-
-  @override
-  String get stargazerForgedTitle => '鎏金星章已为你铸就';
-
-  @override
-  String get stargazerForgedBody => '这枚星章已常驻在关于页与深海藏品匣中；下次去伙伴小屋看看，她也有一句悄悄话想对你说。';
-
-  @override
-  String get stargazerEngravedAccount => '镌刻署名';
-
-  @override
-  String get stargazerEngravedDate => '点星纪年';
-
-  @override
-  String get stargazerSwitchAccount => '切换 GitHub 账号';
+  String get stargazerUnconfigured => '这个版本不能核验，请用正式发行版';
 
   @override
   String get whaleIslandTitle => '鲸屿 · 3D 盒庭';
@@ -17974,10 +17822,10 @@ class L10nZh extends L10n {
   String get whaleIslandVerifyNowConnect => '已点过 Star？连接 GitHub 立即领取';
 
   @override
-  String get whaleIslandReturnGuideSignedIn => '点完 Star 切回应用，将自动为你核验并刻上专属编号';
+  String get whaleIslandReturnGuideSignedIn => '点完 Star 切回来，会自动核验';
 
   @override
-  String get whaleIslandReturnGuideSignIn => '点完 Star 回来后，一步连接 GitHub 即可领取全球唯一编号';
+  String get whaleIslandReturnGuideSignIn => '点完 Star 回来，连接 GitHub 就能领取';
 
   @override
   String whaleIslandDaysTogether(int days) {
@@ -18009,10 +17857,10 @@ class L10nZh extends L10n {
   String get whaleIslandSyncingNumber => '正在领取全球鲸屿编号…';
 
   @override
-  String get whaleIslandClaimSyncError => 'Star 已核验成功！鲸屿发号服务暂时未连上，可随时轻点「同步鲸屿编号」补领全球顺号。';
+  String get whaleIslandClaimSyncError => 'Star 已核验，编号还没领到。稍后点「同步鲸屿编号」。';
 
   @override
-  String get whaleIslandClaimUnauthorized => 'GitHub 登录态已失效，请重新连接后同步鲸屿编号。';
+  String get whaleIslandClaimUnauthorized => 'GitHub 登录已过期，重新连接后再同步';
 
   @override
   String get whaleIslandStageLoading => '正在点亮 3D 鲸屿暖灯…';
@@ -18021,10 +17869,10 @@ class L10nZh extends L10n {
   String get whaleIslandStaticPreview => '此版本不支持 3D 鲸屿，已显示静态预览。';
 
   @override
-  String get whaleIslandStageWebView => '当前 WebView 缺少 3D 鲸屿需要的功能。请更新系统 WebView 或操作系统。';
+  String get whaleIslandStageWebView => '系统 WebView 太旧，更新后才能看 3D 鲸屿';
 
   @override
-  String get whaleIslandStageWebGl => '当前 WebView 不支持 WebGL 2，无法显示 3D 鲸屿。';
+  String get whaleIslandStageWebGl => '这台设备不支持 WebGL 2，看不了 3D 鲸屿';
 
   @override
   String get whaleIslandStageTimeout => '加载 3D 鲸屿超时，请重试。';
@@ -18123,19 +17971,19 @@ class L10nZh extends L10n {
   String get hubSessionTurnNotFound => '没有找到这一轮的提问';
 
   @override
-  String get themeFontBudget => '字体和图片合计最多 32 MiB。同一份字体用于多处只计一次。';
+  String get themeFontBudget => '字体和图片合计最多 32 MiB';
 
   @override
   String get hubStopOnTaskRemoval => '划掉任务时停止本机引擎';
 
   @override
-  String get hubStopOnTaskRemovalHint => '从最近任务中划掉 DSH Go 会中断本机任务。切换应用或锁屏不受影响。';
+  String get hubStopOnTaskRemovalHint => '从最近任务划掉 App 时，中断本机任务';
 
   @override
   String get hubRecentsTask => '从最近任务中隐藏';
 
   @override
-  String get hubRecentsTaskHint => '隐藏整张任务卡，仍可从桌面图标或通知打开。不会关闭常驻通知，也不能阻止系统结束应用。';
+  String get hubRecentsTaskHint => '最近任务里不显示，从桌面或通知打开';
 
   @override
   String get hubDetailPanelStart => '右侧对话详情';
@@ -18150,16 +17998,16 @@ class L10nZh extends L10n {
   String get hubSettingsLiveProcessCount => '生成中保留条数';
 
   @override
-  String get hubSettingsLiveProcessCountHint => '保留最近完成的步骤，较早的收进一行。填 0 只显示进行中的步骤和回答。';
+  String get hubSettingsLiveProcessCountHint => '较早的步骤收成一行，0 为只看进行中';
 
   @override
   String get hubSettingsHideInlineThinking => '隐藏行内思考';
 
   @override
-  String get hubSettingsHideInlineThinkingHint => '隐藏对话里的思考气泡，保留正文、工具步骤和审批。';
+  String get hubSettingsHideInlineThinkingHint => '只留正文、工具步骤和审批';
 
   @override
-  String get hubSettingsThinkingHiddenByHost => '主机的 ui.json 已隐藏思考气泡。此开关保存本机偏好。';
+  String get hubSettingsThinkingHiddenByHost => '主机已隐藏思考气泡，这里改了也不会显示';
 
   @override
   String get hubSessionSearchLoaded => '查找已加载的消息';
@@ -18171,13 +18019,13 @@ class L10nZh extends L10n {
   String get hubCompactColumns => '小屏并排布局';
 
   @override
-  String get hubCompactColumnsHint => '折叠屏展开或使用小平板时，空间够就常驻对话列表。打开右侧详情时，列表可能收成一列图标。';
+  String get hubCompactColumnsHint => '空间够时，对话列表常驻左侧';
 
   @override
   String get hubMobileWebEnterSends => '手机网页界面按回车发送';
 
   @override
-  String get hubMobileWebEnterSendsHint => '适用于新版内置 DSH 网页界面。关闭时回车换行，开启后仍可用 Shift+Enter 换行。';
+  String get hubMobileWebEnterSendsHint => '开启后用 Shift+Enter 换行';
 
   @override
   String get hubHideReplyFork => '将“分叉”收进更多菜单';
@@ -19202,7 +19050,7 @@ class L10nZh extends L10n {
   String get localEnvUninstallTitle => '卸载运行环境？';
 
   @override
-  String get localEnvUninstallBody => '本机的对话、工作区、插件、设置、界面配置和技能会一并删除。';
+  String get localEnvUninstallBody => '本机的对话、工作区、插件、设置和技能都会删除，无法恢复。';
 
   @override
   String get localEnvUninstallConfirm => '卸载';
@@ -19220,13 +19068,13 @@ class L10nZh extends L10n {
   String get localEnvSignInInstallFirst => '安装后即可登录';
 
   @override
-  String get engineStartReopensApp => '引擎每次打开 App 只能启动一次，再启动会重新打开 App。';
+  String get engineStartReopensApp => '再次启动引擎需要重新打开 App。';
 
   @override
-  String get engineLifecycleRetry => '前后台状态尚未同步，本机任务可能仍在暂停或运行；正在重试。';
+  String get engineLifecycleRetry => '正在确认本机任务的状态…';
 
   @override
-  String get engineReopenFailed => '引擎要重新打开 App 才能再启动，请手动重开一次。';
+  String get engineReopenFailed => '请关掉 App 再打开，引擎才能启动';
 
   @override
   String get engineCapShell => '命令行';
@@ -20058,11 +19906,6 @@ class L10nZh extends L10n {
   String get mediaGenerating => '生成中';
 
   @override
-  String mediaGeneratingProgress(String progress) {
-    return '生成中 · $progress';
-  }
-
-  @override
   String get mediaCancelled => '已取消';
 
   @override
@@ -20269,7 +20112,7 @@ class L10nZh extends L10n {
   String get mediaUnavailableTitle => '生成模式不可用';
 
   @override
-  String get mediaUnavailableBody => '这台主机的图像与视频插件版本不兼容。仍可直接在对话里描述想要的画面。';
+  String get mediaUnavailableBody => '主机的图像与视频插件版本不兼容。可以直接在对话里描述画面。';
 
   @override
   String get mediaUnavailableAction => '管理插件';
@@ -20287,7 +20130,7 @@ class L10nZh extends L10n {
   String get mediaSettingsLegacyDefault => '旧版通用默认';
 
   @override
-  String get mediaSettingsLegacyDefaultHint => '0.2.x 的设置；图片和视频没有单独默认时使用';
+  String get mediaSettingsLegacyDefaultHint => '图片或视频没单独设置时使用';
 
   @override
   String get mediaSettingsLegacyDefaultStale => '指向的服务已不可用；清除它可避免生成时报错';
@@ -20299,10 +20142,10 @@ class L10nZh extends L10n {
   String get mediaSettingsDefaultModel => '默认模型';
 
   @override
-  String get mediaSettingsDefaultFooterLegacy => '旧版插件只有一个默认模型；更新插件后可以分别设置图片和视频。';
+  String get mediaSettingsDefaultFooterLegacy => '更新插件后，图片和视频可以分开设置。';
 
   @override
-  String get mediaSettingsDefaultsFooter => '图片和视频分别选择默认模型；留空自动使用第一个可用的。';
+  String get mediaSettingsDefaultsFooter => '留空时用第一个可用的模型';
 
   @override
   String get mediaSettingsNoVideoModels => '这台主机的目录里还没有视频模型';
@@ -20314,7 +20157,7 @@ class L10nZh extends L10n {
   String get mediaSettingsAddService => '添加服务';
 
   @override
-  String get mediaSettingsAddServiceHint => '从服务商预设开始，地址、协议和模型都会自动带好';
+  String get mediaSettingsAddServiceHint => '选服务商，地址和模型自动填好';
 
   @override
   String mediaSettingsServiceLimit(int count) {
@@ -20322,7 +20165,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get mediaSettingsNoServices => '还没有服务。添加一个服务商就能开始生成图片或视频。';
+  String get mediaSettingsNoServices => '添加一个服务商，就能生成图片和视频';
 
   @override
   String get mediaSettingsNoModels => '未选模型';
@@ -20331,13 +20174,13 @@ class L10nZh extends L10n {
   String get mediaSettingsKeyMissing => '未配置 API Key';
 
   @override
-  String get mediaSettingsCatalogMissing => '这个主机的插件没有提供模型目录；已有服务仍可编辑，但暂时不能新增服务或选择默认模型。';
+  String get mediaSettingsCatalogMissing => '主机的插件没有模型目录，暂时只能编辑已有服务。';
 
   @override
-  String get mediaSettingsCatalogBroken => '模型目录读不了（可能版本不兼容）；已有服务仍可编辑，但暂时不能新增服务或选择默认模型。';
+  String get mediaSettingsCatalogBroken => '模型目录读不了，暂时只能编辑已有服务。更新插件试试。';
 
   @override
-  String get mediaSettingsCatalogEmpty => '模型目录里还没有模型；已有服务仍可编辑，但暂时不能新增服务或选择默认模型。';
+  String get mediaSettingsCatalogEmpty => '模型目录是空的，暂时只能编辑已有服务。';
 
   @override
   String get mediaSettingsNoPresets => '目录里还没有可添加的服务。';
@@ -20346,7 +20189,7 @@ class L10nZh extends L10n {
   String get mediaSettingsLimits => '请求上限';
 
   @override
-  String get mediaSettingsLimitsHint => '限制单次请求的图片张数和字节数；默认是插件硬上限';
+  String get mediaSettingsLimitsHint => '单次请求的张数和大小上限';
 
   @override
   String get mediaSettingsMaxImages => '单次图片张数';
@@ -20385,7 +20228,7 @@ class L10nZh extends L10n {
   String get mediaSettingsReuseKey => '复用密钥';
 
   @override
-  String get mediaSettingsReuseKeyHint => '同一服务商的图片和视频共用一个 API Key，不用再填一次。';
+  String get mediaSettingsReuseKeyHint => '同一服务商的图片和视频共用 Key';
 
   @override
   String get mediaSettingsReuseKeyNone => '同一服务商还没有其它服务。';
@@ -20412,9 +20255,6 @@ class L10nZh extends L10n {
   String get mediaSettingsBaseUrl => 'API 根地址';
 
   @override
-  String get mediaSettingsBaseUrlInvalid => '地址要以 https:// 开头';
-
-  @override
   String get mediaSettingsProvider => '服务商标识';
 
   @override
@@ -20436,7 +20276,7 @@ class L10nZh extends L10n {
   String get mediaSettingsServiceGone => '这个服务已经不在了';
 
   @override
-  String get mediaSettingsServiceGoneBody => '它可能已在别处被删掉。返回上一页可以重新添加。';
+  String get mediaSettingsServiceGoneBody => '可能在别处删掉了，返回可重新添加';
 
   @override
   String get mediaSettingsDelete => '删除服务';
@@ -20447,7 +20287,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get mediaSettingsDeleteBody => '只会从这台主机的设置里删掉这个服务，API Key 会保留；指向它的默认模型会一并清空。';
+  String get mediaSettingsDeleteBody => '用它的默认模型会清空，API Key 保留在主机上。';
 
   @override
   String get mediaSettingsNoImageModels => '目录里还没有图像模型';
@@ -20535,10 +20375,10 @@ class L10nZh extends L10n {
   String get mediaVideoLoading => '正在加载视频…';
 
   @override
-  String get mediaVideoCannotPlay => '无法在 App 内播放此视频，请重试或使用其他应用打开。';
+  String get mediaVideoCannotPlay => '播放不了这个视频。重试，或用其他应用打开。';
 
   @override
-  String get mediaVideoUnsupported => '此版本暂不支持在 App 内播放视频，可保存到相册或在其他应用中打开。';
+  String get mediaVideoUnsupported => '这里还不能播放视频。可以保存到相册，或用其他应用打开。';
 
   @override
   String get mediaVideoPlay => '播放';
@@ -20653,9 +20493,6 @@ class L10nZh extends L10n {
   String get plugslotsQuickPanelSection => '插件快捷入口';
 
   @override
-  String get plugslotsDrawerShortcuts => '插件快捷方式';
-
-  @override
   String get plugslotsTerminalToolbar => '插件命令';
 
   @override
@@ -20674,9 +20511,6 @@ class L10nZh extends L10n {
 
   @override
   String get plugslotsDiffActions => '插件差异操作';
-
-  @override
-  String get plugslotsArtifactsActions => '插件产物操作';
 
   @override
   String plugslotsWantsDiff(String plugin) {
@@ -20707,9 +20541,6 @@ class L10nZh extends L10n {
   String plugslotsPinLimit(int max) {
     return '该位置最多置顶 $max 项';
   }
-
-  @override
-  String get plugslotsExternalAgentHint => '使用当前主机桥接提供的插件';
 
   @override
   String plugslotsAttachFailed(String plugin) {
@@ -20758,16 +20589,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get plugslotsClearData => '清除插件数据';
-
-  @override
-  String get plugslotsClearDataDone => '已清除插件数据';
-
-  @override
   String get plugslotsThemesSection => '插件主题';
-
-  @override
-  String get plugslotsThemesEmpty => '暂无插件提供的主题';
 
   @override
   String get plugslotsThemePreview => '预览';
@@ -20795,16 +20617,11 @@ class L10nZh extends L10n {
 
   @override
   String plugslotsCanvasCircuitOpen(String plugin) {
-    return '「$plugin」画布多次异常，已暂时停用';
+    return '「$plugin」的画布连续出错，已停用';
   }
 
   @override
   String get plugslotsCanvasOffline => '当前无法加载插件画布资源';
-
-  @override
-  String plugslotsCanvasOpenLinkTitle(String host) {
-    return '打开外部链接 $host？';
-  }
 
   @override
   String get plugslotsCanvasRetry => '重新载入';
@@ -20813,13 +20630,13 @@ class L10nZh extends L10n {
   String get marketFlagBeforeSend => '发送前检查消息';
 
   @override
-  String get marketFlagBeforeSendBody => '声明了发送前拦截钩子，需你手动授权后才能读取或修改待发草稿';
+  String get marketFlagBeforeSendBody => '可以读取和修改你要发送的内容，要你先授权';
 
   @override
   String get marketFlagCanvas => '离线沙箱画布';
 
   @override
-  String get marketFlagCanvasBody => '包含仅加载本地静态资源、无外网权限的自定义画布视图';
+  String get marketFlagCanvasBody => '带有自定义画面，不能联网';
 
   @override
   String get marketFeatureNativeCanvas => '离线画布';
@@ -20898,7 +20715,7 @@ class L10nZh extends L10n {
   String get performanceFluid => '灵动动效';
 
   @override
-  String get performanceFluidHint => '弹性回弹、按压光晕、卡片展开成页面。几乎不增加耗电';
+  String get performanceFluidHint => '回弹、按压光晕和卡片展开';
 
   @override
   String get performanceMotionDetails => '动效细节';
@@ -20946,10 +20763,10 @@ class L10nZh extends L10n {
   String get performanceRefreshSystem => '系统';
 
   @override
-  String get performanceRefreshHint => '自动：动时用最高刷新率，停下交回系统；系统：完全由系统决定。';
+  String get performanceRefreshHint => '自动：滑动时最高，停下后交给系统';
 
   @override
-  String get performanceRefreshHintOhos => '自动：动画和滚动时用最高刷新率，停下交回系统；最高：一直最高，更耗电也更热；系统：不额外要求。';
+  String get performanceRefreshHintOhos => '自动：滑动时最高，停下后交给系统。一直最高会更耗电、更热。';
 
   @override
   String get performanceFrameCache => '帧缓存';
@@ -20964,19 +20781,19 @@ class L10nZh extends L10n {
   String get performanceKeepScreenOn => '任务运行时保持屏幕常亮';
 
   @override
-  String get performanceKeepScreenOnHint => '查看运行中的对话或后台屏预览画面时保持亮屏。离开、切到后台或任务结束后恢复系统熄屏时间。';
+  String get performanceKeepScreenOnHint => '看着运行中的对话或后台屏时不熄屏';
 
   @override
   String get performanceSlowConnect => '延长本机引擎连接等待';
 
   @override
-  String get performanceSlowConnectHint => '网络慢且频繁重试时可开启。重启本机引擎后，切换到下一地址前最多等 2 秒。IPv6 无响应时可能更慢。';
+  String get performanceSlowConnectHint => '网络慢、总在重试时打开，重启引擎后生效';
 
   @override
   String get performanceEngineHeapCap => '本机引擎堆上限 (MiB)';
 
   @override
-  String get performanceEngineHeapHint => '下次启动时，取所选上限和设备自动分配值中较小的一项。只限制 Node 老生代堆，设得太低可能导致长对话中断。';
+  String get performanceEngineHeapHint => '下次启动生效。设得太低，长对话可能中断。';
 
   @override
   String get petActionSending => '正在发送…';
@@ -24070,7 +23887,7 @@ class L10nZh extends L10n {
   String get pluginConfigShortcut => '插件设置';
 
   @override
-  String get pluginConfigRelayHint => '将打开主机网页版首页，请在插件列表里选择此插件。';
+  String get pluginConfigRelayHint => '在网页版的插件列表里选它';
 
   @override
   String get plugInputRequired => '请填写此项';
@@ -24194,7 +24011,7 @@ class L10nZh extends L10n {
   String get seamsChatPages => '在对话中显示网页插件';
 
   @override
-  String get seamsChatPagesNote => '关闭后隐藏聊天页和对话详情中的网页入口，插件仍可在其他页面使用';
+  String get seamsChatPagesNote => '关闭后，聊天页不再显示插件的网页入口';
 
   @override
   String get seamsOpenPluginPages => '查看插件页面';
@@ -25677,25 +25494,12 @@ class L10nZh extends L10n {
   String get plugslotsPanelOffline => '连不上插件';
 
   @override
-  String plugslotsIssueTooMany(int max) {
-    return '最多 $max 个，其余不显示';
-  }
-
-  @override
   String plugslotsIssueTrimmed(int max) {
     return '超过 $max 字，已截断';
   }
 
   @override
-  String plugslotsIssueNeedsApp(String version) {
-    return '需要 DSH Go $version 或更新版本';
-  }
-
-  @override
   String get plugslotsIssueNewerProtocol => '需要更新 App';
-
-  @override
-  String get plugslotsIssueUnknownIcon => '不认识的图标，已换成默认图标';
 
   @override
   String plugslotsIssueUnknownEffect(String name) {
@@ -25717,23 +25521,10 @@ class L10nZh extends L10n {
   String get plugslotsIssueThrottled => '提示太频繁，已略过';
 
   @override
-  String plugslotsIssueInvoke(String message) {
-    return '调用失败：$message';
-  }
-
-  @override
-  String plugslotsIssueStream(String message) {
-    return '数据出错：$message';
-  }
-
-  @override
   String get plugslotsIssueMissing => '缺少必填项';
 
   @override
   String get plugslotsIssueDuplicate => 'id 重复，已略过';
-
-  @override
-  String get plugslotsIssueNoPlacement => '没有可放的位置';
 
   @override
   String plugslotsWantsMessage(String plugin) {
@@ -25823,7 +25614,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get plugslotsVoiceWhen => '朗读时你一开口就停。声音只在手机上判断，不保存、不上传';
+  String get plugslotsVoiceWhen => '朗读时你一开口就停。声音只在手机上判断。';
 
   @override
   String get plugslotsVoiceDeny => '不允许';
@@ -28531,7 +28322,7 @@ class L10nZh extends L10n {
   String get stateWorkspaceFilesHint => '已上传到当前工作区的文件：';
 
   @override
-  String get stateRemoteUploadNameInvalid => '文件名不受主机支持，请去掉特殊字符或缩短后再试';
+  String get stateRemoteUploadNameInvalid => '主机不支持这个文件名，改短些或去掉特殊字符';
 
   @override
   String get stateRemoteUploadWorkspaceUnavailable => '当前对话没有可写的工作目录';
@@ -28543,7 +28334,7 @@ class L10nZh extends L10n {
   String get stateRemoteUploadLimit => '主机拒绝了上传，请检查文件大小或稍后重试';
 
   @override
-  String get stateRemoteUploadUnsupported => '这台主机不支持文件上传，请更新主机上的 Remote 插件后重连';
+  String get stateRemoteUploadUnsupported => '主机还不支持上传，更新主机上的 Remote 插件';
 
   @override
   String get stateRemoteUploadTooLarge => '文件超过远程上传协议的大小上限';
@@ -31220,7 +31011,7 @@ class L10nZh extends L10n {
   String get slimTitle => '精简模式';
 
   @override
-  String get slimFooter => '开着的才会出现；关掉的会从侧栏、设置和小技巧里收起。数据都留着，再打开就回来。收起伙伴小屋时，「她一直在」会一起关掉。';
+  String get slimFooter => '关掉的会收起来，数据都保留。收起伙伴小屋也会关掉「她一直在」。';
 
   @override
   String slimInterfaceValue(String mode) {
@@ -31252,7 +31043,7 @@ class L10nZh extends L10n {
   String get slimStepTitle => '要精简一点吗？';
 
   @override
-  String get slimStepMessage => 'DSH Go 能做的事不少，用不上的可以先收起来，随时能在 设置 › 界面 里改。';
+  String get slimStepMessage => '用不上的先收起来，以后在 设置 › 界面 里改。';
 
   @override
   String get slimStepFull => '完整';
@@ -31267,7 +31058,7 @@ class L10nZh extends L10n {
   String get slimPickTitle => '哪些用不上？';
 
   @override
-  String get slimPickMessage => '勾上的会先收起来，数据都留着，随时能在 设置 › 界面 里打开。';
+  String get slimPickMessage => '勾上的先收起来，数据都保留。';
 
   @override
   String get slimPickConfirm => '收起所选';
@@ -31301,9 +31092,6 @@ class L10nZh extends L10n {
   String get porchCardPending => '还没送到邮局，联网后会自动补上';
 
   @override
-  String get porchCardDraftBadge => '草稿';
-
-  @override
   String get porchCardDrafting => '她在挑今天穿什么…';
 
   @override
@@ -31316,7 +31104,7 @@ class L10nZh extends L10n {
   String get porchCardStart => '替她草拟一张';
 
   @override
-  String get porchCardStartBody => '按她的名字和设定写，不碰记忆和聊天。你看过、点了确认才会出门。';
+  String get porchCardStartBody => '按她的名字和设定写，不碰记忆和聊天，你确认后才会用。';
 
   @override
   String porchCardOwnerLine(String owner) {
@@ -31362,7 +31150,7 @@ class L10nZh extends L10n {
   String get porchInbox => '信箱';
 
   @override
-  String get porchInboxEmpty => '还没有来信。有了邻居以后，她们的伙伴会来串门，留下一张明信片。';
+  String get porchInboxEmpty => '还没有来信。邻居的伙伴来串门时，会留下明信片。';
 
   @override
   String porchInboxAll(int count) {
@@ -31371,9 +31159,6 @@ class L10nZh extends L10n {
 
   @override
   String get porchJournal => '手账本';
-
-  @override
-  String get porchJournalEmpty => '收进手账本的明信片会放在这里。';
 
   @override
   String porchPostcardCame(String fish) {
@@ -31397,9 +31182,6 @@ class L10nZh extends L10n {
 
   @override
   String get porchPostcardTo => '寄给';
-
-  @override
-  String get porchPostcardFrom => '来自';
 
   @override
   String get porchPostcardGifts => '互换伴手礼';
@@ -31431,7 +31213,7 @@ class L10nZh extends L10n {
   String get porchNeighbors => '邻居';
 
   @override
-  String get porchNeighborsEmpty => '还没有邻居。把结契码发给朋友，扫一下就是邻居了。';
+  String get porchNeighborsEmpty => '还没有邻居。把结契码发给朋友，扫一下就好。';
 
   @override
   String get porchPair => '结契新邻居';
@@ -31462,7 +31244,7 @@ class L10nZh extends L10n {
 
   @override
   String porchNeighborRemoveBody(String fish) {
-    return '和 $fish 解除结契？手账本里的明信片会留着。';
+    return '和 $fish 解除结契？收到的明信片会留着。';
   }
 
   @override
@@ -31580,7 +31362,7 @@ class L10nZh extends L10n {
   String get porchPairIncomingBody => '结契以后，你们的伙伴就能互相串门、寄明信片。';
 
   @override
-  String get porchPairNeedsCardFirst => '先去伙伴小屋的门廊替她做一张外出名片，再回来点开这条结契链接。';
+  String get porchPairNeedsCardFirst => '先给她做一张外出名片，再打开这条链接。';
 
   @override
   String get porchSettings => '节奏与隐私';
@@ -31625,7 +31407,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get porchPaceNote => '自己出门时，她会挑最久没见的邻居，随手带一份伴手礼。';
+  String get porchPaceNote => '她会先去找最久没见的邻居，带一份伴手礼。';
 
   @override
   String get porchSharePulse => '参与同频统计';
@@ -31640,7 +31422,7 @@ class L10nZh extends L10n {
   String get porchHiddenHint => '撤下名片、停掉心跳，手账本照旧留着';
 
   @override
-  String get porchMailPaused => '信箱暂时停用，结契和串门暂停，名片仍可使用。';
+  String get porchMailPaused => '信箱停用中，结契和串门暂停，名片照常。';
 
   @override
   String get porchFailOffline => '连不上海面，稍后再试';
@@ -31744,7 +31526,7 @@ class L10nZh extends L10n {
   String get porchHostCap => '每天最多亲自接待';
 
   @override
-  String get porchHostCapNote => '超出的客人照样能来，这趟由对方的伙伴在她自己那边走完，不用你的额度。';
+  String get porchHostCapNote => '超出的客人照样能来，用对方的额度。';
 
   @override
   String get porchShareMemories => '串门时可以聊起你们的事';
@@ -32233,11 +32015,11 @@ class L10nZh extends L10n {
 
   @override
   String phoneStartupTokenTimeout(String seconds) {
-    return '启动超时（$seconds 秒未收到启动标记），请查看日志。';
+    return '引擎 $seconds 秒内没启动好，查看日志';
   }
 
   @override
-  String get phoneStartupPortNotReady => '已收到启动标记，但本机端口未就绪，请查看日志。';
+  String get phoneStartupPortNotReady => '引擎已启动，但连不上，查看日志';
 
   @override
   String get stateDiagnosticsSubject => 'DSH Go 诊断包';
@@ -33821,7 +33603,7 @@ class L10nZh extends L10n {
   String get tavernEmptyTitle => '还没有角色';
 
   @override
-  String get tavernEmptyMessage => '挑一张角色卡入座，或把 DeepSeek 里的旧对话接过来';
+  String get tavernEmptyMessage => '导入一张角色卡，或接回 DeepSeek 的旧对话';
 
   @override
   String get tavernContinue => '继续';
@@ -33915,7 +33697,7 @@ class L10nZh extends L10n {
   String get tavernNext => '下一个回答';
 
   @override
-  String get tavernErrorNoKey => '先在酒馆设置里配好模型：填 DeepSeek API Key，或加一个渠道';
+  String get tavernErrorNoKey => '还没配模型，去酒馆设置里填 Key 或加渠道';
 
   @override
   String get tavernKeyMissing => '还没配模型：填 DeepSeek Key，或加一个渠道';
@@ -33936,7 +33718,7 @@ class L10nZh extends L10n {
   String get tavernErrorTooLong => '对话太长了，超出了模型的上下文';
 
   @override
-  String get tavernCutShort => '撞到回复字数上限了。可以直接「接着写」，或在预设里把上限调大。';
+  String get tavernCutShort => '到字数上限了，可以接着写，或在预设里调大。';
 
   @override
   String get tavernFiltered => '回复有一部分被内容过滤拦下了。';
@@ -34000,9 +33782,6 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get tavernDeleteFromMessage => '从这条到最新的消息（含备选和分支）会一并永久删除，无法找回。';
-
-  @override
   String get tavernSwitchedBranch => '切到了另一条分支';
 
   @override
@@ -34044,7 +33823,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get tavernPresetDeleteMessage => '用它的对话会改用默认预设。删除后就找不回来了。';
+  String get tavernPresetDeleteMessage => '用它的对话会改用默认预设，删除后无法恢复。';
 
   @override
   String tavernPresetImported(String name) {
@@ -34065,7 +33844,7 @@ class L10nZh extends L10n {
   String get tavernPresetNotText => '这个文件不是文本';
 
   @override
-  String get tavernPresetsEmptyMessage => '支持导入 SillyTavern 预设 JSON 或 dsh-preset-enhance 分享包。';
+  String get tavernPresetsEmptyMessage => '支持 SillyTavern 预设和 dsh-preset-enhance 分享包';
 
   @override
   String get tavernPresetEnvelope => '分享包';
@@ -34184,7 +33963,7 @@ class L10nZh extends L10n {
   String get tavernPresetMarker => '占位';
 
   @override
-  String get tavernPresetPromptsEmpty => '这个预设没写提示词顺序，发送时用 SillyTavern 的默认顺序。';
+  String get tavernPresetPromptsEmpty => '没写提示词顺序，按 SillyTavern 默认顺序发送。';
 
   @override
   String get tavernReport => '导入体检';
@@ -34281,7 +34060,7 @@ class L10nZh extends L10n {
   String get tavernTemperature => '温度';
 
   @override
-  String get tavernGenerationNote => '上下文越长记性越好，但每轮也越贵（单位 token）。这里改默认预设，自带预设的对话不受影响。';
+  String get tavernGenerationNote => '上下文越长，记得越多，每轮也越贵（单位 token）。只影响默认预设。';
 
   @override
   String get tavernLayout => '排版';
@@ -34395,7 +34174,7 @@ class L10nZh extends L10n {
 
   @override
   String tavernEditKeeps(int count) {
-    return '卡里另有 $count 项不支持编辑（世界书、扩展等），保存时原样保留，不影响已有对话。';
+    return '另有 $count 项在这里改不了，保存时原样保留。';
   }
 
   @override
@@ -34414,7 +34193,7 @@ class L10nZh extends L10n {
   String get tavernPersonasEmpty => '还没有人设';
 
   @override
-  String get tavernPersonasEmptyMessage => '人设就是你在故事里的身份——填个名字和简介，角色就知道你是谁。';
+  String get tavernPersonasEmptyMessage => '写个名字和简介，角色就知道你是谁';
 
   @override
   String get tavernPersonasNote => '长按可设为默认或删除';
@@ -34431,7 +34210,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get tavernPersonaDeleteMessage => '用它的对话会改用默认人设，已经写下的内容不变。';
+  String get tavernPersonaDeleteMessage => '用它的对话会改用默认人设，已写的内容不变。';
 
   @override
   String get tavernPersonaEdit => '编辑人设';
@@ -34496,7 +34275,7 @@ class L10nZh extends L10n {
   String get tavernOpenFailed => '酒馆没能打开';
 
   @override
-  String get tavernOpenFailedMessage => '酒馆数据没能打开，先重试一下；还不行就重启 App。';
+  String get tavernOpenFailedMessage => '酒馆数据没能打开。再试一次，还不行就重启 App。';
 
   @override
   String get tavernExportPng => '导出角色卡（PNG）';
@@ -34523,7 +34302,7 @@ class L10nZh extends L10n {
   String get tavernInspectNone => '这条没有记录';
 
   @override
-  String get tavernInspectNoneMessage => '开场白、接上引擎之前的消息和示例回复没有检视记录。';
+  String get tavernInspectNoneMessage => '开场白和早期消息没有检视记录';
 
   @override
   String get tavernInspectSummary => '概况';
@@ -34714,7 +34493,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get tavernLorebookNote => '对话里提到关键词时，对应条目会带进提示词；「常驻」的每次都带。';
+  String get tavernLorebookNote => '聊到关键词时带上对应条目，「常驻」的每次都带。';
 
   @override
   String tavernLorebookKeys(String keys) {
@@ -34723,12 +34502,6 @@ class L10nZh extends L10n {
 
   @override
   String get tavernLorebookConstant => '常驻';
-
-  @override
-  String get tavernLorebookOff => '已关';
-
-  @override
-  String get tavernLorebookEmpty => '这张卡没有世界书';
 
   @override
   String get tavernImportFromFile => '从文件导入';
@@ -34754,7 +34527,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get tavernLinkIsPage => '这是网页不是卡文件。Chub / RisuRealm 角色页可直接贴，其他站请找到「下载」拿 .png 或 .json 直链。';
+  String get tavernLinkIsPage => '这是网页，不是卡文件。请贴 .png 或 .json 的下载链接。';
 
   @override
   String get tavernLinkSiteMissing => '站上没有这个角色，可能删了或没公开';
@@ -34766,7 +34539,7 @@ class L10nZh extends L10n {
   String get tavernQuickRepliesEmpty => '还没有快速回复';
 
   @override
-  String get tavernQuickRepliesNote => '显示在输入框上方：单击直接发送，长按先填入输入框修改。';
+  String get tavernQuickRepliesNote => '点按直接发送，长按填入输入框';
 
   @override
   String get tavernQuickReplyAdd => '加一条';
@@ -34886,7 +34659,7 @@ class L10nZh extends L10n {
 
   @override
   String tavernStorybookEarlier(int count) {
-    return '前面还有 $count 句没放进图里，整段请导出电子书。';
+    return '前面还有 $count 句没放进图里，完整内容请导出电子书。';
   }
 
   @override
@@ -34933,7 +34706,7 @@ class L10nZh extends L10n {
   String get tavernLive2dRemove => '去掉 Live2D 形象';
 
   @override
-  String get tavernLive2dNoRuntime => '手机还没装 Live2D 运行库，先去伙伴小屋装个形象或导完整素材包吧。';
+  String get tavernLive2dNoRuntime => '还没有 Live2D 运行库，先去伙伴小屋装一个形象。';
 
   @override
   String get tavernTextSize => '正文字号';
@@ -35068,7 +34841,7 @@ class L10nZh extends L10n {
   String get tavernAudioAddTitle => '背景音乐的链接';
 
   @override
-  String get tavernAudioAddNote => '填音频直链（mp3、ogg 等），加入本局背景音乐列表。';
+  String get tavernAudioAddNote => '填音频直链（mp3、ogg 等）';
 
   @override
   String get tavernAudioAddConfirm => '加入';
@@ -35089,13 +34862,13 @@ class L10nZh extends L10n {
   String get tavernStageStateEmpty => '这张卡还没有状态';
 
   @override
-  String get tavernStageStateNote => '卡里定义了状态，好感、属性、背包等就会显示在这里。';
+  String get tavernStageStateNote => '卡里定义的好感、属性、背包会显示在这里';
 
   @override
   String get tavernStageDirectorEmpty => '导演还没上场';
 
   @override
-  String get tavernStageDirectorNote => '导演会读剧情，给下一回合留提示，并在输入框上方给出三条建议。';
+  String get tavernStageDirectorNote => '读剧情，给下一回合留提示，再给你三条建议。';
 
   @override
   String get tavernStageTurnNone => '还没有可看的回合';
@@ -35147,7 +34920,7 @@ class L10nZh extends L10n {
   String get tavernLorebookChatNote => '只对这段对话。「全局」的对所有对话都生效。';
 
   @override
-  String get tavernLorebookCharacterNote => '这个角色的每段对话都会用，卡自带的世界书照常一起用。';
+  String get tavernLorebookCharacterNote => '这个角色的所有对话都会用到';
 
   @override
   String get tavernLorebookPersonaNote => '你用这个人设时，每段对话都会用。';
@@ -35168,7 +34941,7 @@ class L10nZh extends L10n {
   String get tavernPresetOrder => '调整顺序';
 
   @override
-  String get tavernPresetOrderNote => '拖右侧把手排序。提示词按此顺序发出，关闭的项留在原位。';
+  String get tavernPresetOrderNote => '拖右侧把手排序，按此顺序发送';
 
   @override
   String get tavernPresetPromptOff => '已关';
@@ -35198,7 +34971,7 @@ class L10nZh extends L10n {
   String get tavernPrefillReasoning => '思考';
 
   @override
-  String get tavernPrefillNote => '选「思考」仅在开思考时生效，否则放进正文；「接着写」不用预填。';
+  String get tavernPrefillNote => '「思考」要开着思考才生效；「接着写」不用预填。';
 
   @override
   String get tavernPresetPromptEmpty => '空着';
@@ -35215,7 +34988,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get tavernDeleteFromUndoable => '从这条到最新一条，连同它们的备选回复和分支。删完几秒内可以撤销。';
+  String get tavernDeleteFromUndoable => '这条到最新一条，连同分支都会删除，几秒内可撤销。';
 
   @override
   String get tavernUndoFailed => '没能撤销';
@@ -35224,7 +34997,7 @@ class L10nZh extends L10n {
   String get tavernShowUsage => '每条回复下显示用量和费用';
 
   @override
-  String get tavernShowUsageSubtitle => '显示输入/输出 token；DeepSeek 模型额外按官方分时价估算费用';
+  String get tavernShowUsageSubtitle => '显示 token；DeepSeek 模型另估费用';
 
   @override
   String tavernUsageLine(int input, int output) {
@@ -35262,7 +35035,7 @@ class L10nZh extends L10n {
   String get tavernCostAlert => '单回合费用提醒';
 
   @override
-  String get tavernCostAlertSubtitle => '单轮按 DeepSeek 官方价估算超过此线时在输入框上方提醒（其他模型不估）';
+  String get tavernCostAlertSubtitle => '单轮估算费用超过时提醒，仅 DeepSeek 模型';
 
   @override
   String get tavernCostAlertOff => '关';
@@ -35279,7 +35052,7 @@ class L10nZh extends L10n {
   String get tavernSearchChatHint => '一句话、一个词';
 
   @override
-  String get tavernSearchChatIdle => '搜索本局全部分支和隐藏消息（不搜思考过程），点结果看全文。';
+  String get tavernSearchChatIdle => '搜索所有分支和隐藏消息';
 
   @override
   String tavernSearchChatNone(String query) {
@@ -35299,13 +35072,13 @@ class L10nZh extends L10n {
   String get tavernDeleteOneTitle => '只删除这一条消息？';
 
   @override
-  String get tavernDeleteOneMessage => '后面的消息都留着，接到它前面那条上。这样删除不能撤销。';
+  String get tavernDeleteOneMessage => '后面的消息会保留。不能撤销。';
 
   @override
   String get tavernLorebookAdd => '加一条';
 
   @override
-  String get tavernLorebookStart => '这张卡还没有世界书。加一条，聊到关键词时自动把设定带给模型。';
+  String get tavernLorebookStart => '还没有世界书。加一条，聊到关键词时自动带上设定。';
 
   @override
   String get tavernLorebookEntryNew => '新条目';
@@ -35323,13 +35096,13 @@ class L10nZh extends L10n {
   String get tavernLorebookFieldKeys => '关键词';
 
   @override
-  String get tavernLorebookFieldKeysHelp => '对话里出现其中任何一个，就把内容带进提示词。用逗号隔开。';
+  String get tavernLorebookFieldKeysHelp => '出现任意一个就带上，用逗号隔开';
 
   @override
   String get tavernLorebookFieldSecondary => '次关键词';
 
   @override
-  String get tavernLorebookFieldSecondaryHelp => '填了的话，再按下面「次关键词怎么算」筛一遍才带进去。';
+  String get tavernLorebookFieldSecondaryHelp => '再按下面的规则筛一遍，可留空';
 
   @override
   String get tavernLorebookFieldContent => '内容';
@@ -35385,7 +35158,7 @@ class L10nZh extends L10n {
   String get tavernStateVariables => '变量';
 
   @override
-  String get tavernStateVariablesNote => '宏（如 {{setvar}}）记下的变量，到当前这条为止。点一项可查看或修改。';
+  String get tavernStateVariablesNote => '宏（如 {{setvar}}）记下的变量，点一项可修改。';
 
   @override
   String get tavernData => '数据';
@@ -35394,7 +35167,7 @@ class L10nZh extends L10n {
   String get tavernBackup => '备份整个酒馆';
 
   @override
-  String get tavernBackupSubtitle => '角色卡、对话、预设、世界书、人设和设置，打成一个 zip';
+  String get tavernBackupSubtitle => '全部数据打成一个 zip';
 
   @override
   String get tavernBackingUp => '正在备份…';
@@ -35419,7 +35192,7 @@ class L10nZh extends L10n {
   String get tavernRestoreTitle => '用这份备份替换现在的酒馆？';
 
   @override
-  String get tavernRestoreMessage => '备份将覆盖当前全部角色、对话、预设和设置（建议先备份留底）。备份损坏时不会动现有数据。';
+  String get tavernRestoreMessage => '现在的角色、对话、预设和设置都会被覆盖，无法撤销。';
 
   @override
   String get tavernRestoreAction => '恢复';
@@ -35450,7 +35223,7 @@ class L10nZh extends L10n {
   String get tavernLoreTestHint => '比如你希望它带出某一条时会说的话';
 
   @override
-  String get tavernLoreTestNote => '仅测这一句加常驻条目（不计历史、粘性与冷却），不调用模型。';
+  String get tavernLoreTestNote => '只测这一句和常驻条目，不调用模型';
 
   @override
   String tavernLoreTestHits(int count) {
@@ -35502,7 +35275,7 @@ class L10nZh extends L10n {
   String get tavernBranches => '分支';
 
   @override
-  String get tavernBranchesNote => '每行是一段直线剧情，缩进行是从上一行末尾岔出的分支。点击切换或改名，非当前分支可删。';
+  String get tavernBranchesNote => '缩进的行是岔出去的分支。点一行可切换或改名。';
 
   @override
   String get tavernBranchesEmpty => '这段对话还没有消息。';
@@ -35550,7 +35323,7 @@ class L10nZh extends L10n {
   String get tavernCardTheme => '用卡自带的样式';
 
   @override
-  String get tavernCardThemeSubtitle => '卡里写的强调色、名字颜色、默认排版和背景；关掉就都按这里的设置';
+  String get tavernCardThemeSubtitle => '用卡自带的颜色、排版和背景';
 
   @override
   String get tavernShelfSort => '排序';
@@ -35640,23 +35413,26 @@ class L10nZh extends L10n {
 
   @override
   String tavernGenerationPresetNote(String name) {
-    return '新对话默认用「$name」，上下文、回复长度和温度去该预设里改；自带预设的对话不受影响。';
+    return '新对话用「$name」，长度和温度在该预设里改。';
   }
 
   @override
   String get tavernPromptLimit => '自动清理新请求详情';
 
   @override
-  String get tavernPromptLimitHint => '开启后，每段对话只保留最近两次成功请求的完整内容。以前保存的内容不受影响。';
+  String get tavernPromptLimitHint => '每段对话只留最近两次的完整请求';
 
   @override
   String get tavernPromptCleanup => '清理旧请求详情';
 
   @override
-  String get tavernPromptCleanupHint => '保留每段对话最近两次成功请求的详情，压缩数据库';
+  String get tavernPromptCleanupTitle => '清理旧请求详情？';
 
   @override
-  String get tavernPromptCleanupConfirm => '每段对话保留最近两次成功请求的详情。更早的完整提示词将永久删除，聊天内容、分支和用量统计都会保留。需要留底的话，请先备份整个酒馆。';
+  String get tavernPromptCleanupHint => '每段对话只留最近两次，释放空间';
+
+  @override
+  String get tavernPromptCleanupConfirm => '每段对话只留最近两次，更早的永久删除。聊天内容不受影响。';
 
   @override
   String get tavernPromptCleaning => '正在清理请求详情并压缩数据库…';
@@ -35668,7 +35444,7 @@ class L10nZh extends L10n {
 
   @override
   String tavernPromptCompactFailed(int count) {
-    return '已清理 $count 条请求详情。压缩未完成，腾出空间后可再次清理。';
+    return '已清理 $count 条，但空间没能释放。腾出些空间再试一次。';
   }
 
   @override
@@ -35684,10 +35460,10 @@ class L10nZh extends L10n {
   String get tavernCardStorage => '管理角色卡存储';
 
   @override
-  String get tavernCardStorageFileFailed => '无法读写角色卡文件。请检查存储空间和权限。若文件损坏或缺失，请先从备份恢复。';
+  String get tavernCardStorageFileFailed => '读不了角色卡文件。检查存储空间，文件损坏就从备份恢复。';
 
   @override
-  String get tavernCardStorageHint => '按占用空间从大到小排列，无需打开角色卡就能删除';
+  String get tavernCardStorageHint => '从大到小排列，可直接删除';
 
   @override
   String get tavernStorage => '存储占用';
@@ -35708,7 +35484,7 @@ class L10nZh extends L10n {
   String get tavernStorageOther => '背景图、世界书、正则和设置';
 
   @override
-  String get tavernStorageNote => '全部数据只存在本机，换机或卸载前记得先「备份整个酒馆」。';
+  String get tavernStorageNote => '数据只存在本机，换机或卸载前先备份。';
 
   @override
   String get tavernDefaultPresetEmpty => '在 资源库 › 预设 里导入以后，就能换成别的。';
@@ -35750,7 +35526,7 @@ class L10nZh extends L10n {
   String get tavernIslands => '消息里的网页';
 
   @override
-  String get tavernIslandsSubtitle => '把卡里的 HTML/样式（状态栏、面板）放进独立网页渲染；关掉按纯文本显示';
+  String get tavernIslandsSubtitle => '显示卡里的状态栏、面板等网页内容';
 
   @override
   String get tavernSettingsSafety => '安全';
@@ -35762,23 +35538,23 @@ class L10nZh extends L10n {
   String get tavernSPresetExternal => '让预设自己加载 SPreset';
 
   @override
-  String get tavernSPresetExternalSubtitle => '默认用内置 SPreset，不加载外部脚本；开启后改用预设自带源';
+  String get tavernSPresetExternalSubtitle => '从预设写的地址加载脚本，默认用内置的';
 
   @override
-  String get tavernIslandNoScriptsSubtitle => '卡自带的 JavaScript 不运行；要靠脚本动起来的状态栏会停住';
+  String get tavernIslandNoScriptsSubtitle => '不运行卡里的 JavaScript，部分状态栏会停住';
 
   @override
   String get tavernIslandOffline => '网页不联网';
 
   @override
-  String get tavernIslandOfflineSubtitle => '只用卡里自带的图片和字体，不从网上加载任何东西';
+  String get tavernIslandOfflineSubtitle => '不从网上加载任何内容';
 
   @override
   String get tavernSessionUsage => '本局用量';
 
   @override
   String tavernSessionUsageNote(int count) {
-    return '当前分支 $count 条回复的合计，换掉的备选不算';
+    return '当前分支 $count 条回复，不含换掉的备选';
   }
 
   @override
@@ -35786,7 +35562,7 @@ class L10nZh extends L10n {
 
   @override
   String tavernSessionUsageCost(String usd) {
-    return '约 $usd（按 DeepSeek 官方峰谷价估算；法定节假日全天低谷，估算会略偏高）';
+    return '约 $usd（DeepSeek 官方价估算）';
   }
 
   @override
@@ -35796,7 +35572,7 @@ class L10nZh extends L10n {
 
   @override
   String tavernSessionUsageUnpriced(int count) {
-    return '$count 条回复用的模型不在价目表里，没算进费用';
+    return '$count 条回复没有价格，未计入';
   }
 
   @override
@@ -35871,10 +35647,10 @@ class L10nZh extends L10n {
   String get tavernRegexTestHint => '粘一段回复进来试试';
 
   @override
-  String get tavernRegexTestNote => '仅在本机试跑这条规则（忽略作用域与开关），不调用模型。';
+  String get tavernRegexTestNote => '在本机试这一条规则，不调用模型';
 
   @override
-  String get tavernRegexTestMacros => '{{char}} 这类宏这里不展开，照字面算。';
+  String get tavernRegexTestMacros => '{{char}} 这类宏按原文处理';
 
   @override
   String get tavernRegexTestNone => '没有匹配，原样不变';
@@ -35890,7 +35666,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get tavernStateNote => '到当前这条消息为止。点一项可查看或修改，改动随这条消息回退。';
+  String get tavernStateNote => '点一项可修改，改动会随这条消息回退。';
 
   @override
   String get tavernStatePreview => '还没有记录，下面是初始值。';
@@ -35931,7 +35707,7 @@ class L10nZh extends L10n {
   String get tavernDirectorAuto => '自动导演';
 
   @override
-  String get tavernDirectorAutoNote => '只对这段对话。每隔几个回合多请求一次模型，会多用一些额度。';
+  String get tavernDirectorAutoNote => '每隔几回合多请求一次模型，会多花一些额度。';
 
   @override
   String get tavernDirectorRun => '让导演想一想';
@@ -35943,7 +35719,7 @@ class L10nZh extends L10n {
   String get tavernDirectorInjectBeat => '让下一拍影响回复';
 
   @override
-  String get tavernDirectorInjectBeatNote => '关闭后仍可查看下一拍、选用建议。自动和手动生成的下一拍都不会加入提示词。';
+  String get tavernDirectorInjectBeatNote => '关掉后，下一拍只给你看，不发给模型。';
 
   @override
   String get tavernDirectorBeat => '下一拍';
@@ -35994,7 +35770,7 @@ class L10nZh extends L10n {
   String get tavernRuns => '后台记录';
 
   @override
-  String get tavernRunsNote => '记录状态变动、导演、卡事件与剧情运行日志（最新在上，最多 100 条），点一条看详情。';
+  String get tavernRunsNote => '最近 100 条运行记录，点一条看详情';
 
   @override
   String get tavernRunsEmpty => '还没有记录';
@@ -36053,7 +35829,7 @@ class L10nZh extends L10n {
 
   @override
   String tavernInspectCacheMiss(int tokens) {
-    return '本地对比显示，从首个差异处到末尾约 $tokens tokens。实际缓存命中量以服务返回的用量为准。';
+    return '首个差异之后约 $tokens tokens，可能用不上缓存（本机估算）';
   }
 
   @override
@@ -36068,19 +35844,19 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get tavernStThemeNote => '配色选「ST」时，对话引号和 *动作* 用它的颜色；对比度太低会自动调清。';
+  String get tavernStThemeNote => '配色选「ST」时，引号和 *动作* 用它的颜色';
 
   @override
   String get tavernStThemeImport => '导入 ST 主题';
 
   @override
-  String get tavernStThemeImportNote => '从 SillyTavern 导出的主题文件里取引号和斜体的颜色，和它的自定义 CSS。';
+  String get tavernStThemeImportNote => '读取 SillyTavern 主题里的颜色和自定义 CSS';
 
   @override
   String get tavernStThemeCss => '用它的自定义 CSS';
 
   @override
-  String get tavernStThemeCssSubtitle => '配色选「ST」时套用到整页画布，覆盖默认样式；排版乱了关掉就行，颜色还在。';
+  String get tavernStThemeCssSubtitle => '用在整页画布上，排版乱了就关掉';
 
   @override
   String get tavernStThemeRemove => '移除';
@@ -36124,7 +35900,7 @@ class L10nZh extends L10n {
 
   @override
   String tavernPromptDepthNote(int depth) {
-    return '插到倒数第 $depth 条消息前（0 为最末尾），同 ST 的「对话中」。';
+    return '插到倒数第 $depth 条消息前，0 为最末尾';
   }
 
   @override
@@ -36139,7 +35915,7 @@ class L10nZh extends L10n {
   String get tavernPromptOrder => '同深度的先后';
 
   @override
-  String get tavernPromptOrderNote => '同一深度有几条时，数字小的在前（默认 100）。';
+  String get tavernPromptOrderNote => '同一深度时，数字小的在前';
 
   @override
   String get tavernPromptForbid => '不让角色卡覆盖';
@@ -36211,7 +35987,7 @@ class L10nZh extends L10n {
   String get tavernLibraryBookOpen => '看条目、改条目';
 
   @override
-  String get tavernLibraryBookNote => '改动写回这本书；绑定了它的地方，下一回合就用新内容。';
+  String get tavernLibraryBookNote => '改动写回这本书，用到它的对话下一回合生效。';
 
   @override
   String get tavernBranchDelete => '删掉这条分支';
@@ -36221,7 +35997,7 @@ class L10nZh extends L10n {
 
   @override
   String tavernBranchDeleteMessage(int count) {
-    return '将删除此分支及子分支共 $count 条消息，几秒内可撤销，不影响当前主线。';
+    return '这个分支和子分支共 $count 条消息会删除，几秒内可撤销。';
   }
 
   @override
@@ -36332,7 +36108,7 @@ class L10nZh extends L10n {
   String get tavernRegexPhaseBoth => '显示和发出';
 
   @override
-  String get tavernRegexPhaseNote => '原文：改写存下的消息；只改显示：存档不变；只改发出：只改发给模型的那份';
+  String get tavernRegexPhaseNote => '原文会改写存下的消息；只改显示和只改发出都不动存档';
 
   @override
   String get tavernRegexMinDepth => '最浅';
@@ -36391,7 +36167,7 @@ class L10nZh extends L10n {
   String get tavernRender => '显示方式';
 
   @override
-  String get tavernRenderSubtitle => '仅管此角色单人聊。状态栏/美化需选网页或画布，卡脚本仅在画布运行';
+  String get tavernRenderSubtitle => '单人聊用。状态栏选网页，卡脚本选画布';
 
   @override
   String get tavernRenderText => '文字';
@@ -36403,7 +36179,7 @@ class L10nZh extends L10n {
   String get tavernRenderCanvas => '整页画布';
 
   @override
-  String get tavernCanvasSubtitle => '整局放进一张 ST 结构网页，样式可跨消息生效并运行卡脚本（不想跑脚本就开上方禁用项）。视觉小说不用它。';
+  String get tavernCanvasSubtitle => '整局画成一张 ST 网页，可运行卡脚本';
 
   @override
   String get tavernCanvasReloaded => '画面重新加载了';
@@ -36464,7 +36240,7 @@ class L10nZh extends L10n {
   String get tavernGroupDirector => '导演';
 
   @override
-  String get tavernGroupNaturalNote => '像 SillyTavern：被点到名的先说，其余看各自的话多话少';
+  String get tavernGroupNaturalNote => '点到名的先说，其余看各自的话多话少';
 
   @override
   String get tavernGroupListOrderNote => '每轮按名单从头轮一遍（静音的跳过）。';
@@ -36473,7 +36249,7 @@ class L10nZh extends L10n {
   String get tavernGroupRandomNote => '每轮随机挑一个这轮还没说过的人。';
 
   @override
-  String get tavernGroupManualNote => '谁也不自己开口；点输入框上面的名字，让谁说谁说。';
+  String get tavernGroupManualNote => '点输入框上面的名字，让谁说谁说';
 
   @override
   String get tavernGroupDirectorNote => '由导演按剧情点名下一位。';
@@ -36490,9 +36266,6 @@ class L10nZh extends L10n {
   String tavernGroupCreateFailed(String reason) {
     return '没能建群：$reason';
   }
-
-  @override
-  String get tavernGroupTag => '群';
 
   @override
   String tavernGroupMemberCount(int count) {
@@ -36532,7 +36305,7 @@ class L10nZh extends L10n {
   String get tavernGroupHelperModel => '用辅助模型';
 
   @override
-  String get tavernGroupHelperModelNote => '适合配角：自动模式在 DeepSeek 用 Flash（不思考），其他渠道用主模型。';
+  String get tavernGroupHelperModelNote => '适合配角。自动：DeepSeek 用 Flash，其他用主模型';
 
   @override
   String get tavernGroupMoveUp => '往前挪';
@@ -36703,7 +36476,7 @@ class L10nZh extends L10n {
   String get tavernToolPolicyDiagnostics => '设置里有一部分读不懂，对应的工具先关着';
 
   @override
-  String get tavernToolPolicyNote => '仅在 DeepSeek 且关闭思考时生效，改后下轮起效；角色卡也可单独关掉。';
+  String get tavernToolPolicyNote => '需用 DeepSeek 并关闭思考，下一轮生效。';
 
   @override
   String tavernToolPolicyFailed(String detail) {
@@ -36778,7 +36551,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get tavernToolFailBudget => '本轮工具调用次数用完了，停在这里；已掷的骰子照算。';
+  String get tavernToolFailBudget => '本轮工具次数用完了，已掷的骰子有效。';
 
   @override
   String get tavernToolFailBatch => '模型一次要用的工具太多，这一批没有执行';
@@ -36847,8 +36620,7 @@ class L10nZh extends L10n {
   String get tavernChannelEdit => '编辑渠道';
 
   @override
-  String get tavernChannelsNote =>
-      '支持任意 OpenAI 兼容服务（中转站、OpenRouter、本地模型等）。Key 仅存在手机安全存储里；费用估算仅支持 DeepSeek 官方价，其他渠道只记 token。';
+  String get tavernChannelsNote => '支持 OpenAI 兼容服务。Key 存在本机安全存储里。';
 
   @override
   String get tavernChannelName => '名称';
@@ -36873,7 +36645,7 @@ class L10nZh extends L10n {
 
   @override
   String tavernChannelFetchFailed(String detail) {
-    return '没拿到模型列表（$detail），直接填模型名也行';
+    return '没拿到模型列表（$detail），可以直接填模型名';
   }
 
   @override
@@ -36895,7 +36667,7 @@ class L10nZh extends L10n {
   String get tavernChannelDeepSeekApi => '按 DeepSeek 接口发送';
 
   @override
-  String get tavernChannelDeepSeekApiNote => '启用 DeepSeek 续写与思考开关，仅对官方或原样转发的中转站开启。';
+  String get tavernChannelDeepSeekApiNote => '官方或原样转发的服务才开，支持续写和思考开关';
 
   @override
   String get tavernChannelDelete => '删除渠道';
@@ -36906,7 +36678,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get tavernChannelDeleteMessage => '它的 Key 也会一起删掉。正在用它的话，换回 DeepSeek 官方。';
+  String get tavernChannelDeleteMessage => 'Key 会一起删除。正在用它的对话换回 DeepSeek 官方。';
 
   @override
   String get tavernChannelCopyFromApp => '从 App 的渠道复制';
@@ -36957,7 +36729,7 @@ class L10nZh extends L10n {
   String get tavernChannelHeaders => '请求头（可选）';
 
   @override
-  String get tavernChannelHeadersNote => '每行一个，写成「名称: 值」。和 Key 一样存在这台手机的安全存储里。';
+  String get tavernChannelHeadersNote => '每行一个，写成「名称: 值」';
 
   @override
   String get tavernChannelHeadersInvalid => '每行写成「名称: 值」';
@@ -36972,7 +36744,7 @@ class L10nZh extends L10n {
   String get tavernAuxiliaryAuto => '自动';
 
   @override
-  String get tavernAuxiliaryAutoNote => '跟着主渠道：DeepSeek 用 Flash，其他渠道用同一个模型';
+  String get tavernAuxiliaryAutoNote => 'DeepSeek 用 Flash，其他渠道用同一个模型';
 
   @override
   String get tavernAuxiliaryDeepSeek => 'DeepSeek Flash';
@@ -36999,7 +36771,7 @@ class L10nZh extends L10n {
   String get tavernDraftsEmptyOwn => '新建一份草稿，告诉 AI 想怎么改这张卡。';
 
   @override
-  String get tavernDraftsEmptyAll => '从角色页开一份草稿，或者从文件起稿：文件先当草稿，不会直接导入。';
+  String get tavernDraftsEmptyAll => '从角色页开一份，或从文件起稿';
 
   @override
   String get tavernDraftNew => '新草稿';
@@ -37100,7 +36872,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get tavernDraftUnconfirmed => '写入结果还没确认。先别重复点，过一会儿看历史版本里有没有。';
+  String get tavernDraftUnconfirmed => '还没确认是否写入，过会儿到历史版本里看看。';
 
   @override
   String tavernDraftApplyUnknown(String reason) {
@@ -37109,7 +36881,7 @@ class L10nZh extends L10n {
 
   @override
   String tavernDraftBehind(String name) {
-    return '「$name」起草后又被改过了，按最新版本继续并重新核对改动吧。';
+    return '「$name」起草后又改过了，请按最新版本核对改动。';
   }
 
   @override
@@ -37178,7 +36950,7 @@ class L10nZh extends L10n {
   String get tavernDraftHistoryEmpty => '还没有记下的版本';
 
   @override
-  String get tavernDraftHistoryNote => '回退会另存为新版，后续版本都在，图片和对话不受影响。';
+  String get tavernDraftHistoryNote => '回退会另存为新版本，之后的版本都在';
 
   @override
   String tavernDraftVersion(int n) {
@@ -37211,7 +36983,7 @@ class L10nZh extends L10n {
   String get tavernDraftPrompt => '用草稿看提示词';
 
   @override
-  String get tavernDraftPromptSubtitle => '把勾选的改动放进去，看下一轮会发什么；什么都不发送';
+  String get tavernDraftPromptSubtitle => '看看带上这些改动后，下一轮会发什么';
 
   @override
   String get tavernDraftPromptFrom => '接着哪段对话';
@@ -37246,7 +37018,7 @@ class L10nZh extends L10n {
   String get tavernDraftTrial => '试玩';
 
   @override
-  String get tavernDraftTrialSubtitle => '用草稿在一段临时对话里聊几句，真实对话不受影响';
+  String get tavernDraftTrialSubtitle => '开一段临时对话试聊，不影响真实对话';
 
   @override
   String get tavernDraftTrialNote => '会真的请求模型，按实际用量计费；最多四句。';
@@ -37313,7 +37085,7 @@ class L10nZh extends L10n {
   String get tavernDeepSeekNotExport => '这不是 DeepSeek 导出的对话';
 
   @override
-  String get tavernDeepSeekNotExportMessage => '要选在 DeepSeek 里导出全部历史对话后得到的那个 ZIP';
+  String get tavernDeepSeekNotExportMessage => '请选 DeepSeek「导出全部历史对话」得到的 ZIP';
 
   @override
   String get tavernDeepSeekFailed => '没接回来，再试一次';
@@ -37338,7 +37110,7 @@ class L10nZh extends L10n {
   String get tavernBackgroundBlur => '模糊背景图';
 
   @override
-  String get tavernInspectHistoryLost => '上一回合包含对话历史，本回合没有。可以检查预设中的历史设置和上下文预算。';
+  String get tavernInspectHistoryLost => '这一回合没带对话历史。检查预设的历史设置和上下文长度。';
 
   @override
   String get tavernInspectCacheShorter => '只保留了上一回合的开头';
@@ -37362,7 +37134,7 @@ class L10nZh extends L10n {
   String get tavernPacksEmpty => '还没有玩法包';
 
   @override
-  String get tavernPacksEmptyNote => '导入 .dshpack 玩法包。导入仅保存，不会自动启用或建角色。';
+  String get tavernPacksEmptyNote => '导入 .dshpack，用的时候再启用';
 
   @override
   String get tavernPackImport => '导入玩法包';
@@ -37409,7 +37181,7 @@ class L10nZh extends L10n {
   String get tavernPackBindingsSubtitle => '改完点保存才生效；先预览可以看组合结果';
 
   @override
-  String get tavernPackOrderNote => '自上而下组合，冲突字段谁生效以预览为准。点一行可换版本、调顺序或绑角色。';
+  String get tavernPackOrderNote => '从上往下组合，冲突结果看预览。点一行可换版本、排序或绑角色。';
 
   @override
   String get tavernPackAdd => '添加玩法包';
@@ -37481,7 +37253,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get tavernPackCastImportNote => '会在角色库新建角色，后续切换玩法包版本不会覆盖它。';
+  String get tavernPackCastImportNote => '会在角色库新建一个角色，以后换版本也不会覆盖它。';
 
   @override
   String tavernPackCastImported(String name) {
@@ -37493,7 +37265,7 @@ class L10nZh extends L10n {
 
   @override
   String tavernPackCastUnknown(String state) {
-    return '结果还没确认（$state），稍后到角色库看看';
+    return '还没确认（$state），稍后到角色库看看';
   }
 
   @override
@@ -37514,7 +37286,7 @@ class L10nZh extends L10n {
   String get tavernPackDeclaration => '声明检查';
 
   @override
-  String get tavernPackDeclarationNote => '导入检查结果：装上不代表每块都跑，标为 conditional 或 opaque 的视情况生效。';
+  String get tavernPackDeclarationNote => '标为 conditional 或 opaque 的部分，要看情况才会生效。';
 
   @override
   String get tavernPackNothingNoted => '没有提示';
@@ -37531,7 +37303,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get tavernPackWithdrawNote => '撤下后无法新选此版本，已绑定的不受影响；原文件和记录仍保留，可导出。';
+  String get tavernPackWithdrawNote => '以后不能再选这个版本，已经在用的不受影响。';
 
   @override
   String get tavernPackPreview => '预览组合';
@@ -37555,7 +37327,7 @@ class L10nZh extends L10n {
   String get tavernPackPreviewState => '当前的值';
 
   @override
-  String get tavernPackPreviewNote => '预览只读：不保存绑定、不初始化变量、不发模型请求。';
+  String get tavernPackPreviewNote => '只看结果，不保存，也不调用模型';
 
   @override
   String get tavernPackStateUnavailable => '当前对话还没有状态可查';
@@ -37576,9 +37348,6 @@ class L10nZh extends L10n {
   String get tavernPackCardExport => '导出（带玩法包）';
 
   @override
-  String get tavernPackCardExportMenuSubtitle => '把选中的玩法包资源并进卡里';
-
-  @override
   String get tavernPackCardExportSubtitle => '先预览，确认没有阻断再导出';
 
   @override
@@ -37588,7 +37357,7 @@ class L10nZh extends L10n {
   String get tavernPackExportCopyMedia => '带上卡里的图片';
 
   @override
-  String get tavernPackExportFlattenNote => '并进单张卡后，作用域、排序、预算和计时可能与玩法包模式略有不同。';
+  String get tavernPackExportFlattenNote => '并进一张卡后，排序、预算和计时可能略有不同。';
 
   @override
   String get tavernPackExportNoResources => '这张卡启用的玩法包里没有能并进卡的资源';
@@ -37615,7 +37384,7 @@ class L10nZh extends L10n {
 
   @override
   String tavernPackDraftExportSubtitle(int n) {
-    return '用这份草稿的角色定义和全部 $n 处改动做一个新的 .dshpack';
+    return '用这份草稿的角色和 $n 处改动做一个新的 .dshpack';
   }
 
   @override
@@ -37634,7 +37403,7 @@ class L10nZh extends L10n {
   String get tavernPackCommitted => '修改已生效，但后续通知失败了';
 
   @override
-  String get tavernPackVersionConflict => '同一包标识和版本名已经有不同的内容，请换一个新版本名';
+  String get tavernPackVersionConflict => '这个版本名已经有不同的内容，换一个版本名。';
 
   @override
   String get tavernPackRevisionConflict => '配置在别处变了，已刷新，请重新确认这次修改';
@@ -37649,7 +37418,7 @@ class L10nZh extends L10n {
   String get tavernPackVersionRemoved => '这个版本已经撤下，不能新选';
 
   @override
-  String get tavernPackTimerConflict => '这次升级改了粘滞或冷却：请同时重置一次性状态，或新增一个实例。';
+  String get tavernPackTimerConflict => '粘滞或冷却变了。重置一次性状态，或新增一个实例。';
 
   @override
   String get tavernPackTargetGone => '要改的角色、对话或绑定已经不在了';
@@ -37673,7 +37442,7 @@ class L10nZh extends L10n {
   String get tavernScriptsEmpty => '还没有全局脚本';
 
   @override
-  String get tavernScriptsEmptyMessage => '可以导入酒馆助手导出的脚本 JSON，打开的在整页画布里运行';
+  String get tavernScriptsEmptyMessage => '导入酒馆助手的脚本 JSON，在整页画布里运行';
 
   @override
   String get tavernScriptsImport => '导入脚本';
@@ -40349,7 +40118,7 @@ class L10nZh extends L10n {
   String get voiceModeEngine => '语音模型';
 
   @override
-  String get voiceModeAutoHint => '有 DeepSeek 账号或 API Key 时用 DeepSeek，否则用语音模型或系统识别';
+  String get voiceModeAutoHint => '优先 DeepSeek，没有就用语音模型或系统识别';
 
   @override
   String get voiceModeSystemHint => '使用手机设置中的识别服务';
@@ -40358,16 +40127,16 @@ class L10nZh extends L10n {
   String get voiceModeEngineHint => '用引擎里的语音模型识别';
 
   @override
-  String get voiceRemoteHint => '录音会发到当前远程主机，由主机上的模型或云端服务识别';
+  String get voiceRemoteHint => '录音发到当前远程主机识别';
 
   @override
-  String get voiceRemoteNotReady => '远程主机的语音识别尚未就绪，请检查语音设置或更换识别方式';
+  String get voiceRemoteNotReady => '远程主机的语音识别还没准备好，去语音设置里看看';
 
   @override
   String get voiceRemoteUnavailable => '这台主机不支持或尚未启用语音识别';
 
   @override
-  String get voiceRemoteFooter => '在主机上下载模型或更改默认识别服务，不会切换上面的识别方式。';
+  String get voiceRemoteFooter => '这里改的是主机，不影响上面的识别方式';
 
   @override
   String get voiceRemoteCloud => '云端服务';
@@ -40434,7 +40203,7 @@ class L10nZh extends L10n {
 
   @override
   String voiceErrorUnknown(int code) {
-    return '语音服务返回错误 $code，请更换识别服务';
+    return '语音服务出错（$code），换一个识别服务试试';
   }
 
   @override
@@ -40444,7 +40213,7 @@ class L10nZh extends L10n {
   String get voiceHoldEmptyField => '长按空输入框说话';
 
   @override
-  String get voiceHoldEmptyFieldHint => '关闭后，长按空输入框可粘贴文字，仍可按住麦克风说话。';
+  String get voiceHoldEmptyFieldHint => '关闭后，长按空输入框可粘贴';
 
   @override
   String get voiceModeSection => '识别方式';
@@ -40453,7 +40222,7 @@ class L10nZh extends L10n {
   String get voiceModelSection => '语音模型';
 
   @override
-  String get voiceModelFooter => '下载后在手机上识别中文、英文、粤语、日语和韩语，录音不出手机。';
+  String get voiceModelFooter => '支持中、英、粤、日、韩语，录音不出手机。';
 
   @override
   String get voiceModelWaiting => '引擎启动后可以下载';
@@ -40541,7 +40310,7 @@ class L10nZh extends L10n {
   String get voiceModelDeleteTitle => '删除语音模型？';
 
   @override
-  String get voiceModelDeleteBody => '删除模型也会停用本机的语音输入插件包，依赖它的其他识别插件将暂停工作。重新下载模型会再次启用该插件包。';
+  String get voiceModelDeleteBody => '语音输入插件包和依赖它的识别插件会一起停用，重新下载后恢复。';
 
   @override
   String get voiceModelDeleteFailed => '没能删除语音模型，请重试';
@@ -40582,13 +40351,13 @@ class L10nZh extends L10n {
   String get voiceModeDeepseek => 'DeepSeek';
 
   @override
-  String get voiceModeDeepseekHint => '用 DeepSeek 的语音识别，登录的账号或 API Key 付费';
+  String get voiceModeDeepseekHint => '用你的账号或 API Key 付费';
 
   @override
   String get voiceModeCloud => '其他云端服务';
 
   @override
-  String get voiceModeCloudHint => 'OpenAI 兼容的语音转写接口，例如 Whisper、硅基流动';
+  String get voiceModeCloudHint => 'OpenAI 兼容接口，如 Whisper、硅基流动';
 
   @override
   String get voiceCloudSection => '云端识别服务';
@@ -40597,7 +40366,7 @@ class L10nZh extends L10n {
   String get voiceCloudFooter => '录音会发给这个服务识别。Key 只存在这台手机上。';
 
   @override
-  String get voiceCloudBaseHelper => '填到 /v1 为止，App 会请求 …/audio/transcriptions';
+  String get voiceCloudBaseHelper => '填到 /v1 为止';
 
   @override
   String get voiceCloudModelHelper => '例如 whisper-1、FunAudioLLM/SenseVoiceSmall';
@@ -40609,7 +40378,7 @@ class L10nZh extends L10n {
   String get voiceSendOnRelease => '松手发送语音转写';
 
   @override
-  String get voiceSendOnReleaseHint => '空白草稿按住说话，松手后自动发送识别结果。上滑取消。';
+  String get voiceSendOnReleaseHint => '输入框为空时松手即发，上滑取消';
 
   @override
   String get voiceErrorRecognizerUnresponsive => '系统语音识别没有响应，请重试或更换识别方式';
@@ -40618,7 +40387,7 @@ class L10nZh extends L10n {
   String get voiceMicCheck => '麦克风自检';
 
   @override
-  String get voiceMicCheckHint => '请说话 2 秒。只在本机检测信号，不识别、保存或上传录音。';
+  String get voiceMicCheckHint => '说话 2 秒试试，录音不会保存';
 
   @override
   String get voiceMicCheckSpeak => '正在检测，请说话';
@@ -40639,10 +40408,10 @@ class L10nZh extends L10n {
   String get voiceOfflineDictation => '输入框离线听写';
 
   @override
-  String get voiceOfflineDictationHint => '使用下方的流式识别模型，录音留在手机上。文字只填入草稿，通话仍用所选识别方式。';
+  String get voiceOfflineDictationHint => '用下方的流式模型听写，录音不出手机';
 
   @override
-  String get voiceOfflineUnavailable => '离线听写不可用。请在语音设置的实时字幕里检查流式识别模型。';
+  String get voiceOfflineUnavailable => '离线听写用不了，去语音设置里检查流式模型';
 
   @override
   String get voiceScribeReadFailed => '没能读取语音设置，请重试。';
@@ -40758,11 +40527,10 @@ class L10nZh extends L10n {
   String get wallpaperPreviewLightweight => '预览 · 轻量模式仅显示首帧';
 
   @override
-  String get wallpaperFooter => '用于首页、对话和抽屉。提亮在浅色模式、压暗在深色模式下各自生效。PNG、JPEG、WebP、GIF，25 MB 以内';
+  String get wallpaperFooter => '用于首页、对话和抽屉。图片 25 MB 以内。';
 
   @override
-  String get wallpaperFooterMedia =>
-      '用于首页、对话和抽屉。提亮在浅色模式、压暗在深色模式下各自生效。图片（PNG、JPEG、WebP、GIF）25 MB 以内，MP4 视频 30 MB 以内，循环播放，声音默认关闭';
+  String get wallpaperFooterMedia => '用于首页、对话和抽屉。图片 25 MB、MP4 视频 30 MB 以内。';
 
   @override
   String get wallpaperChanged => '壁纸已更换';
@@ -41496,7 +41264,7 @@ class L10nZh extends L10n {
   String get workshopInstalledNoteNotListed => '工坊里现在找不到它，本机的这一份不受影响。';
 
   @override
-  String get workshopInstalledNoteRewritten => '工坊里同一版本的内容和本机的不一样，本机的这一份没有改动。';
+  String get workshopInstalledNoteRewritten => '工坊里的同一版本和本机的内容不一样';
 
   @override
   String get workshopInstalledNoteMinApp => '工坊里现在的版本需要更新 App 才能安装。';
@@ -41508,7 +41276,7 @@ class L10nZh extends L10n {
   String get workshopInstalledNoteGone => '这一项已经不在本机了。';
 
   @override
-  String get workshopInstalledNoteUnread => '暂时读不到本机的安装记录，下面是刚才看到的状态。';
+  String get workshopInstalledNoteUnread => '读不到安装记录，显示的是上次的状态';
 
   @override
   String workshopInstalledRemoveFailed(String reason) {
@@ -41533,7 +41301,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get workshopInstalledRemoveMessage => '会删掉这台手机上的这一份。想再用，要回工坊重新获取。';
+  String get workshopInstalledRemoveMessage => '会从这台手机删除，再用要去工坊重新获取。';
 
   @override
   String get workshopInstalledRemoveNoReinstall => '工坊里现在找不到它，卸载后可能装不回来。';
@@ -41542,7 +41310,7 @@ class L10nZh extends L10n {
   String get workshopInstalledRemovedRefreshIssue => '已卸载，但列表没能刷新，下拉刷新一下。';
 
   @override
-  String get workshopInstalledRemovedLocalIssue => '已卸载，但有些地方没能跟着更新，重新打开 App 就好。';
+  String get workshopInstalledRemovedLocalIssue => '已卸载，重新打开 App 后完全生效';
 
   @override
   String get workshopInstalledDismissFailure => '知道了';

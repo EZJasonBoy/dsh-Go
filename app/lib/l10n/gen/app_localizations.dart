@@ -3508,13 +3508,13 @@ abstract class L10n {
   /// No description provided for @agentApiKeyGeminiHelper.
   ///
   /// In zh, this message translates to:
-  /// **'在 Google AI Studio 创建；只保存在主机上，保存后不会再显示'**
+  /// **'在 Google AI Studio 创建，只保存在主机上'**
   String get agentApiKeyGeminiHelper;
 
   /// No description provided for @agentApiKeyNewChatsOnly.
   ///
   /// In zh, this message translates to:
-  /// **'换了以后，新开的对话才会用；已经开着的对话不变。'**
+  /// **'新开的对话生效，已打开的不变'**
   String get agentApiKeyNewChatsOnly;
 
   /// No description provided for @agentApiKeySwitched.
@@ -3538,7 +3538,7 @@ abstract class L10n {
   /// No description provided for @agentApiKeyRemoveBody.
   ///
   /// In zh, this message translates to:
-  /// **'主机上保存的 Key 会一起删掉，已经开着的对话不受影响。'**
+  /// **'主机上保存的 Key 会一起删除。'**
   String get agentApiKeyRemoveBody;
 
   /// No description provided for @agentApiKeyProvider.
@@ -3574,7 +3574,7 @@ abstract class L10n {
   /// No description provided for @agentApiKeyUrlInvalid.
   ///
   /// In zh, this message translates to:
-  /// **'地址要以 https:// 开头，不能带账号、查询参数或 Key'**
+  /// **'地址要以 https:// 开头，不能带 Key 或参数'**
   String get agentApiKeyUrlInvalid;
 
   /// No description provided for @agentApiKeyMissing.
@@ -6196,7 +6196,7 @@ abstract class L10n {
   /// No description provided for @agentCustomIntro.
   ///
   /// In zh, this message translates to:
-  /// **'任何支持 ACP 的命令行 agent 都能加进来，在这台主机上运行。'**
+  /// **'添加支持 ACP 的命令行 Agent，在这台主机上运行。'**
   String get agentCustomIntro;
 
   /// No description provided for @agentCustomEmpty.
@@ -6244,7 +6244,7 @@ abstract class L10n {
   /// No description provided for @agentCustomHostMcpHint.
   ///
   /// In zh, this message translates to:
-  /// **'主机可为这个 Agent 提供协作等工具。如果命令只支持 ACP，请关闭此项。'**
+  /// **'提供协作等工具，只支持 ACP 的命令请关闭'**
   String get agentCustomHostMcpHint;
 
   /// No description provided for @agentCustomHostMcpOff.
@@ -6298,7 +6298,7 @@ abstract class L10n {
   /// No description provided for @agentCustomRemoveBody.
   ///
   /// In zh, this message translates to:
-  /// **'只是从这台主机的 Agent 列表里拿掉，不会卸载程序。'**
+  /// **'只从列表移除，程序还在主机上。'**
   String get agentCustomRemoveBody;
 
   /// No description provided for @agentCustomRemoveFailed.
@@ -8260,31 +8260,31 @@ abstract class L10n {
   /// No description provided for @androidBackgroundProtectionAudioHint.
   ///
   /// In zh, this message translates to:
-  /// **'本机任务退到后台时播放静音音频保活，略增耗电。'**
+  /// **'后台播放静音音频，略增耗电'**
   String get androidBackgroundProtectionAudioHint;
 
   /// No description provided for @androidBackgroundProtectionLocationHint.
   ///
   /// In zh, this message translates to:
-  /// **'借粗略定位保活，略增耗电，不存也不发坐标。关闭只停定位，不撤回系统权限。'**
+  /// **'借粗略定位保活，略增耗电。坐标不保存、不发送'**
   String get androidBackgroundProtectionLocationHint;
 
   /// No description provided for @androidBackgroundProtectionNeedsLocation.
   ///
   /// In zh, this message translates to:
-  /// **'还没给位置权限。点此去系统设置 ›「权限」里打开。'**
+  /// **'还没有位置权限，点此去打开'**
   String get androidBackgroundProtectionNeedsLocation;
 
   /// No description provided for @androidBackgroundProtectionNeedsAlways.
   ///
   /// In zh, this message translates to:
-  /// **'后台定位还没生效。点此去系统设置 ›「权限」将位置改为「始终允许」。'**
+  /// **'要把位置权限改为「始终允许」，点此去设置'**
   String get androidBackgroundProtectionNeedsAlways;
 
   /// No description provided for @backgroundProtectionDescription.
   ///
   /// In zh, this message translates to:
-  /// **'默认关闭。仅在本机跑任务且切到后台时生效，但系统仍可能强行暂停。'**
+  /// **'本机任务切到后台时保活，系统仍可能暂停。'**
   String get backgroundProtectionDescription;
 
   /// No description provided for @backgroundProtectionAudio.
@@ -8296,7 +8296,7 @@ abstract class L10n {
   /// No description provided for @backgroundProtectionAudioHint.
   ///
   /// In zh, this message translates to:
-  /// **'任务期间后台播静音保活，会增加耗电；不影响录音、通话和朗读。'**
+  /// **'后台播放静音音频，会增加耗电'**
   String get backgroundProtectionAudioHint;
 
   /// No description provided for @backgroundProtectionLocation.
@@ -8308,7 +8308,7 @@ abstract class L10n {
   /// No description provided for @backgroundProtectionLocationHint.
   ///
   /// In zh, this message translates to:
-  /// **'需「始终允许」位置权限，会增加耗电并涉及位置隐私，但绝不保存坐标。'**
+  /// **'需要「始终允许」位置权限，会增加耗电。坐标不保存'**
   String get backgroundProtectionLocationHint;
 
   /// No description provided for @backgroundProtectionTask.
@@ -8320,7 +8320,7 @@ abstract class L10n {
   /// No description provided for @backgroundProtectionTaskHint.
   ///
   /// In zh, this message translates to:
-  /// **'仅在本机任务期间申请系统长时任务，能否生效视版本和系统许可而定。'**
+  /// **'向系统申请长时任务，能否生效由系统决定'**
   String get backgroundProtectionTaskHint;
 
   /// No description provided for @backgroundProtectionStatus.
@@ -8338,7 +8338,7 @@ abstract class L10n {
   /// No description provided for @backgroundProtectionReady.
   ///
   /// In zh, this message translates to:
-  /// **'已开启，待命中（有本机任务切后台时自动启动）。'**
+  /// **'已开启，有任务切到后台时启动'**
   String get backgroundProtectionReady;
 
   /// No description provided for @backgroundProtectionAudioActive.
@@ -8368,13 +8368,13 @@ abstract class L10n {
   /// No description provided for @backgroundProtectionLocationRestricted.
   ///
   /// In zh, this message translates to:
-  /// **'系统限制了定位权限，无法开启。长任务建议留前台或用远程主机。'**
+  /// **'系统限制了定位，开不了。长任务请留在前台，或用远程主机。'**
   String get backgroundProtectionLocationRestricted;
 
   /// No description provided for @backgroundProtectionNeedsAlways.
   ///
   /// In zh, this message translates to:
-  /// **'定位保护还没生效。点此去系统设置将位置改为「始终允许」。'**
+  /// **'要把位置权限改为「始终允许」，点此去设置'**
   String get backgroundProtectionNeedsAlways;
 
   /// No description provided for @backgroundProtectionLocationServicesOff.
@@ -8386,13 +8386,13 @@ abstract class L10n {
   /// No description provided for @backgroundProtectionTaskUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'当前版本不支持系统连续任务。长任务建议留前台或用远程主机。'**
+  /// **'这个系统版本不支持。长任务请留在前台，或用远程主机。'**
   String get backgroundProtectionTaskUnavailable;
 
   /// No description provided for @backgroundProtectionUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'保活暂不可用，回 App 再试；长任务建议留前台或用远程主机。'**
+  /// **'暂时用不了，重新打开 App 再试。'**
   String get backgroundProtectionUnavailable;
 
   /// No description provided for @backgroundProtectionCleanup.
@@ -8416,13 +8416,13 @@ abstract class L10n {
   /// No description provided for @remoteBackgroundAudioHint.
   ///
   /// In zh, this message translates to:
-  /// **'切后台时播静音保活，略增耗电；系统仍可能暂停连接。'**
+  /// **'后台播放静音音频保持连接，略增耗电'**
   String get remoteBackgroundAudioHint;
 
   /// No description provided for @remoteBackgroundLocationHint.
   ///
   /// In zh, this message translates to:
-  /// **'仅用粗略定位保活，需后台授权，略增耗电；不存也不发坐标。'**
+  /// **'用粗略定位保持连接，略增耗电。坐标不保存、不发送'**
   String get remoteBackgroundLocationHint;
 
   /// No description provided for @remoteBackgroundLocationPermission.
@@ -11515,12 +11515,6 @@ abstract class L10n {
   /// **'定时与周期任务'**
   String get catalogSchedulesSummary;
 
-  /// No description provided for @catalogAgentModelsSection.
-  ///
-  /// In zh, this message translates to:
-  /// **'Agent 与模型'**
-  String get catalogAgentModelsSection;
-
   /// No description provided for @catalogPermission.
   ///
   /// In zh, this message translates to:
@@ -11539,12 +11533,6 @@ abstract class L10n {
   /// **'Agent 预设'**
   String get catalogAgentPresets;
 
-  /// No description provided for @catalogAgentPresetsSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'新对话的工作方式'**
-  String get catalogAgentPresetsSummary;
-
   /// No description provided for @catalogModels.
   ///
   /// In zh, this message translates to:
@@ -11557,54 +11545,6 @@ abstract class L10n {
   /// **'订阅与自定义渠道'**
   String get catalogModelsSummary;
 
-  /// No description provided for @catalogSubagentSettings.
-  ///
-  /// In zh, this message translates to:
-  /// **'子代理设置'**
-  String get catalogSubagentSettings;
-
-  /// No description provided for @catalogSubagentSettingsSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'层数、并行与模型'**
-  String get catalogSubagentSettingsSummary;
-
-  /// No description provided for @catalogAgentLoop.
-  ///
-  /// In zh, this message translates to:
-  /// **'Agent 循环'**
-  String get catalogAgentLoop;
-
-  /// No description provided for @catalogAgentLoopSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'工具并行上限'**
-  String get catalogAgentLoopSummary;
-
-  /// No description provided for @catalogShellSettings.
-  ///
-  /// In zh, this message translates to:
-  /// **'命令执行'**
-  String get catalogShellSettings;
-
-  /// No description provided for @catalogShellSettingsSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'超时与输出上限'**
-  String get catalogShellSettingsSummary;
-
-  /// No description provided for @catalogWebSearch.
-  ///
-  /// In zh, this message translates to:
-  /// **'联网搜索'**
-  String get catalogWebSearch;
-
-  /// No description provided for @catalogWebSearchSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'搜索服务与预算'**
-  String get catalogWebSearchSummary;
-
   /// No description provided for @catalogPlugins.
   ///
   /// In zh, this message translates to:
@@ -11616,18 +11556,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'已安装与插件市场'**
   String get catalogPluginsSummary;
-
-  /// No description provided for @catalogPluginInventory.
-  ///
-  /// In zh, this message translates to:
-  /// **'插件清单'**
-  String get catalogPluginInventory;
-
-  /// No description provided for @catalogPluginInventorySummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'已加载的全部插件'**
-  String get catalogPluginInventorySummary;
 
   /// No description provided for @catalogCordisSummary.
   ///
@@ -11719,12 +11647,6 @@ abstract class L10n {
   /// **'插件、设置与技能'**
   String get catalogShareProfileSummary;
 
-  /// No description provided for @catalogHostsSettingsSection.
-  ///
-  /// In zh, this message translates to:
-  /// **'主机与设置'**
-  String get catalogHostsSettingsSection;
-
   /// No description provided for @catalogSearch.
   ///
   /// In zh, this message translates to:
@@ -11737,18 +11659,6 @@ abstract class L10n {
   /// **'按标题和正文查找'**
   String get catalogSearchSummary;
 
-  /// No description provided for @catalogNotifications.
-  ///
-  /// In zh, this message translates to:
-  /// **'通知'**
-  String get catalogNotifications;
-
-  /// No description provided for @catalogNotificationsSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'完成与待确认提醒'**
-  String get catalogNotificationsSummary;
-
   /// No description provided for @catalogWorkspaces.
   ///
   /// In zh, this message translates to:
@@ -11760,30 +11670,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'添加与切换目录'**
   String get catalogWorkspacesSummary;
-
-  /// No description provided for @catalogGeneral.
-  ///
-  /// In zh, this message translates to:
-  /// **'通用设置'**
-  String get catalogGeneral;
-
-  /// No description provided for @catalogGeneralSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'显示、发送与日志上传'**
-  String get catalogGeneralSummary;
-
-  /// No description provided for @catalogAccount.
-  ///
-  /// In zh, this message translates to:
-  /// **'账号与余额'**
-  String get catalogAccount;
-
-  /// No description provided for @catalogAccountSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'登录、余额与充值'**
-  String get catalogAccountSummary;
 
   /// No description provided for @catalogRemoteSummary.
   ///
@@ -11802,30 +11688,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'看屏幕、帮你点按'**
   String get catalogPhoneControlSummary;
-
-  /// No description provided for @catalogEngine.
-  ///
-  /// In zh, this message translates to:
-  /// **'本机引擎'**
-  String get catalogEngine;
-
-  /// No description provided for @catalogEngineSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'本机引擎状态与日志'**
-  String get catalogEngineSummary;
-
-  /// No description provided for @catalogDiagnostics.
-  ///
-  /// In zh, this message translates to:
-  /// **'诊断'**
-  String get catalogDiagnostics;
-
-  /// No description provided for @catalogDiagnosticsSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'导出诊断包'**
-  String get catalogDiagnosticsSummary;
 
   /// No description provided for @catalogWebSummary.
   ///
@@ -23192,7 +23054,7 @@ abstract class L10n {
   /// No description provided for @macAutoStartHint.
   ///
   /// In zh, this message translates to:
-  /// **'登录时自动启动，不弹出窗口，保持本机主机随时在线'**
+  /// **'登录时在后台启动'**
   String get macAutoStartHint;
 
   /// No description provided for @macCloseToMenuBar.
@@ -23204,7 +23066,7 @@ abstract class L10n {
   /// No description provided for @macCloseToMenuBarHint.
   ///
   /// In zh, this message translates to:
-  /// **'主机留在后台，点程序坞或菜单栏图标重新打开；关闭此项后，关窗会直接退出'**
+  /// **'关窗后留在菜单栏，关闭此项则直接退出'**
   String get macCloseToMenuBarHint;
 
   /// No description provided for @macMenuAbout.
@@ -28694,7 +28556,7 @@ abstract class L10n {
   /// No description provided for @feelHapticsHint.
   ///
   /// In zh, this message translates to:
-  /// **'点按和切换时轻震；完成、等你确认、提问、出错各有自己的节奏'**
+  /// **'点按、切换和回复完成时轻震'**
   String get feelHapticsHint;
 
   /// No description provided for @feelTouchStrength.
@@ -28706,7 +28568,7 @@ abstract class L10n {
   /// No description provided for @feelTouchStrengthHint.
   ///
   /// In zh, this message translates to:
-  /// **'再次点按已选档位可试震。实际强度取决于设备。'**
+  /// **'再点一次当前档位可试震'**
   String get feelTouchStrengthHint;
 
   /// No description provided for @feelTouchLight.
@@ -28754,13 +28616,13 @@ abstract class L10n {
   /// No description provided for @feelStreamHapticsHint.
   ///
   /// In zh, this message translates to:
-  /// **'回复出来时跟着轻震：文字很轻，新段落稍重，代码更脆，工具开始和返回各一下'**
+  /// **'回复出来时跟着轻震'**
   String get feelStreamHapticsHint;
 
   /// No description provided for @feelStreamHapticsCoarse.
   ///
   /// In zh, this message translates to:
-  /// **'此设备上的连续轻震可能变成持续振动，默认关闭。可手动开启试用。'**
+  /// **'这台设备可能会一直震，默认关闭'**
   String get feelStreamHapticsCoarse;
 
   /// No description provided for @feelSounds.
@@ -28772,13 +28634,13 @@ abstract class L10n {
   /// No description provided for @feelSoundsHint.
   ///
   /// In zh, this message translates to:
-  /// **'发送、回复完成或停下、等你确认、提问、出错、拨开关、长按、语音开关和切换模式时的提示音；跟随媒体音量，在 App 里按音量键就能调，手机静音或振动时不响'**
+  /// **'发送、完成、提问和出错时的提示音。跟随媒体音量，静音时不响。'**
   String get feelSoundsHint;
 
   /// No description provided for @feelSoundsHintIos.
   ///
   /// In zh, this message translates to:
-  /// **'发送、回复完成或停下、等你确认、提问、出错、拨开关、长按、语音开关和切换模式时的提示音；跟随铃声音量，静音模式下不响'**
+  /// **'发送、完成、提问和出错时的提示音。跟随铃声音量，静音时不响。'**
   String get feelSoundsHintIos;
 
   /// No description provided for @feelLaunchSound.
@@ -28838,7 +28700,7 @@ abstract class L10n {
   /// No description provided for @fileUploadToHostHint.
   ///
   /// In zh, this message translates to:
-  /// **'原文件不压缩，放进这个对话在电脑上的工作区根目录'**
+  /// **'原文件放进对话的工作区'**
   String get fileUploadToHostHint;
 
   /// No description provided for @fileUploadProgress.
@@ -31376,7 +31238,7 @@ abstract class L10n {
   /// No description provided for @hostDetailsSshNetworkHint.
   ///
   /// In zh, this message translates to:
-  /// **'通过 SSH 隧道连接。此连接不提供 LAN / P2P 路径检测或延迟测量。'**
+  /// **'SSH 隧道连接，不测延迟'**
   String get hostDetailsSshNetworkHint;
 
   /// No description provided for @hubSessionDetails.
@@ -31484,7 +31346,7 @@ abstract class L10n {
   /// No description provided for @hubSessionChangesNote.
   ///
   /// In zh, this message translates to:
-  /// **'只统计已加载的记录里，用写入和编辑工具做的改动'**
+  /// **'已加载记录里，写入和编辑工具的改动'**
   String get hubSessionChangesNote;
 
   /// No description provided for @hubSessionNoGoal.
@@ -31640,7 +31502,7 @@ abstract class L10n {
   /// No description provided for @hubSettingsStorageDenied.
   ///
   /// In zh, this message translates to:
-  /// **'没有拿到存储权限。到系统设置里给 DSH Go 开启「所有文件访问」后再试'**
+  /// **'没有存储权限。到系统设置里打开「所有文件访问」'**
   String get hubSettingsStorageDenied;
 
   /// No description provided for @hubSettingsRestartRequired.
@@ -31670,7 +31532,7 @@ abstract class L10n {
   /// No description provided for @hubComposerShortcutHint.
   ///
   /// In zh, this message translates to:
-  /// **'为这台主机选择上下文用量、ui.json 快捷动作或插件按钮。'**
+  /// **'上下文用量、快捷动作或插件按钮'**
   String get hubComposerShortcutHint;
 
   /// No description provided for @hubComposerShortcutNone.
@@ -31700,7 +31562,7 @@ abstract class L10n {
   /// No description provided for @hubRecentPluginCapsulesHint.
   ///
   /// In zh, this message translates to:
-  /// **'长按可拖动排序。开启后，点过的插件按钮会移到最前，顺序按主机保存。'**
+  /// **'点过的排最前，也可长按拖动'**
   String get hubRecentPluginCapsulesHint;
 
   /// No description provided for @hubSettingsChat.
@@ -31708,12 +31570,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'对话'**
   String get hubSettingsChat;
-
-  /// No description provided for @hubSettingsAutoCommands.
-  ///
-  /// In zh, this message translates to:
-  /// **'自动执行命令'**
-  String get hubSettingsAutoCommands;
 
   /// No description provided for @hubSettingsPhoneFiles.
   ///
@@ -31744,12 +31600,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'手机操控'**
   String get hubSettingsPhoneControl;
-
-  /// No description provided for @hubSettingsPhoneControlHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'看屏幕、帮你点按'**
-  String get hubSettingsPhoneControlHint;
 
   /// No description provided for @hubSettingsPreferences.
   ///
@@ -31802,7 +31652,7 @@ abstract class L10n {
   /// No description provided for @hubSettingsExpandProcessDetailsHint.
   ///
   /// In zh, this message translates to:
-  /// **'原生对话中显示思考全文与工具文本，可手动收起。'**
+  /// **'默认展开思考和工具全文'**
   String get hubSettingsExpandProcessDetailsHint;
 
   /// No description provided for @hubSettingsCollapseSteps.
@@ -31811,29 +31661,11 @@ abstract class L10n {
   /// **'完成后收起过程'**
   String get hubSettingsCollapseSteps;
 
-  /// No description provided for @hubSettingsCollapseStepsHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'思考与工具调用收成一行'**
-  String get hubSettingsCollapseStepsHint;
-
-  /// No description provided for @hubSettingsWebPhoneLayout.
-  ///
-  /// In zh, this message translates to:
-  /// **'网页版手机布局'**
-  String get hubSettingsWebPhoneLayout;
-
   /// No description provided for @hubSettingsWebPhoneLayoutHint.
   ///
   /// In zh, this message translates to:
   /// **'为手机屏幕重排网页版'**
   String get hubSettingsWebPhoneLayoutHint;
-
-  /// No description provided for @hubSettingsEngineExtensions.
-  ///
-  /// In zh, this message translates to:
-  /// **'引擎与扩展'**
-  String get hubSettingsEngineExtensions;
 
   /// No description provided for @hubSettingsEngine.
   ///
@@ -31847,12 +31679,6 @@ abstract class L10n {
   /// **'模型'**
   String get hubSettingsProviders;
 
-  /// No description provided for @hubSettingsEngineSettings.
-  ///
-  /// In zh, this message translates to:
-  /// **'引擎参数'**
-  String get hubSettingsEngineSettings;
-
   /// No description provided for @hubSettingsShareConfig.
   ///
   /// In zh, this message translates to:
@@ -31864,12 +31690,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'全部功能'**
   String get hubSettingsAllFeatures;
-
-  /// No description provided for @hubSettingsAbout.
-  ///
-  /// In zh, this message translates to:
-  /// **'关于'**
-  String get hubSettingsAbout;
 
   /// No description provided for @hubSettingsCommunity.
   ///
@@ -32294,7 +32114,7 @@ abstract class L10n {
   /// No description provided for @hubRecentsPreviewHint.
   ///
   /// In zh, this message translates to:
-  /// **'切换应用时隐藏本应用的缩略图，仍可在应用内正常截图。'**
+  /// **'切换应用时不显示本应用画面'**
   String get hubRecentsPreviewHint;
 
   /// No description provided for @hubBackupTitle.
@@ -32306,7 +32126,7 @@ abstract class L10n {
   /// No description provided for @hubBackupInfo.
   ///
   /// In zh, this message translates to:
-  /// **'导出主题模式、对话字号、助手头像大小、回复样式和输入显示偏好。文件不含聊天记录、密钥或密码。'**
+  /// **'包含主题、字号和对话偏好，不含聊天记录和密钥'**
   String get hubBackupInfo;
 
   /// No description provided for @hubBackupSsh.
@@ -32318,7 +32138,7 @@ abstract class L10n {
   /// No description provided for @hubBackupSshHint.
   ///
   /// In zh, this message translates to:
-  /// **'主机名、地址和用户名将以明文保存。不会导出信任记录或启动命令。'**
+  /// **'地址和用户名以明文保存'**
   String get hubBackupSshHint;
 
   /// No description provided for @hubBackupSave.
@@ -32339,22 +32159,28 @@ abstract class L10n {
   /// **'恢复设置'**
   String get hubBackupRestore;
 
+  /// No description provided for @hubBackupRestoreTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'用备份替换当前设置？'**
+  String get hubBackupRestoreTitle;
+
   /// No description provided for @hubBackupConfirm.
   ///
   /// In zh, this message translates to:
-  /// **'将用备份中的主题模式、字号、头像大小和对话偏好替换当前设置。'**
+  /// **'主题、字号和对话偏好会被替换。'**
   String get hubBackupConfirm;
 
   /// No description provided for @hubBackupHosts.
   ///
   /// In zh, this message translates to:
-  /// **'下列地址只会添加一次，不会覆盖已有主机。连接新主机时需要重新验证。'**
+  /// **'还会添加这些主机，已有的不变：'**
   String get hubBackupHosts;
 
   /// No description provided for @hubBackupInvalid.
   ///
   /// In zh, this message translates to:
-  /// **'请选择有效的 DSH Go 应用设置备份文件。'**
+  /// **'这不是 DSH Go 的设置备份，换一个文件'**
   String get hubBackupInvalid;
 
   /// No description provided for @hubBackupFailed.
@@ -32462,7 +32288,7 @@ abstract class L10n {
   /// No description provided for @hubAboutProjectLicenseHint.
   ///
   /// In zh, this message translates to:
-  /// **'主体代码采用 AGPL-3.0，SDK 和示例采用 MIT。品牌与素材另有说明。'**
+  /// **'主体代码 AGPL-3.0，SDK 和示例 MIT'**
   String get hubAboutProjectLicenseHint;
 
   /// No description provided for @hubAboutAuthor.
@@ -32537,12 +32363,6 @@ abstract class L10n {
   /// **'{count} 台'**
   String hubValueHosts(int count);
 
-  /// No description provided for @hubValueNoHosts.
-  ///
-  /// In zh, this message translates to:
-  /// **'未添加'**
-  String get hubValueNoHosts;
-
   /// No description provided for @hubValuePlugins.
   ///
   /// In zh, this message translates to:
@@ -32570,7 +32390,7 @@ abstract class L10n {
   /// No description provided for @hubAssistantStyleHint.
   ///
   /// In zh, this message translates to:
-  /// **'仅调整默认主题的助手正文。主题包沿用自己的样式。'**
+  /// **'用于默认主题'**
   String get hubAssistantStyleHint;
 
   /// No description provided for @hubAssistantPlain.
@@ -32618,7 +32438,7 @@ abstract class L10n {
   /// No description provided for @hubStartNewChatHint.
   ///
   /// In zh, this message translates to:
-  /// **'仅影响原生 DSH 对话。已有对话和草稿会保留。'**
+  /// **'每次打开都从新对话开始'**
   String get hubStartNewChatHint;
 
   /// No description provided for @hubQueueDuringTurn.
@@ -32630,7 +32450,7 @@ abstract class L10n {
   /// No description provided for @hubQueueDuringTurnHint.
   ///
   /// In zh, this message translates to:
-  /// **'在 DSH 对话中，等本轮结束再发。关闭时默认插话。长按发送键可临时切换。'**
+  /// **'等本轮结束再发，长按发送键可临时切换'**
   String get hubQueueDuringTurnHint;
 
   /// No description provided for @hubHardwareEnterSends.
@@ -32642,7 +32462,7 @@ abstract class L10n {
   /// No description provided for @hubHardwareEnterSendsHint.
   ///
   /// In zh, this message translates to:
-  /// **'开启后，Shift+Enter 换行。屏幕键盘仍换行；Ctrl/⌘+Enter 始终可发送。'**
+  /// **'实体键盘用，Shift+Enter 换行'**
   String get hubHardwareEnterSendsHint;
 
   /// No description provided for @hubQuickPanel.
@@ -32660,7 +32480,7 @@ abstract class L10n {
   /// No description provided for @hubQuickPanelSwipeHint.
   ///
   /// In zh, this message translates to:
-  /// **'在对话里从右向左滑。代码块、表格这些能横向滚动的内容不受影响。'**
+  /// **'在对话里从右向左滑打开'**
   String get hubQuickPanelSwipeHint;
 
   /// No description provided for @hubQuickPanelItems.
@@ -32696,7 +32516,7 @@ abstract class L10n {
   /// No description provided for @hubDrawerSmallGroupIconsHint.
   ///
   /// In zh, this message translates to:
-  /// **'缩小置顶、文件夹和项目旁的图标，保留原有字号和点击区域。'**
+  /// **'缩小置顶、文件夹和项目旁的图标'**
   String get hubDrawerSmallGroupIconsHint;
 
   /// No description provided for @easterEggKnockHint.
@@ -32726,7 +32546,7 @@ abstract class L10n {
   /// No description provided for @easterEggTicketBody.
   ///
   /// In zh, this message translates to:
-  /// **'谢谢你一路点到这里。DSH Go 是一条在手机里自己游起来的小飞鱼，愿它陪你把奇思妙想都变成现实。'**
+  /// **'谢谢你一路点到这里。愿这条小飞鱼陪你把奇思妙想变成现实。'**
   String get easterEggTicketBody;
 
   /// No description provided for @easterEggTicketFirstEcho.
@@ -32846,7 +32666,7 @@ abstract class L10n {
   /// No description provided for @easterEggBadgeVoyagerHint.
   ///
   /// In zh, this message translates to:
-  /// **'线索：点开上方 chimneys.ai 逛逛，或连接一台远程主机'**
+  /// **'线索：逛逛 chimneys.ai，或连接一台远程主机'**
   String get easterEggBadgeVoyagerHint;
 
   /// No description provided for @easterEggBadgeWorkshopTitle.
@@ -32864,7 +32684,7 @@ abstract class L10n {
   /// No description provided for @easterEggBadgeWorkshopHint.
   ///
   /// In zh, this message translates to:
-  /// **'线索：在「创意工坊」投稿并通过审核，点亮创作者印记'**
+  /// **'线索：在创意工坊发布一件作品'**
   String get easterEggBadgeWorkshopHint;
 
   /// No description provided for @stargazerBadgeTitle.
@@ -32882,80 +32702,8 @@ abstract class L10n {
   /// No description provided for @stargazerBadgeHint.
   ///
   /// In zh, this message translates to:
-  /// **'线索：在关于页点亮并核验一颗 GitHub Star，铸造专属鎏金铭牌'**
+  /// **'线索：到关于页点亮一颗 GitHub Star'**
   String get stargazerBadgeHint;
-
-  /// No description provided for @stargazerInviteEyebrow.
-  ///
-  /// In zh, this message translates to:
-  /// **'STARGAZER · 纪念星章'**
-  String get stargazerInviteEyebrow;
-
-  /// No description provided for @stargazerInviteTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'星海同行者 · 像素铭牌'**
-  String get stargazerInviteTitle;
-
-  /// No description provided for @stargazerInviteBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'点亮 GitHub Star，嵌入金星并镌刻背面钢印'**
-  String get stargazerInviteBody;
-
-  /// No description provided for @stargazerInviteAction.
-  ///
-  /// In zh, this message translates to:
-  /// **'视检 / 点亮'**
-  String get stargazerInviteAction;
-
-  /// No description provided for @stargazerPlaqueEyebrow.
-  ///
-  /// In zh, this message translates to:
-  /// **'STARGAZER TAG'**
-  String get stargazerPlaqueEyebrow;
-
-  /// No description provided for @stargazerPlaqueTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'轻触进入 3D 视检'**
-  String get stargazerPlaqueTitle;
-
-  /// No description provided for @stargazerTiltHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'拖拽可 360° 旋转视检 · 轻点按钮翻转正反面'**
-  String get stargazerTiltHint;
-
-  /// No description provided for @stargazerSheetTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'铭牌视检'**
-  String get stargazerSheetTitle;
-
-  /// No description provided for @stargazerInspectFront.
-  ///
-  /// In zh, this message translates to:
-  /// **'正面浮雕'**
-  String get stargazerInspectFront;
-
-  /// No description provided for @stargazerInspectBack.
-  ///
-  /// In zh, this message translates to:
-  /// **'背面钢印'**
-  String get stargazerInspectBack;
-
-  /// No description provided for @stargazerInspectZoom.
-  ///
-  /// In zh, this message translates to:
-  /// **'放大微距'**
-  String get stargazerInspectZoom;
-
-  /// No description provided for @stargazerSheetLead.
-  ///
-  /// In zh, this message translates to:
-  /// **'每一颗 Star 都是让这条小飞鱼游向更远海域的灯塔。通过 GitHub 零权限只读核验后，这枚珐琅鎏金星章将永久镌刻你的名字。'**
-  String get stargazerSheetLead;
 
   /// No description provided for @stargazerSignInTitle.
   ///
@@ -32966,37 +32714,19 @@ abstract class L10n {
   /// No description provided for @stargazerSignInLead.
   ///
   /// In zh, this message translates to:
-  /// **'仅读取公开资料与公开点星状态（零代码与写权限）。'**
+  /// **'只读取公开资料和 Star 状态'**
   String get stargazerSignInLead;
-
-  /// No description provided for @stargazerVerifySignedIn.
-  ///
-  /// In zh, this message translates to:
-  /// **'一键核验 @{login} 并铸造星章'**
-  String stargazerVerifySignedIn(String login);
-
-  /// No description provided for @stargazerConnectAndVerify.
-  ///
-  /// In zh, this message translates to:
-  /// **'连接 GitHub 核验点亮'**
-  String get stargazerConnectAndVerify;
-
-  /// No description provided for @stargazerOpenRepo.
-  ///
-  /// In zh, this message translates to:
-  /// **'去 GitHub 仓库点颗 Star'**
-  String get stargazerOpenRepo;
 
   /// No description provided for @stargazerChecking.
   ///
   /// In zh, this message translates to:
-  /// **'正在向星海航标核验 @{login} 的点星记录…'**
+  /// **'正在核验 @{login} 的 Star…'**
   String stargazerChecking(String login);
 
   /// No description provided for @stargazerNotYetStarred.
   ///
   /// In zh, this message translates to:
-  /// **'已连接 @{login}，不过还没在仓库看到你的星星。点下方去仓库点一下 Star，回来点「再验一次」即可立即铸造！'**
+  /// **'@{login} 还没点 Star。点完回来再验一次。'**
   String stargazerNotYetStarred(String login);
 
   /// No description provided for @stargazerVerifyAgain.
@@ -33008,44 +32738,14 @@ abstract class L10n {
   /// No description provided for @stargazerNetworkError.
   ///
   /// In zh, this message translates to:
-  /// **'暂时没连上 GitHub 接口，请稍后再试一次。'**
+  /// **'没连上 GitHub，稍后再试'**
   String get stargazerNetworkError;
 
   /// No description provided for @stargazerUnconfigured.
   ///
   /// In zh, this message translates to:
-  /// **'当前构建未配置 GitHub 设备流客户端，请在发行版中核验。'**
+  /// **'这个版本不能核验，请用正式发行版'**
   String get stargazerUnconfigured;
-
-  /// No description provided for @stargazerForgedTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'鎏金星章已为你铸就'**
-  String get stargazerForgedTitle;
-
-  /// No description provided for @stargazerForgedBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'这枚星章已常驻在关于页与深海藏品匣中；下次去伙伴小屋看看，她也有一句悄悄话想对你说。'**
-  String get stargazerForgedBody;
-
-  /// No description provided for @stargazerEngravedAccount.
-  ///
-  /// In zh, this message translates to:
-  /// **'镌刻署名'**
-  String get stargazerEngravedAccount;
-
-  /// No description provided for @stargazerEngravedDate.
-  ///
-  /// In zh, this message translates to:
-  /// **'点星纪年'**
-  String get stargazerEngravedDate;
-
-  /// No description provided for @stargazerSwitchAccount.
-  ///
-  /// In zh, this message translates to:
-  /// **'切换 GitHub 账号'**
-  String get stargazerSwitchAccount;
 
   /// No description provided for @whaleIslandTitle.
   ///
@@ -33086,13 +32786,13 @@ abstract class L10n {
   /// No description provided for @whaleIslandReturnGuideSignedIn.
   ///
   /// In zh, this message translates to:
-  /// **'点完 Star 切回应用，将自动为你核验并刻上专属编号'**
+  /// **'点完 Star 切回来，会自动核验'**
   String get whaleIslandReturnGuideSignedIn;
 
   /// No description provided for @whaleIslandReturnGuideSignIn.
   ///
   /// In zh, this message translates to:
-  /// **'点完 Star 回来后，一步连接 GitHub 即可领取全球唯一编号'**
+  /// **'点完 Star 回来，连接 GitHub 就能领取'**
   String get whaleIslandReturnGuideSignIn;
 
   /// No description provided for @whaleIslandDaysTogether.
@@ -33152,13 +32852,13 @@ abstract class L10n {
   /// No description provided for @whaleIslandClaimSyncError.
   ///
   /// In zh, this message translates to:
-  /// **'Star 已核验成功！鲸屿发号服务暂时未连上，可随时轻点「同步鲸屿编号」补领全球顺号。'**
+  /// **'Star 已核验，编号还没领到。稍后点「同步鲸屿编号」。'**
   String get whaleIslandClaimSyncError;
 
   /// No description provided for @whaleIslandClaimUnauthorized.
   ///
   /// In zh, this message translates to:
-  /// **'GitHub 登录态已失效，请重新连接后同步鲸屿编号。'**
+  /// **'GitHub 登录已过期，重新连接后再同步'**
   String get whaleIslandClaimUnauthorized;
 
   /// No description provided for @whaleIslandStageLoading.
@@ -33176,13 +32876,13 @@ abstract class L10n {
   /// No description provided for @whaleIslandStageWebView.
   ///
   /// In zh, this message translates to:
-  /// **'当前 WebView 缺少 3D 鲸屿需要的功能。请更新系统 WebView 或操作系统。'**
+  /// **'系统 WebView 太旧，更新后才能看 3D 鲸屿'**
   String get whaleIslandStageWebView;
 
   /// No description provided for @whaleIslandStageWebGl.
   ///
   /// In zh, this message translates to:
-  /// **'当前 WebView 不支持 WebGL 2，无法显示 3D 鲸屿。'**
+  /// **'这台设备不支持 WebGL 2，看不了 3D 鲸屿'**
   String get whaleIslandStageWebGl;
 
   /// No description provided for @whaleIslandStageTimeout.
@@ -33368,7 +33068,7 @@ abstract class L10n {
   /// No description provided for @themeFontBudget.
   ///
   /// In zh, this message translates to:
-  /// **'字体和图片合计最多 32 MiB。同一份字体用于多处只计一次。'**
+  /// **'字体和图片合计最多 32 MiB'**
   String get themeFontBudget;
 
   /// No description provided for @hubStopOnTaskRemoval.
@@ -33380,7 +33080,7 @@ abstract class L10n {
   /// No description provided for @hubStopOnTaskRemovalHint.
   ///
   /// In zh, this message translates to:
-  /// **'从最近任务中划掉 DSH Go 会中断本机任务。切换应用或锁屏不受影响。'**
+  /// **'从最近任务划掉 App 时，中断本机任务'**
   String get hubStopOnTaskRemovalHint;
 
   /// No description provided for @hubRecentsTask.
@@ -33392,7 +33092,7 @@ abstract class L10n {
   /// No description provided for @hubRecentsTaskHint.
   ///
   /// In zh, this message translates to:
-  /// **'隐藏整张任务卡，仍可从桌面图标或通知打开。不会关闭常驻通知，也不能阻止系统结束应用。'**
+  /// **'最近任务里不显示，从桌面或通知打开'**
   String get hubRecentsTaskHint;
 
   /// No description provided for @hubDetailPanelStart.
@@ -33422,7 +33122,7 @@ abstract class L10n {
   /// No description provided for @hubSettingsLiveProcessCountHint.
   ///
   /// In zh, this message translates to:
-  /// **'保留最近完成的步骤，较早的收进一行。填 0 只显示进行中的步骤和回答。'**
+  /// **'较早的步骤收成一行，0 为只看进行中'**
   String get hubSettingsLiveProcessCountHint;
 
   /// No description provided for @hubSettingsHideInlineThinking.
@@ -33434,13 +33134,13 @@ abstract class L10n {
   /// No description provided for @hubSettingsHideInlineThinkingHint.
   ///
   /// In zh, this message translates to:
-  /// **'隐藏对话里的思考气泡，保留正文、工具步骤和审批。'**
+  /// **'只留正文、工具步骤和审批'**
   String get hubSettingsHideInlineThinkingHint;
 
   /// No description provided for @hubSettingsThinkingHiddenByHost.
   ///
   /// In zh, this message translates to:
-  /// **'主机的 ui.json 已隐藏思考气泡。此开关保存本机偏好。'**
+  /// **'主机已隐藏思考气泡，这里改了也不会显示'**
   String get hubSettingsThinkingHiddenByHost;
 
   /// No description provided for @hubSessionSearchLoaded.
@@ -33464,7 +33164,7 @@ abstract class L10n {
   /// No description provided for @hubCompactColumnsHint.
   ///
   /// In zh, this message translates to:
-  /// **'折叠屏展开或使用小平板时，空间够就常驻对话列表。打开右侧详情时，列表可能收成一列图标。'**
+  /// **'空间够时，对话列表常驻左侧'**
   String get hubCompactColumnsHint;
 
   /// No description provided for @hubMobileWebEnterSends.
@@ -33476,7 +33176,7 @@ abstract class L10n {
   /// No description provided for @hubMobileWebEnterSendsHint.
   ///
   /// In zh, this message translates to:
-  /// **'适用于新版内置 DSH 网页界面。关闭时回车换行，开启后仍可用 Shift+Enter 换行。'**
+  /// **'开启后用 Shift+Enter 换行'**
   String get hubMobileWebEnterSendsHint;
 
   /// No description provided for @hubHideReplyFork.
@@ -35462,7 +35162,7 @@ abstract class L10n {
   /// No description provided for @localEnvUninstallBody.
   ///
   /// In zh, this message translates to:
-  /// **'本机的对话、工作区、插件、设置、界面配置和技能会一并删除。'**
+  /// **'本机的对话、工作区、插件、设置和技能都会删除，无法恢复。'**
   String get localEnvUninstallBody;
 
   /// No description provided for @localEnvUninstallConfirm.
@@ -35498,19 +35198,19 @@ abstract class L10n {
   /// No description provided for @engineStartReopensApp.
   ///
   /// In zh, this message translates to:
-  /// **'引擎每次打开 App 只能启动一次，再启动会重新打开 App。'**
+  /// **'再次启动引擎需要重新打开 App。'**
   String get engineStartReopensApp;
 
   /// No description provided for @engineLifecycleRetry.
   ///
   /// In zh, this message translates to:
-  /// **'前后台状态尚未同步，本机任务可能仍在暂停或运行；正在重试。'**
+  /// **'正在确认本机任务的状态…'**
   String get engineLifecycleRetry;
 
   /// No description provided for @engineReopenFailed.
   ///
   /// In zh, this message translates to:
-  /// **'引擎要重新打开 App 才能再启动，请手动重开一次。'**
+  /// **'请关掉 App 再打开，引擎才能启动'**
   String get engineReopenFailed;
 
   /// No description provided for @engineCapShell.
@@ -37073,12 +36773,6 @@ abstract class L10n {
   /// **'生成中'**
   String get mediaGenerating;
 
-  /// No description provided for @mediaGeneratingProgress.
-  ///
-  /// In zh, this message translates to:
-  /// **'生成中 · {progress}'**
-  String mediaGeneratingProgress(String progress);
-
   /// No description provided for @mediaCancelled.
   ///
   /// In zh, this message translates to:
@@ -37454,7 +37148,7 @@ abstract class L10n {
   /// No description provided for @mediaUnavailableBody.
   ///
   /// In zh, this message translates to:
-  /// **'这台主机的图像与视频插件版本不兼容。仍可直接在对话里描述想要的画面。'**
+  /// **'主机的图像与视频插件版本不兼容。可以直接在对话里描述画面。'**
   String get mediaUnavailableBody;
 
   /// No description provided for @mediaUnavailableAction.
@@ -37490,7 +37184,7 @@ abstract class L10n {
   /// No description provided for @mediaSettingsLegacyDefaultHint.
   ///
   /// In zh, this message translates to:
-  /// **'0.2.x 的设置；图片和视频没有单独默认时使用'**
+  /// **'图片或视频没单独设置时使用'**
   String get mediaSettingsLegacyDefaultHint;
 
   /// No description provided for @mediaSettingsLegacyDefaultStale.
@@ -37514,13 +37208,13 @@ abstract class L10n {
   /// No description provided for @mediaSettingsDefaultFooterLegacy.
   ///
   /// In zh, this message translates to:
-  /// **'旧版插件只有一个默认模型；更新插件后可以分别设置图片和视频。'**
+  /// **'更新插件后，图片和视频可以分开设置。'**
   String get mediaSettingsDefaultFooterLegacy;
 
   /// No description provided for @mediaSettingsDefaultsFooter.
   ///
   /// In zh, this message translates to:
-  /// **'图片和视频分别选择默认模型；留空自动使用第一个可用的。'**
+  /// **'留空时用第一个可用的模型'**
   String get mediaSettingsDefaultsFooter;
 
   /// No description provided for @mediaSettingsNoVideoModels.
@@ -37544,7 +37238,7 @@ abstract class L10n {
   /// No description provided for @mediaSettingsAddServiceHint.
   ///
   /// In zh, this message translates to:
-  /// **'从服务商预设开始，地址、协议和模型都会自动带好'**
+  /// **'选服务商，地址和模型自动填好'**
   String get mediaSettingsAddServiceHint;
 
   /// No description provided for @mediaSettingsServiceLimit.
@@ -37556,7 +37250,7 @@ abstract class L10n {
   /// No description provided for @mediaSettingsNoServices.
   ///
   /// In zh, this message translates to:
-  /// **'还没有服务。添加一个服务商就能开始生成图片或视频。'**
+  /// **'添加一个服务商，就能生成图片和视频'**
   String get mediaSettingsNoServices;
 
   /// No description provided for @mediaSettingsNoModels.
@@ -37574,19 +37268,19 @@ abstract class L10n {
   /// No description provided for @mediaSettingsCatalogMissing.
   ///
   /// In zh, this message translates to:
-  /// **'这个主机的插件没有提供模型目录；已有服务仍可编辑，但暂时不能新增服务或选择默认模型。'**
+  /// **'主机的插件没有模型目录，暂时只能编辑已有服务。'**
   String get mediaSettingsCatalogMissing;
 
   /// No description provided for @mediaSettingsCatalogBroken.
   ///
   /// In zh, this message translates to:
-  /// **'模型目录读不了（可能版本不兼容）；已有服务仍可编辑，但暂时不能新增服务或选择默认模型。'**
+  /// **'模型目录读不了，暂时只能编辑已有服务。更新插件试试。'**
   String get mediaSettingsCatalogBroken;
 
   /// No description provided for @mediaSettingsCatalogEmpty.
   ///
   /// In zh, this message translates to:
-  /// **'模型目录里还没有模型；已有服务仍可编辑，但暂时不能新增服务或选择默认模型。'**
+  /// **'模型目录是空的，暂时只能编辑已有服务。'**
   String get mediaSettingsCatalogEmpty;
 
   /// No description provided for @mediaSettingsNoPresets.
@@ -37604,7 +37298,7 @@ abstract class L10n {
   /// No description provided for @mediaSettingsLimitsHint.
   ///
   /// In zh, this message translates to:
-  /// **'限制单次请求的图片张数和字节数；默认是插件硬上限'**
+  /// **'单次请求的张数和大小上限'**
   String get mediaSettingsLimitsHint;
 
   /// No description provided for @mediaSettingsMaxImages.
@@ -37682,7 +37376,7 @@ abstract class L10n {
   /// No description provided for @mediaSettingsReuseKeyHint.
   ///
   /// In zh, this message translates to:
-  /// **'同一服务商的图片和视频共用一个 API Key，不用再填一次。'**
+  /// **'同一服务商的图片和视频共用 Key'**
   String get mediaSettingsReuseKeyHint;
 
   /// No description provided for @mediaSettingsReuseKeyNone.
@@ -37733,12 +37427,6 @@ abstract class L10n {
   /// **'API 根地址'**
   String get mediaSettingsBaseUrl;
 
-  /// No description provided for @mediaSettingsBaseUrlInvalid.
-  ///
-  /// In zh, this message translates to:
-  /// **'地址要以 https:// 开头'**
-  String get mediaSettingsBaseUrlInvalid;
-
   /// No description provided for @mediaSettingsProvider.
   ///
   /// In zh, this message translates to:
@@ -37784,7 +37472,7 @@ abstract class L10n {
   /// No description provided for @mediaSettingsServiceGoneBody.
   ///
   /// In zh, this message translates to:
-  /// **'它可能已在别处被删掉。返回上一页可以重新添加。'**
+  /// **'可能在别处删掉了，返回可重新添加'**
   String get mediaSettingsServiceGoneBody;
 
   /// No description provided for @mediaSettingsDelete.
@@ -37802,7 +37490,7 @@ abstract class L10n {
   /// No description provided for @mediaSettingsDeleteBody.
   ///
   /// In zh, this message translates to:
-  /// **'只会从这台主机的设置里删掉这个服务，API Key 会保留；指向它的默认模型会一并清空。'**
+  /// **'用它的默认模型会清空，API Key 保留在主机上。'**
   String get mediaSettingsDeleteBody;
 
   /// No description provided for @mediaSettingsNoImageModels.
@@ -37970,13 +37658,13 @@ abstract class L10n {
   /// No description provided for @mediaVideoCannotPlay.
   ///
   /// In zh, this message translates to:
-  /// **'无法在 App 内播放此视频，请重试或使用其他应用打开。'**
+  /// **'播放不了这个视频。重试，或用其他应用打开。'**
   String get mediaVideoCannotPlay;
 
   /// No description provided for @mediaVideoUnsupported.
   ///
   /// In zh, this message translates to:
-  /// **'此版本暂不支持在 App 内播放视频，可保存到相册或在其他应用中打开。'**
+  /// **'这里还不能播放视频。可以保存到相册，或用其他应用打开。'**
   String get mediaVideoUnsupported;
 
   /// No description provided for @mediaVideoPlay.
@@ -38195,12 +37883,6 @@ abstract class L10n {
   /// **'插件快捷入口'**
   String get plugslotsQuickPanelSection;
 
-  /// No description provided for @plugslotsDrawerShortcuts.
-  ///
-  /// In zh, this message translates to:
-  /// **'插件快捷方式'**
-  String get plugslotsDrawerShortcuts;
-
   /// No description provided for @plugslotsTerminalToolbar.
   ///
   /// In zh, this message translates to:
@@ -38236,12 +37918,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'插件差异操作'**
   String get plugslotsDiffActions;
-
-  /// No description provided for @plugslotsArtifactsActions.
-  ///
-  /// In zh, this message translates to:
-  /// **'插件产物操作'**
-  String get plugslotsArtifactsActions;
 
   /// No description provided for @plugslotsWantsDiff.
   ///
@@ -38290,12 +37966,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'该位置最多置顶 {max} 项'**
   String plugslotsPinLimit(int max);
-
-  /// No description provided for @plugslotsExternalAgentHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'使用当前主机桥接提供的插件'**
-  String get plugslotsExternalAgentHint;
 
   /// No description provided for @plugslotsAttachFailed.
   ///
@@ -38369,29 +38039,11 @@ abstract class L10n {
   /// **'「{plugin}」已修改草稿，请确认后再发'**
   String plugslotsBeforeSendModifiedToast(String plugin);
 
-  /// No description provided for @plugslotsClearData.
-  ///
-  /// In zh, this message translates to:
-  /// **'清除插件数据'**
-  String get plugslotsClearData;
-
-  /// No description provided for @plugslotsClearDataDone.
-  ///
-  /// In zh, this message translates to:
-  /// **'已清除插件数据'**
-  String get plugslotsClearDataDone;
-
   /// No description provided for @plugslotsThemesSection.
   ///
   /// In zh, this message translates to:
   /// **'插件主题'**
   String get plugslotsThemesSection;
-
-  /// No description provided for @plugslotsThemesEmpty.
-  ///
-  /// In zh, this message translates to:
-  /// **'暂无插件提供的主题'**
-  String get plugslotsThemesEmpty;
 
   /// No description provided for @plugslotsThemePreview.
   ///
@@ -38444,7 +38096,7 @@ abstract class L10n {
   /// No description provided for @plugslotsCanvasCircuitOpen.
   ///
   /// In zh, this message translates to:
-  /// **'「{plugin}」画布多次异常，已暂时停用'**
+  /// **'「{plugin}」的画布连续出错，已停用'**
   String plugslotsCanvasCircuitOpen(String plugin);
 
   /// No description provided for @plugslotsCanvasOffline.
@@ -38452,12 +38104,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'当前无法加载插件画布资源'**
   String get plugslotsCanvasOffline;
-
-  /// No description provided for @plugslotsCanvasOpenLinkTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'打开外部链接 {host}？'**
-  String plugslotsCanvasOpenLinkTitle(String host);
 
   /// No description provided for @plugslotsCanvasRetry.
   ///
@@ -38474,7 +38120,7 @@ abstract class L10n {
   /// No description provided for @marketFlagBeforeSendBody.
   ///
   /// In zh, this message translates to:
-  /// **'声明了发送前拦截钩子，需你手动授权后才能读取或修改待发草稿'**
+  /// **'可以读取和修改你要发送的内容，要你先授权'**
   String get marketFlagBeforeSendBody;
 
   /// No description provided for @marketFlagCanvas.
@@ -38486,7 +38132,7 @@ abstract class L10n {
   /// No description provided for @marketFlagCanvasBody.
   ///
   /// In zh, this message translates to:
-  /// **'包含仅加载本地静态资源、无外网权限的自定义画布视图'**
+  /// **'带有自定义画面，不能联网'**
   String get marketFlagCanvasBody;
 
   /// No description provided for @marketFeatureNativeCanvas.
@@ -38636,7 +38282,7 @@ abstract class L10n {
   /// No description provided for @performanceFluidHint.
   ///
   /// In zh, this message translates to:
-  /// **'弹性回弹、按压光晕、卡片展开成页面。几乎不增加耗电'**
+  /// **'回弹、按压光晕和卡片展开'**
   String get performanceFluidHint;
 
   /// No description provided for @performanceMotionDetails.
@@ -38732,13 +38378,13 @@ abstract class L10n {
   /// No description provided for @performanceRefreshHint.
   ///
   /// In zh, this message translates to:
-  /// **'自动：动时用最高刷新率，停下交回系统；系统：完全由系统决定。'**
+  /// **'自动：滑动时最高，停下后交给系统'**
   String get performanceRefreshHint;
 
   /// No description provided for @performanceRefreshHintOhos.
   ///
   /// In zh, this message translates to:
-  /// **'自动：动画和滚动时用最高刷新率，停下交回系统；最高：一直最高，更耗电也更热；系统：不额外要求。'**
+  /// **'自动：滑动时最高，停下后交给系统。一直最高会更耗电、更热。'**
   String get performanceRefreshHintOhos;
 
   /// No description provided for @performanceFrameCache.
@@ -38768,7 +38414,7 @@ abstract class L10n {
   /// No description provided for @performanceKeepScreenOnHint.
   ///
   /// In zh, this message translates to:
-  /// **'查看运行中的对话或后台屏预览画面时保持亮屏。离开、切到后台或任务结束后恢复系统熄屏时间。'**
+  /// **'看着运行中的对话或后台屏时不熄屏'**
   String get performanceKeepScreenOnHint;
 
   /// No description provided for @performanceSlowConnect.
@@ -38780,7 +38426,7 @@ abstract class L10n {
   /// No description provided for @performanceSlowConnectHint.
   ///
   /// In zh, this message translates to:
-  /// **'网络慢且频繁重试时可开启。重启本机引擎后，切换到下一地址前最多等 2 秒。IPv6 无响应时可能更慢。'**
+  /// **'网络慢、总在重试时打开，重启引擎后生效'**
   String get performanceSlowConnectHint;
 
   /// No description provided for @performanceEngineHeapCap.
@@ -38792,7 +38438,7 @@ abstract class L10n {
   /// No description provided for @performanceEngineHeapHint.
   ///
   /// In zh, this message translates to:
-  /// **'下次启动时，取所选上限和设备自动分配值中较小的一项。只限制 Node 老生代堆，设得太低可能导致长对话中断。'**
+  /// **'下次启动生效。设得太低，长对话可能中断。'**
   String get performanceEngineHeapHint;
 
   /// No description provided for @petActionSending.
@@ -44390,7 +44036,7 @@ abstract class L10n {
   /// No description provided for @pluginConfigRelayHint.
   ///
   /// In zh, this message translates to:
-  /// **'将打开主机网页版首页，请在插件列表里选择此插件。'**
+  /// **'在网页版的插件列表里选它'**
   String get pluginConfigRelayHint;
 
   /// No description provided for @plugInputRequired.
@@ -44618,7 +44264,7 @@ abstract class L10n {
   /// No description provided for @seamsChatPagesNote.
   ///
   /// In zh, this message translates to:
-  /// **'关闭后隐藏聊天页和对话详情中的网页入口，插件仍可在其他页面使用'**
+  /// **'关闭后，聊天页不再显示插件的网页入口'**
   String get seamsChatPagesNote;
 
   /// No description provided for @seamsOpenPluginPages.
@@ -47261,35 +46907,17 @@ abstract class L10n {
   /// **'连不上插件'**
   String get plugslotsPanelOffline;
 
-  /// No description provided for @plugslotsIssueTooMany.
-  ///
-  /// In zh, this message translates to:
-  /// **'最多 {max} 个，其余不显示'**
-  String plugslotsIssueTooMany(int max);
-
   /// No description provided for @plugslotsIssueTrimmed.
   ///
   /// In zh, this message translates to:
   /// **'超过 {max} 字，已截断'**
   String plugslotsIssueTrimmed(int max);
 
-  /// No description provided for @plugslotsIssueNeedsApp.
-  ///
-  /// In zh, this message translates to:
-  /// **'需要 DSH Go {version} 或更新版本'**
-  String plugslotsIssueNeedsApp(String version);
-
   /// No description provided for @plugslotsIssueNewerProtocol.
   ///
   /// In zh, this message translates to:
   /// **'需要更新 App'**
   String get plugslotsIssueNewerProtocol;
-
-  /// No description provided for @plugslotsIssueUnknownIcon.
-  ///
-  /// In zh, this message translates to:
-  /// **'不认识的图标，已换成默认图标'**
-  String get plugslotsIssueUnknownIcon;
 
   /// No description provided for @plugslotsIssueUnknownEffect.
   ///
@@ -47321,18 +46949,6 @@ abstract class L10n {
   /// **'提示太频繁，已略过'**
   String get plugslotsIssueThrottled;
 
-  /// No description provided for @plugslotsIssueInvoke.
-  ///
-  /// In zh, this message translates to:
-  /// **'调用失败：{message}'**
-  String plugslotsIssueInvoke(String message);
-
-  /// No description provided for @plugslotsIssueStream.
-  ///
-  /// In zh, this message translates to:
-  /// **'数据出错：{message}'**
-  String plugslotsIssueStream(String message);
-
   /// No description provided for @plugslotsIssueMissing.
   ///
   /// In zh, this message translates to:
@@ -47344,12 +46960,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'id 重复，已略过'**
   String get plugslotsIssueDuplicate;
-
-  /// No description provided for @plugslotsIssueNoPlacement.
-  ///
-  /// In zh, this message translates to:
-  /// **'没有可放的位置'**
-  String get plugslotsIssueNoPlacement;
 
   /// No description provided for @plugslotsWantsMessage.
   ///
@@ -47516,7 +47126,7 @@ abstract class L10n {
   /// No description provided for @plugslotsVoiceWhen.
   ///
   /// In zh, this message translates to:
-  /// **'朗读时你一开口就停。声音只在手机上判断，不保存、不上传'**
+  /// **'朗读时你一开口就停。声音只在手机上判断。'**
   String get plugslotsVoiceWhen;
 
   /// No description provided for @plugslotsVoiceDeny.
@@ -52382,7 +51992,7 @@ abstract class L10n {
   /// No description provided for @stateRemoteUploadNameInvalid.
   ///
   /// In zh, this message translates to:
-  /// **'文件名不受主机支持，请去掉特殊字符或缩短后再试'**
+  /// **'主机不支持这个文件名，改短些或去掉特殊字符'**
   String get stateRemoteUploadNameInvalid;
 
   /// No description provided for @stateRemoteUploadWorkspaceUnavailable.
@@ -52406,7 +52016,7 @@ abstract class L10n {
   /// No description provided for @stateRemoteUploadUnsupported.
   ///
   /// In zh, this message translates to:
-  /// **'这台主机不支持文件上传，请更新主机上的 Remote 插件后重连'**
+  /// **'主机还不支持上传，更新主机上的 Remote 插件'**
   String get stateRemoteUploadUnsupported;
 
   /// No description provided for @stateRemoteUploadTooLarge.
@@ -57392,7 +57002,7 @@ abstract class L10n {
   /// No description provided for @slimFooter.
   ///
   /// In zh, this message translates to:
-  /// **'开着的才会出现；关掉的会从侧栏、设置和小技巧里收起。数据都留着，再打开就回来。收起伙伴小屋时，「她一直在」会一起关掉。'**
+  /// **'关掉的会收起来，数据都保留。收起伙伴小屋也会关掉「她一直在」。'**
   String get slimFooter;
 
   /// No description provided for @slimInterfaceValue.
@@ -57452,7 +57062,7 @@ abstract class L10n {
   /// No description provided for @slimStepMessage.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 能做的事不少，用不上的可以先收起来，随时能在 设置 › 界面 里改。'**
+  /// **'用不上的先收起来，以后在 设置 › 界面 里改。'**
   String get slimStepMessage;
 
   /// No description provided for @slimStepFull.
@@ -57482,7 +57092,7 @@ abstract class L10n {
   /// No description provided for @slimPickMessage.
   ///
   /// In zh, this message translates to:
-  /// **'勾上的会先收起来，数据都留着，随时能在 设置 › 界面 里打开。'**
+  /// **'勾上的先收起来，数据都保留。'**
   String get slimPickMessage;
 
   /// No description provided for @slimPickConfirm.
@@ -57533,12 +57143,6 @@ abstract class L10n {
   /// **'还没送到邮局，联网后会自动补上'**
   String get porchCardPending;
 
-  /// No description provided for @porchCardDraftBadge.
-  ///
-  /// In zh, this message translates to:
-  /// **'草稿'**
-  String get porchCardDraftBadge;
-
   /// No description provided for @porchCardDrafting.
   ///
   /// In zh, this message translates to:
@@ -57566,7 +57170,7 @@ abstract class L10n {
   /// No description provided for @porchCardStartBody.
   ///
   /// In zh, this message translates to:
-  /// **'按她的名字和设定写，不碰记忆和聊天。你看过、点了确认才会出门。'**
+  /// **'按她的名字和设定写，不碰记忆和聊天，你确认后才会用。'**
   String get porchCardStartBody;
 
   /// No description provided for @porchCardOwnerLine.
@@ -57650,7 +57254,7 @@ abstract class L10n {
   /// No description provided for @porchInboxEmpty.
   ///
   /// In zh, this message translates to:
-  /// **'还没有来信。有了邻居以后，她们的伙伴会来串门，留下一张明信片。'**
+  /// **'还没有来信。邻居的伙伴来串门时，会留下明信片。'**
   String get porchInboxEmpty;
 
   /// No description provided for @porchInboxAll.
@@ -57664,12 +57268,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'手账本'**
   String get porchJournal;
-
-  /// No description provided for @porchJournalEmpty.
-  ///
-  /// In zh, this message translates to:
-  /// **'收进手账本的明信片会放在这里。'**
-  String get porchJournalEmpty;
 
   /// No description provided for @porchPostcardCame.
   ///
@@ -57700,12 +57298,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'寄给'**
   String get porchPostcardTo;
-
-  /// No description provided for @porchPostcardFrom.
-  ///
-  /// In zh, this message translates to:
-  /// **'来自'**
-  String get porchPostcardFrom;
 
   /// No description provided for @porchPostcardGifts.
   ///
@@ -57764,7 +57356,7 @@ abstract class L10n {
   /// No description provided for @porchNeighborsEmpty.
   ///
   /// In zh, this message translates to:
-  /// **'还没有邻居。把结契码发给朋友，扫一下就是邻居了。'**
+  /// **'还没有邻居。把结契码发给朋友，扫一下就好。'**
   String get porchNeighborsEmpty;
 
   /// No description provided for @porchPair.
@@ -57812,7 +57404,7 @@ abstract class L10n {
   /// No description provided for @porchNeighborRemoveBody.
   ///
   /// In zh, this message translates to:
-  /// **'和 {fish} 解除结契？手账本里的明信片会留着。'**
+  /// **'和 {fish} 解除结契？收到的明信片会留着。'**
   String porchNeighborRemoveBody(String fish);
 
   /// No description provided for @porchNeighborBlock.
@@ -58022,7 +57614,7 @@ abstract class L10n {
   /// No description provided for @porchPairNeedsCardFirst.
   ///
   /// In zh, this message translates to:
-  /// **'先去伙伴小屋的门廊替她做一张外出名片，再回来点开这条结契链接。'**
+  /// **'先给她做一张外出名片，再打开这条链接。'**
   String get porchPairNeedsCardFirst;
 
   /// No description provided for @porchSettings.
@@ -58100,7 +57692,7 @@ abstract class L10n {
   /// No description provided for @porchPaceNote.
   ///
   /// In zh, this message translates to:
-  /// **'自己出门时，她会挑最久没见的邻居，随手带一份伴手礼。'**
+  /// **'她会先去找最久没见的邻居，带一份伴手礼。'**
   String get porchPaceNote;
 
   /// No description provided for @porchSharePulse.
@@ -58130,7 +57722,7 @@ abstract class L10n {
   /// No description provided for @porchMailPaused.
   ///
   /// In zh, this message translates to:
-  /// **'信箱暂时停用，结契和串门暂停，名片仍可使用。'**
+  /// **'信箱停用中，结契和串门暂停，名片照常。'**
   String get porchMailPaused;
 
   /// No description provided for @porchFailOffline.
@@ -58322,7 +57914,7 @@ abstract class L10n {
   /// No description provided for @porchHostCapNote.
   ///
   /// In zh, this message translates to:
-  /// **'超出的客人照样能来，这趟由对方的伙伴在她自己那边走完，不用你的额度。'**
+  /// **'超出的客人照样能来，用对方的额度。'**
   String get porchHostCapNote;
 
   /// No description provided for @porchShareMemories.
@@ -59258,13 +58850,13 @@ abstract class L10n {
   /// No description provided for @phoneStartupTokenTimeout.
   ///
   /// In zh, this message translates to:
-  /// **'启动超时（{seconds} 秒未收到启动标记），请查看日志。'**
+  /// **'引擎 {seconds} 秒内没启动好，查看日志'**
   String phoneStartupTokenTimeout(String seconds);
 
   /// No description provided for @phoneStartupPortNotReady.
   ///
   /// In zh, this message translates to:
-  /// **'已收到启动标记，但本机端口未就绪，请查看日志。'**
+  /// **'引擎已启动，但连不上，查看日志'**
   String get phoneStartupPortNotReady;
 
   /// No description provided for @stateDiagnosticsSubject.
@@ -62204,7 +61796,7 @@ abstract class L10n {
   /// No description provided for @tavernEmptyMessage.
   ///
   /// In zh, this message translates to:
-  /// **'挑一张角色卡入座，或把 DeepSeek 里的旧对话接过来'**
+  /// **'导入一张角色卡，或接回 DeepSeek 的旧对话'**
   String get tavernEmptyMessage;
 
   /// No description provided for @tavernContinue.
@@ -62372,7 +61964,7 @@ abstract class L10n {
   /// No description provided for @tavernErrorNoKey.
   ///
   /// In zh, this message translates to:
-  /// **'先在酒馆设置里配好模型：填 DeepSeek API Key，或加一个渠道'**
+  /// **'还没配模型，去酒馆设置里填 Key 或加渠道'**
   String get tavernErrorNoKey;
 
   /// No description provided for @tavernKeyMissing.
@@ -62414,7 +62006,7 @@ abstract class L10n {
   /// No description provided for @tavernCutShort.
   ///
   /// In zh, this message translates to:
-  /// **'撞到回复字数上限了。可以直接「接着写」，或在预设里把上限调大。'**
+  /// **'到字数上限了，可以接着写，或在预设里调大。'**
   String get tavernCutShort;
 
   /// No description provided for @tavernFiltered.
@@ -62525,12 +62117,6 @@ abstract class L10n {
   /// **'{count, plural, =1{删除这条消息？} other{删除这 {count} 条消息？}}'**
   String tavernDeleteFromTitle(int count);
 
-  /// No description provided for @tavernDeleteFromMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'从这条到最新的消息（含备选和分支）会一并永久删除，无法找回。'**
-  String get tavernDeleteFromMessage;
-
   /// No description provided for @tavernSwitchedBranch.
   ///
   /// In zh, this message translates to:
@@ -62612,7 +62198,7 @@ abstract class L10n {
   /// No description provided for @tavernPresetDeleteMessage.
   ///
   /// In zh, this message translates to:
-  /// **'用它的对话会改用默认预设。删除后就找不回来了。'**
+  /// **'用它的对话会改用默认预设，删除后无法恢复。'**
   String get tavernPresetDeleteMessage;
 
   /// No description provided for @tavernPresetImported.
@@ -62642,7 +62228,7 @@ abstract class L10n {
   /// No description provided for @tavernPresetsEmptyMessage.
   ///
   /// In zh, this message translates to:
-  /// **'支持导入 SillyTavern 预设 JSON 或 dsh-preset-enhance 分享包。'**
+  /// **'支持 SillyTavern 预设和 dsh-preset-enhance 分享包'**
   String get tavernPresetsEmptyMessage;
 
   /// No description provided for @tavernPresetEnvelope.
@@ -62852,7 +62438,7 @@ abstract class L10n {
   /// No description provided for @tavernPresetPromptsEmpty.
   ///
   /// In zh, this message translates to:
-  /// **'这个预设没写提示词顺序，发送时用 SillyTavern 的默认顺序。'**
+  /// **'没写提示词顺序，按 SillyTavern 默认顺序发送。'**
   String get tavernPresetPromptsEmpty;
 
   /// No description provided for @tavernReport.
@@ -63038,7 +62624,7 @@ abstract class L10n {
   /// No description provided for @tavernGenerationNote.
   ///
   /// In zh, this message translates to:
-  /// **'上下文越长记性越好，但每轮也越贵（单位 token）。这里改默认预设，自带预设的对话不受影响。'**
+  /// **'上下文越长，记得越多，每轮也越贵（单位 token）。只影响默认预设。'**
   String get tavernGenerationNote;
 
   /// No description provided for @tavernLayout.
@@ -63260,7 +62846,7 @@ abstract class L10n {
   /// No description provided for @tavernEditKeeps.
   ///
   /// In zh, this message translates to:
-  /// **'卡里另有 {count} 项不支持编辑（世界书、扩展等），保存时原样保留，不影响已有对话。'**
+  /// **'另有 {count} 项在这里改不了，保存时原样保留。'**
   String tavernEditKeeps(int count);
 
   /// No description provided for @tavernEditKeepsChats.
@@ -63296,7 +62882,7 @@ abstract class L10n {
   /// No description provided for @tavernPersonasEmptyMessage.
   ///
   /// In zh, this message translates to:
-  /// **'人设就是你在故事里的身份——填个名字和简介，角色就知道你是谁。'**
+  /// **'写个名字和简介，角色就知道你是谁'**
   String get tavernPersonasEmptyMessage;
 
   /// No description provided for @tavernPersonasNote.
@@ -63326,7 +62912,7 @@ abstract class L10n {
   /// No description provided for @tavernPersonaDeleteMessage.
   ///
   /// In zh, this message translates to:
-  /// **'用它的对话会改用默认人设，已经写下的内容不变。'**
+  /// **'用它的对话会改用默认人设，已写的内容不变。'**
   String get tavernPersonaDeleteMessage;
 
   /// No description provided for @tavernPersonaEdit.
@@ -63452,7 +63038,7 @@ abstract class L10n {
   /// No description provided for @tavernOpenFailedMessage.
   ///
   /// In zh, this message translates to:
-  /// **'酒馆数据没能打开，先重试一下；还不行就重启 App。'**
+  /// **'酒馆数据没能打开。再试一次，还不行就重启 App。'**
   String get tavernOpenFailedMessage;
 
   /// No description provided for @tavernExportPng.
@@ -63506,7 +63092,7 @@ abstract class L10n {
   /// No description provided for @tavernInspectNoneMessage.
   ///
   /// In zh, this message translates to:
-  /// **'开场白、接上引擎之前的消息和示例回复没有检视记录。'**
+  /// **'开场白和早期消息没有检视记录'**
   String get tavernInspectNoneMessage;
 
   /// No description provided for @tavernInspectSummary.
@@ -63848,7 +63434,7 @@ abstract class L10n {
   /// No description provided for @tavernLorebookNote.
   ///
   /// In zh, this message translates to:
-  /// **'对话里提到关键词时，对应条目会带进提示词；「常驻」的每次都带。'**
+  /// **'聊到关键词时带上对应条目，「常驻」的每次都带。'**
   String get tavernLorebookNote;
 
   /// No description provided for @tavernLorebookKeys.
@@ -63862,18 +63448,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'常驻'**
   String get tavernLorebookConstant;
-
-  /// No description provided for @tavernLorebookOff.
-  ///
-  /// In zh, this message translates to:
-  /// **'已关'**
-  String get tavernLorebookOff;
-
-  /// No description provided for @tavernLorebookEmpty.
-  ///
-  /// In zh, this message translates to:
-  /// **'这张卡没有世界书'**
-  String get tavernLorebookEmpty;
 
   /// No description provided for @tavernImportFromFile.
   ///
@@ -63920,7 +63494,7 @@ abstract class L10n {
   /// No description provided for @tavernLinkIsPage.
   ///
   /// In zh, this message translates to:
-  /// **'这是网页不是卡文件。Chub / RisuRealm 角色页可直接贴，其他站请找到「下载」拿 .png 或 .json 直链。'**
+  /// **'这是网页，不是卡文件。请贴 .png 或 .json 的下载链接。'**
   String get tavernLinkIsPage;
 
   /// No description provided for @tavernLinkSiteMissing.
@@ -63944,7 +63518,7 @@ abstract class L10n {
   /// No description provided for @tavernQuickRepliesNote.
   ///
   /// In zh, this message translates to:
-  /// **'显示在输入框上方：单击直接发送，长按先填入输入框修改。'**
+  /// **'点按直接发送，长按填入输入框'**
   String get tavernQuickRepliesNote;
 
   /// No description provided for @tavernQuickReplyAdd.
@@ -64154,7 +63728,7 @@ abstract class L10n {
   /// No description provided for @tavernStorybookEarlier.
   ///
   /// In zh, this message translates to:
-  /// **'前面还有 {count} 句没放进图里，整段请导出电子书。'**
+  /// **'前面还有 {count} 句没放进图里，完整内容请导出电子书。'**
   String tavernStorybookEarlier(int count);
 
   /// No description provided for @tavernStorybookEarlierShort.
@@ -64238,7 +63812,7 @@ abstract class L10n {
   /// No description provided for @tavernLive2dNoRuntime.
   ///
   /// In zh, this message translates to:
-  /// **'手机还没装 Live2D 运行库，先去伙伴小屋装个形象或导完整素材包吧。'**
+  /// **'还没有 Live2D 运行库，先去伙伴小屋装一个形象。'**
   String get tavernLive2dNoRuntime;
 
   /// No description provided for @tavernTextSize.
@@ -64508,7 +64082,7 @@ abstract class L10n {
   /// No description provided for @tavernAudioAddNote.
   ///
   /// In zh, this message translates to:
-  /// **'填音频直链（mp3、ogg 等），加入本局背景音乐列表。'**
+  /// **'填音频直链（mp3、ogg 等）'**
   String get tavernAudioAddNote;
 
   /// No description provided for @tavernAudioAddConfirm.
@@ -64550,7 +64124,7 @@ abstract class L10n {
   /// No description provided for @tavernStageStateNote.
   ///
   /// In zh, this message translates to:
-  /// **'卡里定义了状态，好感、属性、背包等就会显示在这里。'**
+  /// **'卡里定义的好感、属性、背包会显示在这里'**
   String get tavernStageStateNote;
 
   /// No description provided for @tavernStageDirectorEmpty.
@@ -64562,7 +64136,7 @@ abstract class L10n {
   /// No description provided for @tavernStageDirectorNote.
   ///
   /// In zh, this message translates to:
-  /// **'导演会读剧情，给下一回合留提示，并在输入框上方给出三条建议。'**
+  /// **'读剧情，给下一回合留提示，再给你三条建议。'**
   String get tavernStageDirectorNote;
 
   /// No description provided for @tavernStageTurnNone.
@@ -64658,7 +64232,7 @@ abstract class L10n {
   /// No description provided for @tavernLorebookCharacterNote.
   ///
   /// In zh, this message translates to:
-  /// **'这个角色的每段对话都会用，卡自带的世界书照常一起用。'**
+  /// **'这个角色的所有对话都会用到'**
   String get tavernLorebookCharacterNote;
 
   /// No description provided for @tavernLorebookPersonaNote.
@@ -64700,7 +64274,7 @@ abstract class L10n {
   /// No description provided for @tavernPresetOrderNote.
   ///
   /// In zh, this message translates to:
-  /// **'拖右侧把手排序。提示词按此顺序发出，关闭的项留在原位。'**
+  /// **'拖右侧把手排序，按此顺序发送'**
   String get tavernPresetOrderNote;
 
   /// No description provided for @tavernPresetPromptOff.
@@ -64760,7 +64334,7 @@ abstract class L10n {
   /// No description provided for @tavernPrefillNote.
   ///
   /// In zh, this message translates to:
-  /// **'选「思考」仅在开思考时生效，否则放进正文；「接着写」不用预填。'**
+  /// **'「思考」要开着思考才生效；「接着写」不用预填。'**
   String get tavernPrefillNote;
 
   /// No description provided for @tavernPresetPromptEmpty.
@@ -64784,7 +64358,7 @@ abstract class L10n {
   /// No description provided for @tavernDeleteFromUndoable.
   ///
   /// In zh, this message translates to:
-  /// **'从这条到最新一条，连同它们的备选回复和分支。删完几秒内可以撤销。'**
+  /// **'这条到最新一条，连同分支都会删除，几秒内可撤销。'**
   String get tavernDeleteFromUndoable;
 
   /// No description provided for @tavernUndoFailed.
@@ -64802,7 +64376,7 @@ abstract class L10n {
   /// No description provided for @tavernShowUsageSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'显示输入/输出 token；DeepSeek 模型额外按官方分时价估算费用'**
+  /// **'显示 token；DeepSeek 模型另估费用'**
   String get tavernShowUsageSubtitle;
 
   /// No description provided for @tavernUsageLine.
@@ -64838,7 +64412,7 @@ abstract class L10n {
   /// No description provided for @tavernCostAlertSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'单轮按 DeepSeek 官方价估算超过此线时在输入框上方提醒（其他模型不估）'**
+  /// **'单轮估算费用超过时提醒，仅 DeepSeek 模型'**
   String get tavernCostAlertSubtitle;
 
   /// No description provided for @tavernCostAlertOff.
@@ -64868,7 +64442,7 @@ abstract class L10n {
   /// No description provided for @tavernSearchChatIdle.
   ///
   /// In zh, this message translates to:
-  /// **'搜索本局全部分支和隐藏消息（不搜思考过程），点结果看全文。'**
+  /// **'搜索所有分支和隐藏消息'**
   String get tavernSearchChatIdle;
 
   /// No description provided for @tavernSearchChatNone.
@@ -64898,7 +64472,7 @@ abstract class L10n {
   /// No description provided for @tavernDeleteOneMessage.
   ///
   /// In zh, this message translates to:
-  /// **'后面的消息都留着，接到它前面那条上。这样删除不能撤销。'**
+  /// **'后面的消息会保留。不能撤销。'**
   String get tavernDeleteOneMessage;
 
   /// No description provided for @tavernLorebookAdd.
@@ -64910,7 +64484,7 @@ abstract class L10n {
   /// No description provided for @tavernLorebookStart.
   ///
   /// In zh, this message translates to:
-  /// **'这张卡还没有世界书。加一条，聊到关键词时自动把设定带给模型。'**
+  /// **'还没有世界书。加一条，聊到关键词时自动带上设定。'**
   String get tavernLorebookStart;
 
   /// No description provided for @tavernLorebookEntryNew.
@@ -64946,7 +64520,7 @@ abstract class L10n {
   /// No description provided for @tavernLorebookFieldKeysHelp.
   ///
   /// In zh, this message translates to:
-  /// **'对话里出现其中任何一个，就把内容带进提示词。用逗号隔开。'**
+  /// **'出现任意一个就带上，用逗号隔开'**
   String get tavernLorebookFieldKeysHelp;
 
   /// No description provided for @tavernLorebookFieldSecondary.
@@ -64958,7 +64532,7 @@ abstract class L10n {
   /// No description provided for @tavernLorebookFieldSecondaryHelp.
   ///
   /// In zh, this message translates to:
-  /// **'填了的话，再按下面「次关键词怎么算」筛一遍才带进去。'**
+  /// **'再按下面的规则筛一遍，可留空'**
   String get tavernLorebookFieldSecondaryHelp;
 
   /// No description provided for @tavernLorebookFieldContent.
@@ -65066,7 +64640,7 @@ abstract class L10n {
   /// No description provided for @tavernStateVariablesNote.
   ///
   /// In zh, this message translates to:
-  /// **'宏（如 {{setvar}}）记下的变量，到当前这条为止。点一项可查看或修改。'**
+  /// **'宏（如 {{setvar}}）记下的变量，点一项可修改。'**
   String get tavernStateVariablesNote;
 
   /// No description provided for @tavernData.
@@ -65084,7 +64658,7 @@ abstract class L10n {
   /// No description provided for @tavernBackupSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'角色卡、对话、预设、世界书、人设和设置，打成一个 zip'**
+  /// **'全部数据打成一个 zip'**
   String get tavernBackupSubtitle;
 
   /// No description provided for @tavernBackingUp.
@@ -65126,7 +64700,7 @@ abstract class L10n {
   /// No description provided for @tavernRestoreMessage.
   ///
   /// In zh, this message translates to:
-  /// **'备份将覆盖当前全部角色、对话、预设和设置（建议先备份留底）。备份损坏时不会动现有数据。'**
+  /// **'现在的角色、对话、预设和设置都会被覆盖，无法撤销。'**
   String get tavernRestoreMessage;
 
   /// No description provided for @tavernRestoreAction.
@@ -65180,7 +64754,7 @@ abstract class L10n {
   /// No description provided for @tavernLoreTestNote.
   ///
   /// In zh, this message translates to:
-  /// **'仅测这一句加常驻条目（不计历史、粘性与冷却），不调用模型。'**
+  /// **'只测这一句和常驻条目，不调用模型'**
   String get tavernLoreTestNote;
 
   /// No description provided for @tavernLoreTestHits.
@@ -65264,7 +64838,7 @@ abstract class L10n {
   /// No description provided for @tavernBranchesNote.
   ///
   /// In zh, this message translates to:
-  /// **'每行是一段直线剧情，缩进行是从上一行末尾岔出的分支。点击切换或改名，非当前分支可删。'**
+  /// **'缩进的行是岔出去的分支。点一行可切换或改名。'**
   String get tavernBranchesNote;
 
   /// No description provided for @tavernBranchesEmpty.
@@ -65348,7 +64922,7 @@ abstract class L10n {
   /// No description provided for @tavernCardThemeSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'卡里写的强调色、名字颜色、默认排版和背景；关掉就都按这里的设置'**
+  /// **'用卡自带的颜色、排版和背景'**
   String get tavernCardThemeSubtitle;
 
   /// No description provided for @tavernShelfSort.
@@ -65510,7 +65084,7 @@ abstract class L10n {
   /// No description provided for @tavernGenerationPresetNote.
   ///
   /// In zh, this message translates to:
-  /// **'新对话默认用「{name}」，上下文、回复长度和温度去该预设里改；自带预设的对话不受影响。'**
+  /// **'新对话用「{name}」，长度和温度在该预设里改。'**
   String tavernGenerationPresetNote(String name);
 
   /// No description provided for @tavernPromptLimit.
@@ -65522,7 +65096,7 @@ abstract class L10n {
   /// No description provided for @tavernPromptLimitHint.
   ///
   /// In zh, this message translates to:
-  /// **'开启后，每段对话只保留最近两次成功请求的完整内容。以前保存的内容不受影响。'**
+  /// **'每段对话只留最近两次的完整请求'**
   String get tavernPromptLimitHint;
 
   /// No description provided for @tavernPromptCleanup.
@@ -65531,16 +65105,22 @@ abstract class L10n {
   /// **'清理旧请求详情'**
   String get tavernPromptCleanup;
 
+  /// No description provided for @tavernPromptCleanupTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'清理旧请求详情？'**
+  String get tavernPromptCleanupTitle;
+
   /// No description provided for @tavernPromptCleanupHint.
   ///
   /// In zh, this message translates to:
-  /// **'保留每段对话最近两次成功请求的详情，压缩数据库'**
+  /// **'每段对话只留最近两次，释放空间'**
   String get tavernPromptCleanupHint;
 
   /// No description provided for @tavernPromptCleanupConfirm.
   ///
   /// In zh, this message translates to:
-  /// **'每段对话保留最近两次成功请求的详情。更早的完整提示词将永久删除，聊天内容、分支和用量统计都会保留。需要留底的话，请先备份整个酒馆。'**
+  /// **'每段对话只留最近两次，更早的永久删除。聊天内容不受影响。'**
   String get tavernPromptCleanupConfirm;
 
   /// No description provided for @tavernPromptCleaning.
@@ -65558,7 +65138,7 @@ abstract class L10n {
   /// No description provided for @tavernPromptCompactFailed.
   ///
   /// In zh, this message translates to:
-  /// **'已清理 {count} 条请求详情。压缩未完成，腾出空间后可再次清理。'**
+  /// **'已清理 {count} 条，但空间没能释放。腾出些空间再试一次。'**
   String tavernPromptCompactFailed(int count);
 
   /// No description provided for @tavernPromptCleanupBusy.
@@ -65588,13 +65168,13 @@ abstract class L10n {
   /// No description provided for @tavernCardStorageFileFailed.
   ///
   /// In zh, this message translates to:
-  /// **'无法读写角色卡文件。请检查存储空间和权限。若文件损坏或缺失，请先从备份恢复。'**
+  /// **'读不了角色卡文件。检查存储空间，文件损坏就从备份恢复。'**
   String get tavernCardStorageFileFailed;
 
   /// No description provided for @tavernCardStorageHint.
   ///
   /// In zh, this message translates to:
-  /// **'按占用空间从大到小排列，无需打开角色卡就能删除'**
+  /// **'从大到小排列，可直接删除'**
   String get tavernCardStorageHint;
 
   /// No description provided for @tavernStorage.
@@ -65636,7 +65216,7 @@ abstract class L10n {
   /// No description provided for @tavernStorageNote.
   ///
   /// In zh, this message translates to:
-  /// **'全部数据只存在本机，换机或卸载前记得先「备份整个酒馆」。'**
+  /// **'数据只存在本机，换机或卸载前先备份。'**
   String get tavernStorageNote;
 
   /// No description provided for @tavernDefaultPresetEmpty.
@@ -65696,7 +65276,7 @@ abstract class L10n {
   /// No description provided for @tavernIslandsSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'把卡里的 HTML/样式（状态栏、面板）放进独立网页渲染；关掉按纯文本显示'**
+  /// **'显示卡里的状态栏、面板等网页内容'**
   String get tavernIslandsSubtitle;
 
   /// No description provided for @tavernSettingsSafety.
@@ -65720,13 +65300,13 @@ abstract class L10n {
   /// No description provided for @tavernSPresetExternalSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'默认用内置 SPreset，不加载外部脚本；开启后改用预设自带源'**
+  /// **'从预设写的地址加载脚本，默认用内置的'**
   String get tavernSPresetExternalSubtitle;
 
   /// No description provided for @tavernIslandNoScriptsSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'卡自带的 JavaScript 不运行；要靠脚本动起来的状态栏会停住'**
+  /// **'不运行卡里的 JavaScript，部分状态栏会停住'**
   String get tavernIslandNoScriptsSubtitle;
 
   /// No description provided for @tavernIslandOffline.
@@ -65738,7 +65318,7 @@ abstract class L10n {
   /// No description provided for @tavernIslandOfflineSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'只用卡里自带的图片和字体，不从网上加载任何东西'**
+  /// **'不从网上加载任何内容'**
   String get tavernIslandOfflineSubtitle;
 
   /// No description provided for @tavernSessionUsage.
@@ -65750,7 +65330,7 @@ abstract class L10n {
   /// No description provided for @tavernSessionUsageNote.
   ///
   /// In zh, this message translates to:
-  /// **'当前分支 {count} 条回复的合计，换掉的备选不算'**
+  /// **'当前分支 {count} 条回复，不含换掉的备选'**
   String tavernSessionUsageNote(int count);
 
   /// No description provided for @tavernSessionUsageNone.
@@ -65762,7 +65342,7 @@ abstract class L10n {
   /// No description provided for @tavernSessionUsageCost.
   ///
   /// In zh, this message translates to:
-  /// **'约 {usd}（按 DeepSeek 官方峰谷价估算；法定节假日全天低谷，估算会略偏高）'**
+  /// **'约 {usd}（DeepSeek 官方价估算）'**
   String tavernSessionUsageCost(String usd);
 
   /// No description provided for @tavernStageCost.
@@ -65774,7 +65354,7 @@ abstract class L10n {
   /// No description provided for @tavernSessionUsageUnpriced.
   ///
   /// In zh, this message translates to:
-  /// **'{count} 条回复用的模型不在价目表里，没算进费用'**
+  /// **'{count} 条回复没有价格，未计入'**
   String tavernSessionUsageUnpriced(int count);
 
   /// No description provided for @tavernComposerNoKey.
@@ -65918,13 +65498,13 @@ abstract class L10n {
   /// No description provided for @tavernRegexTestNote.
   ///
   /// In zh, this message translates to:
-  /// **'仅在本机试跑这条规则（忽略作用域与开关），不调用模型。'**
+  /// **'在本机试这一条规则，不调用模型'**
   String get tavernRegexTestNote;
 
   /// No description provided for @tavernRegexTestMacros.
   ///
   /// In zh, this message translates to:
-  /// **'{{char}} 这类宏这里不展开，照字面算。'**
+  /// **'{{char}} 这类宏按原文处理'**
   String get tavernRegexTestMacros;
 
   /// No description provided for @tavernRegexTestNone.
@@ -65948,7 +65528,7 @@ abstract class L10n {
   /// No description provided for @tavernStateNote.
   ///
   /// In zh, this message translates to:
-  /// **'到当前这条消息为止。点一项可查看或修改，改动随这条消息回退。'**
+  /// **'点一项可修改，改动会随这条消息回退。'**
   String get tavernStateNote;
 
   /// No description provided for @tavernStatePreview.
@@ -66026,7 +65606,7 @@ abstract class L10n {
   /// No description provided for @tavernDirectorAutoNote.
   ///
   /// In zh, this message translates to:
-  /// **'只对这段对话。每隔几个回合多请求一次模型，会多用一些额度。'**
+  /// **'每隔几回合多请求一次模型，会多花一些额度。'**
   String get tavernDirectorAutoNote;
 
   /// No description provided for @tavernDirectorRun.
@@ -66050,7 +65630,7 @@ abstract class L10n {
   /// No description provided for @tavernDirectorInjectBeatNote.
   ///
   /// In zh, this message translates to:
-  /// **'关闭后仍可查看下一拍、选用建议。自动和手动生成的下一拍都不会加入提示词。'**
+  /// **'关掉后，下一拍只给你看，不发给模型。'**
   String get tavernDirectorInjectBeatNote;
 
   /// No description provided for @tavernDirectorBeat.
@@ -66140,7 +65720,7 @@ abstract class L10n {
   /// No description provided for @tavernRunsNote.
   ///
   /// In zh, this message translates to:
-  /// **'记录状态变动、导演、卡事件与剧情运行日志（最新在上，最多 100 条），点一条看详情。'**
+  /// **'最近 100 条运行记录，点一条看详情'**
   String get tavernRunsNote;
 
   /// No description provided for @tavernRunsEmpty.
@@ -66248,7 +65828,7 @@ abstract class L10n {
   /// No description provided for @tavernInspectCacheMiss.
   ///
   /// In zh, this message translates to:
-  /// **'本地对比显示，从首个差异处到末尾约 {tokens} tokens。实际缓存命中量以服务返回的用量为准。'**
+  /// **'首个差异之后约 {tokens} tokens，可能用不上缓存（本机估算）'**
   String tavernInspectCacheMiss(int tokens);
 
   /// No description provided for @tavernInspectCacheBreak.
@@ -66272,7 +65852,7 @@ abstract class L10n {
   /// No description provided for @tavernStThemeNote.
   ///
   /// In zh, this message translates to:
-  /// **'配色选「ST」时，对话引号和 *动作* 用它的颜色；对比度太低会自动调清。'**
+  /// **'配色选「ST」时，引号和 *动作* 用它的颜色'**
   String get tavernStThemeNote;
 
   /// No description provided for @tavernStThemeImport.
@@ -66284,7 +65864,7 @@ abstract class L10n {
   /// No description provided for @tavernStThemeImportNote.
   ///
   /// In zh, this message translates to:
-  /// **'从 SillyTavern 导出的主题文件里取引号和斜体的颜色，和它的自定义 CSS。'**
+  /// **'读取 SillyTavern 主题里的颜色和自定义 CSS'**
   String get tavernStThemeImportNote;
 
   /// No description provided for @tavernStThemeCss.
@@ -66296,7 +65876,7 @@ abstract class L10n {
   /// No description provided for @tavernStThemeCssSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'配色选「ST」时套用到整页画布，覆盖默认样式；排版乱了关掉就行，颜色还在。'**
+  /// **'用在整页画布上，排版乱了就关掉'**
   String get tavernStThemeCssSubtitle;
 
   /// No description provided for @tavernStThemeRemove.
@@ -66374,7 +65954,7 @@ abstract class L10n {
   /// No description provided for @tavernPromptDepthNote.
   ///
   /// In zh, this message translates to:
-  /// **'插到倒数第 {depth} 条消息前（0 为最末尾），同 ST 的「对话中」。'**
+  /// **'插到倒数第 {depth} 条消息前，0 为最末尾'**
   String tavernPromptDepthNote(int depth);
 
   /// No description provided for @tavernPromptRelativeNote.
@@ -66398,7 +65978,7 @@ abstract class L10n {
   /// No description provided for @tavernPromptOrderNote.
   ///
   /// In zh, this message translates to:
-  /// **'同一深度有几条时，数字小的在前（默认 100）。'**
+  /// **'同一深度时，数字小的在前'**
   String get tavernPromptOrderNote;
 
   /// No description provided for @tavernPromptForbid.
@@ -66542,7 +66122,7 @@ abstract class L10n {
   /// No description provided for @tavernLibraryBookNote.
   ///
   /// In zh, this message translates to:
-  /// **'改动写回这本书；绑定了它的地方，下一回合就用新内容。'**
+  /// **'改动写回这本书，用到它的对话下一回合生效。'**
   String get tavernLibraryBookNote;
 
   /// No description provided for @tavernBranchDelete.
@@ -66560,7 +66140,7 @@ abstract class L10n {
   /// No description provided for @tavernBranchDeleteMessage.
   ///
   /// In zh, this message translates to:
-  /// **'将删除此分支及子分支共 {count} 条消息，几秒内可撤销，不影响当前主线。'**
+  /// **'这个分支和子分支共 {count} 条消息会删除，几秒内可撤销。'**
   String tavernBranchDeleteMessage(int count);
 
   /// No description provided for @tavernLetterFrom.
@@ -66764,7 +66344,7 @@ abstract class L10n {
   /// No description provided for @tavernRegexPhaseNote.
   ///
   /// In zh, this message translates to:
-  /// **'原文：改写存下的消息；只改显示：存档不变；只改发出：只改发给模型的那份'**
+  /// **'原文会改写存下的消息；只改显示和只改发出都不动存档'**
   String get tavernRegexPhaseNote;
 
   /// No description provided for @tavernRegexMinDepth.
@@ -66878,7 +66458,7 @@ abstract class L10n {
   /// No description provided for @tavernRenderSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'仅管此角色单人聊。状态栏/美化需选网页或画布，卡脚本仅在画布运行'**
+  /// **'单人聊用。状态栏选网页，卡脚本选画布'**
   String get tavernRenderSubtitle;
 
   /// No description provided for @tavernRenderText.
@@ -66902,7 +66482,7 @@ abstract class L10n {
   /// No description provided for @tavernCanvasSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'整局放进一张 ST 结构网页，样式可跨消息生效并运行卡脚本（不想跑脚本就开上方禁用项）。视觉小说不用它。'**
+  /// **'整局画成一张 ST 网页，可运行卡脚本'**
   String get tavernCanvasSubtitle;
 
   /// No description provided for @tavernCanvasReloaded.
@@ -67016,7 +66596,7 @@ abstract class L10n {
   /// No description provided for @tavernGroupNaturalNote.
   ///
   /// In zh, this message translates to:
-  /// **'像 SillyTavern：被点到名的先说，其余看各自的话多话少'**
+  /// **'点到名的先说，其余看各自的话多话少'**
   String get tavernGroupNaturalNote;
 
   /// No description provided for @tavernGroupListOrderNote.
@@ -67034,7 +66614,7 @@ abstract class L10n {
   /// No description provided for @tavernGroupManualNote.
   ///
   /// In zh, this message translates to:
-  /// **'谁也不自己开口；点输入框上面的名字，让谁说谁说。'**
+  /// **'点输入框上面的名字，让谁说谁说'**
   String get tavernGroupManualNote;
 
   /// No description provided for @tavernGroupDirectorNote.
@@ -67060,12 +66640,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'没能建群：{reason}'**
   String tavernGroupCreateFailed(String reason);
-
-  /// No description provided for @tavernGroupTag.
-  ///
-  /// In zh, this message translates to:
-  /// **'群'**
-  String get tavernGroupTag;
 
   /// No description provided for @tavernGroupMemberCount.
   ///
@@ -67136,7 +66710,7 @@ abstract class L10n {
   /// No description provided for @tavernGroupHelperModelNote.
   ///
   /// In zh, this message translates to:
-  /// **'适合配角：自动模式在 DeepSeek 用 Flash（不思考），其他渠道用主模型。'**
+  /// **'适合配角。自动：DeepSeek 用 Flash，其他用主模型'**
   String get tavernGroupHelperModelNote;
 
   /// No description provided for @tavernGroupMoveUp.
@@ -67442,7 +67016,7 @@ abstract class L10n {
   /// No description provided for @tavernToolPolicyNote.
   ///
   /// In zh, this message translates to:
-  /// **'仅在 DeepSeek 且关闭思考时生效，改后下轮起效；角色卡也可单独关掉。'**
+  /// **'需用 DeepSeek 并关闭思考，下一轮生效。'**
   String get tavernToolPolicyNote;
 
   /// No description provided for @tavernToolPolicyFailed.
@@ -67556,7 +67130,7 @@ abstract class L10n {
   /// No description provided for @tavernToolFailBudget.
   ///
   /// In zh, this message translates to:
-  /// **'本轮工具调用次数用完了，停在这里；已掷的骰子照算。'**
+  /// **'本轮工具次数用完了，已掷的骰子有效。'**
   String get tavernToolFailBudget;
 
   /// No description provided for @tavernToolFailBatch.
@@ -67682,7 +67256,7 @@ abstract class L10n {
   /// No description provided for @tavernChannelsNote.
   ///
   /// In zh, this message translates to:
-  /// **'支持任意 OpenAI 兼容服务（中转站、OpenRouter、本地模型等）。Key 仅存在手机安全存储里；费用估算仅支持 DeepSeek 官方价，其他渠道只记 token。'**
+  /// **'支持 OpenAI 兼容服务。Key 存在本机安全存储里。'**
   String get tavernChannelsNote;
 
   /// No description provided for @tavernChannelName.
@@ -67730,7 +67304,7 @@ abstract class L10n {
   /// No description provided for @tavernChannelFetchFailed.
   ///
   /// In zh, this message translates to:
-  /// **'没拿到模型列表（{detail}），直接填模型名也行'**
+  /// **'没拿到模型列表（{detail}），可以直接填模型名'**
   String tavernChannelFetchFailed(String detail);
 
   /// No description provided for @tavernChannelNoModels.
@@ -67772,7 +67346,7 @@ abstract class L10n {
   /// No description provided for @tavernChannelDeepSeekApiNote.
   ///
   /// In zh, this message translates to:
-  /// **'启用 DeepSeek 续写与思考开关，仅对官方或原样转发的中转站开启。'**
+  /// **'官方或原样转发的服务才开，支持续写和思考开关'**
   String get tavernChannelDeepSeekApiNote;
 
   /// No description provided for @tavernChannelDelete.
@@ -67790,7 +67364,7 @@ abstract class L10n {
   /// No description provided for @tavernChannelDeleteMessage.
   ///
   /// In zh, this message translates to:
-  /// **'它的 Key 也会一起删掉。正在用它的话，换回 DeepSeek 官方。'**
+  /// **'Key 会一起删除。正在用它的对话换回 DeepSeek 官方。'**
   String get tavernChannelDeleteMessage;
 
   /// No description provided for @tavernChannelCopyFromApp.
@@ -67880,7 +67454,7 @@ abstract class L10n {
   /// No description provided for @tavernChannelHeadersNote.
   ///
   /// In zh, this message translates to:
-  /// **'每行一个，写成「名称: 值」。和 Key 一样存在这台手机的安全存储里。'**
+  /// **'每行一个，写成「名称: 值」'**
   String get tavernChannelHeadersNote;
 
   /// No description provided for @tavernChannelHeadersInvalid.
@@ -67910,7 +67484,7 @@ abstract class L10n {
   /// No description provided for @tavernAuxiliaryAutoNote.
   ///
   /// In zh, this message translates to:
-  /// **'跟着主渠道：DeepSeek 用 Flash，其他渠道用同一个模型'**
+  /// **'DeepSeek 用 Flash，其他渠道用同一个模型'**
   String get tavernAuxiliaryAutoNote;
 
   /// No description provided for @tavernAuxiliaryDeepSeek.
@@ -67964,7 +67538,7 @@ abstract class L10n {
   /// No description provided for @tavernDraftsEmptyAll.
   ///
   /// In zh, this message translates to:
-  /// **'从角色页开一份草稿，或者从文件起稿：文件先当草稿，不会直接导入。'**
+  /// **'从角色页开一份，或从文件起稿'**
   String get tavernDraftsEmptyAll;
 
   /// No description provided for @tavernDraftNew.
@@ -68138,7 +67712,7 @@ abstract class L10n {
   /// No description provided for @tavernDraftUnconfirmed.
   ///
   /// In zh, this message translates to:
-  /// **'写入结果还没确认。先别重复点，过一会儿看历史版本里有没有。'**
+  /// **'还没确认是否写入，过会儿到历史版本里看看。'**
   String get tavernDraftUnconfirmed;
 
   /// No description provided for @tavernDraftApplyUnknown.
@@ -68150,7 +67724,7 @@ abstract class L10n {
   /// No description provided for @tavernDraftBehind.
   ///
   /// In zh, this message translates to:
-  /// **'「{name}」起草后又被改过了，按最新版本继续并重新核对改动吧。'**
+  /// **'「{name}」起草后又改过了，请按最新版本核对改动。'**
   String tavernDraftBehind(String name);
 
   /// No description provided for @tavernDraftCatchUp.
@@ -68282,7 +67856,7 @@ abstract class L10n {
   /// No description provided for @tavernDraftHistoryNote.
   ///
   /// In zh, this message translates to:
-  /// **'回退会另存为新版，后续版本都在，图片和对话不受影响。'**
+  /// **'回退会另存为新版本，之后的版本都在'**
   String get tavernDraftHistoryNote;
 
   /// No description provided for @tavernDraftVersion.
@@ -68336,7 +67910,7 @@ abstract class L10n {
   /// No description provided for @tavernDraftPromptSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'把勾选的改动放进去，看下一轮会发什么；什么都不发送'**
+  /// **'看看带上这些改动后，下一轮会发什么'**
   String get tavernDraftPromptSubtitle;
 
   /// No description provided for @tavernDraftPromptFrom.
@@ -68402,7 +67976,7 @@ abstract class L10n {
   /// No description provided for @tavernDraftTrialSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'用草稿在一段临时对话里聊几句，真实对话不受影响'**
+  /// **'开一段临时对话试聊，不影响真实对话'**
   String get tavernDraftTrialSubtitle;
 
   /// No description provided for @tavernDraftTrialNote.
@@ -68516,7 +68090,7 @@ abstract class L10n {
   /// No description provided for @tavernDeepSeekNotExportMessage.
   ///
   /// In zh, this message translates to:
-  /// **'要选在 DeepSeek 里导出全部历史对话后得到的那个 ZIP'**
+  /// **'请选 DeepSeek「导出全部历史对话」得到的 ZIP'**
   String get tavernDeepSeekNotExportMessage;
 
   /// No description provided for @tavernDeepSeekFailed.
@@ -68558,7 +68132,7 @@ abstract class L10n {
   /// No description provided for @tavernInspectHistoryLost.
   ///
   /// In zh, this message translates to:
-  /// **'上一回合包含对话历史，本回合没有。可以检查预设中的历史设置和上下文预算。'**
+  /// **'这一回合没带对话历史。检查预设的历史设置和上下文长度。'**
   String get tavernInspectHistoryLost;
 
   /// No description provided for @tavernInspectCacheShorter.
@@ -68606,7 +68180,7 @@ abstract class L10n {
   /// No description provided for @tavernPacksEmptyNote.
   ///
   /// In zh, this message translates to:
-  /// **'导入 .dshpack 玩法包。导入仅保存，不会自动启用或建角色。'**
+  /// **'导入 .dshpack，用的时候再启用'**
   String get tavernPacksEmptyNote;
 
   /// No description provided for @tavernPackImport.
@@ -68684,7 +68258,7 @@ abstract class L10n {
   /// No description provided for @tavernPackOrderNote.
   ///
   /// In zh, this message translates to:
-  /// **'自上而下组合，冲突字段谁生效以预览为准。点一行可换版本、调顺序或绑角色。'**
+  /// **'从上往下组合，冲突结果看预览。点一行可换版本、排序或绑角色。'**
   String get tavernPackOrderNote;
 
   /// No description provided for @tavernPackAdd.
@@ -68816,7 +68390,7 @@ abstract class L10n {
   /// No description provided for @tavernPackCastImportNote.
   ///
   /// In zh, this message translates to:
-  /// **'会在角色库新建角色，后续切换玩法包版本不会覆盖它。'**
+  /// **'会在角色库新建一个角色，以后换版本也不会覆盖它。'**
   String get tavernPackCastImportNote;
 
   /// No description provided for @tavernPackCastImported.
@@ -68834,7 +68408,7 @@ abstract class L10n {
   /// No description provided for @tavernPackCastUnknown.
   ///
   /// In zh, this message translates to:
-  /// **'结果还没确认（{state}），稍后到角色库看看'**
+  /// **'还没确认（{state}），稍后到角色库看看'**
   String tavernPackCastUnknown(String state);
 
   /// No description provided for @tavernPackCastMapping.
@@ -68870,7 +68444,7 @@ abstract class L10n {
   /// No description provided for @tavernPackDeclarationNote.
   ///
   /// In zh, this message translates to:
-  /// **'导入检查结果：装上不代表每块都跑，标为 conditional 或 opaque 的视情况生效。'**
+  /// **'标为 conditional 或 opaque 的部分，要看情况才会生效。'**
   String get tavernPackDeclarationNote;
 
   /// No description provided for @tavernPackNothingNoted.
@@ -68900,7 +68474,7 @@ abstract class L10n {
   /// No description provided for @tavernPackWithdrawNote.
   ///
   /// In zh, this message translates to:
-  /// **'撤下后无法新选此版本，已绑定的不受影响；原文件和记录仍保留，可导出。'**
+  /// **'以后不能再选这个版本，已经在用的不受影响。'**
   String get tavernPackWithdrawNote;
 
   /// No description provided for @tavernPackPreview.
@@ -68948,7 +68522,7 @@ abstract class L10n {
   /// No description provided for @tavernPackPreviewNote.
   ///
   /// In zh, this message translates to:
-  /// **'预览只读：不保存绑定、不初始化变量、不发模型请求。'**
+  /// **'只看结果，不保存，也不调用模型'**
   String get tavernPackPreviewNote;
 
   /// No description provided for @tavernPackStateUnavailable.
@@ -68987,12 +68561,6 @@ abstract class L10n {
   /// **'导出（带玩法包）'**
   String get tavernPackCardExport;
 
-  /// No description provided for @tavernPackCardExportMenuSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'把选中的玩法包资源并进卡里'**
-  String get tavernPackCardExportMenuSubtitle;
-
   /// No description provided for @tavernPackCardExportSubtitle.
   ///
   /// In zh, this message translates to:
@@ -69014,7 +68582,7 @@ abstract class L10n {
   /// No description provided for @tavernPackExportFlattenNote.
   ///
   /// In zh, this message translates to:
-  /// **'并进单张卡后，作用域、排序、预算和计时可能与玩法包模式略有不同。'**
+  /// **'并进一张卡后，排序、预算和计时可能略有不同。'**
   String get tavernPackExportFlattenNote;
 
   /// No description provided for @tavernPackExportNoResources.
@@ -69062,7 +68630,7 @@ abstract class L10n {
   /// No description provided for @tavernPackDraftExportSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'用这份草稿的角色定义和全部 {n} 处改动做一个新的 .dshpack'**
+  /// **'用这份草稿的角色和 {n} 处改动做一个新的 .dshpack'**
   String tavernPackDraftExportSubtitle(int n);
 
   /// No description provided for @tavernPackDraftId.
@@ -69098,7 +68666,7 @@ abstract class L10n {
   /// No description provided for @tavernPackVersionConflict.
   ///
   /// In zh, this message translates to:
-  /// **'同一包标识和版本名已经有不同的内容，请换一个新版本名'**
+  /// **'这个版本名已经有不同的内容，换一个版本名。'**
   String get tavernPackVersionConflict;
 
   /// No description provided for @tavernPackRevisionConflict.
@@ -69128,7 +68696,7 @@ abstract class L10n {
   /// No description provided for @tavernPackTimerConflict.
   ///
   /// In zh, this message translates to:
-  /// **'这次升级改了粘滞或冷却：请同时重置一次性状态，或新增一个实例。'**
+  /// **'粘滞或冷却变了。重置一次性状态，或新增一个实例。'**
   String get tavernPackTimerConflict;
 
   /// No description provided for @tavernPackTargetGone.
@@ -69176,7 +68744,7 @@ abstract class L10n {
   /// No description provided for @tavernScriptsEmptyMessage.
   ///
   /// In zh, this message translates to:
-  /// **'可以导入酒馆助手导出的脚本 JSON，打开的在整页画布里运行'**
+  /// **'导入酒馆助手的脚本 JSON，在整页画布里运行'**
   String get tavernScriptsEmptyMessage;
 
   /// No description provided for @tavernScriptsImport.
@@ -73630,7 +73198,7 @@ abstract class L10n {
   /// No description provided for @voiceModeAutoHint.
   ///
   /// In zh, this message translates to:
-  /// **'有 DeepSeek 账号或 API Key 时用 DeepSeek，否则用语音模型或系统识别'**
+  /// **'优先 DeepSeek，没有就用语音模型或系统识别'**
   String get voiceModeAutoHint;
 
   /// No description provided for @voiceModeSystemHint.
@@ -73648,13 +73216,13 @@ abstract class L10n {
   /// No description provided for @voiceRemoteHint.
   ///
   /// In zh, this message translates to:
-  /// **'录音会发到当前远程主机，由主机上的模型或云端服务识别'**
+  /// **'录音发到当前远程主机识别'**
   String get voiceRemoteHint;
 
   /// No description provided for @voiceRemoteNotReady.
   ///
   /// In zh, this message translates to:
-  /// **'远程主机的语音识别尚未就绪，请检查语音设置或更换识别方式'**
+  /// **'远程主机的语音识别还没准备好，去语音设置里看看'**
   String get voiceRemoteNotReady;
 
   /// No description provided for @voiceRemoteUnavailable.
@@ -73666,7 +73234,7 @@ abstract class L10n {
   /// No description provided for @voiceRemoteFooter.
   ///
   /// In zh, this message translates to:
-  /// **'在主机上下载模型或更改默认识别服务，不会切换上面的识别方式。'**
+  /// **'这里改的是主机，不影响上面的识别方式'**
   String get voiceRemoteFooter;
 
   /// No description provided for @voiceRemoteCloud.
@@ -73798,7 +73366,7 @@ abstract class L10n {
   /// No description provided for @voiceErrorUnknown.
   ///
   /// In zh, this message translates to:
-  /// **'语音服务返回错误 {code}，请更换识别服务'**
+  /// **'语音服务出错（{code}），换一个识别服务试试'**
   String voiceErrorUnknown(int code);
 
   /// No description provided for @voiceSettingsFailed.
@@ -73816,7 +73384,7 @@ abstract class L10n {
   /// No description provided for @voiceHoldEmptyFieldHint.
   ///
   /// In zh, this message translates to:
-  /// **'关闭后，长按空输入框可粘贴文字，仍可按住麦克风说话。'**
+  /// **'关闭后，长按空输入框可粘贴'**
   String get voiceHoldEmptyFieldHint;
 
   /// No description provided for @voiceModeSection.
@@ -73834,7 +73402,7 @@ abstract class L10n {
   /// No description provided for @voiceModelFooter.
   ///
   /// In zh, this message translates to:
-  /// **'下载后在手机上识别中文、英文、粤语、日语和韩语，录音不出手机。'**
+  /// **'支持中、英、粤、日、韩语，录音不出手机。'**
   String get voiceModelFooter;
 
   /// No description provided for @voiceModelWaiting.
@@ -73990,7 +73558,7 @@ abstract class L10n {
   /// No description provided for @voiceModelDeleteBody.
   ///
   /// In zh, this message translates to:
-  /// **'删除模型也会停用本机的语音输入插件包，依赖它的其他识别插件将暂停工作。重新下载模型会再次启用该插件包。'**
+  /// **'语音输入插件包和依赖它的识别插件会一起停用，重新下载后恢复。'**
   String get voiceModelDeleteBody;
 
   /// No description provided for @voiceModelDeleteFailed.
@@ -74056,7 +73624,7 @@ abstract class L10n {
   /// No description provided for @voiceModeDeepseekHint.
   ///
   /// In zh, this message translates to:
-  /// **'用 DeepSeek 的语音识别，登录的账号或 API Key 付费'**
+  /// **'用你的账号或 API Key 付费'**
   String get voiceModeDeepseekHint;
 
   /// No description provided for @voiceModeCloud.
@@ -74068,7 +73636,7 @@ abstract class L10n {
   /// No description provided for @voiceModeCloudHint.
   ///
   /// In zh, this message translates to:
-  /// **'OpenAI 兼容的语音转写接口，例如 Whisper、硅基流动'**
+  /// **'OpenAI 兼容接口，如 Whisper、硅基流动'**
   String get voiceModeCloudHint;
 
   /// No description provided for @voiceCloudSection.
@@ -74086,7 +73654,7 @@ abstract class L10n {
   /// No description provided for @voiceCloudBaseHelper.
   ///
   /// In zh, this message translates to:
-  /// **'填到 /v1 为止，App 会请求 …/audio/transcriptions'**
+  /// **'填到 /v1 为止'**
   String get voiceCloudBaseHelper;
 
   /// No description provided for @voiceCloudModelHelper.
@@ -74110,7 +73678,7 @@ abstract class L10n {
   /// No description provided for @voiceSendOnReleaseHint.
   ///
   /// In zh, this message translates to:
-  /// **'空白草稿按住说话，松手后自动发送识别结果。上滑取消。'**
+  /// **'输入框为空时松手即发，上滑取消'**
   String get voiceSendOnReleaseHint;
 
   /// No description provided for @voiceErrorRecognizerUnresponsive.
@@ -74128,7 +73696,7 @@ abstract class L10n {
   /// No description provided for @voiceMicCheckHint.
   ///
   /// In zh, this message translates to:
-  /// **'请说话 2 秒。只在本机检测信号，不识别、保存或上传录音。'**
+  /// **'说话 2 秒试试，录音不会保存'**
   String get voiceMicCheckHint;
 
   /// No description provided for @voiceMicCheckSpeak.
@@ -74170,13 +73738,13 @@ abstract class L10n {
   /// No description provided for @voiceOfflineDictationHint.
   ///
   /// In zh, this message translates to:
-  /// **'使用下方的流式识别模型，录音留在手机上。文字只填入草稿，通话仍用所选识别方式。'**
+  /// **'用下方的流式模型听写，录音不出手机'**
   String get voiceOfflineDictationHint;
 
   /// No description provided for @voiceOfflineUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'离线听写不可用。请在语音设置的实时字幕里检查流式识别模型。'**
+  /// **'离线听写用不了，去语音设置里检查流式模型'**
   String get voiceOfflineUnavailable;
 
   /// No description provided for @voiceScribeReadFailed.
@@ -74404,13 +73972,13 @@ abstract class L10n {
   /// No description provided for @wallpaperFooter.
   ///
   /// In zh, this message translates to:
-  /// **'用于首页、对话和抽屉。提亮在浅色模式、压暗在深色模式下各自生效。PNG、JPEG、WebP、GIF，25 MB 以内'**
+  /// **'用于首页、对话和抽屉。图片 25 MB 以内。'**
   String get wallpaperFooter;
 
   /// No description provided for @wallpaperFooterMedia.
   ///
   /// In zh, this message translates to:
-  /// **'用于首页、对话和抽屉。提亮在浅色模式、压暗在深色模式下各自生效。图片（PNG、JPEG、WebP、GIF）25 MB 以内，MP4 视频 30 MB 以内，循环播放，声音默认关闭'**
+  /// **'用于首页、对话和抽屉。图片 25 MB、MP4 视频 30 MB 以内。'**
   String get wallpaperFooterMedia;
 
   /// No description provided for @wallpaperChanged.
@@ -75832,7 +75400,7 @@ abstract class L10n {
   /// No description provided for @workshopInstalledNoteRewritten.
   ///
   /// In zh, this message translates to:
-  /// **'工坊里同一版本的内容和本机的不一样，本机的这一份没有改动。'**
+  /// **'工坊里的同一版本和本机的内容不一样'**
   String get workshopInstalledNoteRewritten;
 
   /// No description provided for @workshopInstalledNoteMinApp.
@@ -75856,7 +75424,7 @@ abstract class L10n {
   /// No description provided for @workshopInstalledNoteUnread.
   ///
   /// In zh, this message translates to:
-  /// **'暂时读不到本机的安装记录，下面是刚才看到的状态。'**
+  /// **'读不到安装记录，显示的是上次的状态'**
   String get workshopInstalledNoteUnread;
 
   /// No description provided for @workshopInstalledRemoveFailed.
@@ -75898,7 +75466,7 @@ abstract class L10n {
   /// No description provided for @workshopInstalledRemoveMessage.
   ///
   /// In zh, this message translates to:
-  /// **'会删掉这台手机上的这一份。想再用，要回工坊重新获取。'**
+  /// **'会从这台手机删除，再用要去工坊重新获取。'**
   String get workshopInstalledRemoveMessage;
 
   /// No description provided for @workshopInstalledRemoveNoReinstall.
@@ -75916,7 +75484,7 @@ abstract class L10n {
   /// No description provided for @workshopInstalledRemovedLocalIssue.
   ///
   /// In zh, this message translates to:
-  /// **'已卸载，但有些地方没能跟着更新，重新打开 App 就好。'**
+  /// **'已卸载，重新打开 App 后完全生效'**
   String get workshopInstalledRemovedLocalIssue;
 
   /// No description provided for @workshopInstalledDismissFailure.

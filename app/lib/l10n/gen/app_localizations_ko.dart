@@ -1844,10 +1844,10 @@ class L10nKo extends L10n {
   String get agentApiKeyGeminiHint => 'Google AI Studio에서 발급한 키';
 
   @override
-  String get agentApiKeyGeminiHelper => 'Google AI Studio에서 발급해요. 호스트에만 저장되며 저장 후에는 다시 표시되지 않아요';
+  String get agentApiKeyGeminiHelper => 'Google AI Studio에서 만들어요. 호스트에만 저장돼요';
 
   @override
-  String get agentApiKeyNewChatsOnly => '변경 사항은 새로 시작하는 채팅부터 적용돼요. 이미 열린 채팅은 그대로 유지돼요.';
+  String get agentApiKeyNewChatsOnly => '새 대화부터 적용돼요. 열린 대화는 그대로예요';
 
   @override
   String agentApiKeySwitched(String name) {
@@ -1865,7 +1865,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get agentApiKeyRemoveBody => '호스트에 저장된 키도 함께 삭제돼요. 이미 열린 채팅에는 영향을 주지 않아요.';
+  String get agentApiKeyRemoveBody => '호스트에 저장된 키도 함께 삭제돼요.';
 
   @override
   String get agentApiKeyProvider => '제공업체';
@@ -1883,7 +1883,7 @@ class L10nKo extends L10n {
   String get agentApiKeyCustomCodexHint => 'OpenAI Responses API 호환 엔드포인트';
 
   @override
-  String get agentApiKeyUrlInvalid => '주소는 https://로 시작해야 하며, 계정 정보·쿼리 매개변수·키는 포함할 수 없어요';
+  String get agentApiKeyUrlInvalid => 'https://로 시작하고 키나 매개변수는 빼세요';
 
   @override
   String get agentApiKeyMissing => 'API 키를 입력해 주세요';
@@ -3341,7 +3341,7 @@ class L10nKo extends L10n {
   String get agentCustomTitle => '사용자 지정 에이전트';
 
   @override
-  String get agentCustomIntro => 'ACP를 지원하는 CLI 에이전트라면 무엇이든 추가할 수 있어요. 이 호스트에서 실행돼요.';
+  String get agentCustomIntro => 'ACP를 지원하는 명령줄 에이전트를 추가하면 이 호스트에서 실행돼요.';
 
   @override
   String get agentCustomEmpty => '아직 사용자 지정 에이전트가 없어요';
@@ -3365,7 +3365,7 @@ class L10nKo extends L10n {
   String get agentCustomHostMcp => '호스트 MCP 서버 사용';
 
   @override
-  String get agentCustomHostMcpHint => '호스트에서 협업 도구를 제공할 수 있습니다. 명령이 ACP만 지원하면 이 옵션을 끄세요.';
+  String get agentCustomHostMcpHint => '협업 도구를 제공해요. ACP만 지원하는 명령이면 끄세요';
 
   @override
   String get agentCustomHostMcpOff => '호스트 MCP 서버 사용 안 함';
@@ -3394,7 +3394,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get agentCustomRemoveBody => '이 호스트의 에이전트 목록에서만 제외되며 프로그램은 제거되지 않아요.';
+  String get agentCustomRemoveBody => '목록에서만 사라지고 프로그램은 호스트에 남아요.';
 
   @override
   String agentCustomRemoveFailed(String detail) {
@@ -4480,39 +4480,37 @@ class L10nKo extends L10n {
   String get androidBackgroundProtectionTitle => '강화 백그라운드 보호';
 
   @override
-  String get androidBackgroundProtectionAudioHint => '로컬 작업이 백그라운드로 전환될 때 무음 오디오를 재생해 유지해요. 배터리가 약간 더 소모될 수 있어요.';
+  String get androidBackgroundProtectionAudioHint => '백그라운드에서 무음을 재생해요. 배터리를 조금 더 써요';
 
   @override
-  String get androidBackgroundProtectionLocationHint =>
-      '대략적인 위치 정보로 백그라운드 실행을 유지해요. 배터리가 약간 더 소모될 수 있으며 좌표는 저장하거나 전송하지 않아요. 끄면 위치 업데이트만 중단되며 시스템 권한은 철회되지 않아요.';
+  String get androidBackgroundProtectionLocationHint => '대략적인 위치를 쓰고 배터리를 조금 더 써요. 좌표는 저장하거나 보내지 않아요';
 
   @override
-  String get androidBackgroundProtectionNeedsLocation => '위치 권한이 아직 없어요. 여기를 눌러 앱 설정 › \'권한\'에서 허용해 주세요.';
+  String get androidBackgroundProtectionNeedsLocation => '위치 권한이 없어요. 탭해서 켜세요';
 
   @override
-  String get androidBackgroundProtectionNeedsAlways =>
-      '백그라운드 위치가 아직 활성화되지 않았어요. 여기를 눌러 앱 설정 › \'권한\'에서 위치를 \'항상 허용\'으로 변경해 주세요.';
+  String get androidBackgroundProtectionNeedsAlways => '위치 권한을 ‘항상 허용’으로 바꿔야 해요. 탭해서 설정하세요';
 
   @override
-  String get backgroundProtectionDescription => '기본적으로 꺼져 있어요. 로컬 작업이 백그라운드로 전환될 때만 동작하며, 시스템이 여전히 일시 중지할 수 있어요.';
+  String get backgroundProtectionDescription => '기기 작업을 백그라운드에서 유지해요. 그래도 시스템이 멈출 수 있어요.';
 
   @override
   String get backgroundProtectionAudio => '무음 오디오 보호';
 
   @override
-  String get backgroundProtectionAudioHint => '작업 중 백그라운드에서 무음을 재생해 유지해요. 배터리 소모가 늘어나며 녹음, 통화, 음성 읽기에는 영향을 주지 않아요.';
+  String get backgroundProtectionAudioHint => '백그라운드에서 무음을 재생해요. 배터리를 더 써요';
 
   @override
   String get backgroundProtectionLocation => '백그라운드 위치 보호';
 
   @override
-  String get backgroundProtectionLocationHint => '\'항상 허용\' 위치 권한이 필요해요. 배터리 소모가 늘어나고 위치 개인정보에 접근하지만 좌표는 절대 저장하지 않아요.';
+  String get backgroundProtectionLocationHint => '‘항상 허용’ 위치 권한이 필요하고 배터리를 더 써요. 좌표는 저장하지 않아요';
 
   @override
   String get backgroundProtectionTask => '연속 작업 보호';
 
   @override
-  String get backgroundProtectionTaskHint => '로컬 작업 중에만 시스템 장기 실행 작업을 요청해요. 동작 여부는 빌드 버전과 시스템 허용 여부에 따라 달라져요.';
+  String get backgroundProtectionTaskHint => '시스템에 장시간 작업을 요청해요. 적용 여부는 시스템이 정해요';
 
   @override
   String get backgroundProtectionStatus => '현재 상태';
@@ -4521,7 +4519,7 @@ class L10nKo extends L10n {
   String get backgroundProtectionOff => '강화 보호 꺼짐';
 
   @override
-  String get backgroundProtectionReady => '켜짐, 대기 중(로컬 작업이 백그라운드로 전환되면 자동으로 시작돼요).';
+  String get backgroundProtectionReady => '켜짐. 작업이 백그라운드로 가면 시작해요';
 
   @override
   String get backgroundProtectionAudioActive => '무음 오디오 보호 실행 중';
@@ -4536,19 +4534,19 @@ class L10nKo extends L10n {
   String get backgroundProtectionTaskActive => '시스템 연속 작업 보호 실행 중';
 
   @override
-  String get backgroundProtectionLocationRestricted => '시스템에서 위치 권한을 제한해 켤 수 없어요. 긴 작업은 앱을 열어두거나 원격 호스트를 사용하는 것이 좋아요.';
+  String get backgroundProtectionLocationRestricted => '시스템이 위치를 제한해 켤 수 없어요. 긴 작업은 화면에 띄워 두거나 원격 호스트를 쓰세요.';
 
   @override
-  String get backgroundProtectionNeedsAlways => '위치 보호가 아직 활성화되지 않았어요. 여기를 눌러 시스템 설정에서 위치를 \'항상 허용\'으로 변경해 주세요.';
+  String get backgroundProtectionNeedsAlways => '위치 권한을 ‘항상 허용’으로 바꿔야 해요. 탭해서 설정하세요';
 
   @override
   String get backgroundProtectionLocationServicesOff => '시스템 위치 서비스가 꺼져 있어요. 여기를 눌러 확인하세요.';
 
   @override
-  String get backgroundProtectionTaskUnavailable => '현재 빌드에서는 시스템 연속 작업을 지원하지 않아요. 긴 작업은 앱을 열어두거나 원격 호스트를 사용하는 것이 좋아요.';
+  String get backgroundProtectionTaskUnavailable => '이 시스템 버전에서는 지원하지 않아요. 긴 작업은 화면에 띄워 두거나 원격 호스트를 쓰세요.';
 
   @override
-  String get backgroundProtectionUnavailable => '백그라운드 보호를 지금 사용할 수 없어요. 앱으로 돌아와 다시 시도하거나 긴 작업은 원격 호스트를 사용해 주세요.';
+  String get backgroundProtectionUnavailable => '지금은 쓸 수 없어요. 앱을 다시 열고 시도하세요.';
 
   @override
   String get backgroundProtectionCleanup => '이전 백그라운드 보호를 정리하고 있어요. 잠시만 기다려 주세요.';
@@ -4560,12 +4558,10 @@ class L10nKo extends L10n {
   String get remoteBackgroundProtectionTitle => '원격 연결 유지 보호';
 
   @override
-  String get remoteBackgroundAudioHint =>
-      '백그라운드로 전환될 때 무음을 재생해 연결을 유지해요. 배터리가 약간 더 소모될 수 있으며 시스템이 여전히 연결을 일시 중지할 수 있어요.';
+  String get remoteBackgroundAudioHint => '무음을 재생해 연결을 유지해요. 배터리를 조금 더 써요';
 
   @override
-  String get remoteBackgroundLocationHint =>
-      '대략적인 위치 정보만 사용해 백그라운드에서 유지해요. 백그라운드 권한이 필요하고 배터리가 약간 더 소모될 수 있으며 좌표는 저장하거나 전송하지 않아요.';
+  String get remoteBackgroundLocationHint => '대략적인 위치로 연결을 유지해요. 배터리를 조금 더 써요. 저장하거나 보내지 않아요';
 
   @override
   String get remoteBackgroundLocationPermission => '먼저 백그라운드 위치 권한을 허용한 뒤 켜주세요.';
@@ -6294,9 +6290,6 @@ class L10nKo extends L10n {
   String get catalogSchedulesSummary => '예약 및 반복 작업';
 
   @override
-  String get catalogAgentModelsSection => '에이전트 및 모델';
-
-  @override
   String get catalogPermission => '권한';
 
   @override
@@ -6306,49 +6299,16 @@ class L10nKo extends L10n {
   String get catalogAgentPresets => '에이전트 프리셋';
 
   @override
-  String get catalogAgentPresetsSummary => '새 채팅의 동작 방식';
-
-  @override
   String get catalogModels => '모델';
 
   @override
   String get catalogModelsSummary => '구독 및 커스텀 제공업체';
 
   @override
-  String get catalogSubagentSettings => '서브 에이전트 설정';
-
-  @override
-  String get catalogSubagentSettingsSummary => '깊이, 병렬 수 및 모델';
-
-  @override
-  String get catalogAgentLoop => '에이전트 루프';
-
-  @override
-  String get catalogAgentLoopSummary => '도구 병렬 실행 상한';
-
-  @override
-  String get catalogShellSettings => '명령 실행';
-
-  @override
-  String get catalogShellSettingsSummary => '시간 초과 및 출력 상한';
-
-  @override
-  String get catalogWebSearch => '웹 검색';
-
-  @override
-  String get catalogWebSearchSummary => '검색 서비스 및 예산';
-
-  @override
   String get catalogPlugins => '플러그인';
 
   @override
   String get catalogPluginsSummary => '설치된 플러그인 및 마켓';
-
-  @override
-  String get catalogPluginInventory => '플러그인 목록';
-
-  @override
-  String get catalogPluginInventorySummary => '불러온 모든 플러그인';
 
   @override
   String get catalogCordisSummary => '플러그인이 만든 동적 패널';
@@ -6396,37 +6356,16 @@ class L10nKo extends L10n {
   String get catalogShareProfileSummary => '플러그인, 설정 및 스킬';
 
   @override
-  String get catalogHostsSettingsSection => '호스트 및 설정';
-
-  @override
   String get catalogSearch => '채팅 검색';
 
   @override
   String get catalogSearchSummary => '제목과 본문으로 찾기';
 
   @override
-  String get catalogNotifications => '알림';
-
-  @override
-  String get catalogNotificationsSummary => '완료 및 승인 대기 알림';
-
-  @override
   String get catalogWorkspaces => '워크스페이스';
 
   @override
   String get catalogWorkspacesSummary => '폴더 추가 및 전환';
-
-  @override
-  String get catalogGeneral => '일반 설정';
-
-  @override
-  String get catalogGeneralSummary => '화면, 전송 및 로그 업로드';
-
-  @override
-  String get catalogAccount => '계정 및 잔액';
-
-  @override
-  String get catalogAccountSummary => '로그인, 잔액 및 충전';
 
   @override
   String get catalogRemoteSummary => '컴퓨터 또는 서버 연결';
@@ -6436,18 +6375,6 @@ class L10nKo extends L10n {
 
   @override
   String get catalogPhoneControlSummary => '화면을 보고 대신 조작';
-
-  @override
-  String get catalogEngine => '로컬 엔진';
-
-  @override
-  String get catalogEngineSummary => '로컬 엔진 상태 및 로그';
-
-  @override
-  String get catalogDiagnostics => '진단';
-
-  @override
-  String get catalogDiagnosticsSummary => '진단 패키지 내보내기';
 
   @override
   String get catalogWebSummary => 'DSH 공식 인터페이스';
@@ -12615,13 +12542,13 @@ class L10nKo extends L10n {
       'DSH NEXT 설정에서 브라우저 액세스를 켜고 로컬 로그인 링크를 복사한 후 아래 붙여넣기 버튼으로 주소와 토큰을 입력하세요. LAN 액세스는 필요하지 않습니다.';
 
   @override
-  String get macAutoStartHint => '로그인할 때 윈도우를 열지 않고 시작해 이 호스트를 항상 준비된 상태로 유지해요';
+  String get macAutoStartHint => '로그인할 때 백그라운드에서 시작해요';
 
   @override
   String get macCloseToMenuBar => '윈도우를 닫아도 계속 실행';
 
   @override
-  String get macCloseToMenuBarHint => '호스트는 백그라운드에서 계속 실행되고 Dock이나 메뉴 막대에서 다시 열 수 있어요. 끄면 윈도우를 닫을 때 종료돼요';
+  String get macCloseToMenuBarHint => '창을 닫아도 메뉴 막대에 남아요. 끄면 바로 종료돼요';
 
   @override
   String get macMenuAbout => 'DSH Go에 관하여';
@@ -15613,13 +15540,13 @@ class L10nKo extends L10n {
   String get feelHaptics => '햅틱 피드백';
 
   @override
-  String get feelHapticsHint => '누르거나 전환할 때 가볍게 진동해요. 완료, 확인 대기, 질문, 오류마다 각기 다른 리듬으로 알려줘요';
+  String get feelHapticsHint => '탭, 전환, 답변 완료 때 가볍게 떨려요';
 
   @override
   String get feelTouchStrength => '탭 진동 세기';
 
   @override
-  String get feelTouchStrengthHint => '선택한 단계를 다시 눌러 확인해 보세요. 진동 세기는 기기에 따라 달라요.';
+  String get feelTouchStrengthHint => '선택한 세기를 다시 누르면 느껴 볼 수 있어요';
 
   @override
   String get feelTouchLight => '약하게';
@@ -15643,21 +15570,19 @@ class L10nKo extends L10n {
   String get feelStreamHaptics => '응답 출력 시 미세 진동';
 
   @override
-  String get feelStreamHapticsHint => '응답이 나올 때 흐름에 맞춰 진동해요. 글자는 가볍게, 새 문단은 조금 더 선명하게, 코드는 또렷하게, 도구 시작과 반환마다 한 번씩 울려요';
+  String get feelStreamHapticsHint => '답변이 나오는 동안 가볍게 떨려요';
 
   @override
-  String get feelStreamHapticsCoarse => '이 기기에서는 연속된 짧은 진동이 하나로 이어질 수 있습니다. 기본값은 꺼짐이며 직접 켜서 사용해 볼 수 있습니다.';
+  String get feelStreamHapticsCoarse => '이 기기에서는 계속 떨릴 수 있어 기본으로 꺼져 있어요';
 
   @override
   String get feelSounds => '인터페이스 효과음';
 
   @override
-  String get feelSoundsHint =>
-      '전송, 응답 완료/중지, 확인 대기, 질문, 오류, 스위치 전환, 길게 누르기, 음성 전환, 모드 전환 시 짧은 효과음을 재생해요. 미디어 음량을 따르며 앱에서 음량 버튼으로 조절할 수 있고, 무음/진동 모드에서는 울리지 않아요';
+  String get feelSoundsHint => '전송, 완료, 질문, 오류 때 소리가 나요. 미디어 음량을 따르고 무음에서는 울리지 않아요.';
 
   @override
-  String get feelSoundsHintIos =>
-      '전송, 응답 완료/중지, 확인 대기, 질문, 오류, 스위치 전환, 길게 누르기, 음성 전환, 모드 전환 시 짧은 효과음을 재생해요. 벨소리 음량을 따르며 무음 모드에서는 울리지 않아요';
+  String get feelSoundsHintIos => '전송, 완료, 질문, 오류 때 소리가 나요. 벨소리 음량을 따르고 무음에서는 울리지 않아요.';
 
   @override
   String get feelLaunchSound => '시작음';
@@ -15687,7 +15612,7 @@ class L10nKo extends L10n {
   String get fileUploadToHost => '컴퓨터로 파일 전송';
 
   @override
-  String get fileUploadToHostHint => '원본 파일을 압축하지 않고 컴퓨터의 이 채팅 워크스페이스 최상위 폴더에 저장해요';
+  String get fileUploadToHostHint => '원본 파일을 대화의 작업 공간에 넣어요';
 
   @override
   String fileUploadProgress(int done, int total, String name) {
@@ -17153,7 +17078,7 @@ class L10nKo extends L10n {
   String get hostDetailsConnectionType => '연결 방식';
 
   @override
-  String get hostDetailsSshNetworkHint => 'SSH 터널을 통해 연결해요. 이 연결에서는 LAN / P2P 경로 검사나 지연 시간 측정을 지원하지 않아요.';
+  String get hostDetailsSshNetworkHint => 'SSH 터널 연결. 지연 시간은 측정하지 않아요';
 
   @override
   String get hubSessionDetails => '채팅 상세';
@@ -17207,7 +17132,7 @@ class L10nKo extends L10n {
   String get hubSessionChanges => '채팅 변경 사항';
 
   @override
-  String get hubSessionChangesNote => '불러온 기록에서 쓰기 및 편집 도구로 수행한 변경만 집계해요';
+  String get hubSessionChangesNote => '불러온 기록에서 쓰기·편집 도구로 바꾼 내용';
 
   @override
   String get hubSessionNoGoal => '아직 목표나 할 일이 없어요';
@@ -17285,7 +17210,7 @@ class L10nKo extends L10n {
   String get hubSettingsStorageAllow => '접근 허용';
 
   @override
-  String get hubSettingsStorageDenied => '저장공간 권한을 받지 못했어요. 시스템 설정에서 DSH Go에 \'모든 파일 접근 권한\'을 허용한 뒤 다시 시도해 주세요';
+  String get hubSettingsStorageDenied => '저장소 권한이 없어요. 시스템 설정에서 ‘모든 파일 액세스’를 켜세요';
 
   @override
   String get hubSettingsRestartRequired => '엔진을 재시작하면 적용돼요';
@@ -17300,7 +17225,7 @@ class L10nKo extends L10n {
   String get hubComposerShortcut => '입력창 오른쪽 버튼';
 
   @override
-  String get hubComposerShortcutHint => '이 호스트에서 컨텍스트 사용량, ui.json 바로가기 또는 플러그인 버튼을 선택하세요.';
+  String get hubComposerShortcutHint => '컨텍스트 사용량, 빠른 작업 또는 플러그인 버튼';
 
   @override
   String get hubComposerShortcutNone => '표시 안 함';
@@ -17315,13 +17240,10 @@ class L10nKo extends L10n {
   String get hubRecentPluginCapsules => '최근 사용한 플러그인 버튼을 앞으로';
 
   @override
-  String get hubRecentPluginCapsulesHint => '길게 눌러 순서를 바꿀 수 있어요. 켜면 누른 플러그인 버튼이 맨 앞으로 이동해요. 순서는 호스트별로 저장돼요.';
+  String get hubRecentPluginCapsulesHint => '최근 누른 것이 맨 앞으로. 길게 눌러 옮길 수도 있어요';
 
   @override
   String get hubSettingsChat => '채팅';
-
-  @override
-  String get hubSettingsAutoCommands => '명령어 자동 실행';
 
   @override
   String get hubSettingsPhoneFiles => '휴대폰 파일 접근';
@@ -17337,9 +17259,6 @@ class L10nKo extends L10n {
 
   @override
   String get hubSettingsPhoneControl => '휴대폰 제어';
-
-  @override
-  String get hubSettingsPhoneControlHint => '화면을 보고 대신 탭해 드려요';
 
   @override
   String get hubSettingsPreferences => '개인 설정';
@@ -17366,22 +17285,13 @@ class L10nKo extends L10n {
   String get hubSettingsExpandProcessDetails => '사고 과정과 도구 세부 정보 자동 펼치기';
 
   @override
-  String get hubSettingsExpandProcessDetailsHint => '기본 채팅 화면에서 사고 과정과 도구 출력을 보여 줘요. 탭하면 접혀요.';
+  String get hubSettingsExpandProcessDetailsHint => '추론과 도구 내용을 모두 펼쳐요';
 
   @override
   String get hubSettingsCollapseSteps => '완료 후 과정 접기';
 
   @override
-  String get hubSettingsCollapseStepsHint => '사고 과정과 도구 호출을 한 줄로 접어요';
-
-  @override
-  String get hubSettingsWebPhoneLayout => '웹 모바일 레이아웃';
-
-  @override
   String get hubSettingsWebPhoneLayoutHint => 'DSH Web을 휴대폰 화면에 맞게 재배치해요';
-
-  @override
-  String get hubSettingsEngineExtensions => '엔진 및 확장';
 
   @override
   String get hubSettingsEngine => '로컬 엔진';
@@ -17390,16 +17300,10 @@ class L10nKo extends L10n {
   String get hubSettingsProviders => '모델';
 
   @override
-  String get hubSettingsEngineSettings => '엔진 매개변수';
-
-  @override
   String get hubSettingsShareConfig => '설정 공유';
 
   @override
   String get hubSettingsAllFeatures => '전체 기능';
-
-  @override
-  String get hubSettingsAbout => '정보';
 
   @override
   String get hubSettingsCommunity => '커뮤니티';
@@ -17652,19 +17556,19 @@ class L10nKo extends L10n {
   String get hubRecentsPreview => '최근 앱에서 미리보기 숨기기';
 
   @override
-  String get hubRecentsPreviewHint => '앱을 전환할 때 미리보기를 숨깁니다. 앱 안에서는 계속 스크린샷을 찍을 수 있습니다.';
+  String get hubRecentsPreviewHint => '앱 전환 화면에서 내용을 숨겨요';
 
   @override
   String get hubBackupTitle => '앱 설정 백업 및 복원';
 
   @override
-  String get hubBackupInfo => '테마 모드, 채팅 글자 크기, 어시스턴트 아바타 크기, 답변 스타일, 입력 및 표시 설정을 내보냅니다. 대화, 키, 비밀번호는 포함하지 않습니다.';
+  String get hubBackupInfo => '테마, 글자 크기, 대화 설정이 들어가요. 대화와 키는 제외돼요';
 
   @override
   String get hubBackupSsh => 'SSH 호스트 주소도 내보내기';
 
   @override
-  String get hubBackupSshHint => '호스트 이름, 주소, 사용자 이름이 평문으로 저장됩니다. 신뢰 기록 및 시작 명령은 제외됩니다.';
+  String get hubBackupSshHint => '주소와 사용자 이름은 암호화 없이 저장돼요';
 
   @override
   String get hubBackupSave => '파일로 내보내기';
@@ -17676,13 +17580,16 @@ class L10nKo extends L10n {
   String get hubBackupRestore => '설정 복원';
 
   @override
-  String get hubBackupConfirm => '현재 테마 모드, 글자 및 아바타 크기, 채팅 설정을 백업에 있는 설정으로 바꿉니다.';
+  String get hubBackupRestoreTitle => '현재 설정을 백업으로 바꿀까요?';
 
   @override
-  String get hubBackupHosts => '새 주소만 추가하고 기존 호스트는 유지합니다. 새 호스트에 연결할 때 다시 인증해야 합니다.';
+  String get hubBackupConfirm => '테마, 글자 크기, 대화 설정이 바뀌어요.';
 
   @override
-  String get hubBackupInvalid => '유효한 DSH Go 앱 설정 백업을 선택하세요.';
+  String get hubBackupHosts => '이 호스트도 추가하고 기존 호스트는 그대로 둬요:';
+
+  @override
+  String get hubBackupInvalid => 'DSH Go 설정 백업이 아니에요. 다른 파일을 고르세요';
 
   @override
   String get hubBackupFailed => '일부 설정을 복원하지 못했어요. 다시 시도하세요.';
@@ -17736,7 +17643,7 @@ class L10nKo extends L10n {
   String get hubAboutProjectLicense => '프로젝트 라이선스 및 자료';
 
   @override
-  String get hubAboutProjectLicenseHint => '핵심 코드는 AGPL-3.0, SDK와 예제는 MIT를 따릅니다. 브랜드와 자료에는 별도 조건이 적용됩니다.';
+  String get hubAboutProjectLicenseHint => '앱 코드는 AGPL-3.0, SDK와 예제는 MIT';
 
   @override
   String get hubAboutAuthor => 'DSH Go 원작자';
@@ -17777,9 +17684,6 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get hubValueNoHosts => '추가 안 됨';
-
-  @override
   String hubValuePlugins(int count) {
     return '$count개';
   }
@@ -17794,7 +17698,7 @@ class L10nKo extends L10n {
   String get hubAssistantStyle => '어시스턴트 답변 스타일';
 
   @override
-  String get hubAssistantStyleHint => '기본 테마의 답변 본문에만 적용됩니다. 테마 팩은 고유한 스타일을 유지합니다.';
+  String get hubAssistantStyleHint => '기본 테마에 적용돼요';
 
   @override
   String get hubAssistantPlain => '기본';
@@ -17818,19 +17722,19 @@ class L10nKo extends L10n {
   String get hubStartNewChat => '시작할 때 새 대화 열기';
 
   @override
-  String get hubStartNewChatHint => '기본 DSH 대화에만 적용됩니다. 기존 대화와 초안은 유지됩니다.';
+  String get hubStartNewChatHint => '열 때마다 새 대화로 시작해요';
 
   @override
   String get hubQueueDuringTurn => '생성 중에는 메시지 전송 대기';
 
   @override
-  String get hubQueueDuringTurnHint => 'DSH 대화에서 현재 응답이 끝난 뒤 보내요. 끄면 응답 중에 바로 전달해요. 보내기를 길게 눌러 한 번만 변경할 수 있어요.';
+  String get hubQueueDuringTurnHint => '현재 응답이 끝나면 보내요. 보내기를 길게 눌러 한 번만 바꿔요';
 
   @override
   String get hubHardwareEnterSends => '외부 키보드 Enter로 전송';
 
   @override
-  String get hubHardwareEnterSendsHint => '켜면 Shift+Enter로 줄바꿈해요. 화면 키보드는 계속 줄바꿈되며, Ctrl/⌘+Enter는 언제나 전송해요.';
+  String get hubHardwareEnterSendsHint => '실제 키보드용. Shift+Enter로 줄 바꿈';
 
   @override
   String get hubQuickPanel => '왼쪽 스와이프 빠른 메뉴';
@@ -17839,7 +17743,7 @@ class L10nKo extends L10n {
   String get hubQuickPanelSwipe => '왼쪽으로 스와이프해 열기';
 
   @override
-  String get hubQuickPanelSwipeHint => '채팅 화면에서 오른쪽에서 왼쪽으로 스와이프하세요. 코드 블록이나 표처럼 가로로 스크롤되는 영역에는 영향을 주지 않아요.';
+  String get hubQuickPanelSwipeHint => '대화에서 오른쪽에서 왼쪽으로 밀어요';
 
   @override
   String get hubQuickPanelItems => '표시할 항목';
@@ -17857,7 +17761,7 @@ class L10nKo extends L10n {
   String get hubDrawerSmallGroupIcons => '작은 그룹 아이콘';
 
   @override
-  String get hubDrawerSmallGroupIconsHint => '고정 항목, 폴더, 프로젝트의 아이콘만 작게 표시합니다. 글자 크기와 터치 영역은 그대로 유지됩니다.';
+  String get hubDrawerSmallGroupIconsHint => '고정, 폴더, 프로젝트 아이콘을 작게 해요';
 
   @override
   String easterEggKnockHint(int remaining) {
@@ -17876,8 +17780,7 @@ class L10nKo extends L10n {
   String get easterEggTicketTitle => '굴뚝 아래 숨겨진 문을 두드렸어요';
 
   @override
-  String get easterEggTicketBody =>
-      '여기까지 찾아와 주셔서 고마워요. DSH Go는 휴대폰 안에서 스스로 헤엄치는 작은 날치예요. 여러분의 기발한 상상들이 현실이 되는 길에 늘 함께할게요.';
+  String get easterEggTicketBody => '여기까지 눌러 줘서 고마워요. 이 작은 날치가 당신의 상상을 현실로 만들어 주길.';
 
   @override
   String get easterEggTicketFirstEcho => '처음 만난 날';
@@ -17937,7 +17840,7 @@ class L10nKo extends L10n {
   String get easterEggBadgeVoyagerDesc => 'chimneys.ai 해안을 다녀왔거나 먼 곳의 호스트를 연결했어요';
 
   @override
-  String get easterEggBadgeVoyagerHint => '힌트: 위의 chimneys.ai를 둘러보거나 원격 호스트를 연결해 보세요';
+  String get easterEggBadgeVoyagerHint => '단서: chimneys.ai를 둘러보거나 원격 호스트에 연결하세요';
 
   @override
   String get easterEggBadgeWorkshopTitle => '워크숍 크리에이터';
@@ -17946,7 +17849,7 @@ class L10nKo extends L10n {
   String get easterEggBadgeWorkshopDesc => '워크숍에 작품이 등록되어 더 많은 선장님들과 나누게 됐어요';
 
   @override
-  String get easterEggBadgeWorkshopHint => '힌트: \'워크숍\'에 작품을 등록하고 심사를 통과해 크리에이터 인장을 밝혀 보세요';
+  String get easterEggBadgeWorkshopHint => '단서: 워크숍에 작품을 게시하세요';
 
   @override
   String get stargazerBadgeTitle => '별바다 동행자';
@@ -17957,95 +17860,32 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get stargazerBadgeHint => '힌트: 정보 페이지에서 GitHub Star를 인증해 나만의 금빛 명판을 주조해 보세요';
-
-  @override
-  String get stargazerInviteEyebrow => 'STARGAZER · 기념 별 배지';
-
-  @override
-  String get stargazerInviteTitle => '별바다 동행자 · 픽셀 명판';
-
-  @override
-  String get stargazerInviteBody => 'GitHub Star를 남기면 금별을 박고 뒷면에 각인을 새겨 드려요';
-
-  @override
-  String get stargazerInviteAction => '살펴보기 / 인증';
-
-  @override
-  String get stargazerPlaqueEyebrow => 'STARGAZER TAG';
-
-  @override
-  String get stargazerPlaqueTitle => '탭하여 3D로 자세히 보기';
-
-  @override
-  String get stargazerTiltHint => '드래그해 360° 회전 감상 · 버튼으로 앞뒷면 뒤집기';
-
-  @override
-  String get stargazerSheetTitle => '명판 자세히 보기';
-
-  @override
-  String get stargazerInspectFront => '앞면 양각';
-
-  @override
-  String get stargazerInspectBack => '뒷면 각인';
-
-  @override
-  String get stargazerInspectZoom => '확대 보기';
-
-  @override
-  String get stargazerSheetLead =>
-      '모든 Star 하나하나가 이 작은 날치가 더 먼 바다로 나아가는 등대가 돼요. 쓰기 권한 없는 GitHub 읽기 전용 인증을 마치면 이 에나멜 금빛 배지에 당신의 이름이 영구 각인돼요.';
+  String get stargazerBadgeHint => '단서: 정보 페이지에서 GitHub Star를 눌러요';
 
   @override
   String get stargazerSignInTitle => 'GitHub 연결 후 Star 인증';
 
   @override
-  String get stargazerSignInLead => '공개 프로필과 공개 Star 여부만 확인해요 (저장소 접근·쓰기 권한 없음).';
-
-  @override
-  String stargazerVerifySignedIn(String login) {
-    return '@$login 인증하고 배지 주조하기';
-  }
-
-  @override
-  String get stargazerConnectAndVerify => 'GitHub 연결하고 인증하기';
-
-  @override
-  String get stargazerOpenRepo => 'GitHub 저장소에서 Star 남기기';
+  String get stargazerSignInLead => '공개 프로필과 Star 상태만 읽어요';
 
   @override
   String stargazerChecking(String login) {
-    return '@$login 계정의 Star 기록을 확인하고 있어요…';
+    return '@$login님의 Star 확인 중…';
   }
 
   @override
   String stargazerNotYetStarred(String login) {
-    return '@$login 계정은 연결됐지만 아직 저장소에서 Star를 찾지 못했어요. 아래에서 Star를 누른 뒤 돌아와 \'다시 확인하기\'를 누르면 바로 주조할 수 있어요!';
+    return '@$login님은 아직 Star를 누르지 않았어요. 누른 뒤 다시 확인하세요.';
   }
 
   @override
   String get stargazerVerifyAgain => 'Star 눌렀어요, 다시 확인하기';
 
   @override
-  String get stargazerNetworkError => '지금은 GitHub에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.';
+  String get stargazerNetworkError => 'GitHub에 연결하지 못했어요. 나중에 다시 시도하세요';
 
   @override
-  String get stargazerUnconfigured => '이 빌드에는 GitHub 로그인 설정이 포함되어 있지 않아 정식 릴리스에서 인증할 수 있어요.';
-
-  @override
-  String get stargazerForgedTitle => '금빛 별 배지가 완성됐어요';
-
-  @override
-  String get stargazerForgedBody => '이 배지는 정보 페이지와 심해 소장품함에 영구 전시돼요. 다음에 컴패니언 하우스에 들르면 전해 줄 감사 인사도 기다리고 있어요.';
-
-  @override
-  String get stargazerEngravedAccount => '각인된 계정';
-
-  @override
-  String get stargazerEngravedDate => 'Star 인증일';
-
-  @override
-  String get stargazerSwitchAccount => 'GitHub 계정 전환';
+  String get stargazerUnconfigured => '이 빌드에서는 확인할 수 없어요. 정식 버전을 쓰세요';
 
   @override
   String get whaleIslandTitle => '고래섬 · 3D 디오라마';
@@ -18070,10 +17910,10 @@ class L10nKo extends L10n {
   String get whaleIslandVerifyNowConnect => '이미 Star를 눌렀나요? GitHub 연결하고 바로 받기';
 
   @override
-  String get whaleIslandReturnGuideSignedIn => 'Star를 누르고 앱으로 돌아오면 자동으로 인증하고 고유 번호를 새겨 드려요';
+  String get whaleIslandReturnGuideSignedIn => 'Star를 누르고 돌아오면 자동으로 확인해요';
 
   @override
-  String get whaleIslandReturnGuideSignIn => 'Star를 누르고 돌아온 뒤 GitHub를 연결하면 전 세계 단 하나뿐인 번호를 받을 수 있어요';
+  String get whaleIslandReturnGuideSignIn => 'Star를 누르고 돌아와 GitHub에 연결하면 받을 수 있어요';
 
   @override
   String whaleIslandDaysTogether(int days) {
@@ -18105,11 +17945,10 @@ class L10nKo extends L10n {
   String get whaleIslandSyncingNumber => '글로벌 고래섬 번호를 발급받고 있어요…';
 
   @override
-  String get whaleIslandClaimSyncError =>
-      'Star 인증은 완료됐어요! 지금은 고래섬 번호 서버에 연결할 수 없으니 언제든 \'고래섬 번호 동기화\'를 눌러 고유 번호를 받아 주세요.';
+  String get whaleIslandClaimSyncError => 'Star는 확인했지만 번호를 아직 못 받았어요. 나중에 다시 동기화하세요.';
 
   @override
-  String get whaleIslandClaimUnauthorized => 'GitHub 로그인 상태가 만료됐어요. 다시 연결한 뒤 고래섬 번호를 동기화해 주세요.';
+  String get whaleIslandClaimUnauthorized => 'GitHub 로그인이 만료됐어요. 다시 연결한 뒤 동기화하세요';
 
   @override
   String get whaleIslandStageLoading => '3D 고래섬의 따뜻한 불을 켜고 있어요…';
@@ -18118,10 +17957,10 @@ class L10nKo extends L10n {
   String get whaleIslandStaticPreview => '이 버전은 3D 고래섬을 지원하지 않아 정지 이미지로 미리 봅니다.';
 
   @override
-  String get whaleIslandStageWebView => '현재 WebView에 3D 고래섬에 필요한 기능이 없어요. 시스템 WebView 또는 운영체제를 업데이트해 주세요.';
+  String get whaleIslandStageWebView => '3D 섬을 보려면 시스템 WebView를 업데이트하세요';
 
   @override
-  String get whaleIslandStageWebGl => '현재 WebView는 3D 고래섬에 필요한 WebGL 2를 지원하지 않아요.';
+  String get whaleIslandStageWebGl => '이 기기는 WebGL 2를 지원하지 않아 3D 섬을 볼 수 없어요';
 
   @override
   String get whaleIslandStageTimeout => '3D 고래섬 로딩 시간이 초과됐어요. 다시 시도해 주세요.';
@@ -18220,19 +18059,19 @@ class L10nKo extends L10n {
   String get hubSessionTurnNotFound => '이 턴의 질문을 찾을 수 없습니다';
 
   @override
-  String get themeFontBudget => '글꼴과 이미지의 합계는 32 MiB까지입니다. 같은 글꼴을 여러 곳에 사용해도 한 번만 계산합니다.';
+  String get themeFontBudget => '글꼴과 이미지는 합쳐서 최대 32 MiB';
 
   @override
   String get hubStopOnTaskRemoval => '최근 앱에서 닫을 때 로컬 엔진 중지';
 
   @override
-  String get hubStopOnTaskRemovalHint => '최근 앱에서 DSH Go를 닫으면 로컬 작업이 중단됩니다. 앱 전환이나 화면 잠금에는 영향이 없습니다.';
+  String get hubStopOnTaskRemovalHint => '최근 앱에서 밀어 없애면 기기 작업을 멈춰요';
 
   @override
   String get hubRecentsTask => '최근 앱에서 숨기기';
 
   @override
-  String get hubRecentsTaskHint => '카드 전체를 숨깁니다. 앱 아이콘이나 알림에서 다시 열 수 있습니다. 상시 알림은 유지되며 시스템이 앱을 종료할 수도 있습니다.';
+  String get hubRecentsTaskHint => '최근 앱에 보이지 않아요. 홈 화면이나 알림에서 여세요';
 
   @override
   String get hubDetailPanelStart => '오른쪽 대화 세부 정보';
@@ -18247,16 +18086,16 @@ class L10nKo extends L10n {
   String get hubSettingsLiveProcessCount => '생성 중 표시할 단계 수';
 
   @override
-  String get hubSettingsLiveProcessCountHint => '최근에 완료한 단계를 남기고 이전 단계는 한 줄로 접습니다. 0을 입력하면 진행 중인 단계와 답변만 표시됩니다.';
+  String get hubSettingsLiveProcessCountHint => '이전 단계는 한 줄로 접어요. 0은 진행 중만';
 
   @override
   String get hubSettingsHideInlineThinking => '채팅에서 추론 숨기기';
 
   @override
-  String get hubSettingsHideInlineThinkingHint => '추론 말풍선을 숨겨도 답변, 도구 단계와 승인 요청은 표시됩니다.';
+  String get hubSettingsHideInlineThinkingHint => '본문, 도구 단계, 승인만 남겨요';
 
   @override
-  String get hubSettingsThinkingHiddenByHost => '호스트의 ui.json에서 이미 추론을 숨기고 있습니다. 이 스위치는 기기 설정을 저장합니다.';
+  String get hubSettingsThinkingHiddenByHost => '호스트에서 추론을 숨겨 여기서 켜도 보이지 않아요';
 
   @override
   String get hubSessionSearchLoaded => '불러온 메시지 검색';
@@ -18268,13 +18107,13 @@ class L10nKo extends L10n {
   String get hubCompactColumns => '작은 화면에서 나란히 보기';
 
   @override
-  String get hubCompactColumnsHint => '펼친 폴더블이나 작은 태블릿에서 공간이 충분하면 대화 목록을 옆에 표시합니다. 세부 정보를 열면 목록이 아이콘 열로 접힐 수 있습니다.';
+  String get hubCompactColumnsHint => '공간이 되면 대화 목록을 왼쪽에 계속 보여 줘요';
 
   @override
   String get hubMobileWebEnterSends => '모바일 웹 화면에서 Enter로 전송';
 
   @override
-  String get hubMobileWebEnterSendsHint => '업데이트된 내장 DSH 웹 화면에서 사용됩니다. 끄면 Enter로 줄을 바꾸며 켜도 Shift+Enter로 줄을 바꿀 수 있어요.';
+  String get hubMobileWebEnterSendsHint => '줄 바꿈은 Shift+Enter';
 
   @override
   String get hubHideReplyFork => '분기를 더보기 메뉴로 이동';
@@ -19314,7 +19153,7 @@ class L10nKo extends L10n {
   String get localEnvUninstallTitle => '런타임을 제거할까요?';
 
   @override
-  String get localEnvUninstallBody => '이 기기의 채팅, 워크스페이스, 플러그인, 설정, 인터페이스 구성, 스킬이 함께 삭제돼요.';
+  String get localEnvUninstallBody => '이 기기의 대화, 작업 공간, 플러그인, 설정, 스킬이 모두 삭제돼요. 되돌릴 수 없어요.';
 
   @override
   String get localEnvUninstallConfirm => '제거';
@@ -19332,13 +19171,13 @@ class L10nKo extends L10n {
   String get localEnvSignInInstallFirst => '설치하면 바로 로그인할 수 있어요';
 
   @override
-  String get engineStartReopensApp => '엔진은 앱을 열 때마다 한 번만 시작할 수 있어, 다시 시작하면 앱이 새로 열려요.';
+  String get engineStartReopensApp => '엔진을 다시 시작하면 앱이 다시 열려요.';
 
   @override
-  String get engineLifecycleRetry => '포그라운드와 백그라운드 상태가 동기화되지 않았습니다. 기기 작업이 여전히 일시 중지되었거나 실행 중일 수 있습니다. 다시 시도하는 중…';
+  String get engineLifecycleRetry => '기기 작업 상태를 확인하는 중…';
 
   @override
-  String get engineReopenFailed => '엔진을 다시 시작하려면 앱을 다시 열어야 해요. 직접 앱을 다시 열어 주세요.';
+  String get engineReopenFailed => '앱을 닫았다가 다시 열어야 엔진이 시작돼요';
 
   @override
   String get engineCapShell => '명령줄';
@@ -20172,11 +20011,6 @@ class L10nKo extends L10n {
   String get mediaGenerating => '생성 중';
 
   @override
-  String mediaGeneratingProgress(String progress) {
-    return '생성 중 · $progress';
-  }
-
-  @override
   String get mediaCancelled => '취소됨';
 
   @override
@@ -20383,7 +20217,7 @@ class L10nKo extends L10n {
   String get mediaUnavailableTitle => '생성 모드를 사용할 수 없어요';
 
   @override
-  String get mediaUnavailableBody => '이 호스트의 이미지 및 동영상 플러그인 버전이 호환되지 않아요. 채팅에서 직접 원하는 장면을 설명할 수는 있어요.';
+  String get mediaUnavailableBody => '호스트의 미디어 플러그인이 호환되지 않아요. 대화에서 원하는 장면을 설명할 수는 있어요.';
 
   @override
   String get mediaUnavailableAction => '플러그인 관리';
@@ -20401,7 +20235,7 @@ class L10nKo extends L10n {
   String get mediaSettingsLegacyDefault => '이전 공통 기본값';
 
   @override
-  String get mediaSettingsLegacyDefaultHint => '0.2.x 설정이며, 이미지와 동영상에 개별 기본값이 없을 때 사용해요';
+  String get mediaSettingsLegacyDefaultHint => '이미지나 동영상에 따로 정한 모델이 없을 때 써요';
 
   @override
   String get mediaSettingsLegacyDefaultStale => '가리키는 서비스를 더 이상 사용할 수 없어요. 생성 오류를 피하려면 지워주세요';
@@ -20413,10 +20247,10 @@ class L10nKo extends L10n {
   String get mediaSettingsDefaultModel => '기본 모델';
 
   @override
-  String get mediaSettingsDefaultFooterLegacy => '이전 버전 플러그인은 기본 모델을 하나만 지원해요. 플러그인을 업데이트하면 이미지와 동영상을 따로 설정할 수 있어요.';
+  String get mediaSettingsDefaultFooterLegacy => '플러그인을 업데이트하면 이미지와 동영상을 따로 설정할 수 있어요.';
 
   @override
-  String get mediaSettingsDefaultsFooter => '이미지와 동영상의 기본 모델을 각각 선택하세요. 비워두면 사용 가능한 첫 번째 모델을 자동으로 사용해요.';
+  String get mediaSettingsDefaultsFooter => '비워 두면 사용 가능한 첫 모델을 써요';
 
   @override
   String get mediaSettingsNoVideoModels => '이 호스트의 카탈로그에 아직 동영상 모델이 없어요';
@@ -20428,7 +20262,7 @@ class L10nKo extends L10n {
   String get mediaSettingsAddService => '서비스 추가';
 
   @override
-  String get mediaSettingsAddServiceHint => '제공업체 프리셋으로 시작하면 주소, 프로토콜, 모델이 자동으로 채워져요';
+  String get mediaSettingsAddServiceHint => '제공업체를 고르면 주소와 모델이 채워져요';
 
   @override
   String mediaSettingsServiceLimit(int count) {
@@ -20436,7 +20270,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get mediaSettingsNoServices => '아직 서비스가 없어요. 제공업체를 추가하면 이미지나 동영상 생성을 시작할 수 있어요.';
+  String get mediaSettingsNoServices => '제공업체를 추가하면 이미지와 동영상을 만들 수 있어요';
 
   @override
   String get mediaSettingsNoModels => '선택된 모델 없음';
@@ -20445,15 +20279,13 @@ class L10nKo extends L10n {
   String get mediaSettingsKeyMissing => 'API 키 미설정';
 
   @override
-  String get mediaSettingsCatalogMissing =>
-      '이 호스트의 플러그인에서 모델 카탈로그를 제공하지 않아요. 기존 서비스는 편집할 수 있지만 새 서비스 추가나 기본 모델 선택은 아직 할 수 없어요.';
+  String get mediaSettingsCatalogMissing => '호스트 플러그인에 모델 목록이 없어 기존 서비스만 편집할 수 있어요.';
 
   @override
-  String get mediaSettingsCatalogBroken =>
-      '모델 카탈로그를 읽을 수 없어요(버전이 호환되지 않을 수 있어요). 기존 서비스는 편집할 수 있지만 새 서비스 추가나 기본 모델 선택은 아직 할 수 없어요.';
+  String get mediaSettingsCatalogBroken => '모델 목록을 읽을 수 없어 기존 서비스만 편집할 수 있어요. 플러그인을 업데이트해 보세요.';
 
   @override
-  String get mediaSettingsCatalogEmpty => '모델 카탈로그에 아직 모델이 없어요. 기존 서비스는 편집할 수 있지만 새 서비스 추가나 기본 모델 선택은 아직 할 수 없어요.';
+  String get mediaSettingsCatalogEmpty => '모델 목록이 비어 기존 서비스만 편집할 수 있어요.';
 
   @override
   String get mediaSettingsNoPresets => '카탈로그에 아직 추가할 수 있는 서비스가 없어요.';
@@ -20462,7 +20294,7 @@ class L10nKo extends L10n {
   String get mediaSettingsLimits => '요청 한도';
 
   @override
-  String get mediaSettingsLimitsHint => '단일 요청의 이미지 수와 바이트 수를 제한해요. 기본값은 플러그인의 최대 한도예요';
+  String get mediaSettingsLimitsHint => '요청당 이미지 수와 크기 제한';
 
   @override
   String get mediaSettingsMaxImages => '요청당 이미지 수';
@@ -20501,7 +20333,7 @@ class L10nKo extends L10n {
   String get mediaSettingsReuseKey => '키 재사용';
 
   @override
-  String get mediaSettingsReuseKeyHint => '같은 제공업체의 이미지와 동영상 서비스가 API 키를 공유하므로 다시 입력하지 않아도 돼요.';
+  String get mediaSettingsReuseKeyHint => '같은 제공업체의 이미지와 동영상은 키를 함께 써요';
 
   @override
   String get mediaSettingsReuseKeyNone => '같은 제공업체의 다른 서비스가 아직 없어요.';
@@ -20528,9 +20360,6 @@ class L10nKo extends L10n {
   String get mediaSettingsBaseUrl => 'API 기본 URL';
 
   @override
-  String get mediaSettingsBaseUrlInvalid => '주소는 https://로 시작해야 해요';
-
-  @override
   String get mediaSettingsProvider => '제공업체 ID';
 
   @override
@@ -20552,7 +20381,7 @@ class L10nKo extends L10n {
   String get mediaSettingsServiceGone => '이 서비스가 더 이상 존재하지 않아요';
 
   @override
-  String get mediaSettingsServiceGoneBody => '다른 곳에서 삭제되었을 수 있어요. 이전 화면으로 돌아가 다시 추가할 수 있어요.';
+  String get mediaSettingsServiceGoneBody => '다른 곳에서 삭제됐을 수 있어요. 돌아가서 다시 추가하세요';
 
   @override
   String get mediaSettingsDelete => '서비스 삭제';
@@ -20563,7 +20392,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get mediaSettingsDeleteBody => '이 호스트의 서비스 항목만 삭제되며 API 키는 유지돼요. 이 서비스를 가리키는 기본 모델 설정도 함께 지워져요.';
+  String get mediaSettingsDeleteBody => '이 서비스를 쓰는 기본 모델이 지워져요. API 키는 호스트에 남아요.';
 
   @override
   String get mediaSettingsNoImageModels => '카탈로그에 아직 이미지 모델이 없어요';
@@ -20652,10 +20481,10 @@ class L10nKo extends L10n {
   String get mediaVideoLoading => '동영상을 불러오는 중…';
 
   @override
-  String get mediaVideoCannotPlay => '앱 내에서 이 동영상을 재생할 수 없어요. 다시 시도하거나 다른 앱에서 열어주세요.';
+  String get mediaVideoCannotPlay => '이 동영상을 재생할 수 없어요. 다시 시도하거나 다른 앱에서 여세요.';
 
   @override
-  String get mediaVideoUnsupported => '이 버전에서는 앱 내 동영상 재생을 지원하지 않아요. 앨범에 저장하거나 다른 앱에서 열어주세요.';
+  String get mediaVideoUnsupported => '여기서는 아직 동영상을 재생할 수 없어요. 저장하거나 다른 앱에서 여세요.';
 
   @override
   String get mediaVideoPlay => '재생';
@@ -20770,9 +20599,6 @@ class L10nKo extends L10n {
   String get plugslotsQuickPanelSection => '플러그인 바로가기';
 
   @override
-  String get plugslotsDrawerShortcuts => '플러그인 바로가기';
-
-  @override
   String get plugslotsTerminalToolbar => '플러그인 명령';
 
   @override
@@ -20791,9 +20617,6 @@ class L10nKo extends L10n {
 
   @override
   String get plugslotsDiffActions => '플러그인 diff 작업';
-
-  @override
-  String get plugslotsArtifactsActions => '플러그인 결과물 작업';
 
   @override
   String plugslotsWantsDiff(String plugin) {
@@ -20824,9 +20647,6 @@ class L10nKo extends L10n {
   String plugslotsPinLimit(int max) {
     return '여기에는 최대 $max개까지 고정할 수 있어요';
   }
-
-  @override
-  String get plugslotsExternalAgentHint => '현재 호스트 브리지의 플러그인 사용 중';
 
   @override
   String plugslotsAttachFailed(String plugin) {
@@ -20875,16 +20695,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get plugslotsClearData => '플러그인 데이터 지우기';
-
-  @override
-  String get plugslotsClearDataDone => '플러그인 데이터를 지웠습니다';
-
-  @override
   String get plugslotsThemesSection => '플러그인 테마';
-
-  @override
-  String get plugslotsThemesEmpty => '플러그인에서 제공하는 테마가 없습니다';
 
   @override
   String get plugslotsThemePreview => '미리보기';
@@ -20912,16 +20723,11 @@ class L10nKo extends L10n {
 
   @override
   String plugslotsCanvasCircuitOpen(String plugin) {
-    return '\'$plugin\' 캔버스에서 오류가 반복되어 잠시 중단했습니다';
+    return '‘$plugin’ 캔버스에서 오류가 반복돼 껐어요';
   }
 
   @override
   String get plugslotsCanvasOffline => '지금은 플러그인 캔버스 리소스를 불러올 수 없습니다';
-
-  @override
-  String plugslotsCanvasOpenLinkTitle(String host) {
-    return '외부 링크 $host을(를) 열까요?';
-  }
 
   @override
   String get plugslotsCanvasRetry => '다시 불러오기';
@@ -20930,13 +20736,13 @@ class L10nKo extends L10n {
   String get marketFlagBeforeSend => '전송 전 메시지 확인';
 
   @override
-  String get marketFlagBeforeSendBody => '전송 전 훅을 선언하며, 사용자가 직접 허용한 경우 초안을 읽거나 수정할 수 있습니다';
+  String get marketFlagBeforeSendBody => '허용하면 보내려는 내용을 읽고 바꿀 수 있어요';
 
   @override
   String get marketFlagCanvas => '오프라인 샌드박스 캔버스';
 
   @override
-  String get marketFlagCanvasBody => '네트워크 접근 없이 포함된 로컬 정적 리소스만 사용하는 사용자 지정 캔버스 뷰입니다';
+  String get marketFlagCanvasBody => '자체 화면이 있으며 네트워크에 접속할 수 없어요';
 
   @override
   String get marketFeatureNativeCanvas => '오프라인 캔버스';
@@ -21015,7 +20821,7 @@ class L10nKo extends L10n {
   String get performanceFluid => '플루이드 모션';
 
   @override
-  String get performanceFluidHint => '탄성 있는 움직임, 터치 글로우, 카드로 펼쳐지는 페이지 전환. 배터리 소모는 거의 없어요';
+  String get performanceFluidHint => '튕김, 누름 효과, 카드 펼침';
 
   @override
   String get performanceMotionDetails => '모션 세부 설정';
@@ -21063,11 +20869,10 @@ class L10nKo extends L10n {
   String get performanceRefreshSystem => '시스템';
 
   @override
-  String get performanceRefreshHint => '자동: 화면이 움직일 때 최대 주사율을 쓰고 멈추면 시스템에 맡겨요. 시스템: 전적으로 시스템이 결정해요.';
+  String get performanceRefreshHint => '자동: 움직일 때 최고, 멈추면 시스템에 맡겨요';
 
   @override
-  String get performanceRefreshHintOhos =>
-      '자동: 애니메이션과 스크롤 시 최대 주사율을 쓰고 멈추면 시스템에 맡겨요. 최대: 항상 최대 주사율을 유지하며 배터리 소모와 발열이 늘어요. 시스템: 별도로 요청하지 않아요.';
+  String get performanceRefreshHintOhos => '자동: 움직일 때 최고, 멈추면 시스템에 맡겨요. 항상 최고는 배터리와 발열이 늘어요.';
 
   @override
   String get performanceFrameCache => '프레임 캐시';
@@ -21082,21 +20887,19 @@ class L10nKo extends L10n {
   String get performanceKeepScreenOn => '작업 중 화면 켜 두기';
 
   @override
-  String get performanceKeepScreenOnHint =>
-      '실행 중인 채팅이나 백그라운드 화면의 실시간 미리보기를 보는 동안 화면이 꺼지지 않습니다. 화면을 나가거나 앱을 전환하거나 작업이 끝나면 시스템 설정으로 돌아갑니다.';
+  String get performanceKeepScreenOnHint => '실행 중인 대화나 백그라운드 화면을 보는 동안 켜 둬요';
 
   @override
   String get performanceSlowConnect => '로컬 엔진 연결 대기 시간 늘리기';
 
   @override
-  String get performanceSlowConnectHint =>
-      '느린 네트워크에서 재시도가 잦을 때 사용하세요. 로컬 엔진을 다시 시작하면 다음 주소를 시도하기 전 최대 2초 동안 기다립니다. IPv6가 응답하지 않으면 더 느려질 수 있습니다.';
+  String get performanceSlowConnectHint => '느린 네트워크에서 재시도가 잦을 때. 엔진을 다시 시작하면 적용돼요';
 
   @override
   String get performanceEngineHeapCap => '로컬 엔진 힙 상한 (MiB)';
 
   @override
-  String get performanceEngineHeapHint => '다음 실행부터 선택한 값과 기기 자동 설정값 중 작은 값을 Node 구세대 힙에 적용합니다. 너무 낮으면 긴 대화가 중단될 수 있어요.';
+  String get performanceEngineHeapHint => '다음 시작부터 적용돼요. 너무 낮으면 긴 대화가 끊길 수 있어요.';
 
   @override
   String get petActionSending => '전송 중…';
@@ -24221,7 +24024,7 @@ class L10nKo extends L10n {
   String get pluginConfigShortcut => '플러그인 설정';
 
   @override
-  String get pluginConfigRelayHint => '호스트의 웹 홈이 열립니다. 플러그인 목록에서 이 플러그인을 선택하세요.';
+  String get pluginConfigRelayHint => '웹 버전의 플러그인 목록에서 고르세요';
 
   @override
   String get plugInputRequired => '이 항목을 입력해 주세요';
@@ -24345,7 +24148,7 @@ class L10nKo extends L10n {
   String get seamsChatPages => '대화에 웹 플러그인 표시';
 
   @override
-  String get seamsChatPagesNote => '끄면 채팅 및 대화 세부정보에서 웹 항목이 숨겨집니다. 다른 화면에서는 플러그인을 계속 사용할 수 있습니다.';
+  String get seamsChatPagesNote => '끄면 대화에 플러그인 페이지가 보이지 않아요';
 
   @override
   String get seamsOpenPluginPages => '플러그인 페이지 보기';
@@ -25831,25 +25634,12 @@ class L10nKo extends L10n {
   String get plugslotsPanelOffline => '플러그인에 연결할 수 없어요';
 
   @override
-  String plugslotsIssueTooMany(int max) {
-    return '최대 $max개까지 표시하고 나머지는 숨겨요';
-  }
-
-  @override
   String plugslotsIssueTrimmed(int max) {
     return '$max자를 초과해 일부를 잘랐어요';
   }
 
   @override
-  String plugslotsIssueNeedsApp(String version) {
-    return 'DSH Go $version 이상 버전이 필요해요';
-  }
-
-  @override
   String get plugslotsIssueNewerProtocol => '앱 업데이트가 필요해요';
-
-  @override
-  String get plugslotsIssueUnknownIcon => '알 수 없는 아이콘이라 기본 아이콘으로 표시했어요';
 
   @override
   String plugslotsIssueUnknownEffect(String name) {
@@ -25871,23 +25661,10 @@ class L10nKo extends L10n {
   String get plugslotsIssueThrottled => '알림이 너무 잦아 건너뛰었어요';
 
   @override
-  String plugslotsIssueInvoke(String message) {
-    return '호출 실패: $message';
-  }
-
-  @override
-  String plugslotsIssueStream(String message) {
-    return '데이터 오류: $message';
-  }
-
-  @override
   String get plugslotsIssueMissing => '필수 항목이 비어 있어요';
 
   @override
   String get plugslotsIssueDuplicate => 'id가 중복되어 건너뛰었어요';
-
-  @override
-  String get plugslotsIssueNoPlacement => '표시할 위치가 없어요';
 
   @override
   String plugslotsWantsMessage(String plugin) {
@@ -25977,7 +25754,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get plugslotsVoiceWhen => '읽기 중에 말을 시작하면 즉시 멈춰요. 음성은 휴대폰에서만 감지하며 저장하거나 전송하지 않아요';
+  String get plugslotsVoiceWhen => '말을 시작하면 읽기를 멈춰요. 음성은 휴대폰에서만 판단해요.';
 
   @override
   String get plugslotsVoiceDeny => '허용 안 함';
@@ -28702,7 +28479,7 @@ class L10nKo extends L10n {
   String get stateWorkspaceFilesHint => '현재 워크스페이스에 업로드된 파일:';
 
   @override
-  String get stateRemoteUploadNameInvalid => '호스트에서 지원하지 않는 파일 이름이에요. 특수 문자를 빼거나 이름을 줄인 뒤 다시 시도하세요.';
+  String get stateRemoteUploadNameInvalid => '호스트가 이 파일 이름을 지원하지 않아요. 줄이거나 특수 문자를 빼세요';
 
   @override
   String get stateRemoteUploadWorkspaceUnavailable => '현재 채팅에 쓰기 가능한 작업 디렉터리가 없어요';
@@ -28714,7 +28491,7 @@ class L10nKo extends L10n {
   String get stateRemoteUploadLimit => '호스트가 업로드를 거부했어요. 파일 크기를 확인하거나 잠시 후 다시 시도하세요.';
 
   @override
-  String get stateRemoteUploadUnsupported => '이 호스트는 파일 업로드를 지원하지 않아요. 호스트의 Remote 플러그인을 업데이트한 뒤 다시 연결하세요.';
+  String get stateRemoteUploadUnsupported => '호스트가 아직 업로드를 지원하지 않아요. Remote 플러그인을 업데이트하세요';
 
   @override
   String get stateRemoteUploadTooLarge => '파일이 원격 업로드 프로토콜의 크기 제한을 초과해요';
@@ -31416,8 +31193,7 @@ class L10nKo extends L10n {
   String get slimTitle => '간편 모드';
 
   @override
-  String get slimFooter =>
-      '켜 둔 기능만 표시되고, 끈 기능은 사이드바, 설정, 팁에서 숨겨져요. 데이터는 그대로 남아 다시 켜면 돌아와요. 컴패니언 하우스를 숨기면 \'늘 곁에 있기\'도 함께 꺼져요.';
+  String get slimFooter => '끈 기능은 숨겨지고 데이터는 남아요. 컴패니언 하우스를 숨기면 ‘늘 곁에 있기’도 꺼져요.';
 
   @override
   String slimInterfaceValue(String mode) {
@@ -31449,7 +31225,7 @@ class L10nKo extends L10n {
   String get slimStepTitle => '화면을 좀 더 간편하게 쓸까요?';
 
   @override
-  String get slimStepMessage => 'DSH Go에는 기능이 많아요. 당장 안 쓰는 기능은 숨겨 두고, 언제든 설정 › 인터페이스에서 다시 켤 수 있어요.';
+  String get slimStepMessage => '안 쓰는 기능은 숨겨 두세요. 설정 › 인터페이스에서 언제든 바꿀 수 있어요.';
 
   @override
   String get slimStepFull => '전체';
@@ -31464,7 +31240,7 @@ class L10nKo extends L10n {
   String get slimPickTitle => '어떤 기능을 숨길까요?';
 
   @override
-  String get slimPickMessage => '선택한 기능은 데이터는 유지한 채 숨겨지며, 설정 › 인터페이스에서 언제든 다시 켤 수 있어요.';
+  String get slimPickMessage => '선택한 항목을 숨겨요. 데이터는 남아요.';
 
   @override
   String get slimPickConfirm => '선택 항목 숨기기';
@@ -31498,9 +31274,6 @@ class L10nKo extends L10n {
   String get porchCardPending => '아직 우체국에 전달되지 않았어요. 온라인이 되면 자동으로 전송돼요';
 
   @override
-  String get porchCardDraftBadge => '초안';
-
-  @override
   String get porchCardDrafting => '오늘 뭘 입고 나갈지 고르고 있어요…';
 
   @override
@@ -31513,7 +31286,7 @@ class L10nKo extends L10n {
   String get porchCardStart => '외출 명함 초안 만들기';
 
   @override
-  String get porchCardStartBody => '이름과 설정만 바탕으로 작성하며 기억이나 채팅은 건드리지 않아요. 확인 버튼을 누르기 전에는 밖으로 나가지 않아요.';
+  String get porchCardStartBody => '이름과 설정으로 쓰며 기억과 대화는 건드리지 않아요. 확인한 뒤에 쓰여요.';
 
   @override
   String porchCardOwnerLine(String owner) {
@@ -31559,7 +31332,7 @@ class L10nKo extends L10n {
   String get porchInbox => '우체통';
 
   @override
-  String get porchInboxEmpty => '아직 도착한 편지가 없어요. 이웃이 생기면 이웃 컴패니언이 놀러 와 엽서를 남기고 가요.';
+  String get porchInboxEmpty => '아직 편지가 없어요. 이웃의 친구가 놀러 오면 엽서를 남겨요.';
 
   @override
   String porchInboxAll(int count) {
@@ -31568,9 +31341,6 @@ class L10nKo extends L10n {
 
   @override
   String get porchJournal => '다이어리';
-
-  @override
-  String get porchJournalEmpty => '다이어리에 보관한 엽서가 여기에 모여요.';
 
   @override
   String porchPostcardCame(String fish) {
@@ -31594,9 +31364,6 @@ class L10nKo extends L10n {
 
   @override
   String get porchPostcardTo => '받는 이';
-
-  @override
-  String get porchPostcardFrom => '보낸 이';
 
   @override
   String get porchPostcardGifts => '주고받은 작은 선물';
@@ -31628,7 +31395,7 @@ class L10nKo extends L10n {
   String get porchNeighbors => '이웃';
 
   @override
-  String get porchNeighborsEmpty => '아직 이웃이 없어요. 친구에게 이웃 코드를 보내고 스캔하면 바로 이웃이 돼요.';
+  String get porchNeighborsEmpty => '아직 이웃이 없어요. 친구에게 코드를 보내 스캔하게 하세요.';
 
   @override
   String get porchPair => '새 이웃 맺기';
@@ -31659,7 +31426,7 @@ class L10nKo extends L10n {
 
   @override
   String porchNeighborRemoveBody(String fish) {
-    return '\'$fish\'의 이웃 연결을 끊을까요? 다이어리에 보관한 엽서는 그대로 남아요.';
+    return '$fish와의 인연을 끊을까요? 엽서는 남아요.';
   }
 
   @override
@@ -31777,7 +31544,7 @@ class L10nKo extends L10n {
   String get porchPairIncomingBody => '이웃이 되면 서로의 컴패니언이 놀러 다니며 엽서를 주고받을 수 있어요.';
 
   @override
-  String get porchPairNeedsCardFirst => '먼저 컴패니언 하우스 현관에서 외출 명함을 만들어 준 뒤, 이 이웃 링크를 다시 열어 주세요.';
+  String get porchPairNeedsCardFirst => '먼저 외출 명함을 만든 뒤 이 링크를 다시 여세요.';
 
   @override
   String get porchSettings => '방문 주기와 개인정보';
@@ -31822,7 +31589,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get porchPaceNote => '혼자 외출할 때는 가장 오래 못 본 이웃을 골라 즉흥적으로 작은 선물을 챙겨 가요.';
+  String get porchPaceNote => '가장 오래 못 본 이웃부터 작은 선물을 들고 찾아가요.';
 
   @override
   String get porchSharePulse => '함께하는 이웃 현황 참여';
@@ -31837,7 +31604,7 @@ class L10nKo extends L10n {
   String get porchHiddenHint => '명함을 내리고 하트비트를 멈춰요. 다이어리는 그대로 남아요';
 
   @override
-  String get porchMailPaused => '우편함이 일시 중지되어 연결과 방문을 할 수 없습니다. 명함은 계속 사용할 수 있습니다.';
+  String get porchMailPaused => '우편함이 멈춰 인연 맺기와 방문도 쉬어요. 명함은 쓸 수 있어요.';
 
   @override
   String get porchFailOffline => '수면에 연결할 수 없어요. 잠시 후 다시 시도해 주세요';
@@ -31941,7 +31708,7 @@ class L10nKo extends L10n {
   String get porchHostCap => '하루 최대 직접 맞이 횟수';
 
   @override
-  String get porchHostCapNote => '횟수를 넘긴 손님도 여전히 놀러 올 수 있어요. 이 경우 상대방 컴패니언 쪽에서 자체 할당량으로 방문을 마무리해요.';
+  String get porchHostCapNote => '초과한 손님도 올 수 있고 상대방 사용량을 써요.';
 
   @override
   String get porchShareMemories => '놀러 갔을 때 함께한 일상 이야기하기';
@@ -32437,11 +32204,11 @@ class L10nKo extends L10n {
 
   @override
   String phoneStartupTokenTimeout(String seconds) {
-    return '시작 시간이 초과되었어요($seconds초 동안 시작 토큰을 받지 못함). 로그를 확인해 주세요.';
+    return '엔진이 $seconds초 안에 시작하지 못했어요. 로그를 확인하세요';
   }
 
   @override
-  String get phoneStartupPortNotReady => '시작 토큰은 받았지만 로컬 서비스 포트가 준비되지 않았어요. 로그를 확인해 주세요.';
+  String get phoneStartupPortNotReady => '엔진은 시작됐지만 연결할 수 없어요. 로그를 확인하세요';
 
   @override
   String get stateDiagnosticsSubject => 'DSH Go 진단 패키지';
@@ -34030,7 +33797,7 @@ class L10nKo extends L10n {
   String get tavernEmptyTitle => '아직 캐릭터가 없어요';
 
   @override
-  String get tavernEmptyMessage => '캐릭터 카드를 골라 시작하거나, DeepSeek의 이전 대화를 이어서 가져와 보세요';
+  String get tavernEmptyMessage => '캐릭터 카드를 가져오거나 DeepSeek 대화를 이어 오세요';
 
   @override
   String get tavernContinue => '계속하기';
@@ -34124,7 +33891,7 @@ class L10nKo extends L10n {
   String get tavernNext => '다음 답변';
 
   @override
-  String get tavernErrorNoKey => '먼저 태번 설정에서 모델을 구성해 주세요. DeepSeek API 키를 입력하거나 채널을 추가할 수 있어요';
+  String get tavernErrorNoKey => '모델이 아직 없어요. 태번 설정에서 키나 채널을 추가하세요';
 
   @override
   String get tavernKeyMissing => '아직 모델이 설정되지 않았어요. DeepSeek 키를 입력하거나 채널을 추가해 주세요';
@@ -34145,7 +33912,7 @@ class L10nKo extends L10n {
   String get tavernErrorTooLong => '대화가 너무 길어 모델의 컨텍스트 한도를 넘었어요';
 
   @override
-  String get tavernCutShort => '답변 길이 상한에 도달했어요. 바로 \'이어 쓰기\'를 누르거나 프리셋에서 상한을 늘려 주세요.';
+  String get tavernCutShort => '답변 길이 제한에 도달했어요. 이어 쓰거나 프리셋에서 늘리세요.';
 
   @override
   String get tavernFiltered => '답변의 일부가 콘텐츠 필터에 의해 차단되었어요.';
@@ -34214,9 +33981,6 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get tavernDeleteFromMessage => '이 메시지부터 최신 메시지까지(대체 답변과 분기 포함) 모두 영구 삭제되며 되돌릴 수 없어요.';
-
-  @override
   String get tavernSwitchedBranch => '다른 분기로 전환했어요';
 
   @override
@@ -34258,7 +34022,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get tavernPresetDeleteMessage => '이 프리셋을 쓰던 대화는 기본 프리셋으로 바뀌어요. 삭제하면 되돌릴 수 없어요.';
+  String get tavernPresetDeleteMessage => '이 프리셋을 쓰던 대화는 기본 프리셋으로 바뀌어요. 되돌릴 수 없어요.';
 
   @override
   String tavernPresetImported(String name) {
@@ -34279,7 +34043,7 @@ class L10nKo extends L10n {
   String get tavernPresetNotText => '텍스트 파일이 아니에요';
 
   @override
-  String get tavernPresetsEmptyMessage => 'SillyTavern 프리셋 JSON 또는 dsh-preset-enhance 공유 팩을 가져올 수 있어요.';
+  String get tavernPresetsEmptyMessage => 'SillyTavern 프리셋과 dsh-preset-enhance 공유 팩을 지원해요';
 
   @override
   String get tavernPresetEnvelope => '공유 팩';
@@ -34398,7 +34162,7 @@ class L10nKo extends L10n {
   String get tavernPresetMarker => '자리 표시자';
 
   @override
-  String get tavernPresetPromptsEmpty => '이 프리셋에는 프롬프트 순서가 없어 전송 시 SillyTavern 기본 순서를 사용해요.';
+  String get tavernPresetPromptsEmpty => '프롬프트 순서가 없어 SillyTavern 기본 순서로 보내요.';
 
   @override
   String get tavernReport => '가져오기 검사';
@@ -34495,8 +34259,7 @@ class L10nKo extends L10n {
   String get tavernTemperature => '온도';
 
   @override
-  String get tavernGenerationNote =>
-      '컨텍스트가 길수록 더 오래 기억하지만 턴당 비용도 늘어나요(단위: 토큰). 여기서는 기본 프리셋을 수정하며, 별도 프리셋을 쓰는 대화에는 영향이 없어요.';
+  String get tavernGenerationNote => '컨텍스트가 길수록 더 많이 기억하고 턴당 비용도 커져요(토큰 단위). 기본 프리셋에만 적용돼요.';
 
   @override
   String get tavernLayout => '레이아웃';
@@ -34610,7 +34373,7 @@ class L10nKo extends L10n {
 
   @override
   String tavernEditKeeps(int count) {
-    return '카드에 여기서 편집할 수 없는 추가 항목이 $count개 있어요(로어북, 확장 등). 저장 시 그대로 보존되며 기존 대화에는 영향이 없어요.';
+    return '다른 $count개 항목은 여기서 편집할 수 없으며 그대로 저장돼요.';
   }
 
   @override
@@ -34629,7 +34392,7 @@ class L10nKo extends L10n {
   String get tavernPersonasEmpty => '아직 페르소나가 없어요';
 
   @override
-  String get tavernPersonasEmptyMessage => '페르소나는 이야기 속 당신의 역할이에요. 이름과 간단한 소개를 적어 두면 캐릭터가 당신을 알아봐요.';
+  String get tavernPersonasEmptyMessage => '이름과 소개를 적으면 캐릭터가 당신을 알아봐요';
 
   @override
   String get tavernPersonasNote => '길게 누르면 기본값으로 설정하거나 삭제할 수 있어요';
@@ -34646,7 +34409,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get tavernPersonaDeleteMessage => '이 페르소나를 쓰던 대화는 기본 페르소나로 바뀌며, 이미 작성된 내용은 유지돼요.';
+  String get tavernPersonaDeleteMessage => '이 페르소나를 쓰던 대화는 기본 페르소나로 바뀌어요. 작성된 내용은 그대로예요.';
 
   @override
   String get tavernPersonaEdit => '페르소나 편집';
@@ -34711,7 +34474,7 @@ class L10nKo extends L10n {
   String get tavernOpenFailed => '태번을 열지 못했어요';
 
   @override
-  String get tavernOpenFailedMessage => '태번 데이터를 열지 못했어요. 먼저 다시 시도해 보시고, 계속 안 되면 앱을 재시작해 주세요.';
+  String get tavernOpenFailedMessage => '태번 데이터를 열지 못했어요. 다시 시도하거나 앱을 다시 시작하세요.';
 
   @override
   String get tavernExportPng => '캐릭터 카드 내보내기 (PNG)';
@@ -34738,7 +34501,7 @@ class L10nKo extends L10n {
   String get tavernInspectNone => '이 메시지의 기록이 없어요';
 
   @override
-  String get tavernInspectNoneMessage => '첫 인사, 엔진 연결 전 메시지, 예시 답변에는 검사 기록이 남지 않아요.';
+  String get tavernInspectNoneMessage => '첫 인사와 초기 메시지에는 기록이 없어요';
 
   @override
   String get tavernInspectSummary => '요약';
@@ -34929,7 +34692,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get tavernLorebookNote => '대화에서 키워드가 언급되면 해당 항목이 프롬프트에 들어가요. \'상시\' 항목은 매번 포함돼요.';
+  String get tavernLorebookNote => '키워드가 나오면 해당 항목을 써요. ‘상시’ 항목은 매번 써요.';
 
   @override
   String tavernLorebookKeys(String keys) {
@@ -34938,12 +34701,6 @@ class L10nKo extends L10n {
 
   @override
   String get tavernLorebookConstant => '상시';
-
-  @override
-  String get tavernLorebookOff => '꺼짐';
-
-  @override
-  String get tavernLorebookEmpty => '이 카드에는 로어북이 없어요';
 
   @override
   String get tavernImportFromFile => '파일에서 가져오기';
@@ -34969,8 +34726,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get tavernLinkIsPage =>
-      '카드 파일이 아니라 웹페이지예요. Chub과 RisuRealm 캐릭터 페이지는 바로 붙여넣을 수 있고, 다른 사이트는 다운로드에서 .png 또는 .json 직접 링크를 복사해 주세요.';
+  String get tavernLinkIsPage => '카드 파일이 아닌 웹페이지예요. .png나 .json 다운로드 링크를 붙여넣으세요.';
 
   @override
   String get tavernLinkSiteMissing => '해당 사이트에 이 캐릭터가 없어요. 삭제되었거나 비공개일 수 있어요';
@@ -34982,7 +34738,7 @@ class L10nKo extends L10n {
   String get tavernQuickRepliesEmpty => '아직 빠른 답장이 없어요';
 
   @override
-  String get tavernQuickRepliesNote => '입력창 위에 표시돼요. 탭하면 바로 전송되고, 길게 누르면 입력창에 먼저 채워 수정할 수 있어요.';
+  String get tavernQuickRepliesNote => '탭하면 전송, 길게 누르면 입력창에 채워져요';
 
   @override
   String get tavernQuickReplyAdd => '항목 추가';
@@ -35102,7 +34858,7 @@ class L10nKo extends L10n {
 
   @override
   String tavernStorybookEarlier(int count) {
-    return '앞부분 $count줄은 이미지에 포함되지 않았어요. 전체 내용은 전자책으로 내보내세요.';
+    return '앞의 $count개는 이미지에 없어요. 전체는 전자책으로 내보내세요.';
   }
 
   @override
@@ -35149,7 +34905,7 @@ class L10nKo extends L10n {
   String get tavernLive2dRemove => 'Live2D 모델 제거';
 
   @override
-  String get tavernLive2dNoRuntime => '기기에 아직 Live2D 런타임이 없어요. 먼저 컴패니언 하우스에서 캐릭터를 설치하거나 전체 팩을 가져오세요.';
+  String get tavernLive2dNoRuntime => 'Live2D 런타임이 없어요. 먼저 컴패니언 하우스에서 모습을 추가하세요.';
 
   @override
   String get tavernTextSize => '본문 글자 크기';
@@ -35285,7 +35041,7 @@ class L10nKo extends L10n {
   String get tavernAudioAddTitle => '배경 음악 링크';
 
   @override
-  String get tavernAudioAddNote => '오디오 직접 URL(mp3, ogg 등)을 입력하면 현재 대화의 배경 음악 목록에 추가돼요.';
+  String get tavernAudioAddNote => '오디오 직접 링크(mp3, ogg 등)';
 
   @override
   String get tavernAudioAddConfirm => '추가';
@@ -35306,13 +35062,13 @@ class L10nKo extends L10n {
   String get tavernStageStateEmpty => '이 카드에는 아직 상태가 없어요';
 
   @override
-  String get tavernStageStateNote => '카드에 상태가 정의되어 있으면 호감도, 능력치, 소지품 등이 여기에 표시돼요.';
+  String get tavernStageStateNote => '카드에 정의된 호감도, 능력치, 소지품이 여기에 표시돼요';
 
   @override
   String get tavernStageDirectorEmpty => '디렉터가 아직 작동하지 않았어요';
 
   @override
-  String get tavernStageDirectorNote => '디렉터가 스토리를 읽고 다음 턴을 위한 힌트를 남기며, 입력창 위에 3가지 제안을 띄워 줘요.';
+  String get tavernStageDirectorNote => '스토리를 읽고 다음 턴의 힌트와 세 가지 제안을 줘요.';
 
   @override
   String get tavernStageTurnNone => '아직 확인할 턴이 없어요';
@@ -35364,7 +35120,7 @@ class L10nKo extends L10n {
   String get tavernLorebookChatNote => '이 대화에만 적용돼요. \'전역\' 로어북은 모든 대화에 적용돼요.';
 
   @override
-  String get tavernLorebookCharacterNote => '이 캐릭터의 모든 대화에 적용되며, 카드 자체 로어북과 함께 사용돼요.';
+  String get tavernLorebookCharacterNote => '이 캐릭터의 모든 대화에서 써요';
 
   @override
   String get tavernLorebookPersonaNote => '이 페르소나를 사용할 때마다 모든 대화에 적용돼요.';
@@ -35385,7 +35141,7 @@ class L10nKo extends L10n {
   String get tavernPresetOrder => '순서 변경';
 
   @override
-  String get tavernPresetOrderNote => '오른쪽 손잡이를 드래그해서 순서를 바꾸세요. 프롬프트는 이 순서대로 전송되며, 끈 항목은 제자리에 남아요.';
+  String get tavernPresetOrderNote => '오른쪽 핸들로 정렬하면 이 순서대로 보내요';
 
   @override
   String get tavernPresetPromptOff => '꺼짐';
@@ -35415,7 +35171,7 @@ class L10nKo extends L10n {
   String get tavernPrefillReasoning => '추론';
 
   @override
-  String get tavernPrefillNote => '\'추론\'은 추론이 켜져 있을 때만 적용되며, 아니면 본문에 들어가요. \'이어 쓰기\'에는 프리필을 쓰지 않아요.';
+  String get tavernPrefillNote => '‘추론’은 추론이 켜져 있어야 적용돼요. 이어 쓰기에는 쓰지 않아요.';
 
   @override
   String get tavernPresetPromptEmpty => '비어 있음';
@@ -35432,7 +35188,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get tavernDeleteFromUndoable => '이 메시지부터 최신 메시지까지 대체 답변과 분기를 함께 삭제해요. 삭제 후 몇 초 동안 실행 취소할 수 있어요.';
+  String get tavernDeleteFromUndoable => '이 메시지부터 최신 메시지까지 분기와 함께 삭제해요. 몇 초 동안 되돌릴 수 있어요.';
 
   @override
   String get tavernUndoFailed => '실행 취소하지 못했어요';
@@ -35441,7 +35197,7 @@ class L10nKo extends L10n {
   String get tavernShowUsage => '각 답변 아래에 사용량 및 비용 표시';
 
   @override
-  String get tavernShowUsageSubtitle => '입력/출력 토큰을 표시하며, DeepSeek 모델은 공식 시간대별 요금으로 예상 비용을 함께 계산해요';
+  String get tavernShowUsageSubtitle => '토큰을 표시하고 DeepSeek은 비용도 추정해요';
 
   @override
   String tavernUsageLine(int input, int output) {
@@ -35479,7 +35235,7 @@ class L10nKo extends L10n {
   String get tavernCostAlert => '턴당 비용 알림';
 
   @override
-  String get tavernCostAlertSubtitle => '한 턴의 DeepSeek 공식 요금 추정치가 이 기준을 넘으면 입력창 위에 알려 줘요(다른 모델은 추정 안 함)';
+  String get tavernCostAlertSubtitle => '한 턴의 추정 비용이 넘으면 알려요. DeepSeek 전용';
 
   @override
   String get tavernCostAlertOff => '꺼짐';
@@ -35496,7 +35252,7 @@ class L10nKo extends L10n {
   String get tavernSearchChatHint => '문장이나 단어 입력';
 
   @override
-  String get tavernSearchChatIdle => '현재 대화의 모든 분기와 숨긴 메시지를 검색해요(추론 과정 제외). 결과를 탭하면 전체 내용을 볼 수 있어요.';
+  String get tavernSearchChatIdle => '모든 분기와 숨긴 메시지를 검색해요';
 
   @override
   String tavernSearchChatNone(String query) {
@@ -35516,13 +35272,13 @@ class L10nKo extends L10n {
   String get tavernDeleteOneTitle => '이 메시지만 삭제할까요?';
 
   @override
-  String get tavernDeleteOneMessage => '뒤에 이어진 메시지는 그대로 남고 앞 메시지에 연결돼요. 이 삭제는 취소할 수 없어요.';
+  String get tavernDeleteOneMessage => '뒤의 메시지는 남아요. 되돌릴 수 없어요.';
 
   @override
   String get tavernLorebookAdd => '항목 추가';
 
   @override
-  String get tavernLorebookStart => '이 카드에는 아직 로어북이 없어요. 항목을 추가하면 키워드가 나올 때마다 설정을 모델에 자동으로 전달해요.';
+  String get tavernLorebookStart => '로어북이 아직 없어요. 항목을 추가하면 키워드가 나올 때 설정을 써요.';
 
   @override
   String get tavernLorebookEntryNew => '새 항목';
@@ -35540,13 +35296,13 @@ class L10nKo extends L10n {
   String get tavernLorebookFieldKeys => '키워드';
 
   @override
-  String get tavernLorebookFieldKeysHelp => '대화에서 이 중 하나라도 나오면 내용이 프롬프트에 포함돼요. 쉼표로 구분하세요.';
+  String get tavernLorebookFieldKeysHelp => '하나만 나와도 적용돼요. 쉼표로 구분하세요';
 
   @override
   String get tavernLorebookFieldSecondary => '보조 키워드';
 
   @override
-  String get tavernLorebookFieldSecondaryHelp => '입력하면 아래 \'보조 키워드 조건\'에 따라 한 번 더 확인한 뒤 포함해요.';
+  String get tavernLorebookFieldSecondaryHelp => '아래 규칙으로 한 번 더 걸러요. 비워도 돼요';
 
   @override
   String get tavernLorebookFieldContent => '내용';
@@ -35602,7 +35358,7 @@ class L10nKo extends L10n {
   String get tavernStateVariables => '변수';
 
   @override
-  String get tavernStateVariablesNote => '{{setvar}} 같은 매크로가 기록한 현재 메시지 시점의 변수예요. 항목을 탭해서 확인하거나 수정할 수 있어요.';
+  String get tavernStateVariablesNote => '{{setvar}} 같은 매크로가 저장한 변수예요. 탭하면 바꿀 수 있어요.';
 
   @override
   String get tavernData => '데이터';
@@ -35611,7 +35367,7 @@ class L10nKo extends L10n {
   String get tavernBackup => '태번 전체 백업';
 
   @override
-  String get tavernBackupSubtitle => '캐릭터 카드, 대화, 프리셋, 로어북, 페르소나, 설정을 하나의 zip으로 묶어요';
+  String get tavernBackupSubtitle => '모든 데이터를 하나의 zip으로';
 
   @override
   String get tavernBackingUp => '백업하는 중…';
@@ -35636,8 +35392,7 @@ class L10nKo extends L10n {
   String get tavernRestoreTitle => '이 백업으로 현재 태번을 덮어쓸까요?';
 
   @override
-  String get tavernRestoreMessage =>
-      '현재의 모든 캐릭터, 대화, 프리셋, 설정이 백업 내용으로 덮어써져요(미리 백업해 두시는 것을 권장해요). 백업이 손상된 경우 기존 데이터는 바뀌지 않아요.';
+  String get tavernRestoreMessage => '현재 캐릭터, 대화, 프리셋, 설정을 모두 덮어써요. 되돌릴 수 없어요.';
 
   @override
   String get tavernRestoreAction => '복원';
@@ -35668,7 +35423,7 @@ class L10nKo extends L10n {
   String get tavernLoreTestHint => '특정 항목이 발동되길 원하는 문장을 입력해 보세요';
 
   @override
-  String get tavernLoreTestNote => '대화 기록, 스티키, 쿨다운은 제외하고 이 문장과 상시 항목만 테스트하며, 모델을 호출하지 않아요.';
+  String get tavernLoreTestNote => '이 문장과 상시 항목만 시험하며 모델은 쓰지 않아요';
 
   @override
   String tavernLoreTestHits(int count) {
@@ -35720,8 +35475,7 @@ class L10nKo extends L10n {
   String get tavernBranches => '분기';
 
   @override
-  String get tavernBranchesNote =>
-      '각 줄은 하나의 이어진 스토리이고, 들여쓰기된 줄은 위 줄 끝에서 갈라진 분기예요. 탭해서 전환하거나 이름을 바꿀 수 있고, 현재 분기가 아니면 삭제할 수 있어요.';
+  String get tavernBranchesNote => '들여쓴 줄은 갈라진 분기예요. 탭하면 전환하거나 이름을 바꿀 수 있어요.';
 
   @override
   String get tavernBranchesEmpty => '이 대화에는 아직 메시지가 없어요.';
@@ -35769,7 +35523,7 @@ class L10nKo extends L10n {
   String get tavernCardTheme => '카드 자체 스타일 사용';
 
   @override
-  String get tavernCardThemeSubtitle => '카드에 지정된 강조색, 이름 색상, 기본 레이아웃, 배경을 써요. 끄면 여기 설정을 따라요';
+  String get tavernCardThemeSubtitle => '카드의 색상, 레이아웃, 배경을 써요';
 
   @override
   String get tavernShelfSort => '정렬';
@@ -35859,24 +35613,26 @@ class L10nKo extends L10n {
 
   @override
   String tavernGenerationPresetNote(String name) {
-    return '새 대화는 기본적으로 \'$name\' 프리셋을 써요. 컨텍스트, 답변 길이, 온도는 해당 프리셋에서 수정하세요. 별도 프리셋을 쓰는 대화에는 영향이 없어요.';
+    return '새 대화는 ‘$name’을 써요. 길이와 온도는 그 프리셋에서 바꾸세요.';
   }
 
   @override
   String get tavernPromptLimit => '새 요청 상세 정보 자동 정리';
 
   @override
-  String get tavernPromptLimitHint => '설정한 시점부터 대화별로 최근 성공한 요청 두 건의 전체 내용만 보관해요. 이미 저장된 내용은 유지돼요.';
+  String get tavernPromptLimitHint => '대화마다 최근 요청 두 건만 남겨요';
 
   @override
   String get tavernPromptCleanup => '이전 요청 상세 정보 정리';
 
   @override
-  String get tavernPromptCleanupHint => '대화별 최근 성공한 요청 두 건의 상세 정보를 보관하고 데이터베이스를 압축해요';
+  String get tavernPromptCleanupTitle => '이전 요청 세부 정보를 정리할까요?';
 
   @override
-  String get tavernPromptCleanupConfirm =>
-      '대화별로 최근 성공한 요청 두 건을 남기고 이전 프롬프트 본문을 영구 삭제해요. 메시지, 분기, 사용량 통계는 유지돼요. 사본이 필요하다면 먼저 주점 전체를 백업하세요.';
+  String get tavernPromptCleanupHint => '대화마다 최근 두 건만 남기고 공간을 비워요';
+
+  @override
+  String get tavernPromptCleanupConfirm => '대화마다 최근 두 건만 남기고 이전 것은 영구 삭제해요. 대화 내용은 그대로예요.';
 
   @override
   String get tavernPromptCleaning => '요청 상세 정보 정리 및 데이터베이스 압축 중…';
@@ -35888,7 +35644,7 @@ class L10nKo extends L10n {
 
   @override
   String tavernPromptCompactFailed(int count) {
-    return '요청 상세 정보 $count건을 정리했지만 압축이 완료되지 않았어요. 공간을 확보하고 다시 시도하세요.';
+    return '$count건을 정리했지만 공간을 비우지 못했어요. 여유 공간을 만든 뒤 다시 시도하세요.';
   }
 
   @override
@@ -35904,10 +35660,10 @@ class L10nKo extends L10n {
   String get tavernCardStorage => '캐릭터 카드 저장 공간 관리';
 
   @override
-  String get tavernCardStorageFileFailed => '카드 파일을 읽거나 쓸 수 없습니다. 저장 공간과 권한을 확인하세요. 파일이 없거나 손상된 경우 먼저 백업에서 복원하세요.';
+  String get tavernCardStorageFileFailed => '카드 파일을 읽을 수 없어요. 저장 공간을 확인하거나 백업에서 복원하세요.';
 
   @override
-  String get tavernCardStorageHint => '용량이 큰 순서로 확인하고 카드를 열지 않고 삭제할 수 있어요';
+  String get tavernCardStorageHint => '큰 순서대로, 바로 삭제할 수 있어요';
 
   @override
   String get tavernStorage => '저장 공간';
@@ -35928,7 +35684,7 @@ class L10nKo extends L10n {
   String get tavernStorageOther => '배경 이미지, 로어북, 정규식, 설정';
 
   @override
-  String get tavernStorageNote => '모든 데이터는 이 기기에만 저장돼요. 기기를 바꾸거나 앱을 삭제하기 전에 \'태번 전체 백업\'을 해 두세요.';
+  String get tavernStorageNote => '데이터는 이 기기에만 저장돼요. 기기 변경이나 삭제 전에 백업하세요.';
 
   @override
   String get tavernDefaultPresetEmpty => '라이브러리 › 프리셋에서 가져오면 다른 프리셋으로 바꿀 수 있어요.';
@@ -35970,7 +35726,7 @@ class L10nKo extends L10n {
   String get tavernIslands => '메시지 내 웹페이지';
 
   @override
-  String get tavernIslandsSubtitle => '카드의 HTML/스타일(상태창, 패널 등)을 독립 웹페이지로 렌더링해요. 끄면 일반 텍스트로 표시돼요';
+  String get tavernIslandsSubtitle => '카드의 상태창, 패널 등 HTML을 표시해요';
 
   @override
   String get tavernSettingsSafety => '보안';
@@ -35982,23 +35738,23 @@ class L10nKo extends L10n {
   String get tavernSPresetExternal => '프리셋 자체 SPreset 불러오기';
 
   @override
-  String get tavernSPresetExternalSubtitle => '기본적으로 내장 SPreset을 쓰며 외부 스크립트를 불러오지 않아요. 켜면 프리셋 자체 소스를 불러와요';
+  String get tavernSPresetExternalSubtitle => '내장 스크립트 대신 프리셋에 적힌 주소에서 불러와요';
 
   @override
-  String get tavernIslandNoScriptsSubtitle => '카드에 포함된 JavaScript를 실행하지 않아요. 스크립트로 동작하는 상태창은 멈춰 있어요';
+  String get tavernIslandNoScriptsSubtitle => '카드의 JavaScript를 막아요. 일부 상태창은 멈춰요';
 
   @override
   String get tavernIslandOffline => '웹페이지 오프라인 유지';
 
   @override
-  String get tavernIslandOfflineSubtitle => '카드 안에 포함된 이미지와 글꼴만 사용하며 인터넷에서 아무것도 불러오지 않아요';
+  String get tavernIslandOfflineSubtitle => '웹에서 아무것도 불러오지 않아요';
 
   @override
   String get tavernSessionUsage => '현재 대화 사용량';
 
   @override
   String tavernSessionUsageNote(int count) {
-    return '현재 분기의 답변 $count개 합계예요. 교체된 대체 답변은 포함되지 않아요';
+    return '현재 분기의 답변 $count개, 교체된 답변 제외';
   }
 
   @override
@@ -36006,7 +35762,7 @@ class L10nKo extends L10n {
 
   @override
   String tavernSessionUsageCost(String usd) {
-    return '약 $usd (DeepSeek 공식 피크/할인 요금 기준 추정치예요. 종일 할인되는 공휴일에는 실제보다 약간 높게 추정될 수 있어요)';
+    return '약 $usd(DeepSeek 공식 요금 기준)';
   }
 
   @override
@@ -36016,7 +35772,7 @@ class L10nKo extends L10n {
 
   @override
   String tavernSessionUsageUnpriced(int count) {
-    return '답변 $count개에 쓰인 모델이 요금표에 없어 비용에 포함되지 않았어요';
+    return '가격 정보가 없는 답변 $count개는 제외했어요';
   }
 
   @override
@@ -36091,10 +35847,10 @@ class L10nKo extends L10n {
   String get tavernRegexTestHint => '답변 문장을 붙여넣어 테스트해 보세요';
 
   @override
-  String get tavernRegexTestNote => '적용 범위나 켜짐 여부와 관계없이 이 기기에서만 테스트하며, 모델을 호출하지 않아요.';
+  String get tavernRegexTestNote => '이 규칙만 기기에서 시험하며 모델은 쓰지 않아요';
 
   @override
-  String get tavernRegexTestMacros => '{{char}} 같은 매크로는 여기서 치환되지 않고 문자 그대로 적용돼요.';
+  String get tavernRegexTestMacros => '{{char}} 같은 매크로는 글자 그대로 처리해요';
 
   @override
   String get tavernRegexTestNone => '일치하는 부분이 없어 원문 그대로예요';
@@ -36110,7 +35866,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get tavernStateNote => '현재 메시지 시점의 상태예요. 항목을 탭해서 확인하거나 수정할 수 있으며, 변경 사항은 이 메시지와 함께 되돌아가요.';
+  String get tavernStateNote => '탭하면 바꿀 수 있어요. 변경은 이 메시지와 함께 되돌아가요.';
 
   @override
   String get tavernStatePreview => '아직 기록이 없어요. 아래는 초기값이에요.';
@@ -36151,7 +35907,7 @@ class L10nKo extends L10n {
   String get tavernDirectorAuto => '자동 디렉터';
 
   @override
-  String get tavernDirectorAutoNote => '이 대화에만 적용돼요. 몇 턴마다 모델을 한 번 더 호출하므로 사용량이 조금 늘어나요.';
+  String get tavernDirectorAutoNote => '몇 턴마다 모델을 한 번 더 호출해 비용이 늘어요.';
 
   @override
   String get tavernDirectorRun => '디렉터에게 물어보기';
@@ -36163,7 +35919,7 @@ class L10nKo extends L10n {
   String get tavernDirectorInjectBeat => '다음 전개를 답변에 반영';
 
   @override
-  String get tavernDirectorInjectBeatNote => '끄면 수동으로 만든 다음 전개도 프롬프트에 넣지 않습니다. 전개를 확인하고 추천 답변을 선택할 수 있습니다.';
+  String get tavernDirectorInjectBeatNote => '끄면 다음 전개는 나에게만 보이고 모델에는 보내지 않아요.';
 
   @override
   String get tavernDirectorBeat => '다음 전개';
@@ -36214,7 +35970,7 @@ class L10nKo extends L10n {
   String get tavernRuns => '백그라운드 기록';
 
   @override
-  String get tavernRunsNote => '상태 변경, 디렉터 실행, 카드 이벤트, 스토리 진행 로그를 기록해요(최신순, 최대 100건). 탭하면 상세 내용을 볼 수 있어요.';
+  String get tavernRunsNote => '최근 실행 기록 100건, 탭하면 자세히 볼 수 있어요';
 
   @override
   String get tavernRunsEmpty => '아직 기록이 없어요';
@@ -36273,7 +36029,7 @@ class L10nKo extends L10n {
 
   @override
   String tavernInspectCacheMiss(int tokens) {
-    return '처음 달라진 부분부터 끝까지 약 $tokens 토큰이에요. 실제 캐시 적중량은 서비스에서 반환한 사용량을 확인하세요.';
+    return '첫 차이 이후 약 $tokens 토큰은 캐시를 못 쓸 수 있어요(기기 추정)';
   }
 
   @override
@@ -36288,19 +36044,19 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get tavernStThemeNote => '색상 테마에서 \'ST\'를 선택하면 대사 따옴표와 *행동*에 이 테마의 색상을 써요. 대비가 너무 낮으면 자동으로 조정해요.';
+  String get tavernStThemeNote => '배색이 ‘ST’일 때 따옴표와 *행동*에 이 색을 써요';
 
   @override
   String get tavernStThemeImport => 'ST 테마 가져오기';
 
   @override
-  String get tavernStThemeImportNote => 'SillyTavern에서 내보낸 테마 파일에서 따옴표, 기울임꼴 색상과 사용자 지정 CSS를 가져와요.';
+  String get tavernStThemeImportNote => 'SillyTavern 테마의 색상과 사용자 CSS를 읽어요';
 
   @override
   String get tavernStThemeCss => '사용자 지정 CSS 사용';
 
   @override
-  String get tavernStThemeCssSubtitle => '\'ST\' 색상 테마에서 전체 페이지 캔버스에 적용해 기본 스타일을 덮어써요. 레이아웃이 깨지면 끄면 되고, 색상은 그대로 남아요.';
+  String get tavernStThemeCssSubtitle => '전체 캔버스에 적용돼요. 레이아웃이 깨지면 끄세요';
 
   @override
   String get tavernStThemeRemove => '제거';
@@ -36344,7 +36100,7 @@ class L10nKo extends L10n {
 
   @override
   String tavernPromptDepthNote(int depth) {
-    return '끝에서 $depth번째 메시지 앞에 삽입해요(0은 맨 끝). ST의 \'채팅 내\'와 같아요.';
+    return '마지막 $depth번째 메시지 앞에 넣어요. 0은 맨 끝';
   }
 
   @override
@@ -36359,7 +36115,7 @@ class L10nKo extends L10n {
   String get tavernPromptOrder => '같은 깊이 내 순서';
 
   @override
-  String get tavernPromptOrderNote => '같은 깊이에 여러 항목이 있을 때 숫자가 작을수록 앞에 와요(기본값 100).';
+  String get tavernPromptOrderNote => '깊이가 같으면 작은 숫자가 먼저예요';
 
   @override
   String get tavernPromptForbid => '캐릭터 카드 덮어쓰기 금지';
@@ -36431,7 +36187,7 @@ class L10nKo extends L10n {
   String get tavernLibraryBookOpen => '항목 보기 및 편집';
 
   @override
-  String get tavernLibraryBookNote => '변경 사항이 이 로어북에 바로 저장되며, 연결된 모든 곳에서 다음 턴부터 새 내용을 써요.';
+  String get tavernLibraryBookNote => '변경 내용은 이 책에 저장되고, 쓰는 대화에는 다음 턴부터 적용돼요.';
 
   @override
   String get tavernBranchDelete => '이 분기 삭제';
@@ -36441,7 +36197,7 @@ class L10nKo extends L10n {
 
   @override
   String tavernBranchDeleteMessage(int count) {
-    return '이 분기와 하위 분기의 메시지 총 $count개를 삭제해요. 몇 초 동안 실행 취소할 수 있으며 현재 진행 중인 줄기에는 영향이 없어요.';
+    return '이 분기와 하위 분기의 메시지 $count개를 삭제해요. 몇 초 동안 되돌릴 수 있어요.';
   }
 
   @override
@@ -36552,7 +36308,7 @@ class L10nKo extends L10n {
   String get tavernRegexPhaseBoth => '표시 및 전송';
 
   @override
-  String get tavernRegexPhaseNote => '원본: 저장된 메시지를 직접 수정해요. 표시만 변경: 저장 내용은 그대로 두고 화면만 바꿔요. 전송만 변경: 모델에 보내는 내용만 바꿔요.';
+  String get tavernRegexPhaseNote => '원문은 저장된 메시지를 바꿔요. 표시만, 전송만은 저장본을 바꾸지 않아요';
 
   @override
   String get tavernRegexMinDepth => '최소 깊이';
@@ -36611,7 +36367,7 @@ class L10nKo extends L10n {
   String get tavernRender => '표시 방식';
 
   @override
-  String get tavernRenderSubtitle => '이 캐릭터의 1:1 대화에만 적용돼요. 상태창이나 꾸미기는 웹페이지 또는 캔버스가 필요하며, 카드 스크립트는 캔버스에서만 실행돼요';
+  String get tavernRenderSubtitle => '1:1 대화용. 상태창은 웹, 카드 스크립트는 캔버스';
 
   @override
   String get tavernRenderText => '텍스트';
@@ -36623,8 +36379,7 @@ class L10nKo extends L10n {
   String get tavernRenderCanvas => '전체 캔버스';
 
   @override
-  String get tavernCanvasSubtitle =>
-      '대화 전체를 하나의 ST 구조 웹페이지로 렌더링해 스타일이 메시지를 넘어 적용되고 카드 스크립트도 실행돼요(스크립트를 막으려면 위 차단 옵션을 켜세요). 비주얼 노벨 모드에서는 쓰지 않아요.';
+  String get tavernCanvasSubtitle => '대화 전체를 하나의 ST 페이지로 그리고 스크립트를 실행해요';
 
   @override
   String get tavernCanvasReloaded => '화면을 새로고침했어요';
@@ -36685,7 +36440,7 @@ class L10nKo extends L10n {
   String get tavernGroupDirector => '디렉터';
 
   @override
-  String get tavernGroupNaturalNote => 'SillyTavern처럼 이름이 불린 캐릭터가 먼저 말하고, 나머지는 각자의 말수 설정에 따라 말해요';
+  String get tavernGroupNaturalNote => '이름이 불린 캐릭터가 먼저, 나머지는 말수에 따라';
 
   @override
   String get tavernGroupListOrderNote => '매 턴 목록 위에서부터 차례대로 말해요(음소거된 캐릭터는 건너뛰어요).';
@@ -36694,7 +36449,7 @@ class L10nKo extends L10n {
   String get tavernGroupRandomNote => '매 턴 아직 발언하지 않은 캐릭터 중 한 명을 무작위로 골라요.';
 
   @override
-  String get tavernGroupManualNote => '아무도 스스로 말하지 않아요. 입력창 위의 이름을 탭한 캐릭터만 말해요.';
+  String get tavernGroupManualNote => '입력창 위의 이름을 탭하면 그 캐릭터가 말해요';
 
   @override
   String get tavernGroupDirectorNote => '디렉터가 스토리 흐름에 맞춰 다음 발언자를 지목해요.';
@@ -36711,9 +36466,6 @@ class L10nKo extends L10n {
   String tavernGroupCreateFailed(String reason) {
     return '그룹을 만들지 못했어요: $reason';
   }
-
-  @override
-  String get tavernGroupTag => '그룹';
 
   @override
   String tavernGroupMemberCount(int count) {
@@ -36753,7 +36505,7 @@ class L10nKo extends L10n {
   String get tavernGroupHelperModel => '보조 모델 사용';
 
   @override
-  String get tavernGroupHelperModelNote => '조연 캐릭터에 적합해요. 자동 모드에서는 DeepSeek의 경우 Flash(추론 끔)를 쓰고, 다른 채널에서는 메인 모델을 써요.';
+  String get tavernGroupHelperModelNote => '조연에게 적합해요. 자동: DeepSeek은 Flash, 나머지는 기본 모델';
 
   @override
   String get tavernGroupMoveUp => '앞으로 이동';
@@ -36924,7 +36676,7 @@ class L10nKo extends L10n {
   String get tavernToolPolicyDiagnostics => '설정의 일부를 읽을 수 없어 해당 도구를 우선 꺼 두었어요';
 
   @override
-  String get tavernToolPolicyNote => 'DeepSeek에서 추론이 꺼져 있을 때만 작동하며 다음 턴부터 적용돼요. 캐릭터 카드에서 개별적으로 끌 수도 있어요.';
+  String get tavernToolPolicyNote => 'DeepSeek에서 추론을 꺼야 하며 다음 턴부터 적용돼요.';
 
   @override
   String tavernToolPolicyFailed(String detail) {
@@ -36999,7 +36751,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get tavernToolFailBudget => '이번 턴의 도구 호출 횟수를 모두 써서 여기서 멈췄어요. 이미 굴린 주사위는 그대로 반영돼요.';
+  String get tavernToolFailBudget => '이번 턴의 도구 횟수를 다 썼어요. 이미 굴린 주사위는 유효해요.';
 
   @override
   String get tavernToolFailBatch => '모델이 한 번에 너무 많은 도구를 요청해 이번 묶음은 실행하지 않았어요';
@@ -37068,8 +36820,7 @@ class L10nKo extends L10n {
   String get tavernChannelEdit => '채널 편집';
 
   @override
-  String get tavernChannelsNote =>
-      '모든 OpenAI 호환 서비스(중계 서버, OpenRouter, 로컬 모델 등)를 지원해요. 키는 이 기기의 보안 저장소에만 보관되며, 비용 추정은 DeepSeek 공식 요금만 지원하고 다른 채널은 토큰만 기록해요.';
+  String get tavernChannelsNote => 'OpenAI 호환 서비스를 지원해요. 키는 기기의 보안 저장소에 보관돼요.';
 
   @override
   String get tavernChannelName => '이름';
@@ -37094,7 +36845,7 @@ class L10nKo extends L10n {
 
   @override
   String tavernChannelFetchFailed(String detail) {
-    return '모델 목록을 가져오지 못했어요 ($detail). 모델 이름을 직접 입력할 수 있어요';
+    return '모델 목록을 받지 못했어요($detail). 이름을 직접 입력하세요';
   }
 
   @override
@@ -37116,7 +36867,7 @@ class L10nKo extends L10n {
   String get tavernChannelDeepSeekApi => 'DeepSeek API 형식으로 전송';
 
   @override
-  String get tavernChannelDeepSeekApiNote => 'DeepSeek 이어 쓰기와 추론 스위치를 활성화해요. 공식 API나 그대로 전달하는 중계 서버에서만 켜세요.';
+  String get tavernChannelDeepSeekApiNote => '공식 또는 그대로 중계하는 서비스용. 이어 쓰기와 추론 전환을 지원해요';
 
   @override
   String get tavernChannelDelete => '채널 삭제';
@@ -37127,7 +36878,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get tavernChannelDeleteMessage => '저장된 키도 함께 삭제돼요. 현재 사용 중이라면 DeepSeek 공식으로 돌아가요.';
+  String get tavernChannelDeleteMessage => '키도 함께 삭제돼요. 사용 중이면 DeepSeek 공식으로 돌아가요.';
 
   @override
   String get tavernChannelCopyFromApp => '앱 채널에서 복사';
@@ -37178,7 +36929,7 @@ class L10nKo extends L10n {
   String get tavernChannelHeaders => '요청 헤더 (선택)';
 
   @override
-  String get tavernChannelHeadersNote => '한 줄에 하나씩 \'이름: 값\' 형식으로 입력하세요. 키와 마찬가지로 이 기기의 보안 저장소에 보관돼요.';
+  String get tavernChannelHeadersNote => '한 줄에 하나씩 ‘이름: 값’으로';
 
   @override
   String get tavernChannelHeadersInvalid => '각 줄을 \'이름: 값\' 형식으로 입력해 주세요';
@@ -37193,7 +36944,7 @@ class L10nKo extends L10n {
   String get tavernAuxiliaryAuto => '자동';
 
   @override
-  String get tavernAuxiliaryAutoNote => '메인 채널을 따라가요. DeepSeek에서는 Flash를, 다른 채널에서는 같은 모델을 써요';
+  String get tavernAuxiliaryAutoNote => 'DeepSeek은 Flash, 다른 채널은 같은 모델';
 
   @override
   String get tavernAuxiliaryDeepSeek => 'DeepSeek Flash';
@@ -37220,7 +36971,7 @@ class L10nKo extends L10n {
   String get tavernDraftsEmptyOwn => '새 초안을 만들어 AI에게 이 카드를 어떻게 바꾸고 싶은지 알려 주세요.';
 
   @override
-  String get tavernDraftsEmptyAll => '캐릭터 페이지에서 초안을 열거나 파일에서 초안을 시작하세요. 파일은 바로 가져오지 않고 초안으로만 열려요.';
+  String get tavernDraftsEmptyAll => '캐릭터 페이지나 파일에서 시작하세요';
 
   @override
   String get tavernDraftNew => '새 초안';
@@ -37321,7 +37072,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get tavernDraftUnconfirmed => '쓰기 결과가 아직 확인되지 않았어요. 중복해서 누르지 말고 잠시 후 버전 기록에서 확인해 주세요.';
+  String get tavernDraftUnconfirmed => '아직 저장이 확인되지 않았어요. 잠시 후 버전 기록을 확인하세요.';
 
   @override
   String tavernDraftApplyUnknown(String reason) {
@@ -37330,7 +37081,7 @@ class L10nKo extends L10n {
 
   @override
   String tavernDraftBehind(String name) {
-    return '초안을 만든 뒤 \'$name\'이(가) 수정되었어요. 최신 버전을 기준으로 이어서 변경 사항을 다시 확인해 주세요.';
+    return '‘$name’이 초안 이후 바뀌었어요. 최신 버전으로 변경 내용을 확인하세요.';
   }
 
   @override
@@ -37399,7 +37150,7 @@ class L10nKo extends L10n {
   String get tavernDraftHistoryEmpty => '아직 기록된 버전이 없어요';
 
   @override
-  String get tavernDraftHistoryNote => '되돌리면 새 버전으로 저장되며, 이후 버전과 이미지, 대화에는 영향이 없어요.';
+  String get tavernDraftHistoryNote => '되돌리면 새 버전으로 저장되고 이후 버전도 남아요';
 
   @override
   String tavernDraftVersion(int n) {
@@ -37432,7 +37183,7 @@ class L10nKo extends L10n {
   String get tavernDraftPrompt => '초안으로 프롬프트 미리보기';
 
   @override
-  String get tavernDraftPromptSubtitle => '선택한 변경 사항을 반영했을 때 다음 턴에 전송될 내용을 확인해요. 실제로 전송되지는 않아요';
+  String get tavernDraftPromptSubtitle => '이 변경을 넣으면 다음 턴에 무엇을 보낼지 확인해요';
 
   @override
   String get tavernDraftPromptFrom => '이어할 대화 선택';
@@ -37467,7 +37218,7 @@ class L10nKo extends L10n {
   String get tavernDraftTrial => '시범 대화';
 
   @override
-  String get tavernDraftTrialSubtitle => '초안을 적용해 임시 대화에서 몇 마디 나눠 봐요. 실제 대화에는 영향이 없어요';
+  String get tavernDraftTrialSubtitle => '임시 대화에서 시험해요. 실제 대화는 그대로예요';
 
   @override
   String get tavernDraftTrialNote => '실제로 모델을 호출하며 사용량만큼 과금돼요. 최대 4문장까지 가능해요.';
@@ -37534,7 +37285,7 @@ class L10nKo extends L10n {
   String get tavernDeepSeekNotExport => 'DeepSeek에서 내보낸 대화 파일이 아니에요';
 
   @override
-  String get tavernDeepSeekNotExportMessage => 'DeepSeek에서 전체 대화 기록을 내보내 받은 ZIP 파일을 선택해 주세요';
+  String get tavernDeepSeekNotExportMessage => 'DeepSeek 전체 대화 내보내기로 받은 ZIP을 선택하세요';
 
   @override
   String get tavernDeepSeekFailed => '가져오지 못했어요. 다시 시도해 주세요';
@@ -37559,7 +37310,7 @@ class L10nKo extends L10n {
   String get tavernBackgroundBlur => '배경 이미지 흐리게';
 
   @override
-  String get tavernInspectHistoryLost => '이전 턴에는 대화 기록이 포함됐지만 이번 턴에는 없어요. 프리셋의 기록 설정과 컨텍스트 예산을 확인하세요.';
+  String get tavernInspectHistoryLost => '이번 턴에 대화 기록이 없어요. 프리셋의 기록 설정과 컨텍스트 길이를 확인하세요.';
 
   @override
   String get tavernInspectCacheShorter => '이전 턴의 앞부분만 남았어요';
@@ -37583,7 +37334,7 @@ class L10nKo extends L10n {
   String get tavernPacksEmpty => '아직 플레이 팩이 없어요';
 
   @override
-  String get tavernPacksEmptyNote => '.dshpack 플레이 팩을 가져올 수 있어요. 가져오면 저장만 되며 자동으로 활성화되거나 캐릭터가 만들어지지 않아요.';
+  String get tavernPacksEmptyNote => '.dshpack을 가져온 뒤 필요할 때 켜세요';
 
   @override
   String get tavernPackImport => '플레이 팩 가져오기';
@@ -37630,8 +37381,7 @@ class L10nKo extends L10n {
   String get tavernPackBindingsSubtitle => '수정한 뒤 저장해야 적용돼요. 미리보기로 조합 결과를 먼저 확인할 수 있어요';
 
   @override
-  String get tavernPackOrderNote =>
-      '위에서 아래 순서로 조합되며, 충돌하는 필드의 적용 결과는 미리보기를 기준으로 해요. 항목을 탭하면 버전 변경, 순서 조정, 캐릭터 연결을 할 수 있어요.';
+  String get tavernPackOrderNote => '위에서 아래로 적용되고 충돌 결과는 미리보기에서 봐요. 탭하면 버전, 순서, 캐릭터를 바꿀 수 있어요.';
 
   @override
   String get tavernPackAdd => '플레이 팩 추가';
@@ -37703,7 +37453,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get tavernPackCastImportNote => '캐릭터 라이브러리에 새 캐릭터를 만들어요. 나중에 플레이 팩 버전을 바꿔도 덮어쓰지 않아요.';
+  String get tavernPackCastImportNote => '라이브러리에 새 캐릭터를 만들어요. 나중에 버전을 바꿔도 덮어쓰지 않아요.';
 
   @override
   String tavernPackCastImported(String name) {
@@ -37715,7 +37465,7 @@ class L10nKo extends L10n {
 
   @override
   String tavernPackCastUnknown(String state) {
-    return '결과가 아직 확인되지 않았어요 ($state). 잠시 후 캐릭터 라이브러리에서 확인해 보세요';
+    return '아직 확인되지 않았어요($state). 잠시 후 라이브러리를 확인하세요';
   }
 
   @override
@@ -37736,8 +37486,7 @@ class L10nKo extends L10n {
   String get tavernPackDeclaration => '선언 검사';
 
   @override
-  String get tavernPackDeclarationNote =>
-      '가져오기 검사 결과예요. 설치해도 모든 블록이 실행되는 건 아니며, \'conditional\'이나 \'opaque\'로 표시된 항목은 실행 환경에 따라 적용돼요.';
+  String get tavernPackDeclarationNote => 'conditional이나 opaque로 표시된 부분은 상황에 따라 적용돼요.';
 
   @override
   String get tavernPackNothingNoted => '안내 사항 없음';
@@ -37754,7 +37503,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get tavernPackWithdrawNote => '철회하면 이 버전을 새로 선택할 수 없지만, 이미 연결된 항목에는 영향이 없어요. 원본 파일과 기록은 그대로 남아 내보낼 수 있어요.';
+  String get tavernPackWithdrawNote => '앞으로 이 버전은 고를 수 없어요. 이미 쓰는 곳은 그대로예요.';
 
   @override
   String get tavernPackPreview => '조합 미리보기';
@@ -37778,7 +37527,7 @@ class L10nKo extends L10n {
   String get tavernPackPreviewState => '현재 값';
 
   @override
-  String get tavernPackPreviewNote => '미리보기는 읽기 전용이에요. 연결을 저장하거나 변수를 초기화하지 않으며, 모델 요청도 보내지 않아요.';
+  String get tavernPackPreviewNote => '결과만 보여 줘요. 저장하거나 모델을 쓰지 않아요';
 
   @override
   String get tavernPackStateUnavailable => '현재 대화에는 확인할 상태가 아직 없어요';
@@ -37799,9 +37548,6 @@ class L10nKo extends L10n {
   String get tavernPackCardExport => '내보내기 (플레이 팩 포함)';
 
   @override
-  String get tavernPackCardExportMenuSubtitle => '선택한 플레이 팩의 리소스를 카드에 합쳐요';
-
-  @override
   String get tavernPackCardExportSubtitle => '먼저 미리보기로 차단 항목이 없는지 확인한 뒤 내보내세요';
 
   @override
@@ -37811,7 +37557,7 @@ class L10nKo extends L10n {
   String get tavernPackExportCopyMedia => '카드 이미지 포함';
 
   @override
-  String get tavernPackExportFlattenNote => '단일 카드로 합치면 적용 범위, 순서, 예산, 타이밍이 플레이 팩 모드와 약간 달라질 수 있어요.';
+  String get tavernPackExportFlattenNote => '카드 하나로 합치면 순서, 예산, 타이밍이 조금 달라질 수 있어요.';
 
   @override
   String get tavernPackExportNoResources => '이 카드에 활성화된 플레이 팩 중 카드에 합칠 수 있는 리소스가 없어요';
@@ -37838,7 +37584,7 @@ class L10nKo extends L10n {
 
   @override
   String tavernPackDraftExportSubtitle(int n) {
-    return '이 초안의 캐릭터 정의와 전체 $n건의 변경 사항으로 새 .dshpack 파일을 만들어요';
+    return '이 초안의 캐릭터와 변경 $n건으로 새 .dshpack을 만들어요';
   }
 
   @override
@@ -37857,7 +37603,7 @@ class L10nKo extends L10n {
   String get tavernPackCommitted => '변경 사항이 적용되었지만 후속 알림에 실패했어요';
 
   @override
-  String get tavernPackVersionConflict => '같은 팩 ID와 버전 이름으로 다른 내용이 이미 존재해요. 새 버전 이름을 사용해 주세요';
+  String get tavernPackVersionConflict => '이 버전 이름에는 이미 다른 내용이 있어요. 다른 이름을 쓰세요.';
 
   @override
   String get tavernPackRevisionConflict => '다른 곳에서 설정이 바뀌어 새로고침했어요. 이번 변경 사항을 다시 확인해 주세요';
@@ -37872,7 +37618,7 @@ class L10nKo extends L10n {
   String get tavernPackVersionRemoved => '철회된 버전이라 새로 선택할 수 없어요';
 
   @override
-  String get tavernPackTimerConflict => '이번 업그레이드에서 스티키나 쿨다운 설정이 바뀌었어요. 일회성 상태를 함께 초기화하거나 새 인스턴스를 추가하세요.';
+  String get tavernPackTimerConflict => '스티키나 쿨다운이 바뀌었어요. 일회성 상태를 초기화하거나 인스턴스를 추가하세요.';
 
   @override
   String get tavernPackTargetGone => '수정하려는 캐릭터, 대화 또는 연결이 이미 사라졌어요';
@@ -37896,7 +37642,7 @@ class L10nKo extends L10n {
   String get tavernScriptsEmpty => '아직 전역 스크립트가 없어요';
 
   @override
-  String get tavernScriptsEmptyMessage => 'Tavern Helper에서 내보낸 스크립트 JSON을 가져올 수 있어요. 켠 스크립트는 전체 페이지 캔버스에서 실행돼요.';
+  String get tavernScriptsEmptyMessage => 'Tavern Helper 스크립트 JSON을 가져오면 전체 캔버스에서 실행돼요';
 
   @override
   String get tavernScriptsImport => '스크립트 가져오기';
@@ -40573,7 +40319,7 @@ class L10nKo extends L10n {
   String get voiceModeEngine => '음성 모델';
 
   @override
-  String get voiceModeAutoHint => 'DeepSeek 계정이나 API 키가 있으면 DeepSeek을 사용하고, 없으면 음성 모델이나 시스템 인식을 사용해요';
+  String get voiceModeAutoHint => 'DeepSeek 우선, 없으면 음성 모델이나 시스템 인식';
 
   @override
   String get voiceModeSystemHint => '기기 설정에 선택된 음성 인식 서비스를 사용해요';
@@ -40582,16 +40328,16 @@ class L10nKo extends L10n {
   String get voiceModeEngineHint => '엔진에 내장된 음성 모델로 인식해요';
 
   @override
-  String get voiceRemoteHint => '녹음을 현재 원격 호스트로 보내 호스트의 모델이나 클라우드 서비스로 인식해요';
+  String get voiceRemoteHint => '녹음은 현재 원격 호스트로 전송돼요';
 
   @override
-  String get voiceRemoteNotReady => '원격 호스트의 음성 인식이 아직 준비되지 않았어요. 음성 설정을 확인하거나 다른 인식 방식을 선택해 주세요';
+  String get voiceRemoteNotReady => '원격 호스트의 음성 인식이 준비되지 않았어요. 음성 설정을 확인하세요';
 
   @override
   String get voiceRemoteUnavailable => '이 호스트는 음성 인식을 지원하지 않거나 아직 활성화되지 않았어요';
 
   @override
-  String get voiceRemoteFooter => '호스트에서 모델을 다운로드하거나 기본 인식 서비스를 변경해도 위 인식 방식은 바뀌지 않아요.';
+  String get voiceRemoteFooter => '호스트 설정이며 위의 인식 방식은 바뀌지 않아요';
 
   @override
   String get voiceRemoteCloud => '클라우드 서비스';
@@ -40658,7 +40404,7 @@ class L10nKo extends L10n {
 
   @override
   String voiceErrorUnknown(int code) {
-    return '음성 서비스 오류: $code. 다른 인식 서비스를 선택해 주세요';
+    return '음성 서비스 오류($code). 다른 서비스를 써 보세요';
   }
 
   @override
@@ -40668,7 +40414,7 @@ class L10nKo extends L10n {
   String get voiceHoldEmptyField => '빈 입력란을 길게 눌러 말하기';
 
   @override
-  String get voiceHoldEmptyFieldHint => '끄면 길게 눌러 붙여넣을 수 있습니다. 마이크를 길게 눌러 말할 수도 있습니다.';
+  String get voiceHoldEmptyFieldHint => '끄면 빈 입력창을 길게 눌러 붙여넣어요';
 
   @override
   String get voiceModeSection => '인식 방식';
@@ -40677,7 +40423,7 @@ class L10nKo extends L10n {
   String get voiceModelSection => '음성 모델';
 
   @override
-  String get voiceModelFooter => '다운로드하면 한국어, 중국어, 영어, 광둥어, 일본어를 기기에서 직접 인식하며 녹음이 외부로 나가지 않아요.';
+  String get voiceModelFooter => '중국어, 영어, 광둥어, 일본어, 한국어를 지원해요. 녹음은 휴대폰을 벗어나지 않아요.';
 
   @override
   String get voiceModelWaiting => '엔진이 시작되면 다운로드할 수 있어요';
@@ -40765,8 +40511,7 @@ class L10nKo extends L10n {
   String get voiceModelDeleteTitle => '음성 모델을 삭제할까요?';
 
   @override
-  String get voiceModelDeleteBody =>
-      '모델을 삭제하면 이 기기의 음성 입력 플러그인 번들도 비활성화되어 여기에 의존하는 다른 음성 인식 플러그인이 작동하지 않습니다. 모델을 다시 다운로드하면 번들이 다시 활성화됩니다.';
+  String get voiceModelDeleteBody => '음성 입력 플러그인 번들과 이를 쓰는 인식 플러그인도 꺼져요. 다시 다운로드하면 돌아와요.';
 
   @override
   String get voiceModelDeleteFailed => '음성 모델을 삭제하지 못했어요. 다시 시도해 주세요';
@@ -40807,13 +40552,13 @@ class L10nKo extends L10n {
   String get voiceModeDeepseek => 'DeepSeek';
 
   @override
-  String get voiceModeDeepseekHint => 'DeepSeek 음성 인식을 사용하며 로그인한 계정 또는 API 키로 결제돼요';
+  String get voiceModeDeepseekHint => '내 계정이나 API 키로 결제돼요';
 
   @override
   String get voiceModeCloud => '기타 클라우드 서비스';
 
   @override
-  String get voiceModeCloudHint => 'OpenAI 호환 음성 전사 API(예: Whisper, SiliconFlow)';
+  String get voiceModeCloudHint => 'OpenAI 호환. Whisper, SiliconFlow 등';
 
   @override
   String get voiceCloudSection => '클라우드 인식 서비스';
@@ -40822,7 +40567,7 @@ class L10nKo extends L10n {
   String get voiceCloudFooter => '녹음이 인식을 위해 이 서비스로 전송돼요. 키는 이 기기에만 저장돼요.';
 
   @override
-  String get voiceCloudBaseHelper => '/v1까지만 입력하세요. 앱이 …/audio/transcriptions를 요청해요';
+  String get voiceCloudBaseHelper => '/v1까지 입력하세요';
 
   @override
   String get voiceCloudModelHelper => '예: whisper-1, FunAudioLLM/SenseVoiceSmall';
@@ -40834,7 +40579,7 @@ class L10nKo extends L10n {
   String get voiceSendOnRelease => '손을 떼면 인식한 텍스트 전송';
 
   @override
-  String get voiceSendOnReleaseHint => '빈 입력란에서 길게 눌러 말하세요. 손을 떼면 인식된 텍스트를 보내고 위로 밀면 취소합니다.';
+  String get voiceSendOnReleaseHint => '입력창이 비어 있으면 손을 떼면 전송, 위로 밀면 취소';
 
   @override
   String get voiceErrorRecognizerUnresponsive => '시스템 음성 인식이 응답하지 않습니다. 다시 시도하거나 인식 방식을 변경하세요.';
@@ -40843,7 +40588,7 @@ class L10nKo extends L10n {
   String get voiceMicCheck => '마이크 확인';
 
   @override
-  String get voiceMicCheckHint => '2초 동안 말씀하세요. 기기에서 신호만 확인하며 음성을 텍스트로 변환하거나 저장 또는 업로드하지 않습니다.';
+  String get voiceMicCheckHint => '2초 동안 말해 보세요. 녹음은 저장되지 않아요';
 
   @override
   String get voiceMicCheckSpeak => '확인 중입니다. 말씀하세요';
@@ -40864,11 +40609,10 @@ class L10nKo extends L10n {
   String get voiceOfflineDictation => '입력창에서 오프라인 받아쓰기';
 
   @override
-  String get voiceOfflineDictationHint =>
-      '아래 스트리밍 인식 모델을 사용합니다. 녹음은 기기에서만 처리하고 텍스트는 초안에 입력합니다. 통화에는 선택한 인식 서비스를 사용합니다.';
+  String get voiceOfflineDictationHint => '아래 스트리밍 모델로 받아써요. 녹음은 휴대폰을 벗어나지 않아요';
 
   @override
-  String get voiceOfflineUnavailable => '오프라인 받아쓰기를 사용할 수 없습니다. 음성 설정의 실시간 자막에서 스트리밍 인식 모델을 확인하세요.';
+  String get voiceOfflineUnavailable => '오프라인 받아쓰기를 쓸 수 없어요. 음성 설정에서 스트리밍 모델을 확인하세요';
 
   @override
   String get voiceScribeReadFailed => '음성 설정을 불러오지 못했어요. 다시 시도해 주세요.';
@@ -40984,11 +40728,10 @@ class L10nKo extends L10n {
   String get wallpaperPreviewLightweight => '미리보기 · 경량 모드로 첫 프레임만 표시';
 
   @override
-  String get wallpaperFooter => '홈, 채팅, 사이드바에 적용돼요. 밝게는 라이트 모드에서, 어둡게는 다크 모드에서 각각 적용돼요. PNG, JPEG, WebP, GIF(25 MB 이하)';
+  String get wallpaperFooter => '홈, 대화, 사이드바에 쓰여요. 이미지는 25 MB까지.';
 
   @override
-  String get wallpaperFooterMedia =>
-      '홈, 채팅, 사이드바에 적용돼요. 밝게는 라이트 모드에서, 어둡게는 다크 모드에서 각각 적용돼요. 이미지(PNG, JPEG, WebP, GIF) 25 MB 이하, MP4 동영상 30 MB 이하이며 동영상은 소리 꺼짐 상태로 반복 재생돼요';
+  String get wallpaperFooterMedia => '홈, 대화, 사이드바에 쓰여요. 이미지는 25 MB, MP4 동영상은 30 MB까지.';
 
   @override
   String get wallpaperChanged => '배경화면을 변경했어요';
@@ -41727,7 +41470,7 @@ class L10nKo extends L10n {
   String get workshopInstalledNoteNotListed => '현재 워크숍 목록에 없지만, 이 기기에 설치된 항목은 그대로 사용할 수 있어요.';
 
   @override
-  String get workshopInstalledNoteRewritten => '워크숍의 같은 버전과 내용이 다르지만, 이 기기에 설치된 항목은 변경되지 않았어요.';
+  String get workshopInstalledNoteRewritten => '같은 버전이지만 워크숍의 내용이 내 것과 달라요';
 
   @override
   String get workshopInstalledNoteMinApp => '현재 워크숍의 버전을 설치하려면 앱을 업데이트해야 해요.';
@@ -41739,7 +41482,7 @@ class L10nKo extends L10n {
   String get workshopInstalledNoteGone => '이 항목은 이미 기기에서 삭제됐어요.';
 
   @override
-  String get workshopInstalledNoteUnread => '지금은 기기의 설치 기록을 읽을 수 없어 방금 전 상태를 보여드려요.';
+  String get workshopInstalledNoteUnread => '설치 기록을 읽을 수 없어 마지막 상태를 보여 줘요';
 
   @override
   String workshopInstalledRemoveFailed(String reason) {
@@ -41764,7 +41507,7 @@ class L10nKo extends L10n {
   }
 
   @override
-  String get workshopInstalledRemoveMessage => '이 기기에 설치된 항목이 삭제돼요. 다시 쓰려면 워크숍에서 새로 받아야 해요.';
+  String get workshopInstalledRemoveMessage => '이 휴대폰에서 삭제돼요. 다시 쓰려면 워크숍에서 받으세요.';
 
   @override
   String get workshopInstalledRemoveNoReinstall => '현재 워크숍에서 찾을 수 없어 제거하면 다시 설치하지 못할 수 있어요.';
@@ -41773,7 +41516,7 @@ class L10nKo extends L10n {
   String get workshopInstalledRemovedRefreshIssue => '제거했지만 목록을 새로고침하지 못했어요. 아래로 당겨 새로고침해 주세요.';
 
   @override
-  String get workshopInstalledRemovedLocalIssue => '제거했지만 일부 화면에 반영되지 않았어요. 앱을 다시 열면 최신 상태가 돼요.';
+  String get workshopInstalledRemovedLocalIssue => '제거했어요. 앱을 다시 열면 완료돼요';
 
   @override
   String get workshopInstalledDismissFailure => '확인';

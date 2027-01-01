@@ -1950,12 +1950,10 @@ class L10nEs extends L10n {
   String get agentApiKeyGeminiHint => 'Clave creada en Google AI Studio';
 
   @override
-  String get agentApiKeyGeminiHelper =>
-      'Creada en Google AI Studio; se guarda solo en el host y no se vuelve a mostrar';
+  String get agentApiKeyGeminiHelper => 'Créala en Google AI Studio; solo se guarda en el host';
 
   @override
-  String get agentApiKeyNewChatsOnly =>
-      'El cambio aplica a los chats nuevos; los chats ya abiertos mantienen su configuración.';
+  String get agentApiKeyNewChatsOnly => 'Se aplica a chats nuevos; los abiertos no cambian';
 
   @override
   String agentApiKeySwitched(String name) {
@@ -1973,8 +1971,7 @@ class L10nEs extends L10n {
   }
 
   @override
-  String get agentApiKeyRemoveBody =>
-      'También se eliminará la clave guardada en el host. Los chats abiertos no se verán afectados.';
+  String get agentApiKeyRemoveBody => 'También se borra la clave guardada en el host.';
 
   @override
   String get agentApiKeyProvider => 'Proveedor';
@@ -1992,7 +1989,7 @@ class L10nEs extends L10n {
   String get agentApiKeyCustomCodexHint => 'Endpoint compatible con la API Responses de OpenAI';
 
   @override
-  String get agentApiKeyUrlInvalid => 'Usa una dirección https:// sin credenciales, parámetros de consulta ni clave';
+  String get agentApiKeyUrlInvalid => 'Empieza por https:// y sin claves ni parámetros';
 
   @override
   String get agentApiKeyMissing => 'Introduce la clave API';
@@ -3501,8 +3498,7 @@ class L10nEs extends L10n {
   String get agentCustomTitle => 'Agentes personalizados';
 
   @override
-  String get agentCustomIntro =>
-      'Puedes añadir cualquier agente de línea de comandos compatible con ACP. Se ejecuta en este host.';
+  String get agentCustomIntro => 'Añade un agente de línea de comandos con ACP. Se ejecuta en este host.';
 
   @override
   String get agentCustomEmpty => 'Aún no hay agentes personalizados';
@@ -3526,8 +3522,7 @@ class L10nEs extends L10n {
   String get agentCustomHostMcp => 'Usar servidores MCP del host';
 
   @override
-  String get agentCustomHostMcpHint =>
-      'El host puede ofrecer herramientas de colaboración. Desactiva esta opción si el comando solo admite ACP.';
+  String get agentCustomHostMcpHint => 'Le da herramientas de colaboración. Desactívalo si solo admite ACP';
 
   @override
   String get agentCustomHostMcpOff => 'Servidores MCP del host desactivados';
@@ -3556,7 +3551,7 @@ class L10nEs extends L10n {
   }
 
   @override
-  String get agentCustomRemoveBody => 'Solo se quita de la lista de agentes de este host. El programa sigue instalado.';
+  String get agentCustomRemoveBody => 'Sale de la lista; el programa sigue en el host.';
 
   @override
   String agentCustomRemoveFailed(String detail) {
@@ -4694,45 +4689,40 @@ class L10nEs extends L10n {
   String get androidBackgroundProtectionTitle => 'Protección en segundo plano mejorada';
 
   @override
-  String get androidBackgroundProtectionAudioHint =>
-      'Reproduce audio en silencio en segundo plano durante tareas locales. Puede consumir más batería.';
+  String get androidBackgroundProtectionAudioHint => 'Reproduce audio en silencio; gasta algo más de batería';
 
   @override
   String get androidBackgroundProtectionLocationHint =>
-      'Usa ubicación aproximada para mantenerse activo (nunca se guarda ni se envía); puede consumir más batería. Al desactivarlo se detienen las actualizaciones sin revocar el permiso del sistema.';
+      'Usa la ubicación aproximada y algo más de batería. No se guarda ni se envía';
 
   @override
-  String get androidBackgroundProtectionNeedsLocation =>
-      'Se requiere permiso de ubicación. Toca para concederlo en Ajustes de la app › Permisos.';
+  String get androidBackgroundProtectionNeedsLocation => 'Falta el permiso de ubicación. Toca para activarlo';
 
   @override
   String get androidBackgroundProtectionNeedsAlways =>
-      'La ubicación en segundo plano no está activa. Toca para cambiar Ubicación a \"Permitir todo el tiempo\" en Ajustes de la app.';
+      'La ubicación debe estar en «Permitir siempre». Toca para cambiarla';
 
   @override
-  String get backgroundProtectionDescription =>
-      'Desactivado por defecto. Solo actúa durante tareas locales en segundo plano; el sistema aún puede pausarlas.';
+  String get backgroundProtectionDescription => 'Mantiene las tareas en segundo plano. El sistema aún puede pausarlas.';
 
   @override
   String get backgroundProtectionAudio => 'Protección con audio silencioso';
 
   @override
-  String get backgroundProtectionAudioHint =>
-      'Reproduce audio en silencio durante tareas en segundo plano (consume más batería). No interrumpe grabaciones, llamadas ni lectura en voz alta.';
+  String get backgroundProtectionAudioHint => 'Reproduce audio en silencio; gasta más batería';
 
   @override
   String get backgroundProtectionLocation => 'Protección con ubicación en segundo plano';
 
   @override
   String get backgroundProtectionLocationHint =>
-      'Requiere acceso a ubicación \"Siempre\" (consume más batería e implica privacidad de ubicación). Nunca se guardan coordenadas.';
+      'Requiere ubicación «Siempre» y más batería. Las coordenadas no se guardan';
 
   @override
   String get backgroundProtectionTask => 'Protección de tarea continua';
 
   @override
-  String get backgroundProtectionTaskHint =>
-      'Solicita una tarea continua del sistema durante ejecuciones locales; la disponibilidad depende de esta compilación y del permiso del sistema.';
+  String get backgroundProtectionTaskHint => 'Pide al sistema una tarea larga; el sistema decide';
 
   @override
   String get backgroundProtectionStatus => 'Estado actual';
@@ -4741,8 +4731,7 @@ class L10nEs extends L10n {
   String get backgroundProtectionOff => 'Protección mejorada desactivada';
 
   @override
-  String get backgroundProtectionReady =>
-      'Listo. Se inicia automáticamente cuando una tarea local pasa a segundo plano.';
+  String get backgroundProtectionReady => 'Activado. Empieza cuando una tarea pasa a segundo plano';
 
   @override
   String get backgroundProtectionAudioActive => 'Protección con audio silencioso en ejecución';
@@ -4759,11 +4748,10 @@ class L10nEs extends L10n {
 
   @override
   String get backgroundProtectionLocationRestricted =>
-      'El sistema restringe la ubicación y no se puede activar. Para tareas largas, deja la app abierta o usa un host remoto.';
+      'El sistema limita la ubicación. Deja las tareas largas en primer plano o usa un host remoto.';
 
   @override
-  String get backgroundProtectionNeedsAlways =>
-      'La protección con ubicación no está activa. Toca para cambiar Ubicación a \"Siempre\" en los ajustes del sistema.';
+  String get backgroundProtectionNeedsAlways => 'La ubicación debe estar en «Siempre». Toca para cambiarla';
 
   @override
   String get backgroundProtectionLocationServicesOff =>
@@ -4771,11 +4759,10 @@ class L10nEs extends L10n {
 
   @override
   String get backgroundProtectionTaskUnavailable =>
-      'Esta compilación no admite tareas continuas del sistema. Para tareas largas, deja la app abierta o usa un host remoto.';
+      'Esta versión del sistema no lo admite. Deja las tareas largas en primer plano o usa un host remoto.';
 
   @override
-  String get backgroundProtectionUnavailable =>
-      'Protección no disponible; vuelve a la app e inténtalo de nuevo, o usa un host remoto para tareas largas.';
+  String get backgroundProtectionUnavailable => 'No disponible ahora. Vuelve a abrir la app e inténtalo.';
 
   @override
   String get backgroundProtectionCleanup => 'Finalizando la sesión anterior de protección en segundo plano…';
@@ -4788,12 +4775,11 @@ class L10nEs extends L10n {
   String get remoteBackgroundProtectionTitle => 'Protección de conexión remota';
 
   @override
-  String get remoteBackgroundAudioHint =>
-      'Reproduce audio en silencio en segundo plano (puede consumir más batería). El sistema aún puede pausar la conexión.';
+  String get remoteBackgroundAudioHint => 'Reproduce audio en silencio para seguir conectado; gasta algo más';
 
   @override
   String get remoteBackgroundLocationHint =>
-      'Usa solo ubicación aproximada en segundo plano (nunca se guarda ni se envía). Puede consumir más batería.';
+      'Sigue conectado con ubicación aproximada; gasta algo más. No se guarda ni se envía';
 
   @override
   String get remoteBackgroundLocationPermission => 'Concede primero el permiso de ubicación en segundo plano.';
@@ -6615,9 +6601,6 @@ class L10nEs extends L10n {
   String get catalogSchedulesSummary => 'Tareas programadas y periódicas';
 
   @override
-  String get catalogAgentModelsSection => 'Agentes y modelos';
-
-  @override
   String get catalogPermission => 'Permisos';
 
   @override
@@ -6627,49 +6610,16 @@ class L10nEs extends L10n {
   String get catalogAgentPresets => 'Preajustes de agente';
 
   @override
-  String get catalogAgentPresetsSummary => 'Cómo trabajan los nuevos chats';
-
-  @override
   String get catalogModels => 'Modelos';
 
   @override
   String get catalogModelsSummary => 'Suscripciones y proveedores propios';
 
   @override
-  String get catalogSubagentSettings => 'Ajustes de subagentes';
-
-  @override
-  String get catalogSubagentSettingsSummary => 'Profundidad, paralelismo y modelos';
-
-  @override
-  String get catalogAgentLoop => 'Bucle de agente';
-
-  @override
-  String get catalogAgentLoopSummary => 'Límite de herramientas en paralelo';
-
-  @override
-  String get catalogShellSettings => 'Ejecución de comandos';
-
-  @override
-  String get catalogShellSettingsSummary => 'Tiempos de espera y límite de salida';
-
-  @override
-  String get catalogWebSearch => 'Búsqueda web';
-
-  @override
-  String get catalogWebSearchSummary => 'Servicio de búsqueda y presupuesto';
-
-  @override
   String get catalogPlugins => 'Plugins';
 
   @override
   String get catalogPluginsSummary => 'Instalados y mercado de plugins';
-
-  @override
-  String get catalogPluginInventory => 'Inventario de plugins';
-
-  @override
-  String get catalogPluginInventorySummary => 'Todos los plugins cargados';
 
   @override
   String get catalogCordisSummary => 'Paneles dinámicos de plugins';
@@ -6717,37 +6667,16 @@ class L10nEs extends L10n {
   String get catalogShareProfileSummary => 'Plugins, ajustes y habilidades';
 
   @override
-  String get catalogHostsSettingsSection => 'Hosts y ajustes';
-
-  @override
   String get catalogSearch => 'Buscar chats';
 
   @override
   String get catalogSearchSummary => 'Buscar por título o contenido';
 
   @override
-  String get catalogNotifications => 'Notificaciones';
-
-  @override
-  String get catalogNotificationsSummary => 'Avisos de finalización y aprobación';
-
-  @override
   String get catalogWorkspaces => 'Espacios de trabajo';
 
   @override
   String get catalogWorkspacesSummary => 'Añadir y cambiar carpetas';
-
-  @override
-  String get catalogGeneral => 'General';
-
-  @override
-  String get catalogGeneralSummary => 'Pantalla, envío y subida de registros';
-
-  @override
-  String get catalogAccount => 'Cuenta y saldo';
-
-  @override
-  String get catalogAccountSummary => 'Inicio de sesión, saldo y recargas';
 
   @override
   String get catalogRemoteSummary => 'Conectar a un ordenador o servidor';
@@ -6757,18 +6686,6 @@ class L10nEs extends L10n {
 
   @override
   String get catalogPhoneControlSummary => 'Ver pantalla y tocar por ti';
-
-  @override
-  String get catalogEngine => 'Motor local';
-
-  @override
-  String get catalogEngineSummary => 'Estado y registros del motor local';
-
-  @override
-  String get catalogDiagnostics => 'Diagnóstico';
-
-  @override
-  String get catalogDiagnosticsSummary => 'Exportar paquete de diagnóstico';
 
   @override
   String get catalogWebSummary => 'Interfaz oficial de DSH';
@@ -13349,15 +13266,13 @@ class L10nEs extends L10n {
       'Activa el acceso desde el navegador en los ajustes de DSH NEXT y copia el enlace de inicio de sesión local. Usa el botón de pegar para rellenar la dirección y el token. No hace falta activar el acceso por LAN.';
 
   @override
-  String get macAutoStartHint =>
-      'Iniciar al acceder al sistema sin abrir una ventana para que este host esté siempre listo';
+  String get macAutoStartHint => 'Se inicia en segundo plano al entrar';
 
   @override
   String get macCloseToMenuBar => 'Seguir en ejecución al cerrar la ventana';
 
   @override
-  String get macCloseToMenuBarHint =>
-      'El host sigue en segundo plano; vuelve a abrirlo desde el Dock o la barra de menús. Si lo desactivas, cerrar la ventana cierra la app';
+  String get macCloseToMenuBarHint => 'Al cerrar la ventana sigue en la barra de menús; si no, sale';
 
   @override
   String get macMenuAbout => 'Acerca de DSH Go';
@@ -16481,15 +16396,13 @@ class L10nEs extends L10n {
   String get feelHaptics => 'Respuesta háptica';
 
   @override
-  String get feelHapticsHint =>
-      'Toque suave al pulsar o cambiar; al terminar, pedir confirmación, preguntar o fallar tiene su propio ritmo';
+  String get feelHapticsHint => 'Vibración leve al tocar, cambiar y terminar una respuesta';
 
   @override
   String get feelTouchStrength => 'Intensidad al tocar';
 
   @override
-  String get feelTouchStrengthHint =>
-      'Vuelve a tocar el nivel seleccionado para probarlo. La intensidad depende del dispositivo.';
+  String get feelTouchStrengthHint => 'Toca otra vez el nivel elegido para probarlo';
 
   @override
   String get feelTouchLight => 'Suave';
@@ -16514,23 +16427,21 @@ class L10nEs extends L10n {
   String get feelStreamHaptics => 'Vibración al responder';
 
   @override
-  String get feelStreamHapticsHint =>
-      'Se siente mientras llega la respuesta: suave en texto, más firme en párrafos, más nítido en código y un toque al iniciar o finalizar cada herramienta';
+  String get feelStreamHapticsHint => 'Vibración suave mientras llega la respuesta';
 
   @override
-  String get feelStreamHapticsCoarse =>
-      'En este dispositivo, las pulsaciones rápidas pueden fundirse en una vibración continua. La opción está desactivada de forma predeterminada. Actívala para probarla.';
+  String get feelStreamHapticsCoarse => 'En este dispositivo puede vibrar sin parar; viene desactivado';
 
   @override
   String get feelSounds => 'Sonidos de interfaz';
 
   @override
   String get feelSoundsHint =>
-      'Sonidos breves al enviar, completar o detener respuestas, pedir confirmación, preguntar, fallar, alternar interruptores, mantener pulsado, usar voz o cambiar de modo. Siguen el volumen multimedia (ajustable con las teclas de volumen) y se silencian en modo silencio o vibración';
+      'Sonidos al enviar, terminar, preguntar o fallar. Siguen el volumen multimedia; mudos en silencio.';
 
   @override
   String get feelSoundsHintIos =>
-      'Sonidos breves al enviar, completar o detener respuestas, pedir confirmación, preguntar, fallar, alternar interruptores, mantener pulsado, usar voz o cambiar de modo. Siguen el volumen del timbre y se silencian en modo silencio';
+      'Sonidos al enviar, terminar, preguntar o fallar. Siguen el volumen del timbre; mudos en silencio.';
 
   @override
   String get feelLaunchSound => 'Sonido de inicio';
@@ -16560,8 +16471,7 @@ class L10nEs extends L10n {
   String get fileUploadToHost => 'Enviar archivos a la computadora';
 
   @override
-  String get fileUploadToHostHint =>
-      'Guarda los archivos sin comprimir en la raíz del espacio de trabajo de este chat en la computadora';
+  String get fileUploadToHostHint => 'El original va al espacio de trabajo del chat';
 
   @override
   String fileUploadProgress(int done, int total, String name) {
@@ -18109,8 +18019,7 @@ class L10nEs extends L10n {
   String get hostDetailsConnectionType => 'Tipo de conexión';
 
   @override
-  String get hostDetailsSshNetworkHint =>
-      'Usa un túnel SSH. Esta conexión no ofrece inspección de ruta LAN / P2P ni medición de latencia.';
+  String get hostDetailsSshNetworkHint => 'Por túnel SSH; no se mide la latencia';
 
   @override
   String get hubSessionDetails => 'Detalles del chat';
@@ -18164,8 +18073,7 @@ class L10nEs extends L10n {
   String get hubSessionChanges => 'Cambios del chat';
 
   @override
-  String get hubSessionChangesNote =>
-      'Solo cuenta cambios hechos con herramientas de escritura y edición en el historial cargado';
+  String get hubSessionChangesNote => 'Cambios de las herramientas de edición en el historial cargado';
 
   @override
   String get hubSessionNoGoal => 'Aún no hay objetivo ni pendientes';
@@ -18245,7 +18153,7 @@ class L10nEs extends L10n {
 
   @override
   String get hubSettingsStorageDenied =>
-      'No se concedió el permiso de almacenamiento. Activa \"Acceso a todos los archivos\" para DSH Go en los ajustes del sistema e inténtalo de nuevo.';
+      'Sin acceso al almacenamiento. Activa «Acceso a todos los archivos» en los ajustes';
 
   @override
   String get hubSettingsRestartRequired => 'Se aplica al reiniciar el motor';
@@ -18260,8 +18168,7 @@ class L10nEs extends L10n {
   String get hubComposerShortcut => 'Botón junto a Enviar';
 
   @override
-  String get hubComposerShortcutHint =>
-      'Elige el uso del contexto, un acceso directo de ui.json o un botón de complemento para este equipo.';
+  String get hubComposerShortcutHint => 'Uso de contexto, acción rápida o botón de plugin';
 
   @override
   String get hubComposerShortcutNone => 'Sin botón';
@@ -18276,14 +18183,10 @@ class L10nEs extends L10n {
   String get hubRecentPluginCapsules => 'Mostrar primero los botones de plugins recientes';
 
   @override
-  String get hubRecentPluginCapsulesHint =>
-      'Mantén pulsado para reordenar. Al activar esta opción, el botón de plugin que pulses pasa al principio. El orden se guarda por host.';
+  String get hubRecentPluginCapsulesHint => 'Primero los últimos usados; o mantén y arrastra';
 
   @override
   String get hubSettingsChat => 'Chat';
-
-  @override
-  String get hubSettingsAutoCommands => 'Ejecución automática de comandos';
 
   @override
   String get hubSettingsPhoneFiles => 'Acceder a archivos del teléfono';
@@ -18299,9 +18202,6 @@ class L10nEs extends L10n {
 
   @override
   String get hubSettingsPhoneControl => 'Control del teléfono';
-
-  @override
-  String get hubSettingsPhoneControlHint => 'Ver pantalla y tocar por ti';
 
   @override
   String get hubSettingsPreferences => 'Preferencias';
@@ -18330,23 +18230,13 @@ class L10nEs extends L10n {
   String get hubSettingsExpandProcessDetails => 'Expandir razonamiento y herramientas';
 
   @override
-  String get hubSettingsExpandProcessDetailsHint =>
-      'Muestra el razonamiento y el texto de las herramientas en chats nativos. Toca para contraer.';
+  String get hubSettingsExpandProcessDetailsHint => 'Muestra el razonamiento y las herramientas completos';
 
   @override
   String get hubSettingsCollapseSteps => 'Contraer pasos al terminar';
 
   @override
-  String get hubSettingsCollapseStepsHint => 'Agrupa el razonamiento y las herramientas en una línea';
-
-  @override
-  String get hubSettingsWebPhoneLayout => 'Diseño móvil para la web';
-
-  @override
   String get hubSettingsWebPhoneLayoutHint => 'Adapta DSH Web a pantallas de teléfono';
-
-  @override
-  String get hubSettingsEngineExtensions => 'Motor y extensiones';
 
   @override
   String get hubSettingsEngine => 'Motor local';
@@ -18355,16 +18245,10 @@ class L10nEs extends L10n {
   String get hubSettingsProviders => 'Modelos';
 
   @override
-  String get hubSettingsEngineSettings => 'Parámetros del motor';
-
-  @override
   String get hubSettingsShareConfig => 'Compartir configuración';
 
   @override
   String get hubSettingsAllFeatures => 'Todas las funciones';
-
-  @override
-  String get hubSettingsAbout => 'Acerca de';
 
   @override
   String get hubSettingsCommunity => 'Comunidad';
@@ -18649,22 +18533,19 @@ class L10nEs extends L10n {
   String get hubRecentsPreview => 'Ocultar vista previa en Recientes';
 
   @override
-  String get hubRecentsPreviewHint =>
-      'Oculta la miniatura al cambiar de aplicación. Puedes seguir haciendo capturas dentro de la aplicación.';
+  String get hubRecentsPreviewHint => 'Oculta la app en el selector de aplicaciones';
 
   @override
   String get hubBackupTitle => 'Copia y restauración de ajustes';
 
   @override
-  String get hubBackupInfo =>
-      'Exporta el modo del tema, el tamaño de texto y del avatar del asistente, el estilo de respuesta y las preferencias de entrada y visualización. Se excluyen chats, claves y contraseñas.';
+  String get hubBackupInfo => 'Tema, tamaño del texto y preferencias. Sin chats ni claves';
 
   @override
   String get hubBackupSsh => 'Incluir direcciones SSH al exportar';
 
   @override
-  String get hubBackupSshHint =>
-      'Los nombres de host, direcciones y nombres de usuario se guardan en texto sin cifrar. Se excluyen registros de confianza y comandos de inicio.';
+  String get hubBackupSshHint => 'Direcciones y usuarios se guardan sin cifrar';
 
   @override
   String get hubBackupSave => 'Exportar archivo';
@@ -18676,15 +18557,16 @@ class L10nEs extends L10n {
   String get hubBackupRestore => 'Restaurar ajustes';
 
   @override
-  String get hubBackupConfirm =>
-      'Se sustituirán el modo del tema, el tamaño del texto y del avatar y las preferencias del chat por los de esta copia.';
+  String get hubBackupRestoreTitle => '¿Reemplazar los ajustes con esta copia?';
 
   @override
-  String get hubBackupHosts =>
-      'Solo se añadirán direcciones nuevas. Se conservarán los hosts existentes. Verifica cada host nuevo al conectarte.';
+  String get hubBackupConfirm => 'Se reemplazan el tema, el tamaño del texto y las preferencias.';
 
   @override
-  String get hubBackupInvalid => 'Elige una copia válida de los ajustes de DSH Go.';
+  String get hubBackupHosts => 'También se añaden estos hosts; los actuales no cambian:';
+
+  @override
+  String get hubBackupInvalid => 'No es una copia de ajustes de DSH Go. Elige otro archivo';
 
   @override
   String get hubBackupFailed => 'No se pudieron restaurar todos los ajustes. Inténtalo de nuevo.';
@@ -18738,8 +18620,7 @@ class L10nEs extends L10n {
   String get hubAboutProjectLicense => 'Licencia y recursos del proyecto';
 
   @override
-  String get hubAboutProjectLicenseHint =>
-      'El código principal usa AGPL-3.0. El SDK y los ejemplos usan MIT. La marca y los recursos tienen condiciones propias.';
+  String get hubAboutProjectLicenseHint => 'App: AGPL-3.0; SDK y ejemplos: MIT';
 
   @override
   String get hubAboutAuthor => 'Autor original de DSH Go';
@@ -18781,9 +18662,6 @@ class L10nEs extends L10n {
   }
 
   @override
-  String get hubValueNoHosts => 'Ninguno';
-
-  @override
   String hubValuePlugins(int count) {
     String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count plugins', one: '1 plugin');
     return '$_temp0';
@@ -18799,8 +18677,7 @@ class L10nEs extends L10n {
   String get hubAssistantStyle => 'Estilo de respuestas';
 
   @override
-  String get hubAssistantStyleHint =>
-      'Solo cambia el texto del asistente en el tema predeterminado. Los paquetes de temas mantienen su estilo.';
+  String get hubAssistantStyleHint => 'Para el tema predeterminado';
 
   @override
   String get hubAssistantPlain => 'Simple';
@@ -18824,21 +18701,19 @@ class L10nEs extends L10n {
   String get hubStartNewChat => 'Abrir un chat nuevo al iniciar';
 
   @override
-  String get hubStartNewChatHint => 'Solo para chats nativos de DSH. Se conservan los chats y borradores existentes.';
+  String get hubStartNewChatHint => 'Abre siempre con un chat nuevo';
 
   @override
   String get hubQueueDuringTurn => 'Poner mensajes en cola durante la generación';
 
   @override
-  String get hubQueueDuringTurnHint =>
-      'En DSH, espera a que finalice el turno. Desactívalo para intervenir de inmediato. Mantén pulsado Enviar para cambiarlo una vez.';
+  String get hubQueueDuringTurnHint => 'Se envía al acabar el turno. Mantén Enviar para cambiarlo una vez';
 
   @override
   String get hubHardwareEnterSends => 'Enviar con Enter en teclado físico';
 
   @override
-  String get hubHardwareEnterSendsHint =>
-      'Al activarlo, Shift+Enter inserta un salto de línea. El teclado en pantalla mantiene los saltos; Ctrl/⌘+Enter siempre envía.';
+  String get hubHardwareEnterSendsHint => 'Con teclado físico; Mayús+Intro para nueva línea';
 
   @override
   String get hubQuickPanel => 'Accesos al deslizar a la izquierda';
@@ -18847,8 +18722,7 @@ class L10nEs extends L10n {
   String get hubQuickPanelSwipe => 'Abrir deslizando a la izquierda';
 
   @override
-  String get hubQuickPanelSwipeHint =>
-      'Desliza de derecha a izquierda en el chat. No afecta a bloques de código, tablas ni contenido con desplazamiento horizontal.';
+  String get hubQuickPanelSwipeHint => 'Desliza de derecha a izquierda en un chat';
 
   @override
   String get hubQuickPanelItems => 'Accesos mostrados';
@@ -18866,8 +18740,7 @@ class L10nEs extends L10n {
   String get hubDrawerSmallGroupIcons => 'Iconos de grupo más pequeños';
 
   @override
-  String get hubDrawerSmallGroupIconsHint =>
-      'Reduce los iconos de fijados, carpetas y proyectos sin cambiar el tamaño del texto ni el área táctil.';
+  String get hubDrawerSmallGroupIconsHint => 'Iconos más pequeños en fijados, carpetas y proyectos';
 
   @override
   String easterEggKnockHint(int remaining) {
@@ -18893,7 +18766,7 @@ class L10nEs extends L10n {
 
   @override
   String get easterEggTicketBody =>
-      'Gracias por tocar hasta aquí. DSH Go es un pequeño pez volador que nada por su cuenta en tu teléfono: ojalá te acompañe a convertir tus ideas más audaces en realidad.';
+      'Gracias por llegar hasta aquí. Que este pececito volador te ayude a hacer realidad tus ideas.';
 
   @override
   String get easterEggTicketFirstEcho => 'Primer eco';
@@ -18955,7 +18828,7 @@ class L10nEs extends L10n {
   String get easterEggBadgeVoyagerDesc => 'Visitaste la costa de chimneys.ai o conectaste un host lejano';
 
   @override
-  String get easterEggBadgeVoyagerHint => 'Pista: abre chimneys.ai arriba o conecta un host remoto';
+  String get easterEggBadgeVoyagerHint => 'Pista: visita chimneys.ai o conecta un host remoto';
 
   @override
   String get easterEggBadgeWorkshopTitle => 'Creador del Taller';
@@ -18965,7 +18838,7 @@ class L10nEs extends L10n {
       'Tu creación ya está publicada en el Taller para que la disfruten otros capitanes';
 
   @override
-  String get easterEggBadgeWorkshopHint => 'Pista: publica una creación aprobada en el Taller';
+  String get easterEggBadgeWorkshopHint => 'Pista: publica algo en el taller';
 
   @override
   String get stargazerBadgeTitle => 'Compañero de las estrellas';
@@ -18976,98 +18849,32 @@ class L10nEs extends L10n {
   }
 
   @override
-  String get stargazerBadgeHint =>
-      'Pista: da una Star en GitHub y verifícala en Acerca de para forjar tu medalla dorada';
-
-  @override
-  String get stargazerInviteEyebrow => 'STARGAZER · MEDALLA CONMEMORATIVA';
-
-  @override
-  String get stargazerInviteTitle => 'Placa píxel Stargazer';
-
-  @override
-  String get stargazerInviteBody => 'Da una Star en GitHub para incrustar la estrella dorada y grabar el reverso';
-
-  @override
-  String get stargazerInviteAction => 'Inspeccionar';
-
-  @override
-  String get stargazerPlaqueEyebrow => 'PLACA STARGAZER';
-
-  @override
-  String get stargazerPlaqueTitle => 'Toca para inspeccionar en 3D';
-
-  @override
-  String get stargazerTiltHint => 'Arrastra 360° para observar · Toca el botón para girar';
-
-  @override
-  String get stargazerSheetTitle => 'Inspección de placa';
-
-  @override
-  String get stargazerInspectFront => 'Anverso';
-
-  @override
-  String get stargazerInspectBack => 'Reverso';
-
-  @override
-  String get stargazerInspectZoom => 'Detalle';
-
-  @override
-  String get stargazerSheetLead =>
-      'Cada GitHub Star es un faro que guía a este pequeño pez volador hacia aguas más lejanas. Verifícala con acceso de solo lectura sin permisos de escritura para grabar tu nombre para siempre.';
+  String get stargazerBadgeHint => 'Pista: da una Star en GitHub desde Acerca de';
 
   @override
   String get stargazerSignInTitle => 'Conectar GitHub para verificar Star';
 
   @override
-  String get stargazerSignInLead =>
-      'Solo lee tu perfil público y el estado público de Star (sin permisos de código ni escritura).';
-
-  @override
-  String stargazerVerifySignedIn(String login) {
-    return 'Verificar @$login y forjar medalla';
-  }
-
-  @override
-  String get stargazerConnectAndVerify => 'Conectar GitHub y verificar';
-
-  @override
-  String get stargazerOpenRepo => 'Dar Star a DSH Go en GitHub';
+  String get stargazerSignInLead => 'Solo lee tu perfil público y tu Star';
 
   @override
   String stargazerChecking(String login) {
-    return 'Verificando la Star en GitHub de @$login…';
+    return 'Comprobando la Star de @$login…';
   }
 
   @override
   String stargazerNotYetStarred(String login) {
-    return 'Conectado como @$login, pero aún no aparece tu Star en el repositorio. Toca abajo para dar Star y luego vuelve a tocar \"Verificar de nuevo\".';
+    return '@$login aún no ha dado Star. Dala y comprueba otra vez.';
   }
 
   @override
   String get stargazerVerifyAgain => 'Ya di Star, verificar de nuevo';
 
   @override
-  String get stargazerNetworkError => 'No se pudo conectar con GitHub ahora. Inténtalo en un momento.';
+  String get stargazerNetworkError => 'Sin conexión con GitHub. Inténtalo más tarde';
 
   @override
-  String get stargazerUnconfigured => 'El inicio de sesión de GitHub no está configurado en esta compilación.';
-
-  @override
-  String get stargazerForgedTitle => 'Tu medalla dorada ya está forjada';
-
-  @override
-  String get stargazerForgedBody =>
-      'Ya luce de forma permanente en Acerca de y en tu cofre de recuerdos; la próxima vez que entres a la Sala del compañero, también te espera un mensaje especial.';
-
-  @override
-  String get stargazerEngravedAccount => 'Grabado para';
-
-  @override
-  String get stargazerEngravedDate => 'Fecha de Star';
-
-  @override
-  String get stargazerSwitchAccount => 'Cambiar cuenta de GitHub';
+  String get stargazerUnconfigured => 'Esta compilación no puede verificar. Usa una versión oficial';
 
   @override
   String get whaleIslandTitle => 'Isla de la Ballena · Diorama 3D';
@@ -19092,12 +18899,10 @@ class L10nEs extends L10n {
   String get whaleIslandVerifyNowConnect => '¿Ya diste Star? Conecta GitHub para reclamarla';
 
   @override
-  String get whaleIslandReturnGuideSignedIn =>
-      'Vuelve aquí tras dar Star: verificaremos y grabaremos tu número automáticamente';
+  String get whaleIslandReturnGuideSignedIn => 'Da la Star y vuelve; se comprueba solo';
 
   @override
-  String get whaleIslandReturnGuideSignIn =>
-      'Al volver tras dar Star, conecta GitHub en un paso para recibir tu número único';
+  String get whaleIslandReturnGuideSignIn => 'Da la Star, vuelve y conecta GitHub para obtenerla';
 
   @override
   String whaleIslandDaysTogether(int days) {
@@ -19130,12 +18935,10 @@ class L10nEs extends L10n {
   String get whaleIslandSyncingNumber => 'Reclamando tu número global de isla…';
 
   @override
-  String get whaleIslandClaimSyncError =>
-      '¡Star verificada! No pudimos conectar con el registro de islas ahora; toca \"Sincronizar número\" cuando quieras para reclamar tu número global.';
+  String get whaleIslandClaimSyncError => 'Star verificada, pero aún sin número. Sincronízalo más tarde.';
 
   @override
-  String get whaleIslandClaimUnauthorized =>
-      'Tu sesión de GitHub expiró. Vuelve a conectarla para sincronizar tu número.';
+  String get whaleIslandClaimUnauthorized => 'La sesión de GitHub caducó. Vuelve a conectar y sincroniza';
 
   @override
   String get whaleIslandStageLoading => 'Encendiendo la lámpara de tu Isla de la Ballena 3D…';
@@ -19144,12 +18947,10 @@ class L10nEs extends L10n {
   String get whaleIslandStaticPreview => 'Esta versión no admite la isla en 3D. Se muestra una vista previa estática.';
 
   @override
-  String get whaleIslandStageWebView =>
-      'Este WebView no incluye las funciones que necesita la Isla de la Ballena en 3D. Actualiza WebView o el sistema operativo.';
+  String get whaleIslandStageWebView => 'Actualiza el WebView del sistema para ver la isla 3D';
 
   @override
-  String get whaleIslandStageWebGl =>
-      'Este WebView no admite WebGL 2, necesario para mostrar la Isla de la Ballena en 3D.';
+  String get whaleIslandStageWebGl => 'Este dispositivo no admite WebGL 2; no se puede ver la isla 3D';
 
   @override
   String get whaleIslandStageTimeout =>
@@ -19252,22 +19053,19 @@ class L10nEs extends L10n {
   String get hubSessionTurnNotFound => 'No se encontró la pregunta de este turno';
 
   @override
-  String get themeFontBudget =>
-      'Las fuentes y las imágenes pueden ocupar hasta 32 MiB en total. Cada fuente se cuenta una sola vez.';
+  String get themeFontBudget => 'Fuentes e imágenes: 32 MiB en total';
 
   @override
   String get hubStopOnTaskRemoval => 'Detener el motor local al quitar la app';
 
   @override
-  String get hubStopOnTaskRemovalHint =>
-      'Quitar DSH Go de Recientes interrumpe las tareas locales. Cambiar de aplicación o bloquear la pantalla no las interrumpe.';
+  String get hubStopOnTaskRemovalHint => 'Al descartar la app se detienen sus tareas';
 
   @override
   String get hubRecentsTask => 'Ocultar en aplicaciones recientes';
 
   @override
-  String get hubRecentsTaskHint =>
-      'Oculta la tarjeta completa. Puedes abrir la app desde su icono o una notificación. Se mantienen las notificaciones permanentes y el sistema aún puede cerrar la app.';
+  String get hubRecentsTaskHint => 'No aparece en recientes; ábrela desde el inicio o la notificación';
 
   @override
   String get hubDetailPanelStart => 'Detalles del chat a la derecha';
@@ -19283,19 +19081,16 @@ class L10nEs extends L10n {
   String get hubSettingsLiveProcessCount => 'Pasos visibles durante la generación';
 
   @override
-  String get hubSettingsLiveProcessCountHint =>
-      'Conserva los últimos pasos completados y agrupa los anteriores en una fila. Escribe 0 para mostrar solo los pasos en curso y la respuesta.';
+  String get hubSettingsLiveProcessCountHint => 'Los anteriores se agrupan; 0 muestra solo los activos';
 
   @override
   String get hubSettingsHideInlineThinking => 'Ocultar razonamiento en el chat';
 
   @override
-  String get hubSettingsHideInlineThinkingHint =>
-      'Oculta las burbujas de razonamiento. Se siguen viendo respuestas, herramientas y aprobaciones.';
+  String get hubSettingsHideInlineThinkingHint => 'Deja la respuesta, las herramientas y aprobaciones';
 
   @override
-  String get hubSettingsThinkingHiddenByHost =>
-      'El archivo ui.json del host ya oculta el razonamiento. Este ajuste guarda tu preferencia local.';
+  String get hubSettingsThinkingHiddenByHost => 'El host oculta el razonamiento; aquí no se puede mostrar';
 
   @override
   String get hubSessionSearchLoaded => 'Buscar en mensajes cargados';
@@ -19307,15 +19102,13 @@ class L10nEs extends L10n {
   String get hubCompactColumns => 'Columnas en pantallas pequeñas';
 
   @override
-  String get hubCompactColumnsHint =>
-      'Muestra la lista de chats junto a la conversación si hay espacio en el móvil desplegado o la tableta pequeña. Al abrir los detalles, la lista puede reducirse a una columna de iconos.';
+  String get hubCompactColumnsHint => 'Mantiene la lista de chats a la izquierda si hay espacio';
 
   @override
   String get hubMobileWebEnterSends => 'Enviar con Intro en la vista web móvil';
 
   @override
-  String get hubMobileWebEnterSendsHint =>
-      'Para la vista web DSH integrada actualizada. Si está desactivado, Intro inserta un salto de línea. Mayús+Intro siempre añade un salto de línea.';
+  String get hubMobileWebEnterSendsHint => 'Mayús+Intro para nueva línea';
 
   @override
   String get hubHideReplyFork => 'Mover «Bifurcar» al menú Más';
@@ -20416,7 +20209,7 @@ class L10nEs extends L10n {
 
   @override
   String get localEnvUninstallBody =>
-      'Se eliminarán los chats, espacios de trabajo, plugins, ajustes, configuración de interfaz y habilidades de este teléfono.';
+      'Se borran los chats, espacios, plugins, ajustes y habilidades de este dispositivo. No se puede deshacer.';
 
   @override
   String get localEnvUninstallConfirm => 'Desinstalar';
@@ -20434,16 +20227,13 @@ class L10nEs extends L10n {
   String get localEnvSignInInstallFirst => 'Instálalo para iniciar sesión';
 
   @override
-  String get engineStartReopensApp =>
-      'El motor solo puede iniciarse una vez por apertura de la app; volver a iniciarlo reabrirá la app.';
+  String get engineStartReopensApp => 'Iniciar de nuevo el motor vuelve a abrir la app.';
 
   @override
-  String get engineLifecycleRetry =>
-      'No se ha sincronizado el estado de la app en primer y segundo plano. Las tareas locales podrían seguir en pausa o en ejecución. Reintentando…';
+  String get engineLifecycleRetry => 'Comprobando las tareas de este dispositivo…';
 
   @override
-  String get engineReopenFailed =>
-      'El motor necesita que se vuelva a abrir la app para iniciarse de nuevo. Ábrela manualmente.';
+  String get engineReopenFailed => 'Cierra y abre la app para iniciar el motor';
 
   @override
   String get engineCapShell => 'Línea de comandos';
@@ -21310,11 +21100,6 @@ class L10nEs extends L10n {
   String get mediaGenerating => 'Generando';
 
   @override
-  String mediaGeneratingProgress(String progress) {
-    return 'Generando · $progress';
-  }
-
-  @override
   String get mediaCancelled => 'Cancelado';
 
   @override
@@ -21523,7 +21308,7 @@ class L10nEs extends L10n {
 
   @override
   String get mediaUnavailableBody =>
-      'El plugin de imágenes y video de este host no es compatible. Aún puedes describir lo que quieres en el chat.';
+      'El plugin multimedia del host no es compatible. Puedes describir la imagen en un chat.';
 
   @override
   String get mediaUnavailableAction => 'Gestionar plugins';
@@ -21542,7 +21327,7 @@ class L10nEs extends L10n {
   String get mediaSettingsLegacyDefault => 'Predeterminado general antiguo';
 
   @override
-  String get mediaSettingsLegacyDefaultHint => 'Ajuste de 0.2.x; se usa cuando un tipo no tiene modelo propio';
+  String get mediaSettingsLegacyDefaultHint => 'Se usa si imágenes o videos no tienen uno propio';
 
   @override
   String get mediaSettingsLegacyDefaultStale =>
@@ -21555,12 +21340,10 @@ class L10nEs extends L10n {
   String get mediaSettingsDefaultModel => 'Modelo predeterminado';
 
   @override
-  String get mediaSettingsDefaultFooterLegacy =>
-      'Un plugin antiguo solo tiene un modelo predeterminado; actualízalo para elegir imagen y video por separado.';
+  String get mediaSettingsDefaultFooterLegacy => 'Actualiza el plugin para configurar imágenes y videos por separado.';
 
   @override
-  String get mediaSettingsDefaultsFooter =>
-      'Elige un modelo predeterminado para imágenes y otro para video; déjalo vacío para usar el primero disponible.';
+  String get mediaSettingsDefaultsFooter => 'Si lo dejas vacío, se usa el primero disponible';
 
   @override
   String get mediaSettingsNoVideoModels => 'El catálogo de este host aún no tiene modelos de video';
@@ -21572,8 +21355,7 @@ class L10nEs extends L10n {
   String get mediaSettingsAddService => 'Añadir servicio';
 
   @override
-  String get mediaSettingsAddServiceHint =>
-      'Empieza desde un preajuste de proveedor; la URL, el protocolo y los modelos se rellenan solos';
+  String get mediaSettingsAddServiceHint => 'Elige un proveedor; se rellenan dirección y modelos';
 
   @override
   String mediaSettingsServiceLimit(int count) {
@@ -21581,8 +21363,7 @@ class L10nEs extends L10n {
   }
 
   @override
-  String get mediaSettingsNoServices =>
-      'Aún no hay servicios. Añade un proveedor para empezar a generar imágenes o video.';
+  String get mediaSettingsNoServices => 'Añade un proveedor para crear imágenes y videos';
 
   @override
   String get mediaSettingsNoModels => 'Sin modelos seleccionados';
@@ -21592,15 +21373,14 @@ class L10nEs extends L10n {
 
   @override
   String get mediaSettingsCatalogMissing =>
-      'El plugin de este host no ofrece catálogo de modelos. Puedes editar servicios existentes, pero no añadir nuevos ni elegir predeterminados.';
+      'El plugin del host no tiene catálogo. Solo puedes editar los servicios existentes.';
 
   @override
   String get mediaSettingsCatalogBroken =>
-      'No se pudo leer el catálogo de modelos (versión posiblemente incompatible). Puedes editar servicios existentes, pero no añadir nuevos ni elegir predeterminados.';
+      'No se puede leer el catálogo; solo puedes editar servicios existentes. Prueba a actualizar el plugin.';
 
   @override
-  String get mediaSettingsCatalogEmpty =>
-      'El catálogo aún no tiene modelos. Puedes editar servicios existentes, pero no añadir nuevos ni elegir predeterminados.';
+  String get mediaSettingsCatalogEmpty => 'El catálogo está vacío. Solo puedes editar los servicios existentes.';
 
   @override
   String get mediaSettingsNoPresets => 'Aún no hay servicios para añadir en este catálogo.';
@@ -21609,8 +21389,7 @@ class L10nEs extends L10n {
   String get mediaSettingsLimits => 'Límites de solicitud';
 
   @override
-  String get mediaSettingsLimitsHint =>
-      'Limita las imágenes y bytes por solicitud; los valores por defecto son los límites fijos del plugin';
+  String get mediaSettingsLimitsHint => 'Límite de imágenes y tamaño por solicitud';
 
   @override
   String get mediaSettingsMaxImages => 'Imágenes por solicitud';
@@ -21651,8 +21430,7 @@ class L10nEs extends L10n {
   String get mediaSettingsReuseKey => 'Reutilizar clave';
 
   @override
-  String get mediaSettingsReuseKeyHint =>
-      'Imágenes y video del mismo proveedor pueden compartir una clave API sin volver a introducirla.';
+  String get mediaSettingsReuseKeyHint => 'Imágenes y videos del mismo proveedor comparten clave';
 
   @override
   String get mediaSettingsReuseKeyNone => 'Aún no hay otro servicio de este proveedor.';
@@ -21679,9 +21457,6 @@ class L10nEs extends L10n {
   String get mediaSettingsBaseUrl => 'URL base de la API';
 
   @override
-  String get mediaSettingsBaseUrlInvalid => 'La dirección debe empezar por https://';
-
-  @override
   String get mediaSettingsProvider => 'ID del proveedor';
 
   @override
@@ -21703,8 +21478,7 @@ class L10nEs extends L10n {
   String get mediaSettingsServiceGone => 'Este servicio ya no existe';
 
   @override
-  String get mediaSettingsServiceGoneBody =>
-      'Es posible que se haya eliminado desde otro lugar. Vuelve atrás para añadirlo de nuevo.';
+  String get mediaSettingsServiceGoneBody => 'Quizá se eliminó en otro lugar. Vuelve para añadirlo de nuevo';
 
   @override
   String get mediaSettingsDelete => 'Eliminar servicio';
@@ -21715,8 +21489,7 @@ class L10nEs extends L10n {
   }
 
   @override
-  String get mediaSettingsDeleteBody =>
-      'Solo se eliminará este servicio de los ajustes del host; se conservará la clave API y se limpiarán los predeterminados que apunten a él.';
+  String get mediaSettingsDeleteBody => 'Se borran los predeterminados que lo usan. La clave API sigue en el host.';
 
   @override
   String get mediaSettingsNoImageModels => 'El catálogo aún no tiene modelos de imagen';
@@ -21814,11 +21587,10 @@ class L10nEs extends L10n {
   String get mediaVideoLoading => 'Cargando video…';
 
   @override
-  String get mediaVideoCannotPlay => 'No se pudo reproducir este video aquí. Inténtalo de nuevo o ábrelo en otra app.';
+  String get mediaVideoCannotPlay => 'No se puede reproducir. Reinténtalo o ábrelo en otra app.';
 
   @override
-  String get mediaVideoUnsupported =>
-      'La reproducción de video integrada no está disponible en esta versión. Guárdalo o ábrelo en otra app.';
+  String get mediaVideoUnsupported => 'Aquí aún no se reproducen videos. Guárdalo o ábrelo en otra app.';
 
   @override
   String get mediaVideoPlay => 'Reproducir';
@@ -21933,9 +21705,6 @@ class L10nEs extends L10n {
   String get plugslotsQuickPanelSection => 'Atajos de complementos';
 
   @override
-  String get plugslotsDrawerShortcuts => 'Atajos de complementos';
-
-  @override
   String get plugslotsTerminalToolbar => 'Comandos de complementos';
 
   @override
@@ -21954,9 +21723,6 @@ class L10nEs extends L10n {
 
   @override
   String get plugslotsDiffActions => 'Acciones de diff del complemento';
-
-  @override
-  String get plugslotsArtifactsActions => 'Acciones de artefacto del complemento';
 
   @override
   String plugslotsWantsDiff(String plugin) {
@@ -21987,9 +21753,6 @@ class L10nEs extends L10n {
   String plugslotsPinLimit(int max) {
     return 'Como máximo $max elementos fijados aquí';
   }
-
-  @override
-  String get plugslotsExternalAgentHint => 'Usando complementos del puente del host activo';
 
   @override
   String plugslotsAttachFailed(String plugin) {
@@ -22039,16 +21802,7 @@ class L10nEs extends L10n {
   }
 
   @override
-  String get plugslotsClearData => 'Borrar datos del complemento';
-
-  @override
-  String get plugslotsClearDataDone => 'Datos del complemento borrados';
-
-  @override
   String get plugslotsThemesSection => 'Temas de complementos';
-
-  @override
-  String get plugslotsThemesEmpty => 'No hay temas de complementos';
 
   @override
   String get plugslotsThemePreview => 'Vista previa';
@@ -22077,16 +21831,11 @@ class L10nEs extends L10n {
 
   @override
   String plugslotsCanvasCircuitOpen(String plugin) {
-    return 'El lienzo de $plugin falló repetidamente y se pausó';
+    return 'El lienzo de «$plugin» falló varias veces y se desactivó';
   }
 
   @override
   String get plugslotsCanvasOffline => 'No se pueden cargar los recursos del lienzo ahora';
-
-  @override
-  String plugslotsCanvasOpenLinkTitle(String host) {
-    return '¿Abrir enlace externo $host?';
-  }
 
   @override
   String get plugslotsCanvasRetry => 'Recargar';
@@ -22095,15 +21844,13 @@ class L10nEs extends L10n {
   String get marketFlagBeforeSend => 'Revisa mensajes antes de enviar';
 
   @override
-  String get marketFlagBeforeSendBody =>
-      'Declara un gancho previo al envío que puede leer o modificar borradores tras tu autorización';
+  String get marketFlagBeforeSendBody => 'Con tu permiso, puede leer y cambiar lo que vas a enviar';
 
   @override
   String get marketFlagCanvas => 'Lienzo aislado sin conexión';
 
   @override
-  String get marketFlagCanvasBody =>
-      'Incluye un lienzo local personalizado solo con recursos incluidos y sin acceso a la red';
+  String get marketFlagCanvasBody => 'Incluye su propia vista, sin acceso a la red';
 
   @override
   String get marketFeatureNativeCanvas => 'Lienzo sin conexión';
@@ -22182,8 +21929,7 @@ class L10nEs extends L10n {
   String get performanceFluid => 'Movimiento fluido';
 
   @override
-  String get performanceFluidHint =>
-      'Rebotes elásticos, brillo suave al pulsar y tarjetas que se abren en páginas. Apenas consume batería';
+  String get performanceFluidHint => 'Rebotes, brillo al pulsar y tarjetas que se abren';
 
   @override
   String get performanceMotionDetails => 'Detalles de movimiento';
@@ -22232,12 +21978,11 @@ class L10nEs extends L10n {
   String get performanceRefreshSystem => 'Sistema';
 
   @override
-  String get performanceRefreshHint =>
-      'Automático: máxima al moverse y vuelve al sistema al detenerse; Sistema: decide el sistema.';
+  String get performanceRefreshHint => 'Auto: máxima al moverse; en reposo decide el sistema';
 
   @override
   String get performanceRefreshHintOhos =>
-      'Automático: máxima al animar o desplazarse y vuelve al sistema al detenerse; Máxima: siempre al máximo, más batería y calor; Sistema: sin exigir nada extra.';
+      'Auto: máxima al moverse; en reposo decide el sistema. Siempre máxima gasta más y calienta.';
 
   @override
   String get performanceFrameCache => 'Caché de fotogramas';
@@ -22252,22 +21997,19 @@ class L10nEs extends L10n {
   String get performanceKeepScreenOn => 'Mantener la pantalla encendida durante una tarea';
 
   @override
-  String get performanceKeepScreenOnHint =>
-      'Mantiene la pantalla encendida mientras ves un chat en ejecución o la vista previa en directo de la pantalla en segundo plano. Al salir, cambiar de aplicación o terminar la tarea, se restablece el tiempo de espera del sistema.';
+  String get performanceKeepScreenOnHint => 'No se apaga mientras miras un chat activo o la pantalla en segundo plano';
 
   @override
   String get performanceSlowConnect => 'Ampliar la espera de conexión del motor local';
 
   @override
-  String get performanceSlowConnectHint =>
-      'Para reintentos frecuentes en redes lentas. Reinicia el motor local para esperar hasta 2 segundos antes de probar la siguiente dirección. Si IPv6 no responde, la conexión puede tardar más.';
+  String get performanceSlowConnectHint => 'Para redes lentas con reintentos. Reinicia el motor para aplicarlo';
 
   @override
   String get performanceEngineHeapCap => 'Límite del heap del motor local (MiB)';
 
   @override
-  String get performanceEngineHeapHint =>
-      'En el próximo inicio, la generación antigua del heap de Node usará el menor entre este límite y el automático del dispositivo. Un valor bajo puede interrumpir chats largos.';
+  String get performanceEngineHeapHint => 'Se aplica al reiniciar. Si es muy bajo, los chats largos pueden cortarse.';
 
   @override
   String get petActionSending => 'Enviando…';
@@ -25606,7 +25348,7 @@ class L10nEs extends L10n {
   String get pluginConfigShortcut => 'Ajustes de plugins';
 
   @override
-  String get pluginConfigRelayHint => 'Se abrirá la página de inicio del host. Elige este plugin en la lista.';
+  String get pluginConfigRelayHint => 'Elígelo en la lista de plugins de la versión web';
 
   @override
   String get plugInputRequired => 'Completa este campo';
@@ -25730,8 +25472,7 @@ class L10nEs extends L10n {
   String get seamsChatPages => 'Mostrar el complemento web en las conversaciones';
 
   @override
-  String get seamsChatPagesNote =>
-      'Oculta los accesos web en el chat y en sus detalles. El complemento sigue disponible en otras páginas.';
+  String get seamsChatPagesNote => 'Si se desactiva, los chats ocultan las páginas de plugins';
 
   @override
   String get seamsOpenPluginPages => 'Ver páginas de complementos';
@@ -27296,25 +27037,12 @@ class L10nEs extends L10n {
   String get plugslotsPanelOffline => 'No se puede conectar con el plugin';
 
   @override
-  String plugslotsIssueTooMany(int max) {
-    return 'Hasta $max; el resto se oculta';
-  }
-
-  @override
   String plugslotsIssueTrimmed(int max) {
     return 'Más de $max caracteres; acortado';
   }
 
   @override
-  String plugslotsIssueNeedsApp(String version) {
-    return 'Requiere DSH Go $version o posterior';
-  }
-
-  @override
   String get plugslotsIssueNewerProtocol => 'Requiere una versión más reciente de la app';
-
-  @override
-  String get plugslotsIssueUnknownIcon => 'Icono desconocido; usando el predeterminado';
 
   @override
   String plugslotsIssueUnknownEffect(String name) {
@@ -27336,23 +27064,10 @@ class L10nEs extends L10n {
   String get plugslotsIssueThrottled => 'Demasiados avisos seguidos; omitido';
 
   @override
-  String plugslotsIssueInvoke(String message) {
-    return 'Error de llamada: $message';
-  }
-
-  @override
-  String plugslotsIssueStream(String message) {
-    return 'Error de datos: $message';
-  }
-
-  @override
   String get plugslotsIssueMissing => 'Falta un campo obligatorio';
 
   @override
   String get plugslotsIssueDuplicate => 'id duplicado; omitido';
-
-  @override
-  String get plugslotsIssueNoPlacement => 'Sin ubicación disponible para mostrarlo';
 
   @override
   String plugslotsWantsMessage(String plugin) {
@@ -27443,8 +27158,7 @@ class L10nEs extends L10n {
   }
 
   @override
-  String get plugslotsVoiceWhen =>
-      'La lectura se detiene en cuanto hablas. Tu voz se analiza solo en este teléfono; nunca se guarda ni se envía';
+  String get plugslotsVoiceWhen => 'Deja de leer cuando hablas. La voz solo se analiza en el teléfono.';
 
   @override
   String get plugslotsVoiceDeny => 'No permitir';
@@ -30366,8 +30080,7 @@ class L10nEs extends L10n {
   String get stateWorkspaceFilesHint => 'Archivos subidos al espacio de trabajo actual:';
 
   @override
-  String get stateRemoteUploadNameInvalid =>
-      'El host rechazó el nombre de archivo. Acórtalo o quita caracteres especiales e inténtalo de nuevo.';
+  String get stateRemoteUploadNameInvalid => 'El host no admite ese nombre. Acórtalo o quita los símbolos';
 
   @override
   String get stateRemoteUploadWorkspaceUnavailable => 'Este chat no tiene un directorio de trabajo editable';
@@ -30380,8 +30093,7 @@ class L10nEs extends L10n {
   String get stateRemoteUploadLimit => 'El host rechazó la subida. Revisa el tamaño del archivo o inténtalo más tarde.';
 
   @override
-  String get stateRemoteUploadUnsupported =>
-      'Este host no admite la subida de archivos. Actualiza su plugin Remote y vuelve a conectar.';
+  String get stateRemoteUploadUnsupported => 'El host aún no admite subidas. Actualiza su plugin Remote';
 
   @override
   String get stateRemoteUploadTooLarge => 'El archivo supera el límite de tamaño del protocolo de subida remota';
@@ -33282,7 +32994,7 @@ class L10nEs extends L10n {
 
   @override
   String get slimFooter =>
-      'Solo se muestra lo activado; lo desactivado se oculta del menú lateral, Ajustes y consejos. Tus datos se conservan y reaparecen al volver a activarlo. Ocultar la Sala del compañero también desactiva «Siempre contigo».';
+      'Lo desactivado se oculta y conserva sus datos. Ocultar la Sala del compañero también desactiva «Siempre contigo».';
 
   @override
   String slimInterfaceValue(String mode) {
@@ -33314,8 +33026,7 @@ class L10nEs extends L10n {
   String get slimStepTitle => '¿Prefieres mantenerlo simple?';
 
   @override
-  String get slimStepMessage =>
-      'DSH Go hace muchas cosas. Oculta lo que no vayas a usar; puedes cambiarlo cuando quieras en Ajustes › Interfaz.';
+  String get slimStepMessage => 'Oculta lo que no uses. Cámbialo en Ajustes › Interfaz.';
 
   @override
   String get slimStepFull => 'Completo';
@@ -33330,8 +33041,7 @@ class L10nEs extends L10n {
   String get slimPickTitle => '¿Qué prefieres ocultar?';
 
   @override
-  String get slimPickMessage =>
-      'Lo marcado se ocultará conservando tus datos. Puedes volver a mostrarlo en Ajustes › Interfaz.';
+  String get slimPickMessage => 'Lo marcado se oculta; sus datos se conservan.';
 
   @override
   String get slimPickConfirm => 'Ocultar selección';
@@ -33365,9 +33075,6 @@ class L10nEs extends L10n {
   String get porchCardPending => 'Aún no llega al correo; se enviará al conectarte';
 
   @override
-  String get porchCardDraftBadge => 'Borrador';
-
-  @override
   String get porchCardDrafting => 'Está eligiendo qué ponerse hoy…';
 
   @override
@@ -33381,7 +33088,7 @@ class L10nEs extends L10n {
 
   @override
   String get porchCardStartBody =>
-      'Se redacta solo con su nombre y perfil, sin tocar recuerdos ni chats. No sale nada hasta que confirmes.';
+      'Se escribe con su nombre y perfil, sin recuerdos ni chats. Se usa cuando la apruebas.';
 
   @override
   String porchCardOwnerLine(String owner) {
@@ -33427,8 +33134,7 @@ class L10nEs extends L10n {
   String get porchInbox => 'Buzón';
 
   @override
-  String get porchInboxEmpty =>
-      'Aún no hay cartas. Cuando tengas vecinos, sus compañeros vendrán de visita y dejarán una postal.';
+  String get porchInboxEmpty => 'Aún no hay correo. Las visitas dejan postales aquí.';
 
   @override
   String porchInboxAll(int count) {
@@ -33437,9 +33143,6 @@ class L10nEs extends L10n {
 
   @override
   String get porchJournal => 'Cuaderno';
-
-  @override
-  String get porchJournalEmpty => 'Las postales que guardes aparecerán aquí.';
 
   @override
   String porchPostcardCame(String fish) {
@@ -33463,9 +33166,6 @@ class L10nEs extends L10n {
 
   @override
   String get porchPostcardTo => 'Para';
-
-  @override
-  String get porchPostcardFrom => 'De';
 
   @override
   String get porchPostcardGifts => 'Regalos intercambiados';
@@ -33498,8 +33198,7 @@ class L10nEs extends L10n {
   String get porchNeighbors => 'Vecinos';
 
   @override
-  String get porchNeighborsEmpty =>
-      'Aún no tienes vecinos. Envía tu código de vínculo a un amigo: un escaneo y ya serán vecinos.';
+  String get porchNeighborsEmpty => 'Aún no hay vecinos. Envía tu código a un amigo.';
 
   @override
   String get porchPair => 'Añadir vecino';
@@ -33530,7 +33229,7 @@ class L10nEs extends L10n {
 
   @override
   String porchNeighborRemoveBody(String fish) {
-    return '¿Desvincularte de $fish? Las postales de tu cuaderno se conservarán.';
+    return '¿Terminar el vínculo con $fish? Las postales se conservan.';
   }
 
   @override
@@ -33648,8 +33347,7 @@ class L10nEs extends L10n {
   String get porchPairIncomingBody => 'Al vincularse, sus compañeros podrán visitarse y enviarse postales.';
 
   @override
-  String get porchPairNeedsCardFirst =>
-      'Primero hazle una tarjeta de visita en el porche de la Sala del compañero y luego vuelve a abrir este enlace.';
+  String get porchPairNeedsCardFirst => 'Hazle antes una tarjeta de visita y vuelve a abrir el enlace.';
 
   @override
   String get porchSettings => 'Ritmo y privacidad';
@@ -33694,8 +33392,7 @@ class L10nEs extends L10n {
   }
 
   @override
-  String get porchPaceNote =>
-      'Cuando sale sola, elige al vecino que hace más tiempo que no ve y lleva un pequeño regalo al azar.';
+  String get porchPaceNote => 'Visita primero a quien hace más que no ve, con un regalito.';
 
   @override
   String get porchSharePulse => 'Participar en el pulso';
@@ -33710,8 +33407,7 @@ class L10nEs extends L10n {
   String get porchHiddenHint => 'Retira tu tarjeta y detiene el latido; tu cuaderno sigue intacto';
 
   @override
-  String get porchMailPaused =>
-      'El buzón está en pausa. No puedes vincularte ni hacer visitas. Las tarjetas siguen disponibles.';
+  String get porchMailPaused => 'El correo está en pausa, igual que vínculos y visitas. Las tarjetas funcionan.';
 
   @override
   String get porchFailOffline => 'No se puede llegar a la superficie; inténtalo más tarde';
@@ -33815,8 +33511,7 @@ class L10nEs extends L10n {
   String get porchHostCap => 'Visitas recibidas en persona al día';
 
   @override
-  String get porchHostCapNote =>
-      'Los invitados que superen el límite igual pueden venir; su propio compañero completa la visita desde su lado y con su cuota.';
+  String get porchHostCapNote => 'Pueden venir más visitas, con cargo a su propia cuota.';
 
   @override
   String get porchShareMemories => 'Puede hablar de sus días juntos';
@@ -34340,12 +34035,11 @@ class L10nEs extends L10n {
 
   @override
   String phoneStartupTokenTimeout(String seconds) {
-    return 'Tiempo de inicio agotado ($seconds s sin marca de inicio). Revisa los registros.';
+    return 'El motor no arrancó en $seconds s. Revisa el registro';
   }
 
   @override
-  String get phoneStartupPortNotReady =>
-      'Se recibió la marca de inicio, pero el puerto local no está listo. Revisa los registros.';
+  String get phoneStartupPortNotReady => 'El motor arrancó, pero no responde. Revisa el registro';
 
   @override
   String get stateDiagnosticsSubject => 'Paquete de diagnóstico de DSH Go';
@@ -36036,7 +35730,7 @@ class L10nEs extends L10n {
   String get tavernEmptyTitle => 'Aún no hay personajes';
 
   @override
-  String get tavernEmptyMessage => 'Elige una tarjeta de personaje o trae un chat anterior de DeepSeek';
+  String get tavernEmptyMessage => 'Importa una tarjeta de personaje o recupera un chat de DeepSeek';
 
   @override
   String get tavernContinue => 'Continuar';
@@ -36131,8 +35825,7 @@ class L10nEs extends L10n {
   String get tavernNext => 'Siguiente respuesta';
 
   @override
-  String get tavernErrorNoKey =>
-      'Configura primero un modelo en los ajustes de la Taberna: añade una clave API de DeepSeek o un canal propio';
+  String get tavernErrorNoKey => 'Aún no hay modelo. Añade una clave o un canal en los ajustes de la Taberna';
 
   @override
   String get tavernKeyMissing => 'Aún sin modelo: añade una clave de DeepSeek o un canal';
@@ -36153,8 +35846,7 @@ class L10nEs extends L10n {
   String get tavernErrorTooLong => 'El chat supera el límite de contexto del modelo';
 
   @override
-  String get tavernCutShort =>
-      'Se alcanzó el límite de longitud de respuesta. Toca «Seguir escribiendo» o aumenta el límite en el preajuste.';
+  String get tavernCutShort => 'Se alcanzó el límite de respuesta. Continúa o auméntalo en el preajuste.';
 
   @override
   String get tavernFiltered => 'El filtro de contenido bloqueó parte de esta respuesta.';
@@ -36223,10 +35915,6 @@ class L10nEs extends L10n {
   }
 
   @override
-  String get tavernDeleteFromMessage =>
-      'Se eliminarán de forma permanente desde este mensaje hasta el más reciente, incluidas alternativas y ramas. No se puede deshacer.';
-
-  @override
   String get tavernSwitchedBranch => 'Cambiado a otra rama';
 
   @override
@@ -36269,7 +35957,7 @@ class L10nEs extends L10n {
 
   @override
   String get tavernPresetDeleteMessage =>
-      'Los chats que lo usen pasarán al preajuste predeterminado. Esta acción no se puede deshacer.';
+      'Los chats que lo usan pasarán al preajuste predeterminado. No se puede deshacer.';
 
   @override
   String tavernPresetImported(String name) {
@@ -36291,8 +35979,7 @@ class L10nEs extends L10n {
   String get tavernPresetNotText => 'Este archivo no es de texto';
 
   @override
-  String get tavernPresetsEmptyMessage =>
-      'Importa preajustes JSON de SillyTavern o paquetes compartidos dsh-preset-enhance.';
+  String get tavernPresetsEmptyMessage => 'Admite preajustes de SillyTavern y paquetes dsh-preset-enhance';
 
   @override
   String get tavernPresetEnvelope => 'Paquete compartido';
@@ -36420,8 +36107,7 @@ class L10nEs extends L10n {
   String get tavernPresetMarker => 'Marcador';
 
   @override
-  String get tavernPresetPromptsEmpty =>
-      'Este preajuste no define el orden de los prompts; se usará el orden predeterminado de SillyTavern.';
+  String get tavernPresetPromptsEmpty => 'Sin orden de prompts: se usa el predeterminado de SillyTavern.';
 
   @override
   String get tavernReport => 'Revisión de importación';
@@ -36519,7 +36205,7 @@ class L10nEs extends L10n {
 
   @override
   String get tavernGenerationNote =>
-      'Un contexto más largo recuerda más, pero cuesta más por turno (en tokens). Modifica el preajuste predeterminado; los chats con preajuste propio conservan el suyo.';
+      'Más contexto recuerda más y cuesta más por turno (en tokens). Se aplica al preajuste predeterminado.';
 
   @override
   String get tavernLayout => 'Diseño';
@@ -36637,9 +36323,8 @@ class L10nEs extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count elementos adicionales (libro de mundo, extensiones…) no se pueden editar aquí: se conservan intactos al guardar y los chats existentes no cambian.',
-      one: '1 elemento adicional (libro de mundo, extensiones…) no se puede editar aquí: se conserva intacto al guardar y los chats existentes no cambian.',
+      other: 'Otros $count campos no se editan aquí; se guardan tal cual.',
+      one: 'Otro campo no se edita aquí; se guarda tal cual.',
     );
     return '$_temp0';
   }
@@ -36660,8 +36345,7 @@ class L10nEs extends L10n {
   String get tavernPersonasEmpty => 'Aún no hay identidades';
 
   @override
-  String get tavernPersonasEmptyMessage =>
-      'Una identidad es quién eres en la historia: añade un nombre y una breve descripción para que los personajes te conozcan.';
+  String get tavernPersonasEmptyMessage => 'Un nombre y unas líneas bastan para que sepan quién eres';
 
   @override
   String get tavernPersonasNote => 'Mantén pulsado para marcar como predeterminada o eliminar.';
@@ -36679,7 +36363,7 @@ class L10nEs extends L10n {
 
   @override
   String get tavernPersonaDeleteMessage =>
-      'Los chats que la usen pasarán a la identidad predeterminada; lo ya escrito no cambia.';
+      'Los chats que la usan pasarán a la identidad predeterminada. Lo escrito se conserva.';
 
   @override
   String get tavernPersonaEdit => 'Editar identidad';
@@ -36745,8 +36429,7 @@ class L10nEs extends L10n {
   String get tavernOpenFailed => 'No se pudo abrir la Taberna';
 
   @override
-  String get tavernOpenFailedMessage =>
-      'No se pudieron abrir los datos de la Taberna. Reintenta o reinicia la app si el problema persiste.';
+  String get tavernOpenFailedMessage => 'No se pudieron abrir los datos. Reinténtalo o reinicia la app.';
 
   @override
   String get tavernExportPng => 'Exportar tarjeta (PNG)';
@@ -36773,8 +36456,7 @@ class L10nEs extends L10n {
   String get tavernInspectNone => 'Sin registro';
 
   @override
-  String get tavernInspectNoneMessage =>
-      'Los saludos, mensajes anteriores al motor y respuestas de ejemplo no tienen registro.';
+  String get tavernInspectNoneMessage => 'El saludo y los primeros mensajes no tienen registro';
 
   @override
   String get tavernInspectSummary => 'Resumen';
@@ -36993,8 +36675,7 @@ class L10nEs extends L10n {
   }
 
   @override
-  String get tavernLorebookNote =>
-      'Cuando aparece una palabra clave en el chat, su entrada se añade al prompt; las marcadas como «Siempre» se incluyen en cada turno.';
+  String get tavernLorebookNote => 'Una entrada se añade cuando aparece su clave; las «Siempre», en cada turno.';
 
   @override
   String tavernLorebookKeys(String keys) {
@@ -37003,12 +36684,6 @@ class L10nEs extends L10n {
 
   @override
   String get tavernLorebookConstant => 'Siempre';
-
-  @override
-  String get tavernLorebookOff => 'Desactivado';
-
-  @override
-  String get tavernLorebookEmpty => 'Esta tarjeta no tiene libro de mundo';
 
   @override
   String get tavernImportFromFile => 'Desde archivo';
@@ -37034,8 +36709,7 @@ class L10nEs extends L10n {
   }
 
   @override
-  String get tavernLinkIsPage =>
-      'Eso es una página web, no un archivo de tarjeta. Las páginas de Chub y RisuRealm funcionan directamente; en otros sitios, pega el enlace directo .png o .json.';
+  String get tavernLinkIsPage => 'Es una página web, no una tarjeta. Pega el enlace de descarga .png o .json.';
 
   @override
   String get tavernLinkSiteMissing => 'Ese personaje no existe en el sitio; puede haber sido eliminado o ser privado';
@@ -37047,8 +36721,7 @@ class L10nEs extends L10n {
   String get tavernQuickRepliesEmpty => 'Aún no hay respuestas rápidas';
 
   @override
-  String get tavernQuickRepliesNote =>
-      'Aparecen sobre el cuadro de texto: toca para enviar, mantén pulsado para editar antes de enviar.';
+  String get tavernQuickRepliesNote => 'Toca para enviar; mantén pulsado para editar';
 
   @override
   String get tavernQuickReplyAdd => 'Añadir una';
@@ -37174,10 +36847,10 @@ class L10nEs extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count líneas anteriores quedaron fuera',
-      one: '1 línea anterior quedó fuera',
+      other: 'Faltan $count líneas anteriores',
+      one: 'Falta 1 línea anterior',
     );
-    return '$_temp0 de la imagen; exporta el libro electrónico para incluir todo.';
+    return '$_temp0. Exporta un libro para tenerlo todo.';
   }
 
   @override
@@ -37225,8 +36898,7 @@ class L10nEs extends L10n {
   String get tavernLive2dRemove => 'Quitar modelo Live2D';
 
   @override
-  String get tavernLive2dNoRuntime =>
-      'Aún no está instalado el entorno de ejecución de Live2D; configura primero un personaje en Compañero o importa un paquete completo.';
+  String get tavernLive2dNoRuntime => 'Falta Live2D. Añade antes una apariencia en la Sala del compañero.';
 
   @override
   String get tavernTextSize => 'Tamaño del texto';
@@ -37362,8 +37034,7 @@ class L10nEs extends L10n {
   String get tavernAudioAddTitle => 'Enlace de la música';
 
   @override
-  String get tavernAudioAddNote =>
-      'Pega una URL directa de audio (mp3, ogg…) para añadirla a la música de fondo de este chat.';
+  String get tavernAudioAddNote => 'Enlace directo de audio (mp3, ogg…)';
 
   @override
   String get tavernAudioAddConfirm => 'Añadir';
@@ -37384,15 +37055,13 @@ class L10nEs extends L10n {
   String get tavernStageStateEmpty => 'Esta tarjeta aún no tiene estado';
 
   @override
-  String get tavernStageStateNote =>
-      'Cuando una tarjeta define un estado, aquí aparecen relaciones, atributos, inventario y más.';
+  String get tavernStageStateNote => 'Aquí aparecen el afecto, los atributos y objetos de la tarjeta';
 
   @override
   String get tavernStageDirectorEmpty => 'El director aún no ha intervenido';
 
   @override
-  String get tavernStageDirectorNote =>
-      'El director lee la historia, deja indicaciones para el siguiente turno y ofrece tres sugerencias sobre el cuadro de texto.';
+  String get tavernStageDirectorNote => 'Lee la historia, orienta el siguiente turno y te da tres sugerencias.';
 
   @override
   String get tavernStageTurnNone => 'Aún no hay ningún turno para revisar';
@@ -37444,8 +37113,7 @@ class L10nEs extends L10n {
   String get tavernLorebookChatNote => 'Solo para este chat. Los globales se aplican en todos los chats.';
 
   @override
-  String get tavernLorebookCharacterNote =>
-      'Se usan en cada chat con este personaje, junto con el libro de mundo propio de la tarjeta.';
+  String get tavernLorebookCharacterNote => 'Se usa en todos los chats del personaje';
 
   @override
   String get tavernLorebookPersonaNote => 'Se usan en cada chat en el que uses esta identidad.';
@@ -37466,8 +37134,7 @@ class L10nEs extends L10n {
   String get tavernPresetOrder => 'Reordenar';
 
   @override
-  String get tavernPresetOrderNote =>
-      'Arrastra los controladores de la derecha para reordenar. Los prompts se envían de arriba abajo; los desactivados mantienen su posición.';
+  String get tavernPresetOrderNote => 'Arrastra el asa para ordenar; se envía en este orden';
 
   @override
   String get tavernPresetPromptOff => 'Desactivado';
@@ -37497,8 +37164,7 @@ class L10nEs extends L10n {
   String get tavernPrefillReasoning => 'Razonamiento';
 
   @override
-  String get tavernPrefillNote =>
-      '«Razonamiento» solo aplica con el razonamiento activado (de lo contrario va a la respuesta). Se omite al seguir escribiendo.';
+  String get tavernPrefillNote => '«Razonamiento» requiere tenerlo activado. Continuar no usa el prefijo.';
 
   @override
   String get tavernPresetPromptEmpty => 'Vacío';
@@ -37521,7 +37187,7 @@ class L10nEs extends L10n {
 
   @override
   String get tavernDeleteFromUndoable =>
-      'Desde este mensaje hasta el más reciente, con sus alternativas y ramas. Puedes deshacer durante unos segundos.';
+      'Se borra desde aquí hasta el último mensaje, con sus ramas. Puedes deshacerlo unos segundos.';
 
   @override
   String get tavernUndoFailed => 'No se pudo deshacer';
@@ -37530,8 +37196,7 @@ class L10nEs extends L10n {
   String get tavernShowUsage => 'Mostrar uso y costo bajo cada respuesta';
 
   @override
-  String get tavernShowUsageSubtitle =>
-      'Muestra los tokens de entrada y salida; para DeepSeek también estima el costo según tarifa punta/valle';
+  String get tavernShowUsageSubtitle => 'Muestra tokens y, en DeepSeek, el costo estimado';
 
   @override
   String tavernUsageLine(int input, int output) {
@@ -37569,8 +37234,7 @@ class L10nEs extends L10n {
   String get tavernCostAlert => 'Aviso de costo por turno';
 
   @override
-  String get tavernCostAlertSubtitle =>
-      'Avisa sobre el cuadro de texto si el costo estimado de un turno de DeepSeek supera este límite (otros modelos no se estiman)';
+  String get tavernCostAlertSubtitle => 'Avisa si un turno supera este costo. Solo DeepSeek';
 
   @override
   String get tavernCostAlertOff => 'Desactivado';
@@ -37587,8 +37251,7 @@ class L10nEs extends L10n {
   String get tavernSearchChatHint => 'Una frase, una palabra';
 
   @override
-  String get tavernSearchChatIdle =>
-      'Busca en todas las ramas y mensajes ocultos (sin incluir el razonamiento). Toca un resultado para leerlo.';
+  String get tavernSearchChatIdle => 'Busca en todas las ramas y mensajes ocultos';
 
   @override
   String tavernSearchChatNone(String query) {
@@ -37613,15 +37276,13 @@ class L10nEs extends L10n {
   String get tavernDeleteOneTitle => '¿Eliminar solo este mensaje?';
 
   @override
-  String get tavernDeleteOneMessage =>
-      'Los mensajes posteriores se conservan unidos al anterior. Esta acción no se puede deshacer.';
+  String get tavernDeleteOneMessage => 'Los mensajes posteriores se conservan. No se puede deshacer.';
 
   @override
   String get tavernLorebookAdd => 'Añadir entrada';
 
   @override
-  String get tavernLorebookStart =>
-      'Esta tarjeta aún no tiene libro de mundo. Añade una entrada para inyectar trasfondo cuando aparezcan sus palabras clave.';
+  String get tavernLorebookStart => 'Aún no hay libro de mundo. Añade una entrada y se usará al aparecer su clave.';
 
   @override
   String get tavernLorebookEntryNew => 'Nueva entrada';
@@ -37639,15 +37300,13 @@ class L10nEs extends L10n {
   String get tavernLorebookFieldKeys => 'Palabras clave';
 
   @override
-  String get tavernLorebookFieldKeysHelp =>
-      'Cuando aparece cualquiera de ellas en el chat, el texto se añade al prompt. Sepáralas con comas.';
+  String get tavernLorebookFieldKeysHelp => 'Basta con una; sepáralas con comas';
 
   @override
   String get tavernLorebookFieldSecondary => 'Claves secundarias';
 
   @override
-  String get tavernLorebookFieldSecondaryHelp =>
-      'Si las rellenas, también se comprueban según la regla de abajo antes de incluir la entrada.';
+  String get tavernLorebookFieldSecondaryHelp => 'Filtra otra vez con la regla de abajo. Opcional';
 
   @override
   String get tavernLorebookFieldContent => 'Contenido';
@@ -37703,8 +37362,7 @@ class L10nEs extends L10n {
   String get tavernStateVariables => 'Variables';
 
   @override
-  String get tavernStateVariablesNote =>
-      'Variables guardadas por macros como {{setvar}} hasta el mensaje actual. Toca una para verla o modificarla.';
+  String get tavernStateVariablesNote => 'Variables de macros como {{setvar}}. Toca una para cambiarla.';
 
   @override
   String get tavernData => 'Datos';
@@ -37713,8 +37371,7 @@ class L10nEs extends L10n {
   String get tavernBackup => 'Respaldar toda la Taberna';
 
   @override
-  String get tavernBackupSubtitle =>
-      'Tarjetas, chats, preajustes, libros de mundo, identidades y ajustes en un solo zip';
+  String get tavernBackupSubtitle => 'Todo en un solo zip';
 
   @override
   String get tavernBackingUp => 'Creando copia de seguridad…';
@@ -37740,8 +37397,7 @@ class L10nEs extends L10n {
   String get tavernRestoreTitle => '¿Sustituir la Taberna actual por esta copia?';
 
   @override
-  String get tavernRestoreMessage =>
-      'Sobrescribirá todas las tarjetas, chats, preajustes y ajustes actuales (haz una copia antes si lo necesitas). Una copia dañada no modifica los datos actuales.';
+  String get tavernRestoreMessage => 'Se sobrescribirán tarjetas, chats, preajustes y ajustes. No se puede deshacer.';
 
   @override
   String get tavernRestoreAction => 'Restaurar';
@@ -37773,8 +37429,7 @@ class L10nEs extends L10n {
   String get tavernLoreTestHint => 'Algo que esperarías que active una entrada';
 
   @override
-  String get tavernLoreTestNote =>
-      'Solo prueba esta frase y las entradas fijas (ignora historial, persistencia y enfriamiento). No llama al modelo.';
+  String get tavernLoreTestNote => 'Prueba esta frase y las entradas «Siempre», sin usar el modelo';
 
   @override
   String tavernLoreTestHits(int count) {
@@ -37827,8 +37482,7 @@ class L10nEs extends L10n {
   String get tavernBranches => 'Ramas';
 
   @override
-  String get tavernBranchesNote =>
-      'Cada fila es una línea de historia; las filas con sangría se bifurcan desde el final de la anterior. Toca para cambiar o renombrar; las ramas inactivas se pueden eliminar.';
+  String get tavernBranchesNote => 'Las filas con sangría son bifurcaciones. Toca una para cambiar o renombrar.';
 
   @override
   String get tavernBranchesEmpty => 'Aún no hay mensajes en este chat.';
@@ -37877,8 +37531,7 @@ class L10nEs extends L10n {
   String get tavernCardTheme => 'Usar el estilo propio de la tarjeta';
 
   @override
-  String get tavernCardThemeSubtitle =>
-      'Color de acento, colores de nombres, diseño y fondo definidos por la tarjeta; si se desactiva, se aplican tus ajustes';
+  String get tavernCardThemeSubtitle => 'Usa los colores, el diseño y el fondo de la tarjeta';
 
   @override
   String get tavernShelfSort => 'Ordenar';
@@ -37980,26 +37633,27 @@ class L10nEs extends L10n {
 
   @override
   String tavernGenerationPresetNote(String name) {
-    return 'Los chats nuevos usan «$name»; edita ahí el contexto, la longitud de respuesta y la temperatura. Los chats con preajuste propio conservan el suyo.';
+    return 'Los chats nuevos usan «$name». Cambia ahí la longitud y la temperatura.';
   }
 
   @override
   String get tavernPromptLimit => 'Limpiar automáticamente los detalles de las nuevas solicitudes';
 
   @override
-  String get tavernPromptLimitHint =>
-      'A partir de ahora, guarda los dos últimos mensajes enviados con éxito al modelo en cada chat. No afecta a las solicitudes anteriores.';
+  String get tavernPromptLimitHint => 'Guarda solo las dos últimas solicitudes de cada chat';
 
   @override
   String get tavernPromptCleanup => 'Borrar detalles de solicitudes anteriores';
 
   @override
-  String get tavernPromptCleanupHint =>
-      'Conservar las dos últimas solicitudes correctas de cada chat y compactar la base de datos';
+  String get tavernPromptCleanupTitle => '¿Borrar detalles de solicitudes antiguas?';
+
+  @override
+  String get tavernPromptCleanupHint => 'Conserva las dos últimas por chat y libera espacio';
 
   @override
   String get tavernPromptCleanupConfirm =>
-      'Se conservarán las dos últimas solicitudes correctas de cada chat. Se borrarán definitivamente los textos de las anteriores. Los mensajes, ramas y estadísticas se mantendrán. Si necesitas una copia, haz una copia de seguridad de la taberna antes.';
+      'Cada chat conserva las dos últimas; las anteriores se borran para siempre. Los mensajes se conservan.';
 
   @override
   String get tavernPromptCleaning => 'Borrando detalles y compactando la base de datos…';
@@ -38011,7 +37665,7 @@ class L10nEs extends L10n {
 
   @override
   String tavernPromptCompactFailed(int count) {
-    return 'Se borraron $count detalles de solicitudes. No se completó la compactación. Libera espacio y vuelve a intentarlo.';
+    return 'Se borraron $count, pero no se liberó espacio. Haz sitio e inténtalo de nuevo.';
   }
 
   @override
@@ -38028,11 +37682,10 @@ class L10nEs extends L10n {
   String get tavernCardStorage => 'Gestionar el espacio de las tarjetas';
 
   @override
-  String get tavernCardStorageFileFailed =>
-      'No se pueden leer o escribir los archivos de la tarjeta. Revisa el espacio y los permisos. Si faltan archivos o están dañados, restaura primero una copia de seguridad.';
+  String get tavernCardStorageFileFailed => 'No se pueden leer las tarjetas. Revisa el espacio o restaura una copia.';
 
   @override
-  String get tavernCardStorageHint => 'Revisa las tarjetas por tamaño y elimínalas sin abrirlas';
+  String get tavernCardStorageHint => 'De mayor a menor; bórralas aquí';
 
   @override
   String get tavernStorage => 'Almacenamiento';
@@ -38054,7 +37707,7 @@ class L10nEs extends L10n {
 
   @override
   String get tavernStorageNote =>
-      'Todos los datos se guardan solo en este dispositivo; respalda la Taberna antes de cambiar de teléfono o desinstalar.';
+      'Los datos están solo en este dispositivo. Haz una copia antes de cambiarlo o desinstalar.';
 
   @override
   String get tavernDefaultPresetEmpty => 'Importa preajustes en Biblioteca › Preajustes para elegir otro.';
@@ -38121,8 +37774,7 @@ class L10nEs extends L10n {
   String get tavernIslands => 'Páginas web en mensajes';
 
   @override
-  String get tavernIslandsSubtitle =>
-      'Renderiza el HTML/CSS de la tarjeta (barras de estado, paneles) en una vista web aislada; desactivado muestra texto plano';
+  String get tavernIslandsSubtitle => 'Muestra barras de estado, paneles y otro HTML';
 
   @override
   String get tavernSettingsSafety => 'Seguridad';
@@ -38134,19 +37786,16 @@ class L10nEs extends L10n {
   String get tavernSPresetExternal => 'Permitir que el preajuste cargue su propio SPreset';
 
   @override
-  String get tavernSPresetExternalSubtitle =>
-      'Usa el SPreset integrado sin scripts externos de forma predeterminada; actívalo para cargar el propio del preajuste';
+  String get tavernSPresetExternalSubtitle => 'Carga el script desde la dirección del preajuste, no el integrado';
 
   @override
-  String get tavernIslandNoScriptsSubtitle =>
-      'No ejecuta el JavaScript propio de la tarjeta; las barras de estado que dependan de él quedarán estáticas';
+  String get tavernIslandNoScriptsSubtitle => 'Bloquea el JavaScript; algunas barras dejarán de actualizarse';
 
   @override
   String get tavernIslandOffline => 'Mantener esas páginas sin conexión';
 
   @override
-  String get tavernIslandOfflineSubtitle =>
-      'Usa solo imágenes y fuentes incluidas en la tarjeta; no carga nada desde internet';
+  String get tavernIslandOfflineSubtitle => 'No carga nada de la web';
 
   @override
   String get tavernSessionUsage => 'Uso de este chat';
@@ -38159,7 +37808,7 @@ class L10nEs extends L10n {
       other: '$count respuestas en esta rama',
       one: '1 respuesta en esta rama',
     );
-    return '$_temp0 en total; las alternativas reemplazadas no cuentan';
+    return '$_temp0, sin las descartadas';
   }
 
   @override
@@ -38167,7 +37816,7 @@ class L10nEs extends L10n {
 
   @override
   String tavernSessionUsageCost(String usd) {
-    return '≈ $usd según tarifas punta/valle de DeepSeek (puede ser algo mayor en festivos con horario valle todo el día)';
+    return 'Aprox. $usd (precio oficial de DeepSeek)';
   }
 
   @override
@@ -38180,8 +37829,8 @@ class L10nEs extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count respuestas usaron un modelo fuera de la lista de precios y no entran en el costo',
-      one: '1 respuesta usó un modelo fuera de la lista de precios y no entra en el costo',
+      other: '$count respuestas sin precio conocido, no incluidas',
+      one: '1 respuesta sin precio conocido, no incluida',
     );
     return '$_temp0';
   }
@@ -38260,10 +37909,10 @@ class L10nEs extends L10n {
   String get tavernRegexTestHint => 'Pega una respuesta aquí para probar';
 
   @override
-  String get tavernRegexTestNote => 'Prueba esta regla localmente (ignora alcance e interruptor). No llama al modelo.';
+  String get tavernRegexTestNote => 'Prueba solo esta regla en el dispositivo, sin modelo';
 
   @override
-  String get tavernRegexTestMacros => 'Macros como {{char}} no se expanden aquí; se toman de forma literal.';
+  String get tavernRegexTestMacros => 'Las macros como {{char}} se leen tal cual';
 
   @override
   String get tavernRegexTestNone => 'Sin coincidencias; el texto no cambia';
@@ -38280,8 +37929,7 @@ class L10nEs extends L10n {
   }
 
   @override
-  String get tavernStateNote =>
-      'Hasta el mensaje actual. Toca un elemento para verlo o editarlo; los cambios retroceden junto con este mensaje.';
+  String get tavernStateNote => 'Toca uno para cambiarlo. El cambio se revierte con este mensaje.';
 
   @override
   String get tavernStatePreview => 'Aún no hay cambios guardados; estos son los valores iniciales.';
@@ -38322,8 +37970,7 @@ class L10nEs extends L10n {
   String get tavernDirectorAuto => 'Director automático';
 
   @override
-  String get tavernDirectorAutoNote =>
-      'Solo para este chat. Cada pocos turnos hace una solicitud adicional al modelo, lo que consume un poco más.';
+  String get tavernDirectorAutoNote => 'Cada pocos turnos hace una solicitud extra, con más gasto.';
 
   @override
   String get tavernDirectorRun => 'Consultar al director ahora';
@@ -38335,8 +37982,7 @@ class L10nEs extends L10n {
   String get tavernDirectorInjectBeat => 'Usar el siguiente giro en las respuestas';
 
   @override
-  String get tavernDirectorInjectBeatNote =>
-      'Al desactivarlo, el siguiente giro se excluye del prompt, incluso si se genera manualmente. Podrás verlo y elegir sugerencias.';
+  String get tavernDirectorInjectBeatNote => 'Si se desactiva, el próximo giro solo lo ves tú; no va al modelo.';
 
   @override
   String get tavernDirectorBeat => 'Siguiente giro';
@@ -38388,8 +38034,7 @@ class L10nEs extends L10n {
   String get tavernRuns => 'Registro en segundo plano';
 
   @override
-  String get tavernRunsNote =>
-      'Registra cambios de estado, ejecuciones del director, eventos de tarjeta y pasos de historia (más recientes arriba, máx. 100). Toca para ver detalles.';
+  String get tavernRunsNote => 'Las últimas 100 ejecuciones; toca una para ver detalles';
 
   @override
   String get tavernRunsEmpty => 'Aún no hay registros';
@@ -38448,7 +38093,7 @@ class L10nEs extends L10n {
 
   @override
   String tavernInspectCacheMiss(int tokens) {
-    return 'Hay unos $tokens tokens desde la primera diferencia hasta el final. Consulta el uso indicado por el servicio para ver los aciertos reales de caché.';
+    return 'Unos $tokens tokens tras la primera diferencia quizá no usen la caché (estimación local)';
   }
 
   @override
@@ -38463,22 +38108,19 @@ class L10nEs extends L10n {
   }
 
   @override
-  String get tavernStThemeNote =>
-      'Con la paleta «ST», las citas y las *acciones* usan sus colores (se ajusta automáticamente si el contraste es muy bajo).';
+  String get tavernStThemeNote => 'Con los colores ST, las citas y *acciones* usan los suyos';
 
   @override
   String get tavernStThemeImport => 'Importar tema de ST';
 
   @override
-  String get tavernStThemeImportNote =>
-      'Extrae los colores de citas y cursivas, junto con su CSS personalizado, de un archivo de tema exportado de SillyTavern.';
+  String get tavernStThemeImportNote => 'Lee los colores y el CSS de un tema de SillyTavern';
 
   @override
   String get tavernStThemeCss => 'Usar su CSS personalizado';
 
   @override
-  String get tavernStThemeCssSubtitle =>
-      'Se aplica al lienzo de página completa con la paleta «ST». Si rompe el diseño, desactívalo; los colores se mantienen.';
+  String get tavernStThemeCssSubtitle => 'Se aplica al lienzo completo; desactívalo si se descoloca';
 
   @override
   String get tavernStThemeRemove => 'Quitar';
@@ -38522,7 +38164,7 @@ class L10nEs extends L10n {
 
   @override
   String tavernPromptDepthNote(int depth) {
-    return 'Se inserta $depth mensajes antes del final (0 = al final del todo), igual que «En el chat» en ST.';
+    return 'Va antes de los últimos $depth mensajes; 0 es el final';
   }
 
   @override
@@ -38537,8 +38179,7 @@ class L10nEs extends L10n {
   String get tavernPromptOrder => 'Orden a esta profundidad';
 
   @override
-  String get tavernPromptOrderNote =>
-      'Si hay varios a la misma profundidad, el número menor va primero (100 por defecto).';
+  String get tavernPromptOrderNote => 'A igual profundidad, primero los números menores';
 
   @override
   String get tavernPromptForbid => 'Impedir que la tarjeta lo sobrescriba';
@@ -38611,8 +38252,7 @@ class L10nEs extends L10n {
   String get tavernLibraryBookOpen => 'Ver y editar entradas';
 
   @override
-  String get tavernLibraryBookNote =>
-      'Los cambios se guardan en este libro y se aplican desde el siguiente turno donde esté vinculado.';
+  String get tavernLibraryBookNote => 'Los cambios se guardan en el libro y se aplican desde el próximo turno.';
 
   @override
   String get tavernBranchDelete => 'Eliminar esta rama';
@@ -38628,7 +38268,7 @@ class L10nEs extends L10n {
       other: 'eliminarán $count mensajes',
       one: 'eliminará 1 mensaje',
     );
-    return 'Se $_temp0 de esta rama y sus bifurcaciones (se puede deshacer brevemente). Tu línea activa no cambia.';
+    return 'Se $_temp0 de esta rama y sus bifurcaciones. Puedes deshacerlo unos segundos.';
   }
 
   @override
@@ -38739,8 +38379,7 @@ class L10nEs extends L10n {
   String get tavernRegexPhaseBoth => 'Visualización y prompt';
 
   @override
-  String get tavernRegexPhaseNote =>
-      'Texto original: modifica el mensaje guardado. Solo visualización: solo lo que ves. Solo prompt: solo lo que se envía al modelo.';
+  String get tavernRegexPhaseNote => 'Original reescribe lo guardado; solo mostrar y solo enviar no lo tocan';
 
   @override
   String get tavernRegexMinDepth => 'Profundidad mín.';
@@ -38805,8 +38444,7 @@ class L10nEs extends L10n {
   String get tavernRender => 'Modo de visualización';
 
   @override
-  String get tavernRenderSubtitle =>
-      'Solo aplica a los chats individuales de este personaje. Estilos/paneles requieren vista web o lienzo; los scripts solo corren en lienzo';
+  String get tavernRenderSubtitle => 'Para chats individuales. Web para barras de estado, lienzo para scripts';
 
   @override
   String get tavernRenderText => 'Texto';
@@ -38818,8 +38456,7 @@ class L10nEs extends L10n {
   String get tavernRenderCanvas => 'Lienzo';
 
   @override
-  String get tavernCanvasSubtitle =>
-      'Muestra todo el chat en una página web estilo ST para que los estilos crucen mensajes y se ejecuten scripts de tarjeta (usa el bloqueo superior para desactivarlos). No se usa en novela visual.';
+  String get tavernCanvasSubtitle => 'Muestra todo el chat como una página ST y ejecuta scripts';
 
   @override
   String get tavernCanvasReloaded => 'Página recargada';
@@ -38881,8 +38518,7 @@ class L10nEs extends L10n {
   String get tavernGroupDirector => 'Director';
 
   @override
-  String get tavernGroupNaturalNote =>
-      'Como en SillyTavern: quien es mencionado habla primero; los demás según su locuacidad.';
+  String get tavernGroupNaturalNote => 'Habla primero quien se nombra; el resto según lo habladores que sean';
 
   @override
   String get tavernGroupListOrderNote => 'Cada turno recorre la lista desde el principio (se omiten los silenciados).';
@@ -38891,7 +38527,7 @@ class L10nEs extends L10n {
   String get tavernGroupRandomNote => 'Cada turno elige al azar a quien no haya hablado desde tu último mensaje.';
 
   @override
-  String get tavernGroupManualNote => 'Nadie habla por su cuenta; toca un nombre sobre el cuadro para que intervenga.';
+  String get tavernGroupManualNote => 'Toca un nombre sobre el cuadro para que hable';
 
   @override
   String get tavernGroupDirectorNote => 'El director elige quién habla a continuación según la historia.';
@@ -38908,9 +38544,6 @@ class L10nEs extends L10n {
   String tavernGroupCreateFailed(String reason) {
     return 'No se pudo crear el grupo: $reason';
   }
-
-  @override
-  String get tavernGroupTag => 'Grupo';
 
   @override
   String tavernGroupMemberCount(int count) {
@@ -38951,8 +38584,7 @@ class L10nEs extends L10n {
   String get tavernGroupHelperModel => 'Usar modelo auxiliar';
 
   @override
-  String get tavernGroupHelperModelNote =>
-      'Ideal para personajes secundarios: en automático usa DeepSeek Flash (sin razonamiento), y el modelo principal en otros canales.';
+  String get tavernGroupHelperModelNote => 'Para secundarios. Auto: Flash en DeepSeek; en otros, el principal';
 
   @override
   String get tavernGroupMoveUp => 'Subir';
@@ -39128,8 +38760,7 @@ class L10nEs extends L10n {
       'No se pudo leer parte de esta configuración; la herramienta correspondiente queda desactivada';
 
   @override
-  String get tavernToolPolicyNote =>
-      'Solo funciona en DeepSeek con el razonamiento desactivado. Aplica desde el próximo turno; las tarjetas pueden desactivarlo.';
+  String get tavernToolPolicyNote => 'Requiere DeepSeek sin razonamiento. Se aplica desde el próximo turno.';
 
   @override
   String tavernToolPolicyFailed(String detail) {
@@ -39224,8 +38855,7 @@ class L10nEs extends L10n {
   }
 
   @override
-  String get tavernToolFailBudget =>
-      'Se alcanzó el límite de llamadas a herramientas de este turno; los dados ya lanzados siguen contando.';
+  String get tavernToolFailBudget => 'Se agotaron las herramientas de este turno. Las tiradas hechas cuentan.';
 
   @override
   String get tavernToolFailBatch => 'El modelo solicitó demasiadas herramientas a la vez; ese lote no se ejecutó';
@@ -39297,7 +38927,7 @@ class L10nEs extends L10n {
 
   @override
   String get tavernChannelsNote =>
-      'Compatible con cualquier servicio compatible con OpenAI (intermediarios, OpenRouter, modelos locales). Las claves se guardan en el almacenamiento seguro de este dispositivo. El costo estimado solo aplica a DeepSeek oficial; en los demás se registran tokens.';
+      'Admite servicios compatibles con OpenAI. Las claves se guardan en el almacenamiento seguro.';
 
   @override
   String get tavernChannelName => 'Nombre';
@@ -39322,7 +38952,7 @@ class L10nEs extends L10n {
 
   @override
   String tavernChannelFetchFailed(String detail) {
-    return 'No se pudo obtener la lista de modelos ($detail). Puedes escribir el nombre del modelo.';
+    return 'No se obtuvo la lista ($detail). Escribe el nombre';
   }
 
   @override
@@ -39344,8 +38974,7 @@ class L10nEs extends L10n {
   String get tavernChannelDeepSeekApi => 'Enviar con la API de DeepSeek';
 
   @override
-  String get tavernChannelDeepSeekApiNote =>
-      'Activa la continuación y el razonamiento de DeepSeek; úsalo solo con DeepSeek oficial o intermediarios transparentes.';
+  String get tavernChannelDeepSeekApiNote => 'Para DeepSeek o un intermediario directo: permite continuar y razonar';
 
   @override
   String get tavernChannelDelete => 'Eliminar canal';
@@ -39356,8 +38985,7 @@ class L10nEs extends L10n {
   }
 
   @override
-  String get tavernChannelDeleteMessage =>
-      'Su clave también se eliminará. Si está en uso, se volverá a DeepSeek oficial.';
+  String get tavernChannelDeleteMessage => 'También se borra su clave. Si está en uso, se vuelve a DeepSeek.';
 
   @override
   String get tavernChannelCopyFromApp => 'Copiar de los canales de la app';
@@ -39408,8 +39036,7 @@ class L10nEs extends L10n {
   String get tavernChannelHeaders => 'Cabeceras de solicitud (opcional)';
 
   @override
-  String get tavernChannelHeadersNote =>
-      'Una por línea, con formato «Nombre: valor». Se guardan en el almacenamiento seguro de este dispositivo, igual que la clave.';
+  String get tavernChannelHeadersNote => 'Uno por línea, como Nombre: valor';
 
   @override
   String get tavernChannelHeadersInvalid => 'Escribe cada línea como «Nombre: valor»';
@@ -39424,8 +39051,7 @@ class L10nEs extends L10n {
   String get tavernAuxiliaryAuto => 'Automático';
 
   @override
-  String get tavernAuxiliaryAutoNote =>
-      'Sigue al canal principal: Flash en DeepSeek y el mismo modelo en otros canales';
+  String get tavernAuxiliaryAutoNote => 'Flash en DeepSeek; en otros canales, el mismo modelo';
 
   @override
   String get tavernAuxiliaryDeepSeek => 'DeepSeek Flash';
@@ -39453,8 +39079,7 @@ class L10nEs extends L10n {
   String get tavernDraftsEmptyOwn => 'Crea un borrador y dile a la IA cómo modificar esta tarjeta.';
 
   @override
-  String get tavernDraftsEmptyAll =>
-      'Abre un borrador desde la página de un personaje o desde un archivo: quedará como borrador sin importarse directamente.';
+  String get tavernDraftsEmptyAll => 'Empieza desde un personaje o un archivo';
 
   @override
   String get tavernDraftNew => 'Nuevo borrador';
@@ -39561,8 +39186,7 @@ class L10nEs extends L10n {
   }
 
   @override
-  String get tavernDraftUnconfirmed =>
-      'La escritura aún no se confirmó. No lo repitas; revisa el historial en unos instantes.';
+  String get tavernDraftUnconfirmed => 'Aún sin confirmar. Revisa el historial en un momento.';
 
   @override
   String tavernDraftApplyUnknown(String reason) {
@@ -39571,7 +39195,7 @@ class L10nEs extends L10n {
 
   @override
   String tavernDraftBehind(String name) {
-    return '«$name» cambió desde que se creó este borrador. Continúa sobre la última versión y revisa tus cambios.';
+    return '«$name» cambió desde el borrador. Revisa tus cambios con la última versión.';
   }
 
   @override
@@ -39647,8 +39271,7 @@ class L10nEs extends L10n {
   String get tavernDraftHistoryEmpty => 'Aún no hay versiones registradas';
 
   @override
-  String get tavernDraftHistoryNote =>
-      'Restaurar guarda una nueva versión; las versiones posteriores, imágenes y chats permanecen intactos.';
+  String get tavernDraftHistoryNote => 'Volver atrás crea una versión nueva; las demás se conservan';
 
   @override
   String tavernDraftVersion(int n) {
@@ -39681,8 +39304,7 @@ class L10nEs extends L10n {
   String get tavernDraftPrompt => 'Ver prompt con el borrador';
 
   @override
-  String get tavernDraftPromptSubtitle =>
-      'Muestra qué enviaría el próximo turno con los cambios marcados; no envía nada';
+  String get tavernDraftPromptSubtitle => 'Mira qué se enviaría en el próximo turno con estos cambios';
 
   @override
   String get tavernDraftPromptFrom => 'A partir de qué chat';
@@ -39717,8 +39339,7 @@ class L10nEs extends L10n {
   String get tavernDraftTrial => 'Probar';
 
   @override
-  String get tavernDraftTrialSubtitle =>
-      'Intercambia unos mensajes con el borrador en un chat temporal; los chats reales no cambian';
+  String get tavernDraftTrialSubtitle => 'Pruébalo en un chat temporal; los reales no cambian';
 
   @override
   String get tavernDraftTrialNote => 'Llama realmente al modelo y se cobra según el uso; máximo cuatro mensajes.';
@@ -39793,8 +39414,7 @@ class L10nEs extends L10n {
   String get tavernDeepSeekNotExport => 'Esto no es una exportación de chats de DeepSeek';
 
   @override
-  String get tavernDeepSeekNotExportMessage =>
-      'Elige el archivo ZIP que genera DeepSeek al exportar todo el historial de chats';
+  String get tavernDeepSeekNotExportMessage => 'Elige el ZIP de la exportación de chats de DeepSeek';
 
   @override
   String get tavernDeepSeekFailed => 'No se pudo traer; inténtalo de nuevo';
@@ -39826,7 +39446,7 @@ class L10nEs extends L10n {
 
   @override
   String get tavernInspectHistoryLost =>
-      'El turno anterior incluía el historial del chat y este no. Revisa los ajustes de historial del preajuste y el presupuesto de contexto.';
+      'Este turno no llevó historial. Revisa el historial y el contexto del preajuste.';
 
   @override
   String get tavernInspectCacheShorter => 'Solo queda el inicio del turno anterior';
@@ -39850,8 +39470,7 @@ class L10nEs extends L10n {
   String get tavernPacksEmpty => 'Aún no hay paquetes de juego';
 
   @override
-  String get tavernPacksEmptyNote =>
-      'Importa un paquete .dshpack. Al importarlo solo se guarda; nada se activa ni se crean personajes automáticamente.';
+  String get tavernPacksEmptyNote => 'Importa un .dshpack y actívalo cuando lo necesites';
 
   @override
   String get tavernPackImport => 'Importar paquete';
@@ -39901,7 +39520,7 @@ class L10nEs extends L10n {
 
   @override
   String get tavernPackOrderNote =>
-      'Se combinan de arriba abajo; la vista previa muestra qué paquete prevalece en caso de conflicto. Toca una fila para cambiar de versión, reordenar o vincular personajes.';
+      'Se aplican de arriba abajo; la vista previa muestra el resultado. Toca una fila para cambiar versión, orden o personaje.';
 
   @override
   String get tavernPackAdd => 'Añadir paquete';
@@ -39980,8 +39599,7 @@ class L10nEs extends L10n {
   }
 
   @override
-  String get tavernPackCastImportNote =>
-      'Crea un nuevo personaje en tu biblioteca; cambiar la versión del paquete más adelante no lo sobrescribirá.';
+  String get tavernPackCastImportNote => 'Crea un personaje nuevo en la biblioteca. Cambiar de versión no lo modifica.';
 
   @override
   String tavernPackCastImported(String name) {
@@ -39993,7 +39611,7 @@ class L10nEs extends L10n {
 
   @override
   String tavernPackCastUnknown(String state) {
-    return 'Aún sin confirmar ($state); revisa la biblioteca en un momento';
+    return 'Aún sin confirmar ($state). Revisa la biblioteca en un momento';
   }
 
   @override
@@ -40015,8 +39633,7 @@ class L10nEs extends L10n {
   String get tavernPackDeclaration => 'Revisión de declaración';
 
   @override
-  String get tavernPackDeclarationNote =>
-      'Resultado de la revisión de importación: instalarlo no implica que se ejecute cada bloque; las partes marcadas como conditional u opaque dependen del contexto de ejecución.';
+  String get tavernPackDeclarationNote => 'Las partes conditional u opaque solo se ejecutan en ciertos casos.';
 
   @override
   String get tavernPackNothingNoted => 'Sin avisos';
@@ -40033,8 +39650,7 @@ class L10nEs extends L10n {
   }
 
   @override
-  String get tavernPackWithdrawNote =>
-      'Impide seleccionar esta versión de nuevo sin afectar a los vínculos existentes; los archivos y el historial siguen disponibles para exportar.';
+  String get tavernPackWithdrawNote => 'Ya no podrá elegirse esta versión. Donde ya se usa, sigue funcionando.';
 
   @override
   String get tavernPackPreview => 'Vista previa';
@@ -40058,8 +39674,7 @@ class L10nEs extends L10n {
   String get tavernPackPreviewState => 'Valor actual';
 
   @override
-  String get tavernPackPreviewNote =>
-      'Solo lectura: no guarda vínculos, no inicializa variables ni envía solicitudes al modelo.';
+  String get tavernPackPreviewNote => 'Solo una vista: no guarda nada ni usa el modelo';
 
   @override
   String get tavernPackStateUnavailable => 'Este chat aún no tiene estado que consultar';
@@ -40081,9 +39696,6 @@ class L10nEs extends L10n {
   String get tavernPackCardExport => 'Exportar con paquetes';
 
   @override
-  String get tavernPackCardExportMenuSubtitle => 'Integra los recursos de los paquetes seleccionados en la tarjeta';
-
-  @override
   String get tavernPackCardExportSubtitle => 'Previsualiza primero y exporta cuando no haya bloqueos';
 
   @override
@@ -40094,7 +39706,7 @@ class L10nEs extends L10n {
 
   @override
   String get tavernPackExportFlattenNote =>
-      'Al integrarlo en una sola tarjeta, el alcance, el orden, el presupuesto y los temporizadores pueden variar ligeramente respecto al modo de paquete.';
+      'En una sola tarjeta, el orden, el presupuesto y los tiempos pueden variar un poco.';
 
   @override
   String get tavernPackExportNoResources =>
@@ -40134,8 +39746,8 @@ class L10nEs extends L10n {
 
   @override
   String tavernPackDraftExportSubtitle(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'los $n cambios', one: '1 cambio');
-    return 'Crea un nuevo .dshpack con la definición de personaje de este borrador y $_temp0';
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n cambios', one: '1 cambio');
+    return 'Un .dshpack nuevo con el personaje del borrador y $_temp0';
   }
 
   @override
@@ -40154,8 +39766,7 @@ class L10nEs extends L10n {
   String get tavernPackCommitted => 'El cambio se aplicó, pero falló la notificación posterior';
 
   @override
-  String get tavernPackVersionConflict =>
-      'Este ID de paquete y nombre de versión ya existen con otro contenido; usa otro nombre de versión';
+  String get tavernPackVersionConflict => 'Esa versión ya tiene otro contenido. Usa otro nombre.';
 
   @override
   String get tavernPackRevisionConflict =>
@@ -40172,7 +39783,7 @@ class L10nEs extends L10n {
 
   @override
   String get tavernPackTimerConflict =>
-      'Esta actualización cambió la persistencia o el enfriamiento: restablece el estado de un solo uso o añade una nueva instancia.';
+      'Cambió la persistencia o el enfriamiento. Restablece el estado único o añade una instancia.';
 
   @override
   String get tavernPackTargetGone => 'El personaje, chat o vínculo ya no existe';
@@ -40196,8 +39807,7 @@ class L10nEs extends L10n {
   String get tavernScriptsEmpty => 'Aún no hay scripts globales';
 
   @override
-  String get tavernScriptsEmptyMessage =>
-      'Importa un JSON de scripts del Asistente de Taberna; los que actives se ejecutan en el lienzo de página completa.';
+  String get tavernScriptsEmptyMessage => 'Importa scripts JSON de Tavern Helper; se ejecutan en el lienzo';
 
   @override
   String get tavernScriptsImport => 'Importar scripts';
@@ -43152,8 +42762,7 @@ class L10nEs extends L10n {
   String get voiceModeEngine => 'Modelo de voz';
 
   @override
-  String get voiceModeAutoHint =>
-      'Usa DeepSeek si iniciaste sesión o tienes clave API; si no, usa el modelo de voz o el servicio del teléfono';
+  String get voiceModeAutoHint => 'Primero DeepSeek; si no, el modelo de voz o el sistema';
 
   @override
   String get voiceModeSystemHint => 'Usa el servicio de reconocimiento seleccionado en este teléfono';
@@ -43162,19 +42771,16 @@ class L10nEs extends L10n {
   String get voiceModeEngineHint => 'Reconoce voz con el modelo de voz del motor';
 
   @override
-  String get voiceRemoteHint =>
-      'Las grabaciones se envían al host remoto actual para reconocerlas con su modelo o servicio en la nube';
+  String get voiceRemoteHint => 'Las grabaciones se envían al host remoto actual';
 
   @override
-  String get voiceRemoteNotReady =>
-      'El reconocimiento de voz no está listo en este host remoto. Revisa los ajustes de voz o elige otro método.';
+  String get voiceRemoteNotReady => 'El reconocimiento del host remoto no está listo. Revisa los ajustes de voz';
 
   @override
   String get voiceRemoteUnavailable => 'Este host no admite o no tiene activado el reconocimiento de voz';
 
   @override
-  String get voiceRemoteFooter =>
-      'Descargar un modelo o cambiar el servicio predeterminado del host no cambia el método de reconocimiento superior.';
+  String get voiceRemoteFooter => 'Cambia el host, no la opción de arriba';
 
   @override
   String get voiceRemoteCloud => 'Servicio en la nube';
@@ -43242,7 +42848,7 @@ class L10nEs extends L10n {
 
   @override
   String voiceErrorUnknown(int code) {
-    return 'El servicio de voz devolvió el error $code. Prueba otro servicio de reconocimiento.';
+    return 'Error del servicio de voz ($code). Prueba con otro';
   }
 
   @override
@@ -43252,8 +42858,7 @@ class L10nEs extends L10n {
   String get voiceHoldEmptyField => 'Mantener pulsado el campo vacío para hablar';
 
   @override
-  String get voiceHoldEmptyFieldHint =>
-      'Desactiva esta opción para pegar al mantener pulsado el campo. Puedes seguir pulsando el micrófono para hablar.';
+  String get voiceHoldEmptyFieldHint => 'Si se desactiva, mantener pulsado pega texto';
 
   @override
   String get voiceModeSection => 'Reconocimiento';
@@ -43262,8 +42867,7 @@ class L10nEs extends L10n {
   String get voiceModelSection => 'Modelo de voz';
 
   @override
-  String get voiceModelFooter =>
-      'Una vez descargado, reconoce chino, inglés, cantonés, japonés y coreano en tu teléfono; las grabaciones no salen del dispositivo.';
+  String get voiceModelFooter => 'Chino, inglés, cantonés, japonés y coreano. El audio no sale del teléfono.';
 
   @override
   String get voiceModelWaiting => 'Disponible al iniciar el motor';
@@ -43352,7 +42956,7 @@ class L10nEs extends L10n {
 
   @override
   String get voiceModelDeleteBody =>
-      'Al eliminar el modelo también se desactiva el paquete de entrada por voz de este dispositivo. Los demás plugins de reconocimiento de voz que dependen de él dejarán de funcionar. El paquete se reactiva al descargar el modelo de nuevo.';
+      'También se desactivan el paquete de entrada por voz y los plugins que dependen de él. Vuelven al descargarlo otra vez.';
 
   @override
   String get voiceModelDeleteFailed => 'No se pudo eliminar el modelo de voz. Inténtalo de nuevo.';
@@ -43393,13 +42997,13 @@ class L10nEs extends L10n {
   String get voiceModeDeepseek => 'DeepSeek';
 
   @override
-  String get voiceModeDeepseekHint => 'Reconocimiento de DeepSeek, facturado a tu cuenta iniciada o clave API';
+  String get voiceModeDeepseekHint => 'Se cobra a tu cuenta o clave API';
 
   @override
   String get voiceModeCloud => 'Otro servicio en la nube';
 
   @override
-  String get voiceModeCloudHint => 'API de transcripción compatible con OpenAI, como Whisper o SiliconFlow';
+  String get voiceModeCloudHint => 'Compatibles con OpenAI, como Whisper o SiliconFlow';
 
   @override
   String get voiceCloudSection => 'Servicio de reconocimiento en la nube';
@@ -43408,7 +43012,7 @@ class L10nEs extends L10n {
   String get voiceCloudFooter => 'Las grabaciones se envían a este servicio. La clave se guarda solo en este teléfono.';
 
   @override
-  String get voiceCloudBaseHelper => 'Hasta /v1; la app solicitará …/audio/transcriptions';
+  String get voiceCloudBaseHelper => 'Escribe hasta /v1';
 
   @override
   String get voiceCloudModelHelper => 'Por ejemplo: whisper-1 o FunAudioLLM/SenseVoiceSmall';
@@ -43420,8 +43024,7 @@ class L10nEs extends L10n {
   String get voiceSendOnRelease => 'Enviar el texto dictado al soltar';
 
   @override
-  String get voiceSendOnReleaseHint =>
-      'Mantén pulsado para hablar en un borrador vacío. Suelta para enviar la transcripción o desliza hacia arriba para cancelar.';
+  String get voiceSendOnReleaseHint => 'Con el cuadro vacío, suelta para enviar; desliza arriba para cancelar';
 
   @override
   String get voiceErrorRecognizerUnresponsive =>
@@ -43431,8 +43034,7 @@ class L10nEs extends L10n {
   String get voiceMicCheck => 'Comprobar micrófono';
 
   @override
-  String get voiceMicCheckHint =>
-      'Habla durante 2 segundos. Solo se comprueba la señal en el dispositivo, sin transcribir, guardar ni subir el audio.';
+  String get voiceMicCheckHint => 'Habla 2 segundos; no se guarda nada';
 
   @override
   String get voiceMicCheckSpeak => 'Comprobando, habla ahora';
@@ -43454,12 +43056,11 @@ class L10nEs extends L10n {
   String get voiceOfflineDictation => 'Dictado sin conexión en el cuadro de texto';
 
   @override
-  String get voiceOfflineDictationHint =>
-      'Usa el modelo de reconocimiento en tiempo real de abajo. El audio se queda en el dispositivo y el texto se guarda en el borrador. Las llamadas siguen usando el servicio elegido.';
+  String get voiceOfflineDictationHint => 'Dicta con el modelo de abajo; el audio no sale del teléfono';
 
   @override
   String get voiceOfflineUnavailable =>
-      'El dictado sin conexión no está disponible. Revisa el modelo de reconocimiento en la sección de subtítulos en tiempo real de los ajustes de voz.';
+      'El dictado sin conexión no está disponible. Revisa el modelo en los ajustes de voz';
 
   @override
   String get voiceScribeReadFailed => 'No se pudo leer la configuración de voz. Inténtalo de nuevo.';
@@ -43578,12 +43179,10 @@ class L10nEs extends L10n {
   String get wallpaperPreviewLightweight => 'Vista previa · Primer fotograma (modo ligero)';
 
   @override
-  String get wallpaperFooter =>
-      'Se usa en inicio, chats y menú lateral. Aclarar aplica en modo claro; Oscurecer, en modo oscuro. PNG, JPEG, WebP o GIF, hasta 25 MB.';
+  String get wallpaperFooter => 'Para inicio, chats y menú. Imágenes de hasta 25 MB.';
 
   @override
-  String get wallpaperFooterMedia =>
-      'Se usa en inicio, chats y menú lateral. Aclarar aplica en modo claro; Oscurecer, en modo oscuro. Imágenes (PNG, JPEG, WebP o GIF) hasta 25 MB; videos MP4 hasta 30 MB en bucle y sin sonido por defecto.';
+  String get wallpaperFooterMedia => 'Para inicio, chats y menú. Imágenes de hasta 25 MB y videos MP4 de hasta 30 MB.';
 
   @override
   String get wallpaperChanged => 'Fondo de pantalla actualizado';
@@ -44350,8 +43949,7 @@ class L10nEs extends L10n {
       'El Taller no lo lista en este momento. La copia en este teléfono no se ve afectada.';
 
   @override
-  String get workshopInstalledNoteRewritten =>
-      'La misma versión en el Taller tiene distinto contenido. La copia en este teléfono no se modificó.';
+  String get workshopInstalledNoteRewritten => 'El contenido de esta versión en el taller es distinto al tuyo';
 
   @override
   String get workshopInstalledNoteMinApp =>
@@ -44364,8 +43962,7 @@ class L10nEs extends L10n {
   String get workshopInstalledNoteGone => 'Este elemento ya no está en este teléfono.';
 
   @override
-  String get workshopInstalledNoteUnread =>
-      'No se pueden leer ahora los registros de instalación de este teléfono. Se muestra el último estado.';
+  String get workshopInstalledNoteUnread => 'No se lee el registro; se muestra el último estado';
 
   @override
   String workshopInstalledRemoveFailed(String reason) {
@@ -44390,8 +43987,7 @@ class L10nEs extends L10n {
   }
 
   @override
-  String get workshopInstalledRemoveMessage =>
-      'Se eliminará la copia de este teléfono. Para usarla de nuevo, vuelve a obtenerla en el Taller.';
+  String get workshopInstalledRemoveMessage => 'Se borra de este teléfono. Puedes volver a obtenerlo en el taller.';
 
   @override
   String get workshopInstalledRemoveNoReinstall =>
@@ -44402,8 +43998,7 @@ class L10nEs extends L10n {
       'Desinstalado, pero no se actualizó la lista. Desliza hacia abajo para actualizar.';
 
   @override
-  String get workshopInstalledRemovedLocalIssue =>
-      'Desinstalado, pero algunas secciones no se actualizaron; vuelve a abrir la app para sincronizarlas.';
+  String get workshopInstalledRemovedLocalIssue => 'Eliminado. Vuelve a abrir la app para terminar';
 
   @override
   String get workshopInstalledDismissFailure => 'Entendido';
