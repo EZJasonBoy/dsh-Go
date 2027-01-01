@@ -1132,6 +1132,7 @@ void main() {
       }
       expect(find.text('已经添加过'), findsOneWidget);
       await tester.enterText(find.descendant(of: find.byType(FieldSheetFrame), matching: find.byType(TextField)), '');
+      await tester.pump();
       await tester.tap(find.byTooltip('关闭'));
       await settle(tester);
       expect(find.text('模型 · 1'), findsOneWidget);
