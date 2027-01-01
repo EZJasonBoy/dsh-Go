@@ -302,6 +302,7 @@
   "stargazerVerifyAgain": "Starred it — verify again",
   "stargazerNetworkError": "Couldn't reach GitHub. Try again later",
   "stargazerUnconfigured": "This build can't verify Stars. Use a release build",
+  "whaleIslandTitle": "Whale Island · 3D Cabin",
   "whaleIslandNumberedTitle": "Whale Island #{serialNo}",
   "@whaleIslandNumberedTitle": {
     "placeholders": {

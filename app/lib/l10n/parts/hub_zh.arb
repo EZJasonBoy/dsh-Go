@@ -457,6 +457,7 @@
   "stargazerVerifyAgain": "点好啦，再验一次",
   "stargazerNetworkError": "没连上 GitHub，稍后再试",
   "stargazerUnconfigured": "这个版本不能核验，请用正式发行版",
+  "whaleIslandTitle": "鲸屿 · 3D 盒庭",
   "whaleIslandNumberedTitle": "第 {serialNo} 号鲸屿",
   "@whaleIslandNumberedTitle": {
     "placeholders": {

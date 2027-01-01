@@ -250,6 +250,7 @@
   "stargazerVerifyAgain": "Star をつけたので再認証",
   "stargazerNetworkError": "GitHub に接続できません。後で再試行してください",
   "stargazerUnconfigured": "このビルドでは確認できません。リリース版をお使いください",
+  "whaleIslandTitle": "クジラ島 · 3D ジオラマ",
   "whaleIslandNumberedTitle": "第 {serialNo}号クジラ島",
   "whaleIslandCardLitPendingSubtitle": "暖かな灯りが点きました · 固有の島番号を同期して受け取りましょう",
   "whaleIslandOneTapStarCta": "GitHub で Star をつけて専用のクジラ島を受け取る",

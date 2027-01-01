@@ -250,6 +250,7 @@
   "stargazerVerifyAgain": "Star 눌렀어요, 다시 확인하기",
   "stargazerNetworkError": "GitHub에 연결하지 못했어요. 나중에 다시 시도하세요",
   "stargazerUnconfigured": "이 빌드에서는 확인할 수 없어요. 정식 버전을 쓰세요",
+  "whaleIslandTitle": "고래섬 · 3D 디오라마",
   "whaleIslandNumberedTitle": "제{serialNo}호 고래섬",
   "whaleIslandCardLitPendingSubtitle": "따뜻한 불이 켜졌어요 · 글로벌 고래섬 번호를 동기화해 보세요",
   "whaleIslandOneTapStarCta": "Star 남기고 나만의 고래섬 받기",

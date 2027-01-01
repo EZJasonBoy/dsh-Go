@@ -250,6 +250,7 @@
   "stargazerVerifyAgain": "Готово, проверить снова",
   "stargazerNetworkError": "Нет связи с GitHub. Попробуйте позже",
   "stargazerUnconfigured": "Эта сборка не проверяет Star. Используйте релизную",
+  "whaleIslandTitle": "Остров Китов · 3D-каюта",
   "whaleIslandNumberedTitle": "Остров Китов №{serialNo}",
   "whaleIslandCardLitPendingSubtitle": "Тёплая лампа горит · Синхронизируйте свой глобальный номер острова",
   "whaleIslandOneTapStarCta": "Поставить звезду на GitHub и получить свой остров",

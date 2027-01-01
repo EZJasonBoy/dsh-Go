@@ -250,6 +250,7 @@
   "stargazerVerifyAgain": "Ya di Star, verificar de nuevo",
   "stargazerNetworkError": "Sin conexión con GitHub. Inténtalo más tarde",
   "stargazerUnconfigured": "Esta compilación no puede verificar. Usa una versión oficial",
+  "whaleIslandTitle": "Isla de la Ballena · Diorama 3D",
   "whaleIslandNumberedTitle": "Isla de la Ballena n.º {serialNo}",
   "whaleIslandCardLitPendingSubtitle": "Lámpara encendida · Sincroniza tu número global de isla",
   "whaleIslandOneTapStarCta": "Da Star en GitHub y reclama tu isla",
