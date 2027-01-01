@@ -252,7 +252,7 @@ void main() {
       Future<void> edit(String name, String action) async {
         await tester.tap(find.byTooltip('本机头像与昵称'));
         await tester.pumpAndSettle();
-        expect(find.textContaining('不会同步到 DeepSeek'), findsOneWidget);
+        expect(find.textContaining('只在这台设备上显示'), findsOneWidget);
         await tester.enterText(find.descendant(of: find.byType(AlertDialog), matching: find.byType(TextField)), name);
         await tester.tap(find.descendant(of: find.byType(AlertDialog), matching: find.text(action)));
         await tester.pumpAndSettle();
@@ -294,7 +294,7 @@ void main() {
       await tester.tap(find.text('退出登录'));
       await _settle(tester);
       expect(find.text('退出 DeepSeek 账号？'), findsOneWidget);
-      expect(find.textContaining('API Key 均会保留'), findsOneWidget);
+      expect(find.textContaining('API Key 都保留'), findsOneWidget);
 
       await tester.tap(find.widgetWithText(TextButton, '取消'));
       await _settle(tester);
@@ -333,7 +333,7 @@ void main() {
       await pumpPage(tester, FakeAccountApi(initial: signedInView())..runningTasks = true);
       await tester.tap(find.text('退出登录'));
       await _settle(tester);
-      expect(find.textContaining('退出会立即中断正在使用账号模型的任务'), findsOneWidget);
+      expect(find.textContaining('正在用账号模型的任务会立即中断'), findsOneWidget);
     });
 
     testWidgets('a wallet failure keeps the page usable', (tester) async {
