@@ -10,6 +10,7 @@ import 'package:dsh_app/state/hosts_state.dart';
 import 'package:dsh_app/state/providers_state.dart';
 import 'package:dsh_app/ui/common/segmented_pill.dart';
 import 'package:dsh_app/ui/common/sheet_title_bar.dart';
+import 'package:dsh_app/ui/engine_settings/field_sheets.dart' show FieldSheetFrame;
 import 'package:dsh_app/ui/providers/provider_form_page.dart';
 import 'package:dsh_app/ui/settings/settings_widgets.dart' show SettingsMetrics;
 import 'package:dsh_app/ui/theme/app_icons.dart';
@@ -144,7 +145,7 @@ Future<void> _addHeader(WidgetTester tester, String name, String value) async {
 
 Future<void> _manualModel(WidgetTester tester) async {
   await _tapVisible(tester, find.text('手动添加'));
-  await tester.enterText(find.descendant(of: find.byType(AlertDialog), matching: find.byType(TextField)), 'm1');
+  await tester.enterText(find.descendant(of: find.byType(FieldSheetFrame), matching: find.byType(TextField)), 'm1');
   await tester.tap(find.widgetWithText(FilledButton, '添加'));
   await settle(tester);
 }
@@ -1125,12 +1126,13 @@ void main() {
       for (final id in ['qwen3-coder', 'qwen3-coder']) {
         await tester.tap(find.text('手动添加'));
         await settle(tester);
-        await tester.enterText(find.descendant(of: find.byType(AlertDialog), matching: find.byType(TextField)), id);
+        await tester.enterText(find.descendant(of: find.byType(FieldSheetFrame), matching: find.byType(TextField)), id);
         await tester.tap(find.widgetWithText(FilledButton, '添加'));
         await settle(tester);
       }
       expect(find.text('已经添加过'), findsOneWidget);
-      await tester.tap(find.text('取消'));
+      await tester.enterText(find.descendant(of: find.byType(FieldSheetFrame), matching: find.byType(TextField)), '');
+      await tester.tap(find.byTooltip('关闭'));
       await settle(tester);
       expect(find.text('模型 · 1'), findsOneWidget);
 
@@ -1162,7 +1164,7 @@ void main() {
       await _type(tester, 'API Key', 'sk-1');
       await tester.tap(find.text('手动添加'));
       await settle(tester);
-      await tester.enterText(find.descendant(of: find.byType(AlertDialog), matching: find.byType(TextField)), 'm1');
+      await tester.enterText(find.descendant(of: find.byType(FieldSheetFrame), matching: find.byType(TextField)), 'm1');
       await tester.tap(find.widgetWithText(FilledButton, '添加'));
       await settle(tester);
       await tester.tap(find.text('保存'));
