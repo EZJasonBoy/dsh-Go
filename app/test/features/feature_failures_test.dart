@@ -8,6 +8,7 @@ import 'package:dsh_app/state/connection_state.dart';
 import 'package:dsh_app/state/features_state.dart';
 import 'package:dsh_app/state/hosts_state.dart';
 import 'package:dsh_app/state/settings_state.dart';
+import 'package:dsh_app/ui/common/confirm_dialog.dart';
 import 'package:dsh_app/ui/engine_settings/engine_settings_hub.dart';
 import 'package:dsh_app/ui/features/agent_presets_page.dart';
 import 'package:dsh_app/ui/features/feature_format.dart';
@@ -298,7 +299,7 @@ void main() {
       expect(carrier.argsOf('settings/mutate').single['expectedRevision'], 2);
       final container = ProviderScope.containerOf(tester.element(find.byType(PermissionPage)));
       expect(container.read(settingsProvider).autoApproveCommands, conflict);
-      expect(find.byType(AlertDialog), findsNothing);
+      expect(find.byType(ConfirmDialog), findsNothing);
       if (conflict) expect(find.text('刚在别处改过，已刷新'), findsOneWidget);
     });
   }
