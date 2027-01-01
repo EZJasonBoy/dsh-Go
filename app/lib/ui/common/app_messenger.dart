@@ -4,6 +4,7 @@ import 'package:flutter/gestures.dart' show HitTestResult;
 import 'package:flutter/material.dart';
 
 import '../theme/theme.dart';
+import 'liquid_pop.dart';
 
 /// The app's [ScaffoldMessenger]: every notice, whoever shows it, is a small pane of glass as
 /// wide as its words. It goes by itself, also with an action on it, and at once when tapped.
@@ -16,32 +17,71 @@ class AppMessenger extends ScaffoldMessenger {
 }
 
 class _AppMessengerState extends ScaffoldMessengerState {
+  /// One for all: the messenger drops its controller, notice and all, when it changes.
+  static final _style = AnimationStyle(duration: LiquidPop.duration, reverseDuration: LiquidPop.exit);
+
   @override
   ScaffoldFeatureController<SnackBar, SnackBarClosedReason> showSnackBar(
     SnackBar snackBar, {
     AnimationStyle? snackBarAnimationStyle,
   }) => super.showSnackBar(
-    // Draws a surface of its own.
-    snackBar.backgroundColor == Colors.transparent ? snackBar : _glass(snackBar),
-    snackBarAnimationStyle: snackBarAnimationStyle,
+    _PoppingBar(
+      snackBar,
+      margin: snackBar.margin ?? (snackBar.width == null ? NoticeClearance.marginOf(context) : null),
+      // A screen reader needs the time to reach the action.
+      persist: snackBar.persist && MediaQuery.accessibleNavigationOf(context),
+    ),
+    snackBarAnimationStyle: _style,
   );
 
-  SnackBar _glass(SnackBar snackBar) => SnackBar(
-    key: snackBar.key,
-    content: _Notice(snackBar),
+  /// Tapped away it leaves as it does by itself. One that makes room for the next goes at once.
+  @override
+  void removeCurrentSnackBar({SnackBarClosedReason reason = SnackBarClosedReason.remove}) =>
+      reason == SnackBarClosedReason.dismiss
+      ? hideCurrentSnackBar(reason: reason)
+      : super.removeCurrentSnackBar(reason: reason);
+}
+
+/// [bar] on glass (or on the surface it brings), coming and going as a [LiquidPop].
+class _PoppingBar extends SnackBar {
+  _PoppingBar(this.bar, {super.margin, super.persist})
+    : super(key: bar.key, content: bar.content, width: bar.width, duration: bar.duration);
+
+  final SnackBar bar;
+
+  @override
+  SnackBar withAnimation(Animation<double> newAnimation, {Key? fallbackKey}) => SnackBar(
+    key: key ?? fallbackKey,
+    content: LiquidPop(
+      animation: newAnimation,
+      anchor: Alignment.bottomCenter,
+      from: 0.8,
+      child: bar.backgroundColor == Colors.transparent ? bar.content : _Notice(bar, newAnimation),
+    ),
     padding: EdgeInsets.zero,
     backgroundColor: Colors.transparent,
     elevation: 0,
     behavior: SnackBarBehavior.floating,
-    margin: snackBar.margin ?? (snackBar.width == null ? NoticeClearance.marginOf(context) : null),
-    width: snackBar.width,
-    duration: snackBar.duration,
-    // A screen reader needs the time to reach the action.
-    persist: snackBar.persist && MediaQuery.accessibleNavigationOf(context),
-    onVisible: snackBar.onVisible,
-    dismissDirection: snackBar.dismissDirection,
+    margin: margin,
+    width: width,
+    duration: duration,
+    persist: persist,
+    animation: _InPlace(newAnimation),
+    onVisible: bar.onVisible,
+    dismissDirection: bar.dismissDirection,
     clipBehavior: Clip.none,
   );
+}
+
+/// Tells the SnackBar when it comes and goes, and leaves it nothing to animate.
+class _InPlace extends Animation<double> with AnimationWithParentMixin<double> {
+  const _InPlace(this.parent);
+
+  @override
+  final Animation<double> parent;
+
+  @override
+  double get value => 1;
 }
 
 /// The inputs notices stay clear of. One adds its context in `initState` and removes it in
@@ -74,9 +114,10 @@ abstract final class NoticeClearance {
 }
 
 class _Notice extends StatelessWidget {
-  const _Notice(this.bar);
+  const _Notice(this.bar, this.motion);
 
   final SnackBar bar;
+  final Animation<double> motion;
 
   static const _radius = 22.0;
 
@@ -90,7 +131,8 @@ class _Notice extends StatelessWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () => ScaffoldMessenger.of(context).removeCurrentSnackBar(reason: SnackBarClosedReason.dismiss),
-          child: GlassSurface(
+          child: SlidingGlass(
+            motion: motion,
             tier: GlassTier.chrome,
             borderRadius: BorderRadius.circular(_radius),
             child: DefaultTextStyle.merge(

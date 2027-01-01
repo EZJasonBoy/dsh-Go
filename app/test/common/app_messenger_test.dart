@@ -100,7 +100,7 @@ void main() {
     final words = tester.getRect(find.text('已复制'));
     expect(words.center.dx, moreOrLessEquals(195, epsilon: 1));
     await tester.tap(find.text('已复制'));
-    await tester.pump();
+    await tester.pumpAndSettle();
     expect(find.byType(SnackBar), findsNothing);
   });
 

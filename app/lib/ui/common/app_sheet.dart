@@ -20,6 +20,7 @@ import '../theme/shapes.dart';
 import '../theme/sheet_recede.dart';
 import '../theme/surfaces.dart';
 import '../theme/theme_style.dart';
+import 'liquid_pop.dart';
 import 'sheet_title_bar.dart';
 import 'sheet_dismissal.dart';
 
@@ -191,7 +192,7 @@ class _AppSheetRoute<T> extends ModalBottomSheetRoute<T> {
 }
 
 /// [showAppSheet] on a computer: the same content as a dialog in the middle of the window,
-/// as wide as a sheet's content was drawn for. It fades in rising a few pixels; Esc and a
+/// as wide as a sheet's content was drawn for. It comes and goes as a dialog does; Esc and a
 /// click beside it close it (asking first where the content holds unsaved input). The
 /// window's title bar stays free, so the window can be moved and closed meanwhile.
 class _DeskSheetRoute<T> extends PopupRoute<T> {
@@ -231,10 +232,10 @@ class _DeskSheetRoute<T> extends PopupRoute<T> {
   bool get barrierDismissible => true;
 
   @override
-  Duration get transitionDuration => AppMotion.standard;
+  Duration get transitionDuration => LiquidPop.duration;
 
   @override
-  Duration get reverseTransitionDuration => AppMotion.quick;
+  Duration get reverseTransitionDuration => LiquidPop.exit;
 
   @override
   void didChangeNext(Route<dynamic>? nextRoute) {
@@ -323,21 +324,7 @@ class _DeskSheetRoute<T> extends PopupRoute<T> {
     Animation<double> animation,
     Animation<double> secondaryAnimation,
     Widget child,
-  ) {
-    if (AppMotion.reduced(context)) return FadeTransition(opacity: animation, child: child);
-    final eased = CurvedAnimation(parent: animation, curve: AppMotion.enter, reverseCurve: AppMotion.exit);
-    return FadeTransition(
-      opacity: CurvedAnimation(parent: animation, curve: const Interval(0, 0.6), reverseCurve: Curves.easeIn),
-      child: AnimatedBuilder(
-        animation: eased,
-        builder: (context, child) => Transform.translate(
-          offset: Offset(0, 12 * (1 - eased.value)),
-          child: Transform.scale(scale: 0.98 + 0.02 * eased.value, child: child),
-        ),
-        child: child,
-      ),
-    );
-  }
+  ) => LiquidPop(animation: animation, from: 0.92, child: child);
 }
 
 /// A draggable sheet's drag while one of its [SheetDragHolds] is on.

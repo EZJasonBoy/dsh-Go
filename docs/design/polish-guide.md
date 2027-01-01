@@ -79,7 +79,7 @@
 - **效果都有对应的省电手段**：防跳帧时钟（`FrameClock`）缓和单次卡顿，连续慢帧按实际时间推进，避免动画迟迟不能结束；被盖住的页面移动时画快照（`_Recede`），玻璃不用每帧重新采样。
 - 聊天列表不回弹：回弹不发 `OverscrollNotification`，`OverscrollForwarder` 依赖它。
 
-现有效果：按压光晕（`AppInkGlow`，`rowSplash`）、松手回弹（`Pressable`）、对话框弹出（`showAppDialog`，新对话框都走它）、卡片展开成页面（`CardOrigin`，`FeatureCard` / `OverviewCard` 已接）、深浅色从手指处揭开（`ThemeRevealHost`）、气泡从输入框升起（`StreamFadeIn.rise`）、列表回弹（`AppMotion.scrollPhysics`）、分段滑块回弹、长按抬起（`HoldLift`）、对勾一笔画出（`DrawnCheck`）、数字滚动（`RollingCount`）、发送键飞出、列表弹性入场（`FadeSlideIn`）、抽屉视差（只平移，不缩放）。
+现有效果：按压光晕（`AppInkGlow`，`rowSplash`）、松手回弹（`Pressable`）、对话框、提示条和电脑上居中弹层的液态弹出与缩小淡出（`LiquidPop`；新对话框都走 `showAppDialog`）、卡片展开成页面（`CardOrigin`，`FeatureCard` / `OverviewCard` 已接）、深浅色从手指处揭开（`ThemeRevealHost`）、气泡从输入框升起（`StreamFadeIn.rise`）、列表回弹（`AppMotion.scrollPhysics`）、分段滑块回弹、长按抬起（`HoldLift`）、对勾一笔画出（`DrawnCheck`）、数字滚动（`RollingCount`）、发送键飞出、列表弹性入场（`FadeSlideIn`）、抽屉视差（只平移，不缩放）。
 
 流式输出：正文走 gpt_markdown 自带的 reveal（`MarkdownBody.reveal`：匀速、新字淡入、只重建尾部；没有光标，停顿时下方出现呼吸小点），列表跟随是滑过去而不是跳过去（`_ChatListState._startGlide`，上翻、按住立刻交还），思考窗口连续上滑（`_FluidTicker`），工具运行中是细圆弧（`QuietArc`），刚成功时画一个对勾再归于安静。不做逐字弹跳、模糊、扫光和庆祝动画。
 
