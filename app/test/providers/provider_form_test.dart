@@ -156,7 +156,7 @@ void main() {
     await _open(tester, backend);
     await tester.tap(find.text('Vertex'));
     await settle(tester);
-    expect(find.textContaining('Vertex Express'), findsOneWidget);
+    expect(find.textContaining('填项目 ID 用 global 区域'), findsOneWidget);
     expect(find.text('获取模型'), findsNothing);
     await _type(tester, 'Base URL', 'example-project');
     await _type(tester, 'API Key', 'synthetic');
@@ -733,7 +733,7 @@ void main() {
       await _type(tester, 'Base URL', 'https://gw.example.com/v1');
       await _type(tester, 'API Key', 'sk-test');
       await _openHeaders(tester);
-      expect(find.textContaining('不做日志脱敏'), findsOneWidget);
+      expect(find.textContaining('也会写进日志'), findsOneWidget);
       await _addHeader(tester, ' x-opencode-session ', 'session-1');
       await _tapVisible(tester, find.text('获取模型'));
       expect(backend.calls.firstWhere((call) => call.$1 == 'discover').$2['headers'], {
