@@ -58,6 +58,5 @@
   "androidShellConnectRoot": "Connect the Root channel",
   "androidShellRootAvailable": "Root plugin enabled",
   "selfUpdateRoot": "Root",
-  "selfUpdateSecurityNoteRoot": "System security checks still apply. If Root fails, it won’t switch methods by itself.",
   "selfUpdateRootHint": "Installs with Root, no system prompt"
 }

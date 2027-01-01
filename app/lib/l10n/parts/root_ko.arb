@@ -58,6 +58,5 @@
   "androidShellConnectRoot": "Root 채널 연결",
   "androidShellRootAvailable": "Root 플러그인 켜짐",
   "selfUpdateRoot": "Root",
-  "selfUpdateSecurityNoteRoot": "시스템 보안 검사는 그대로 적용돼요. Root가 실패해도 다른 방식으로 자동 전환되지 않아요.",
   "selfUpdateRootHint": "Root로 바로 설치하고 시스템 확인은 없어요"
 }

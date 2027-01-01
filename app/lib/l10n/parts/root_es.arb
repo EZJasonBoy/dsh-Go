@@ -58,6 +58,5 @@
   "androidShellConnectRoot": "Conectar el canal root",
   "androidShellRootAvailable": "Plugin de root activo",
   "selfUpdateRoot": "Root",
-  "selfUpdateSecurityNoteRoot": "Se mantienen las comprobaciones de seguridad. Si falla Root, no cambia de método por sí solo.",
   "selfUpdateRootHint": "Instala con Root, sin aviso del sistema"
 }

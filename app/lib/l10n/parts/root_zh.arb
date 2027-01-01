@@ -58,6 +58,5 @@
   "androidShellConnectRoot": "连接 Root 通道",
   "androidShellRootAvailable": "Root 插件已启用",
   "selfUpdateRoot": "Root",
-  "selfUpdateSecurityNoteRoot": "安装仍受系统安全检查。Root 方式失败时，不会自动换成其他方式。",
   "selfUpdateRootHint": "用 Root 直接安装，不弹系统确认"
 }

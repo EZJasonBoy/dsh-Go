@@ -58,6 +58,5 @@
   "androidShellConnectRoot": "Подключить канал Root",
   "androidShellRootAvailable": "Плагин Root включён",
   "selfUpdateRoot": "Root",
-  "selfUpdateSecurityNoteRoot": "Проверки безопасности системы сохраняются. При сбое Root способ не сменится автоматически.",
   "selfUpdateRootHint": "Устанавливает через Root без системного запроса"
 }
