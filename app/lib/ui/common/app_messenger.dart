@@ -85,7 +85,7 @@ class _InPlace extends Animation<double> with AnimationWithParentMixin<double> {
 }
 
 /// The inputs notices stay clear of. One adds its context in `initState` and removes it in
-/// `dispose`; only the one that can be touched right now counts.
+/// `dispose`; only those that can be touched right now count.
 abstract final class NoticeClearance {
   static final _inputs = <BuildContext>[];
   static const _gap = 8.0, _safeMinimum = 8.0;
@@ -93,24 +93,53 @@ abstract final class NoticeClearance {
   static void add(BuildContext input) => _inputs.add(input);
   static void remove(BuildContext input) => _inputs.remove(input);
 
-  /// Just above the input in front; null without one, or when it fills most of the page.
+  /// Just above the highest input in front (a question over the composer); null without one. One
+  /// that fills most of the page is left out.
   static EdgeInsets? marginOf(BuildContext context) {
     final view = View.of(context), media = MediaQuery.of(context);
-    for (final input in _inputs.reversed) {
+    var slot = 0.0;
+    for (final input in _inputs) {
       final box = input.findRenderObject();
-      if (box is! RenderBox || !box.attached || !box.hasSize) continue;
+      if (box is! RenderBox || !box.attached || !box.hasSize || box.size.isEmpty) continue;
       final rect = box.localToGlobal(Offset.zero) & box.size;
+      final needed = media.size.height - media.viewInsets.bottom - rect.top;
+      if (needed <= slot || needed > media.size.height / 2) continue;
       // Under a drawer, a sheet or another page it is not in the way.
       final hit = HitTestResult();
       WidgetsBinding.instance.hitTestInView(hit, rect.center, view.viewId);
-      if (!hit.path.any((entry) => entry.target == box)) continue;
-      final slot = media.size.height - media.viewInsets.bottom - rect.top;
-      if (slot > media.size.height / 2) return null;
-      final lift = math.max(0.0, slot - math.max(media.padding.bottom, _safeMinimum));
-      return EdgeInsets.fromLTRB(16, 0, 16, lift + _safeMinimum + _gap);
+      if (hit.path.any((entry) => entry.target == box)) slot = needed;
     }
-    return null;
+    if (slot == 0) return null;
+    final lift = math.max(0.0, slot - math.max(media.padding.bottom, _safeMinimum));
+    return EdgeInsets.fromLTRB(16, 0, 16, lift + _safeMinimum + _gap);
   }
+}
+
+/// Something to tap that stands over an input: notices stay clear of it too ([NoticeClearance]).
+class ClearOfNotices extends StatefulWidget {
+  const ClearOfNotices({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<ClearOfNotices> createState() => _ClearOfNoticesState();
+}
+
+class _ClearOfNoticesState extends State<ClearOfNotices> {
+  @override
+  void initState() {
+    super.initState();
+    NoticeClearance.add(context);
+  }
+
+  @override
+  void dispose() {
+    NoticeClearance.remove(context);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 class _Notice extends StatelessWidget {

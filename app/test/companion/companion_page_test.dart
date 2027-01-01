@@ -55,6 +55,7 @@ import 'package:dsh_app/ui/tavern/tavern_home_page.dart';
 import 'package:dsh_app/ui/theme/app_icons.dart';
 import 'package:dsh_app/ui/theme/app_theme.dart';
 import 'package:dsh_app/ui/workspace/directory_picker.dart';
+import 'package:dsh_app/ui/settings/settings_widgets.dart' show SettingsTile;
 import 'package:dsh_client/dsh_client.dart'
     show
         CompanionAffinityStore,
@@ -7441,10 +7442,10 @@ void main() {
             await tester.pumpAndSettle();
             expect(find.byType(CompanionTasksPage), findsOneWidget);
             expect(find.text('2026-11-21 Asia/Shanghai'), findsOneWidget);
-            expect(find.text('2026-11-21临时闭馆一天。'), findsOneWidget);
-            final link = find.widgetWithText(TextButton, 'https://museum.example/notice');
-            expect(link, findsOneWidget);
-            expect(tester.widget<TextButton>(link).onPressed, isNotNull);
+            final link = find.widgetWithText(SettingsTile, '青桥美术馆公告');
+            expect(find.descendant(of: link, matching: find.textContaining('2026-11-21临时闭馆一天。')), findsOneWidget);
+            expect(find.descendant(of: link, matching: find.textContaining('https://museum.example/notice')), findsOneWidget);
+            expect(tester.widget<SettingsTile>(link).onTap, isNotNull);
             expect(find.byType(ExpansionTile), findsNothing);
             expect(find.textContaining('¥'), findsNothing);
             expect(
@@ -9402,7 +9403,7 @@ void main() {
           ],
         );
         await say(tester, '在吗？');
-        await _notesVisible(tester, find.textContaining('主机未能启用伙伴预设 dsh-go-companion-full'));
+        await _notesVisible(tester, find.textContaining('主机没能启用伙伴预设'));
         expect(host.prompts, isEmpty);
         expect(peer.hostModel.requests, isEmpty);
         await tester.pumpWidget(const SizedBox());

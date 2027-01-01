@@ -86,6 +86,34 @@ void main() {
     expect(tester.widget<EditableText>(find.byType(EditableText)).focusNode.hasFocus, isTrue);
   });
 
+  testWidgets('it stands over the highest of what it must not cover', (tester) async {
+    usePhoneView(tester);
+    late BuildContext page;
+    await tester.pumpWidget(
+      testApp(
+        Scaffold(
+          body: Column(
+            children: [
+              Expanded(
+                child: Builder(
+                  builder: (context) {
+                    page = context;
+                    return const SizedBox.expand();
+                  },
+                ),
+              ),
+              ClearOfNotices(child: TextButton(onPressed: () {}, child: const Text('参数'))),
+              const _Input(),
+            ],
+          ),
+        ),
+      ),
+    );
+    ScaffoldMessenger.of(page).showSnackBar(const SnackBar(content: Text('先选一个模型')));
+    await tester.pumpAndSettle();
+    expect(tester.getRect(find.text('先选一个模型')).bottom, lessThan(tester.getRect(find.byType(TextButton)).top));
+  });
+
   testWidgets('an input under another page does not lift it', (tester) async {
     final page = await _page(tester);
     Navigator.of(page).push(MaterialPageRoute<void>(builder: (_) => const Scaffold(body: Text('另一页'))));

@@ -45524,13 +45524,13 @@ abstract class L10n {
   /// No description provided for @pluginsPermissionLocalThirdParty.
   ///
   /// In zh, this message translates to:
-  /// **'插件不受沙箱限制：可读写文件、执行命令、读取 API Key和已授权的手机存储。\n第三方插件，未经 DSH 审核。'**
+  /// **'插件不受沙箱限制：可读写文件、执行命令、读取 API Key 和已授权的手机存储。\n第三方插件，未经 DSH 审核。'**
   String get pluginsPermissionLocalThirdParty;
 
   /// No description provided for @pluginsPermissionLocalTrusted.
   ///
   /// In zh, this message translates to:
-  /// **'插件不受沙箱限制：可读写文件、执行命令、读取 API Key和已授权的手机存储。\n只安装你信任的插件。'**
+  /// **'插件不受沙箱限制：可读写文件、执行命令、读取 API Key 和已授权的手机存储。\n只安装你信任的插件。'**
   String get pluginsPermissionLocalTrusted;
 
   /// No description provided for @pluginsPermissionRemoteThirdParty.

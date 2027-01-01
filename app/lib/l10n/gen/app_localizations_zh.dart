@@ -24718,10 +24718,10 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get pluginsPermissionLocalThirdParty => '插件不受沙箱限制：可读写文件、执行命令、读取 API Key和已授权的手机存储。\n第三方插件，未经 DSH 审核。';
+  String get pluginsPermissionLocalThirdParty => '插件不受沙箱限制：可读写文件、执行命令、读取 API Key 和已授权的手机存储。\n第三方插件，未经 DSH 审核。';
 
   @override
-  String get pluginsPermissionLocalTrusted => '插件不受沙箱限制：可读写文件、执行命令、读取 API Key和已授权的手机存储。\n只安装你信任的插件。';
+  String get pluginsPermissionLocalTrusted => '插件不受沙箱限制：可读写文件、执行命令、读取 API Key 和已授权的手机存储。\n只安装你信任的插件。';
 
   @override
   String get pluginsPermissionRemoteThirdParty => '插件不受沙箱限制：可读写文件、执行命令、读取 API Key。\n第三方插件，未经 DSH 审核。';
