@@ -159,7 +159,7 @@
   "botsDuplicate": "Bot を複製",
   "botsDuplicateHint": "設定を引き継ぎ、チャットとメモリを新規作成",
   "botsDuplicateNamed": "{name} を複製しますか？",
-  "botsDuplicateBody": "役割・指示・モデルを引き継ぎ、会話と記憶は最初からです。",
+  "botsDuplicateBody": "役割・指示・モデルを引き継ぎ、会話と記憶は最初からです。最初に挨拶を送ります。",
   "botsChooseModelStart": "モデルを選んで開始",
   "botsNoChats": "チャットはまだありません",
   "botsUnreadCount": "未読 {count}件",

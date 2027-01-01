@@ -159,7 +159,7 @@
   "botsDuplicate": "Duplicate Bot",
   "botsDuplicateHint": "Same settings, fresh chat and memory",
   "botsDuplicateNamed": "Duplicate {name}?",
-  "botsDuplicateBody": "Keeps its role, instructions and model. Chat and memory start fresh.",
+  "botsDuplicateBody": "Keeps its role, instructions and model. Chat and memory start fresh, and it opens with a greeting.",
   "@botsDuplicateNamed": {
     "placeholders": {
       "name": {

@@ -159,7 +159,7 @@
   "botsDuplicate": "Дублировать бота",
   "botsDuplicateHint": "Те же настройки, чистый чат и память",
   "botsDuplicateNamed": "Дублировать {name}?",
-  "botsDuplicateBody": "Роль, инструкции и модель сохранятся, чат и память начнутся заново.",
+  "botsDuplicateBody": "Роль, инструкции и модель сохранятся, чат и память начнутся заново. Он сразу поздоровается.",
   "botsChooseModelStart": "Выберите модель для начала",
   "botsNoChats": "Чатов пока нет",
   "botsUnreadCount": "{count, plural, one{{count} непрочитанное} few{{count} непрочитанных} many{{count} непрочитанных} other{{count} непрочитанного}}",

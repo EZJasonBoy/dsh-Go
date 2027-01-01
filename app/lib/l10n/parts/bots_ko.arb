@@ -159,7 +159,7 @@
   "botsDuplicate": "봇 복제",
   "botsDuplicateHint": "설정은 유지하고 채팅과 기억은 새로 시작해요",
   "botsDuplicateNamed": "{name}을(를) 복제할까요?",
-  "botsDuplicateBody": "역할, 지침, 모델은 그대로 두고 대화와 기억은 새로 시작해요.",
+  "botsDuplicateBody": "역할, 지침, 모델은 그대로 두고 대화와 기억은 새로 시작해요. 먼저 인사를 보내요.",
   "botsChooseModelStart": "시작할 모델 선택",
   "botsNoChats": "아직 채팅이 없어요",
   "botsUnreadCount": "읽지 않음 {count}개",

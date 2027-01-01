@@ -420,7 +420,7 @@
   "botsDuplicate": "复制 Bot",
   "botsDuplicateHint": "沿用设置，对话与记忆从头开始",
   "botsDuplicateNamed": "复制 {name}？",
-  "botsDuplicateBody": "沿用职责、指令和模型，对话和记忆从头开始。",
+  "botsDuplicateBody": "沿用职责、指令和模型，对话和记忆从头开始。它会先发一句问候。",
   "@botsDuplicateNamed": {
     "placeholders": {
       "name": {

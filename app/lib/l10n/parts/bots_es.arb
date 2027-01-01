@@ -159,7 +159,7 @@
   "botsDuplicate": "Duplicar bot",
   "botsDuplicateHint": "Mismos ajustes, chat y memoria desde cero",
   "botsDuplicateNamed": "¿Duplicar a {name}?",
-  "botsDuplicateBody": "Conserva el rol, las instrucciones y el modelo. El chat y la memoria empiezan de cero.",
+  "botsDuplicateBody": "Conserva el rol, las instrucciones y el modelo. El chat y la memoria empiezan de cero, y abrirá con un saludo.",
   "botsChooseModelStart": "Elige un modelo para empezar",
   "botsNoChats": "Aún no hay chats",
   "botsUnreadCount": "{count, plural, one{1 sin leer} other{{count} sin leer}}",
